@@ -1,0 +1,145 @@
+package me.davidetw.controlx.bungee.commands;
+
+import fr.xephi.authmebungee.data.AuthPlayer;
+import fr.xephi.authmebungee.services.AuthPlayerManager;
+import me.davidetw.controlx.bungee.ControlXBungee;
+import me.davidetw.controlx.bungee.utils.Language;
+import me.davidetw.controlx.bungee.utils.Utils;
+import net.md_5.bungee.BungeeCord;
+import net.md_5.bungee.api.CommandSender;
+import net.md_5.bungee.api.Title;
+import net.md_5.bungee.api.chat.BaseComponent;
+import net.md_5.bungee.api.chat.TextComponent;
+import net.md_5.bungee.api.config.ServerInfo;
+import net.md_5.bungee.api.connection.ProxiedPlayer;
+import net.md_5.bungee.api.plugin.Command;
+
+import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+
+public class ControlCommand extends Command {
+
+    public ControlCommand(){
+        super("Control");
+    }
+
+    @Override
+    public void execute(CommandSender sender, String[] args) {
+
+        if (!sender.hasPermission("ControlX.Control")){
+            sender.sendMessage(Utils.colorConsolePrefix(Language.NO_PERMISSION));
+            return;
+        }
+
+        if(!(sender instanceof ProxiedPlayer)){
+            sender.sendMessage(Utils.colorConsolePrefix(Language.ONLY_PLAYER));
+            return;
+        }
+
+        ProxiedPlayer p = (ProxiedPlayer)sender;
+
+
+        if (args.length != 1){
+            p.sendMessage(Utils.colorConsolePrefix(Language.CONTROL_USAGE));
+            return;
+        }
+
+        if (Language.SERVER.equals("DEFAULT")){
+            p.sendMessage(Utils.colorConsolePrefix(Language.SERVER_NOT_SET));
+            return;
+        }
+
+        ServerInfo server = BungeeCord.getInstance().getServerInfo(Language.SERVER);
+
+        String ip = server.getSocketAddress().toString().replaceAll("/","").split(":")[0];
+        String port = server.getSocketAddress().toString().replaceAll("/","").split(":")[1];
+
+        if (!isOnline(ip,port)){
+            p.sendMessage(Utils.colorConsolePrefix(Language.SERVER_OFFLINE));
+            return;
+        }
+
+        String name = args[0];
+        ProxiedPlayer hacker = BungeeCord.getInstance().getPlayer(name);
+
+        if (hacker == null || !hacker.isConnected()){
+            p.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%hacker%",name)));
+            return;
+        }
+
+        if (name.equalsIgnoreCase(p.getName())){
+            p.sendMessage(Utils.colorConsolePrefix(Language.CANNOT_CONTROL_YOURSELF));
+            return;
+        }
+
+        if (hacker.hasPermission("ControlX.Control.Exempt")){
+            p.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_EXEMPT.replaceAll("%hacker%",name)));
+            return;
+        }
+
+        if (ControlXBungee.isAuthmeEnabled()){
+
+            AuthPlayerManager authPlayerManager = new AuthPlayerManager();
+            AuthPlayer toRegister = authPlayerManager.getAuthPlayer(hacker);
+
+            if (!toRegister.isLogged()){
+                p.sendMessage(Utils.colorConsolePrefix(Language.ISNT_LOGGED.replaceAll("%hacker%",name)));
+                return;
+            }
+        }
+
+        if (ControlXBungee.getControl().contains(hacker)){
+            p.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_ALREADY_IN_CONTROL.replaceAll("%hacker%",name)));
+            return;
+        }
+
+        ControlXBungee.getControl().add(hacker);
+
+        if(!p.getServer().getInfo().equals(server)){
+            p.connect(server);
+        }
+
+        if(!hacker.getServer().getInfo().equals(server)){
+            hacker.connect(server);
+        }
+
+        if (Language.TITLE_ENABLED) {
+            final Title title = BungeeCord.getInstance().createTitle();
+            title.title((BaseComponent)new TextComponent(Language.TITLE));
+            title.stay(Language.TITLE_STAY);
+            title.fadeIn(Language.TITLE_FADE_IN);
+            title.fadeOut(Language.TITLE_FADE_OUT);
+            hacker.sendTitle(title);
+        }
+
+        if (Language.SUBTITLE_ENABLED) {
+            final Title subtitle = BungeeCord.getInstance().createTitle();
+            subtitle.subTitle((BaseComponent)new TextComponent(Language.SUBTITLE));
+            subtitle.stay(Language.SUBTITLE_STAY);
+            subtitle.fadeIn(Language.SUBTITLE_FADE_IN);
+            subtitle.fadeOut(Language.SUBTITLE_FADE_OUT);
+            hacker.sendTitle(subtitle);
+        }
+
+        for(ProxiedPlayer q : BungeeCord.getInstance().getPlayers()){
+            if (q.hasPermission("ControlX.Control.Notify")){
+                q.sendMessage(Utils.colorConsolePrefix(Language.CONTROLLING.replaceAll("%hacker%",name).replaceAll("%staff%",p.getName())));
+            }
+        }
+
+        BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix(Language.CONTROLLING.replaceAll("%hacker%",name).replaceAll("%staff%",p.getName())));
+
+    }
+
+    private boolean isOnline(String ADDRESS, String PORT){
+        try {
+            Socket s = new Socket();
+            s.connect(new InetSocketAddress(ADDRESS, Integer.parseInt(PORT)), 10); //good timeout is 10-20
+            s.close();
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+}

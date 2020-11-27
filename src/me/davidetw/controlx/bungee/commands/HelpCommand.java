@@ -1,0 +1,121 @@
+package me.davidetw.controlx.bungee.commands;
+
+import me.davidetw.controlx.bungee.ControlXBungee;
+import me.davidetw.controlx.bungee.FileManager;
+import me.davidetw.controlx.bungee.utils.Language;
+import me.davidetw.controlx.bungee.utils.Utils;
+import net.md_5.bungee.BungeeCord;
+import net.md_5.bungee.api.CommandSender;
+import net.md_5.bungee.api.chat.ClickEvent;
+import net.md_5.bungee.api.chat.ComponentBuilder;
+import net.md_5.bungee.api.chat.HoverEvent;
+import net.md_5.bungee.api.chat.TextComponent;
+import net.md_5.bungee.api.connection.ProxiedPlayer;
+import net.md_5.bungee.api.plugin.Command;
+import net.md_5.bungee.config.ConfigurationProvider;
+import net.md_5.bungee.config.YamlConfiguration;
+
+import java.io.IOException;
+
+public class HelpCommand extends Command {
+
+    private final FileManager fileManager;
+    public static ConfigurationProvider configProvider = ConfigurationProvider.getProvider(YamlConfiguration.class);
+
+    public HelpCommand(FileManager fileManager){
+        super("ControlX");
+        this.fileManager = fileManager;
+    }
+
+    @Override
+    public void execute(CommandSender sender, String[] args) {
+        if (args.length == 0){
+            if (sender instanceof ProxiedPlayer){
+
+                ProxiedPlayer p = (ProxiedPlayer)sender;
+
+                if (!p.hasPermission("ControlX.Help")){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.NO_PERMISSION));
+                    return;
+                }
+
+                p.sendMessage(Utils.colorConsole(""));
+                p.sendMessage(Utils.colorConsole(""));
+                p.sendMessage(Utils.colorConsole("  &eControlX&bBungee  "));
+                p.sendMessage(Utils.colorConsole(""));
+
+                TextComponent message = new TextComponent(Utils.color("  &d/ControlX"));
+                message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eMostra questo menu")).create()));
+                p.sendMessage(message);
+                message = new TextComponent(Utils.color("  &d/ControlX set"));
+                message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eImposta il server dei controlli")).create()));
+                message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,Utils.color("/ControlX set")));
+                p.sendMessage(message);
+                message = new TextComponent(Utils.color("  &d/Control <playerName>"));
+                message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eControlla un player")).create()));
+                message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Control <playerName>")));
+                p.sendMessage(message);
+                message = new TextComponent(Utils.color("  &d/Finish <playerName>"));
+                message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eFinisci di controllare un player")).create()));
+                message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Finish <playerName>")));
+                p.sendMessage(message);
+                p.sendMessage(Utils.colorConsole(""));
+                p.sendMessage(Utils.colorConsole(""));
+            }else{
+                sender.sendMessage(Utils.colorConsole(""));
+                sender.sendMessage(Utils.colorConsole(""));
+                sender.sendMessage(Utils.colorConsole("  &eControlX&bBungee  "));
+                sender.sendMessage(Utils.colorConsole(""));
+                sender.sendMessage(Utils.colorConsole("  &d/ControlX &8- &7Mostra questo menu"));
+                sender.sendMessage(Utils.colorConsole("  &d/Control set &8- &7Imposta il server dei controlli"));
+                sender.sendMessage(Utils.colorConsole("  &d/Control <playerName> &8- &7Controlla un player"));
+                sender.sendMessage(Utils.colorConsole("  &d/Finish <playerName> &7- &7Finisci di controllare un player"));
+                sender.sendMessage(Utils.colorConsole(""));
+                sender.sendMessage(Utils.colorConsole(""));
+            }
+        }else if(args.length == 1){
+
+            if(args[0].equalsIgnoreCase("Reload")){
+
+                if(!sender.hasPermission("ControlX.Reload")){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.NO_PERMISSION));
+                    return;
+                }
+
+                try {
+                    fileManager.loadConfig();
+                } catch (IOException e) {
+                    BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare i file."));
+                    e.printStackTrace();
+                    return;
+                }
+                sender.sendMessage(Utils.colorConsolePrefix(Language.RELOAD));
+            }else if (args[0].equalsIgnoreCase("Set")){
+
+                if(!sender.hasPermission("ControlX.Reload")){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.NO_PERMISSION));
+                    return;
+                }
+
+                if (!(sender instanceof ProxiedPlayer)){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.ONLY_PLAYER));
+                    return;
+                }
+
+                ProxiedPlayer p = (ProxiedPlayer)sender;
+                String name = p.getServer().getInfo().getName();
+
+                fileManager.getConfig().set("controlServer",name);
+
+                try {
+                    fileManager.saveConfig();
+                    fileManager.loadConfig();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
+                p.sendMessage(Utils.colorConsolePrefix(Language.SERVER_SET.replaceAll("%server%",name)));
+            }
+        }
+    }
+}

@@ -1,0 +1,5 @@
+name: ControlX
+version: 0.1
+author: DavideTW
+description: ControlX - Bungee
+main: me.davidetw.controlx.bungee.ControlXBungee

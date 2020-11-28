@@ -2,11 +2,11 @@ package me.davidetw.controlx.bungee;
 
 import fr.xephi.authmebungee.AuthMeBungee;
 import me.davidetw.controlx.bungee.commands.ControlCommand;
+import me.davidetw.controlx.bungee.commands.FinishCommand;
 import me.davidetw.controlx.bungee.commands.HelpCommand;
 import me.davidetw.controlx.bungee.utils.Utils;
 import net.md_5.bungee.BungeeCord;
 import net.md_5.bungee.api.CommandSender;
-import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Command;
 import net.md_5.bungee.api.plugin.Plugin;
 
@@ -18,8 +18,8 @@ public class ControlXBungee extends Plugin {
 
     private FileManager fm;
 
-    private static boolean isAuthMeEnabled = false;
-    private static final List<ProxiedPlayer> control = new ArrayList<>();
+    private boolean isAuthMeEnabled = false;
+    private final List<Control> control = new ArrayList<>();
 
     @Override
     public void onEnable(){
@@ -65,14 +65,20 @@ public class ControlXBungee extends Plugin {
 
     private void registerCommand(){
         this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new HelpCommand(fm));
-        this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new ControlCommand());
+        this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new ControlCommand(this));
+        this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new FinishCommand(this));
     }
 
-    public static boolean isAuthmeEnabled() {
-        return isAuthMeEnabled;
-    }
+    public boolean isAuthMeEnabled() { return isAuthMeEnabled; }
 
-    public static List<ProxiedPlayer> getControl() {
-        return control;
+    public List<Control> getControl() { return control; }
+
+    public Control getControlFromName(String hacker){
+        for(Control c : control){
+            if (c.getHacker().equals(hacker)){
+                return c;
+            }
+        }
+        return null;
     }
 }

@@ -23,6 +23,9 @@ public class Language {
     public static String CONTROLLING = "&c%staff% sta controllando %hacker%.";
     public static String RELOAD = "&aPlugin ricaricato correttamente";
     public static String SERVER_SET = "%server% settato come server dei controlli.";
+    public static String FINISH_USAGE = "&7Usa &d/Finish <playerName>";
+    public static String NON_IN_CONTROL = "%hacker% non risulta in controllo.";
+    public static String FINISHING  = "&c%staff% ha finito di controllare %hacker%.";
 
 
     /**
@@ -40,6 +43,8 @@ public class Language {
     public static int SUBTITLE_STAY = 10;
     public static int SUBTITLE_FADE_IN = 10;
     public static int SUBTITLE_FADE_OUT = 10;
+    public static Boolean RETURN_STAFFER = true;
+    public static Boolean RETURN_HACKER = true;
 
     public static void createMessages(Configuration config) {
         addDefault(config, "Language.onlyPlayer", ONLY_PLAYER);
@@ -56,6 +61,9 @@ public class Language {
         addDefault(config, "Language.control", CONTROLLING);
         addDefault(config, "Language.reload", RELOAD);
         addDefault(config, "Language.serverSet", SERVER_SET);
+        addDefault(config, "Language.finishUsage", FINISH_USAGE);
+        addDefault(config, "Language.nonInControl", NON_IN_CONTROL);
+        addDefault(config, "Language.finish", FINISHING);
     }
 
     public static void createConfig(Configuration config) {
@@ -70,6 +78,8 @@ public class Language {
         addDefault(config, "subtitle.stay", SUBTITLE_STAY);
         addDefault(config, "subtitle.fadeIN", SUBTITLE_FADE_IN);
         addDefault(config, "subtitle.fadeOut", SUBTITLE_FADE_OUT);
+        addDefault(config, "return.staffer", RETURN_STAFFER);
+        addDefault(config, "return.hacker", RETURN_HACKER);
     }
 
     public static void loadMessages(Configuration config) {
@@ -87,6 +97,9 @@ public class Language {
         CONTROLLING = ChatColor.translateAlternateColorCodes('&', config.getString("Language.control"));
         RELOAD = ChatColor.translateAlternateColorCodes('&',config.getString("Language.reload"));
         SERVER_SET = ChatColor.translateAlternateColorCodes('&',config.getString("Language.serverSet"));
+        FINISH_USAGE = ChatColor.translateAlternateColorCodes('&',config.getString("Language.finishUsage"));
+        NON_IN_CONTROL = ChatColor.translateAlternateColorCodes('&',config.getString("Language.nonInControl"));
+        FINISHING = ChatColor.translateAlternateColorCodes('&',config.getString("Language.finish"));
     }
 
     public static void loadConfig(Configuration config) {
@@ -101,6 +114,8 @@ public class Language {
         SUBTITLE_STAY = config.getInt("subtitle.stay");
         SUBTITLE_FADE_IN = config.getInt("subtitle.fadeIN");
         SUBTITLE_FADE_OUT = config.getInt("subtitle.fadeOut");
+        RETURN_STAFFER =  config.getBoolean("return.staffer");
+        RETURN_HACKER =  config.getBoolean("return.hacker");
     }
 
     private static void addDefault(Configuration config, String path, Object value) {

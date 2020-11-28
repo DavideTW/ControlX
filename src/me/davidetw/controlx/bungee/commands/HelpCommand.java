@@ -1,6 +1,5 @@
 package me.davidetw.controlx.bungee.commands;
 
-import me.davidetw.controlx.bungee.ControlXBungee;
 import me.davidetw.controlx.bungee.FileManager;
 import me.davidetw.controlx.bungee.utils.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
@@ -12,15 +11,12 @@ import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Command;
-import net.md_5.bungee.config.ConfigurationProvider;
-import net.md_5.bungee.config.YamlConfiguration;
 
 import java.io.IOException;
 
 public class HelpCommand extends Command {
 
     private final FileManager fileManager;
-    public static ConfigurationProvider configProvider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
     public HelpCommand(FileManager fileManager){
         super("ControlX");
@@ -48,7 +44,7 @@ public class HelpCommand extends Command {
                 message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eMostra questo menu")).create()));
                 p.sendMessage(message);
                 message = new TextComponent(Utils.color("  &d/ControlX set"));
-                message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eImposta il server dei controlli")).create()));
+                message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eClicca per impostare il server dei controlli al server corrente")).create()));
                 message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,Utils.color("/ControlX set")));
                 p.sendMessage(message);
                 message = new TextComponent(Utils.color("  &d/Control <playerName>"));
@@ -60,6 +56,8 @@ public class HelpCommand extends Command {
                 message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Finish <playerName>")));
                 p.sendMessage(message);
                 p.sendMessage(Utils.colorConsole(""));
+                p.sendMessage(Utils.colorConsole("  &f&kI&r &aDeveloped by &cDavideTW &f&kI"));
+                p.sendMessage(Utils.colorConsole(""));
                 p.sendMessage(Utils.colorConsole(""));
             }else{
                 sender.sendMessage(Utils.colorConsole(""));
@@ -70,6 +68,8 @@ public class HelpCommand extends Command {
                 sender.sendMessage(Utils.colorConsole("  &d/Control set &8- &7Imposta il server dei controlli"));
                 sender.sendMessage(Utils.colorConsole("  &d/Control <playerName> &8- &7Controlla un player"));
                 sender.sendMessage(Utils.colorConsole("  &d/Finish <playerName> &7- &7Finisci di controllare un player"));
+                sender.sendMessage(Utils.colorConsole(""));
+                sender.sendMessage(Utils.colorConsole("  &aDeveloped by &cDavideTW"));
                 sender.sendMessage(Utils.colorConsole(""));
                 sender.sendMessage(Utils.colorConsole(""));
             }

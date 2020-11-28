@@ -2,6 +2,7 @@ package me.davidetw.controlx.bungee.commands;
 
 import fr.xephi.authmebungee.data.AuthPlayer;
 import fr.xephi.authmebungee.services.AuthPlayerManager;
+import me.davidetw.controlx.bungee.Control;
 import me.davidetw.controlx.bungee.ControlXBungee;
 import me.davidetw.controlx.bungee.utils.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
@@ -20,8 +21,11 @@ import java.net.Socket;
 
 public class ControlCommand extends Command {
 
-    public ControlCommand(){
+    private final ControlXBungee plugin;
+
+    public ControlCommand(ControlXBungee plugin){
         super("Control");
+        this.plugin = plugin;
     }
 
     @Override
@@ -32,13 +36,13 @@ public class ControlCommand extends Command {
             return;
         }
 
+
         if(!(sender instanceof ProxiedPlayer)){
             sender.sendMessage(Utils.colorConsolePrefix(Language.ONLY_PLAYER));
             return;
         }
 
         ProxiedPlayer p = (ProxiedPlayer)sender;
-
 
         if (args.length != 1){
             p.sendMessage(Utils.colorConsolePrefix(Language.CONTROL_USAGE));
@@ -78,7 +82,7 @@ public class ControlCommand extends Command {
             return;
         }
 
-        if (ControlXBungee.isAuthmeEnabled()){
+        if (plugin.isAuthMeEnabled()){
 
             AuthPlayerManager authPlayerManager = new AuthPlayerManager();
             AuthPlayer toRegister = authPlayerManager.getAuthPlayer(hacker);
@@ -89,12 +93,13 @@ public class ControlCommand extends Command {
             }
         }
 
-        if (ControlXBungee.getControl().contains(hacker)){
+        if (plugin.getControlFromName(name) != null){
             p.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_ALREADY_IN_CONTROL.replaceAll("%hacker%",name)));
             return;
         }
 
-        ControlXBungee.getControl().add(hacker);
+        Control c = new Control(p.getName(),p.getServer().getInfo().getName(),hacker.getName(),hacker.getServer().getInfo().getName());
+        plugin.getControl().add(c);
 
         if(!p.getServer().getInfo().equals(server)){
             p.connect(server);
@@ -135,7 +140,7 @@ public class ControlCommand extends Command {
     private boolean isOnline(String ADDRESS, String PORT){
         try {
             Socket s = new Socket();
-            s.connect(new InetSocketAddress(ADDRESS, Integer.parseInt(PORT)), 10); //good timeout is 10-20
+            s.connect(new InetSocketAddress(ADDRESS, Integer.parseInt(PORT)), 10);
             s.close();
             return true;
         } catch (IOException e) {

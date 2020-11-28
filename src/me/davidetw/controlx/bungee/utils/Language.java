@@ -9,23 +9,31 @@ public class Language {
      * Messaggi
      */
 
-    public static String PREFIX = "&eControlX&bBungee&8 &b»";
-    public static String ONLY_PLAYER = "&7Solo i player possono eseguire questo comando.";
-    public static String NO_PERMISSION = "&7Non hai il permesso per eseguire questo comando.";
-    public static String CONTROL_USAGE = "&7Usa &d/Control <playerName>";
-    public static String ISNT_LOGGED = "&cIl player &e%hacker%&c non e' loggato";
-    public static String PLAYER_NOT_FOUND = "&cIl player &e%hacker%&c non esiste o non e' online!";
+    public static String PREFIX = "&eControlX&bBungee&8 &7» ";
+
+    public static String ONLY_PLAYER = "&cSolo i player possono eseguire questo comando.";
+    public static String NO_PERMISSION = "&cNon hai il permesso di eseguire questo comando.";
     public static String CANNOT_CONTROL_YOURSELF = "&cNon puoi controllare te stesso!";
-    public static String SERVER_NOT_SET = "&cIl server dei controlli non risulta settato.&7Usa &d/ControlX&7 set per settarlo";
-    public static String SERVER_OFFLINE = "&cIl server dei controlli risulta &4offline&7.";
-    public static String PLAYER_EXEMPT = "&cNon puoi controllare il player &4%hacker%.";
-    public static String PLAYER_ALREADY_IN_CONTROL = "&cIl player &4%hacker% risulta gia' in controllo.";
-    public static String CONTROLLING = "&c%staff% sta controllando %hacker%.";
-    public static String RELOAD = "&aPlugin ricaricato correttamente";
-    public static String SERVER_SET = "%server% settato come server dei controlli.";
-    public static String FINISH_USAGE = "&7Usa &d/Finish <playerName>";
+
+    public static String CONTROL_USAGE = "&eUsa: &d/control <nomePlayer>&e.";
+    public static String FINISH_USAGE = "&eUsa &d/finish <nomePlayer>&e!";
+
+    public static String ISNT_LOGGED = "&eIl player &c%hacker%&e non e' loggato!";
+    public static String PLAYER_NOT_FOUND = "&eIl player &c%hacker%&e non esiste o non e' online!";
+    public static String PLAYER_EXEMPT = "&eNon puoi controllare il player &c%hacker%.";
+    public static String PLAYER_ALREADY_IN_CONTROL = "&eIl player &c%hacker%&e risulta gia' in controllo.";
     public static String NON_IN_CONTROL = "%hacker% non risulta in controllo.";
-    public static String FINISHING  = "&c%staff% ha finito di controllare %hacker%.";
+    public static String PLAYER_SLOGGED = "&eControllo finito, &c%hacker%&e ha sloggato dal network!";
+
+    public static String CONTROLLING = "&e%staff%&c sta controllando &4%hacker%.";
+    public static String FINISHING = "&c%hacker%&e non risulta in controllo.";
+    public static String RELOAD = "&aPlugin ricaricato correttamente!";
+
+    public static String SERVER_NOT_SET = "&eIl server dei controlli non risulta settato. &eUsa &d/ControlX set &eper settarlo.";
+    public static String SERVER_OFFLINE = "&cIl server dei &econtrolli&c risulta &4offline&e.";
+    public static String SERVER_SET = "&eHai impostato &a&n%server%&r&e come server dei controlli.";
+    public static String SERVER_ALREADY = "&a&n%server%&r&e e' gia' settato come server dei controlli.";
+
 
 
     /**
@@ -47,23 +55,30 @@ public class Language {
     public static Boolean RETURN_HACKER = true;
 
     public static void createMessages(Configuration config) {
-        addDefault(config, "Language.onlyPlayer", ONLY_PLAYER);
-        addDefault(config, "Language.noPermission", NO_PERMISSION);
         addDefault(config, "prefix", PREFIX);
-        addDefault(config, "Language.controlUsage", CONTROL_USAGE);
-        addDefault(config, "Language.isntLogged", ISNT_LOGGED);
-        addDefault(config, "Language.playerNotFound", PLAYER_NOT_FOUND);
-        addDefault(config, "Language.cannotControlYourself", CANNOT_CONTROL_YOURSELF);
-        addDefault(config, "Language.serverNotSet", SERVER_NOT_SET);
-        addDefault(config, "Language.serverOffline", SERVER_OFFLINE);
-        addDefault(config, "Language.playerExempt", PLAYER_EXEMPT);
-        addDefault(config, "Language.playerAlreadyInControl", PLAYER_ALREADY_IN_CONTROL);
-        addDefault(config, "Language.control", CONTROLLING);
-        addDefault(config, "Language.reload", RELOAD);
-        addDefault(config, "Language.serverSet", SERVER_SET);
-        addDefault(config, "Language.finishUsage", FINISH_USAGE);
-        addDefault(config, "Language.nonInControl", NON_IN_CONTROL);
-        addDefault(config, "Language.finish", FINISHING);
+
+        addDefault(config, "error.only_player", ONLY_PLAYER);
+        addDefault(config, "error.no_permission", NO_PERMISSION);
+        addDefault(config, "error.cannot_control_yourself", CANNOT_CONTROL_YOURSELF);
+
+        addDefault(config, "usage.control", CONTROL_USAGE);
+        addDefault(config, "usage.finish", FINISH_USAGE);
+
+        addDefault(config, "player.isnt_logged", ISNT_LOGGED);
+        addDefault(config, "player.not_found", PLAYER_NOT_FOUND);
+        addDefault(config, "player.exempt", PLAYER_EXEMPT);
+        addDefault(config, "player.already_in_control", PLAYER_ALREADY_IN_CONTROL);
+        addDefault(config, "player.non_in_control", NON_IN_CONTROL);
+        addDefault(config, "player.non_in_control", PLAYER_SLOGGED);
+
+        addDefault(config, "message.control", CONTROLLING);
+        addDefault(config, "message.finish", FINISHING);
+        addDefault(config, "message.reload", RELOAD);
+
+        addDefault(config, "server.not_set", SERVER_NOT_SET);
+        addDefault(config, "server.offline", SERVER_OFFLINE);
+        addDefault(config, "server.set", SERVER_SET);
+        addDefault(config, "server.already", SERVER_ALREADY);
     }
 
     public static void createConfig(Configuration config) {
@@ -83,23 +98,30 @@ public class Language {
     }
 
     public static void loadMessages(Configuration config) {
-        ONLY_PLAYER = ChatColor.translateAlternateColorCodes('&', config.getString("Language.onlyPlayer"));
-        NO_PERMISSION = ChatColor.translateAlternateColorCodes('&', config.getString("Language.noPermission"));
         PREFIX = ChatColor.translateAlternateColorCodes('&', config.getString("prefix"));
-        CONTROL_USAGE = ChatColor.translateAlternateColorCodes('&', config.getString("Language.controlUsage"));
-        ISNT_LOGGED = ChatColor.translateAlternateColorCodes('&', config.getString("Language.isntLogged"));
-        PLAYER_NOT_FOUND = ChatColor.translateAlternateColorCodes('&', config.getString("Language.playerNotFound"));
-        CANNOT_CONTROL_YOURSELF = ChatColor.translateAlternateColorCodes('&', config.getString("Language.cannotControlYourself"));
-        SERVER_NOT_SET = ChatColor.translateAlternateColorCodes('&', config.getString("Language.serverNotSet"));
-        SERVER_OFFLINE = ChatColor.translateAlternateColorCodes('&', config.getString("Language.serverOffline"));
-        PLAYER_EXEMPT = ChatColor.translateAlternateColorCodes('&', config.getString("Language.playerExempt"));
-        PLAYER_ALREADY_IN_CONTROL = ChatColor.translateAlternateColorCodes('&', config.getString("Language.playerAlreadyInControl"));
-        CONTROLLING = ChatColor.translateAlternateColorCodes('&', config.getString("Language.control"));
-        RELOAD = ChatColor.translateAlternateColorCodes('&',config.getString("Language.reload"));
-        SERVER_SET = ChatColor.translateAlternateColorCodes('&',config.getString("Language.serverSet"));
-        FINISH_USAGE = ChatColor.translateAlternateColorCodes('&',config.getString("Language.finishUsage"));
-        NON_IN_CONTROL = ChatColor.translateAlternateColorCodes('&',config.getString("Language.nonInControl"));
-        FINISHING = ChatColor.translateAlternateColorCodes('&',config.getString("Language.finish"));
+
+        ONLY_PLAYER = ChatColor.translateAlternateColorCodes('&', config.getString("error.only_player"));
+        NO_PERMISSION = ChatColor.translateAlternateColorCodes('&', config.getString("error.no_permission"));
+        CANNOT_CONTROL_YOURSELF = ChatColor.translateAlternateColorCodes('&', config.getString("error.cannot_control_yourself"));
+
+        CONTROL_USAGE = ChatColor.translateAlternateColorCodes('&', config.getString("usage.control"));
+        FINISH_USAGE = ChatColor.translateAlternateColorCodes('&',config.getString("usage.finish"));
+
+        ISNT_LOGGED = ChatColor.translateAlternateColorCodes('&', config.getString("player.isnt_logged"));
+        PLAYER_NOT_FOUND = ChatColor.translateAlternateColorCodes('&', config.getString("player.isnt_logged"));
+        PLAYER_EXEMPT = ChatColor.translateAlternateColorCodes('&', config.getString("Language.exempt"));
+        PLAYER_ALREADY_IN_CONTROL = ChatColor.translateAlternateColorCodes('&', config.getString("player.already_in_control"));
+        NON_IN_CONTROL = ChatColor.translateAlternateColorCodes('&',config.getString("player.non_in_control"));
+        PLAYER_SLOGGED = ChatColor.translateAlternateColorCodes('&',config.getString("player.slogged"));
+
+        CONTROLLING = ChatColor.translateAlternateColorCodes('&', config.getString("message.control"));
+        FINISHING = ChatColor.translateAlternateColorCodes('&',config.getString("message.finish"));
+        RELOAD = ChatColor.translateAlternateColorCodes('&',config.getString("message.reload"));
+
+        SERVER_NOT_SET = ChatColor.translateAlternateColorCodes('&', config.getString("server.not_set"));
+        SERVER_OFFLINE = ChatColor.translateAlternateColorCodes('&', config.getString("server.offline"));
+        SERVER_SET = ChatColor.translateAlternateColorCodes('&',config.getString("server.set"));
+        SERVER_ALREADY = ChatColor.translateAlternateColorCodes('&',config.getString("server.already"));
     }
 
     public static void loadConfig(Configuration config) {

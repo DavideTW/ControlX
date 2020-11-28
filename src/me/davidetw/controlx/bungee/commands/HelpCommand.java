@@ -47,11 +47,11 @@ public class HelpCommand extends Command {
                 message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eClicca per impostare il server dei controlli al server corrente")).create()));
                 message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,Utils.color("/ControlX set")));
                 p.sendMessage(message);
-                message = new TextComponent(Utils.color("  &d/Control <playerName>"));
+                message = new TextComponent(Utils.color("  &d/Control <nomePlayer>"));
                 message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eControlla un player")).create()));
                 message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Control <playerName>")));
                 p.sendMessage(message);
-                message = new TextComponent(Utils.color("  &d/Finish <playerName>"));
+                message = new TextComponent(Utils.color("  &d/Finish <nomePlayer>"));
                 message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eFinisci di controllare un player")).create()));
                 message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Finish <playerName>")));
                 p.sendMessage(message);
@@ -66,8 +66,8 @@ public class HelpCommand extends Command {
                 sender.sendMessage(Utils.colorConsole(""));
                 sender.sendMessage(Utils.colorConsole("  &d/ControlX &8- &7Mostra questo menu"));
                 sender.sendMessage(Utils.colorConsole("  &d/Control set &8- &7Imposta il server dei controlli"));
-                sender.sendMessage(Utils.colorConsole("  &d/Control <playerName> &8- &7Controlla un player"));
-                sender.sendMessage(Utils.colorConsole("  &d/Finish <playerName> &7- &7Finisci di controllare un player"));
+                sender.sendMessage(Utils.colorConsole("  &d/Control <nomePlayer> &8- &7Controlla un player"));
+                sender.sendMessage(Utils.colorConsole("  &d/Finish <nomePlayer> &7- &7Finisci di controllare un player"));
                 sender.sendMessage(Utils.colorConsole(""));
                 sender.sendMessage(Utils.colorConsole("  &aDeveloped by &cDavideTW"));
                 sender.sendMessage(Utils.colorConsole(""));
@@ -104,6 +104,11 @@ public class HelpCommand extends Command {
 
                 ProxiedPlayer p = (ProxiedPlayer)sender;
                 String name = p.getServer().getInfo().getName();
+
+                if(name.equals(fileManager.getConfig().getString("controlServer"))){
+                    p.sendMessage(Utils.colorConsolePrefix(Language.SERVER_ALREADY.replaceAll("%server%",name)));
+                    return;
+                }
 
                 fileManager.getConfig().set("controlServer",name);
 

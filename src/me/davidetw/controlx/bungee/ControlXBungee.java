@@ -98,8 +98,11 @@ public class ControlXBungee extends Plugin implements Listener {
             if(staff != null && staff.isConnected()){
                 staff.sendMessage(Utils.colorConsole(Language.PLAYER_SLOGGED.replaceAll("%hacker%",hacker)));
                 if(Language.RETURN_STAFFER){
-                    String serverStaffer = c.getServerStaffer();
-                    staff.connect(BungeeCord.getInstance().getServerInfo(serverStaffer));
+                    String serverStafferBefore = c.getServerStaffer();
+                    String serverStaffer = staff.getServer().getInfo().getName();
+                    if(!serverStafferBefore.equals(serverStaffer)){
+                        staff.connect(BungeeCord.getInstance().getServerInfo(serverStaffer));
+                    }
                 }
             }
             getControl().remove(c);

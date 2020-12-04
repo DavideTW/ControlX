@@ -49,11 +49,11 @@ public class HelpCommand extends Command {
                 p.sendMessage(message);
                 message = new TextComponent(Utils.color("  &d/Control <nomePlayer>"));
                 message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eControlla un player")).create()));
-                message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Control <playerName>")));
+                message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Control <nomePlayer>")));
                 p.sendMessage(message);
                 message = new TextComponent(Utils.color("  &d/Finish <nomePlayer>"));
                 message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eFinisci di controllare un player")).create()));
-                message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Finish <playerName>")));
+                message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Finish <nomePlayer>")));
                 p.sendMessage(message);
                 p.sendMessage(Utils.colorConsole(""));
                 p.sendMessage(Utils.colorConsole("  &f&kI&r &aDeveloped by &cDavideTW &f&kI"));

@@ -17,4 +17,8 @@ public class Utils {
     public static BaseComponent[] colorConsolePrefix(String message){
         return TextComponent.fromLegacyText(ChatColor.translateAlternateColorCodes('&', Language.PREFIX + message));
     }
+
+    public static String colorPrefix(String message){
+        return ChatColor.translateAlternateColorCodes('&',Language.PREFIX + message);
+    }
 }

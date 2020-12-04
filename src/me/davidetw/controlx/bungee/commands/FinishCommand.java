@@ -6,6 +6,10 @@ import me.davidetw.controlx.bungee.utils.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
 import net.md_5.bungee.BungeeCord;
 import net.md_5.bungee.api.CommandSender;
+import net.md_5.bungee.api.chat.ClickEvent;
+import net.md_5.bungee.api.chat.ComponentBuilder;
+import net.md_5.bungee.api.chat.HoverEvent;
+import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Command;
 
@@ -34,7 +38,9 @@ public class FinishCommand extends Command {
         }
 
         if (args.length != 1){
-            p.sendMessage(Utils.colorConsolePrefix(Language.FINISH_USAGE));
+            TextComponent message = new TextComponent(Utils.colorPrefix(Language.FINISH_USAGE));
+            message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Finish <nomePlayer>")));
+            p.sendMessage(message);
             return;
         }
 
@@ -46,18 +52,29 @@ public class FinishCommand extends Command {
             return;
         }
 
+        String hackerString = c.getHacker();
+        ProxiedPlayer hacker = BungeeCord.getInstance().getPlayer(hackerString);
+
         if (Language.RETURN_HACKER){
-            String hacker = c.getHacker();
-            String serverHacker = c.getServerHacker();
-            ProxiedPlayer q = BungeeCord.getInstance().getPlayer(hacker);
-            if(q != null && q.isConnected()){
-                q.connect(BungeeCord.getInstance().getServerInfo(serverHacker));
+            String serverHackerBefore = c.getServerHacker();
+            if(hacker != null && hacker.isConnected()){
+                String serverHacker = hacker.getServer().getInfo().getName();
+                if(!serverHackerBefore.equals(serverHacker)){
+                    hacker.connect(BungeeCord.getInstance().getServerInfo(serverHacker));
+                }
             }
         }
 
         if (Language.RETURN_STAFFER){
-            String serverStaffer = c.getServerStaffer();
-            p.connect(BungeeCord.getInstance().getServerInfo(serverStaffer));
+            String serverStafferBefore = c.getServerStaffer();
+            String serverStaffer = p.getServer().getInfo().getName();
+            if(!serverStafferBefore.equals(serverStaffer)){
+                p.connect(BungeeCord.getInstance().getServerInfo(serverStaffer));
+            }
+        }
+
+        if(hacker != null){
+            hacker.sendMessage(Utils.colorConsolePrefix(Language.FINISHINGHACKER));
         }
 
         plugin.getControl().remove(c);

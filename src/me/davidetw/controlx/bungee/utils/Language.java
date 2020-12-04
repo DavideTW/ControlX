@@ -16,7 +16,7 @@ public class Language {
     public static String CANNOT_CONTROL_YOURSELF = "&cNon puoi controllare te stesso!";
 
     public static String CONTROL_USAGE = "&eUsa: &d/control <nomePlayer>&e.";
-    public static String FINISH_USAGE = "&eUsa &d/finish <nomePlayer>&e!";
+    public static String FINISH_USAGE = "&eUsa &d/finish <nomePlayer>&e.";
 
     public static String ISNT_LOGGED = "&eIl player &c%hacker%&e non e' loggato!";
     public static String PLAYER_NOT_FOUND = "&eIl player &c%hacker%&e non esiste o non e' online!";
@@ -26,7 +26,8 @@ public class Language {
     public static String PLAYER_SLOGGED = "&eControllo finito, &c%hacker%&e ha sloggato dal network!";
 
     public static String CONTROLLING = "&e%staff%&c sta controllando &4%hacker%.";
-    public static String FINISHING = "&c%hacker%&e non risulta in controllo.";
+    public static String FINISHING = "&e%staff%&c ha finito di controllare &4%hacker%.";
+    public static String FINISHINGHACKER = "&aControllo terminato. Grazie della pazienza!";
     public static String RELOAD = "&aPlugin ricaricato correttamente!";
 
     public static String SERVER_NOT_SET = "&eIl server dei controlli non risulta settato. &eUsa &d/ControlX set &eper settarlo.";
@@ -44,11 +45,11 @@ public class Language {
     public static Boolean TITLE_ENABLED = true;
     public static Boolean SUBTITLE_ENABLED = true;
     public static String TITLE = "&4Controllo Hack!";
-    public static int TITLE_STAY = 10;
+    public static int TITLE_STAY = 100;
     public static int TITLE_FADE_IN = 10;
     public static int TITLE_FADE_OUT = 10;
     public static String SUBTITLE = "&cNon sloggare!";
-    public static int SUBTITLE_STAY = 10;
+    public static int SUBTITLE_STAY = 100;
     public static int SUBTITLE_FADE_IN = 10;
     public static int SUBTITLE_FADE_OUT = 10;
     public static Boolean RETURN_STAFFER = true;
@@ -69,11 +70,12 @@ public class Language {
         addDefault(config, "player.exempt", PLAYER_EXEMPT);
         addDefault(config, "player.already_in_control", PLAYER_ALREADY_IN_CONTROL);
         addDefault(config, "player.non_in_control", NON_IN_CONTROL);
-        addDefault(config, "player.non_in_control", PLAYER_SLOGGED);
+        addDefault(config, "player.slogged", PLAYER_SLOGGED);
 
         addDefault(config, "message.control", CONTROLLING);
         addDefault(config, "message.finish", FINISHING);
         addDefault(config, "message.reload", RELOAD);
+        addDefault(config, "message.finish-hacker", FINISHINGHACKER);
 
         addDefault(config, "server.not_set", SERVER_NOT_SET);
         addDefault(config, "server.offline", SERVER_OFFLINE);
@@ -86,13 +88,13 @@ public class Language {
         addDefault(config, "title.enabled", TITLE_ENABLED);
         addDefault(config, "title.title", TITLE);
         addDefault(config, "title.stay", TITLE_STAY);
-        addDefault(config, "title.fadeIN", TITLE_FADE_IN);
-        addDefault(config, "title.fadeOut", TITLE_FADE_OUT);
+        addDefault(config, "title.fadein", TITLE_FADE_IN);
+        addDefault(config, "title.fadeout", TITLE_FADE_OUT);
         addDefault(config, "subtitle.enabled", SUBTITLE_ENABLED);
         addDefault(config, "subtitle.subtitle", SUBTITLE);
         addDefault(config, "subtitle.stay", SUBTITLE_STAY);
-        addDefault(config, "subtitle.fadeIN", SUBTITLE_FADE_IN);
-        addDefault(config, "subtitle.fadeOut", SUBTITLE_FADE_OUT);
+        addDefault(config, "subtitle.fadein", SUBTITLE_FADE_IN);
+        addDefault(config, "subtitle.fadeout", SUBTITLE_FADE_OUT);
         addDefault(config, "return.staffer", RETURN_STAFFER);
         addDefault(config, "return.hacker", RETURN_HACKER);
     }
@@ -109,7 +111,7 @@ public class Language {
 
         ISNT_LOGGED = ChatColor.translateAlternateColorCodes('&', config.getString("player.isnt_logged"));
         PLAYER_NOT_FOUND = ChatColor.translateAlternateColorCodes('&', config.getString("player.isnt_logged"));
-        PLAYER_EXEMPT = ChatColor.translateAlternateColorCodes('&', config.getString("Language.exempt"));
+        PLAYER_EXEMPT = ChatColor.translateAlternateColorCodes('&', config.getString("player.exempt"));
         PLAYER_ALREADY_IN_CONTROL = ChatColor.translateAlternateColorCodes('&', config.getString("player.already_in_control"));
         NON_IN_CONTROL = ChatColor.translateAlternateColorCodes('&',config.getString("player.non_in_control"));
         PLAYER_SLOGGED = ChatColor.translateAlternateColorCodes('&',config.getString("player.slogged"));
@@ -117,6 +119,7 @@ public class Language {
         CONTROLLING = ChatColor.translateAlternateColorCodes('&', config.getString("message.control"));
         FINISHING = ChatColor.translateAlternateColorCodes('&',config.getString("message.finish"));
         RELOAD = ChatColor.translateAlternateColorCodes('&',config.getString("message.reload"));
+        FINISHINGHACKER  = ChatColor.translateAlternateColorCodes('&',config.getString("message.finish-hacker"));
 
         SERVER_NOT_SET = ChatColor.translateAlternateColorCodes('&', config.getString("server.not_set"));
         SERVER_OFFLINE = ChatColor.translateAlternateColorCodes('&', config.getString("server.offline"));

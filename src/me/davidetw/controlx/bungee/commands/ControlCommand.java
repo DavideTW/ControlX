@@ -10,6 +10,7 @@ import net.md_5.bungee.BungeeCord;
 import net.md_5.bungee.api.CommandSender;
 import net.md_5.bungee.api.Title;
 import net.md_5.bungee.api.chat.BaseComponent;
+import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.config.ServerInfo;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
@@ -45,7 +46,9 @@ public class ControlCommand extends Command {
         ProxiedPlayer p = (ProxiedPlayer)sender;
 
         if (args.length != 1){
-            p.sendMessage(Utils.colorConsolePrefix(Language.CONTROL_USAGE));
+            TextComponent message = new TextComponent(Utils.colorPrefix(Language.CONTROL_USAGE));
+            message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Control <nomePlayer>")));
+            p.sendMessage(message);
             return;
         }
 

@@ -4,6 +4,7 @@ import fr.xephi.authmebungee.data.AuthPlayer;
 import fr.xephi.authmebungee.services.AuthPlayerManager;
 import me.davidetw.controlx.bungee.utils.Control;
 import me.davidetw.controlx.bungee.ControlXBungee;
+import me.davidetw.controlx.bungee.utils.ControlUtils;
 import me.davidetw.controlx.bungee.utils.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
 import net.md_5.bungee.BungeeCord;
@@ -22,10 +23,12 @@ import java.net.Socket;
 public class ControlCommand extends Command {
 
     private final ControlXBungee plugin;
+    private final ControlUtils controlUtils;
 
-    public ControlCommand(ControlXBungee plugin){
+    public ControlCommand(ControlXBungee plugin,ControlUtils controlUtils){
         super("Control");
         this.plugin = plugin;
+        this.controlUtils = controlUtils;
     }
 
     @Override
@@ -95,13 +98,13 @@ public class ControlCommand extends Command {
             }
         }
 
-        if (plugin.getControlFromName(name) != null){
+        if (controlUtils.getControlFromName(name) != null){
             p.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_ALREADY_IN_CONTROL.replaceAll("%hacker%",name)));
             return;
         }
 
         Control c = new Control(p.getName(),p.getServer().getInfo().getName(),hacker.getName(),hacker.getServer().getInfo().getName());
-        plugin.getControl().add(c);
+        controlUtils.getControl().add(c);
 
         if(!p.getServer().getInfo().equals(server)){
             p.connect(server);

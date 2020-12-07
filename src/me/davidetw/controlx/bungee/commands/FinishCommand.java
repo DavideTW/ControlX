@@ -1,7 +1,7 @@
 package me.davidetw.controlx.bungee.commands;
 
 import me.davidetw.controlx.bungee.utils.Control;
-import me.davidetw.controlx.bungee.ControlXBungee;
+import me.davidetw.controlx.bungee.utils.ControlUtils;
 import me.davidetw.controlx.bungee.utils.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
 import net.md_5.bungee.BungeeCord;
@@ -13,11 +13,11 @@ import net.md_5.bungee.api.plugin.Command;
 
 public class FinishCommand extends Command {
 
-    private final ControlXBungee plugin;
+    private final ControlUtils controlUtils;
 
-    public FinishCommand(ControlXBungee plugin){
+    public FinishCommand(ControlUtils controlUtils){
         super("Finish");
-        this.plugin = plugin;
+        this.controlUtils = controlUtils;
     }
 
     @Override
@@ -43,7 +43,7 @@ public class FinishCommand extends Command {
         }
 
         String name = args[0];
-        Control c = plugin.getControlFromName(name);
+        Control c = controlUtils.getControlFromName(name);
 
         if(c == null){
             p.sendMessage(Utils.colorConsolePrefix(Language.NON_IN_CONTROL.replaceAll("%hacker%",name)));
@@ -75,7 +75,7 @@ public class FinishCommand extends Command {
             hacker.sendMessage(Utils.colorConsolePrefix(Language.FINISHINGHACKER));
         }
 
-        plugin.getControl().remove(c);
+        controlUtils.getControl().remove(c);
 
         for(ProxiedPlayer q : BungeeCord.getInstance().getPlayers()){
             if (q.hasPermission("ControlX.Finish.Notify")){

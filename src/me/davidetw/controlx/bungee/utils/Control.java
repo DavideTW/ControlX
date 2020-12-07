@@ -1,11 +1,11 @@
-package me.davidetw.controlx.bungee;
+package me.davidetw.controlx.bungee.utils;
 
 public class Control {
 
-    private String staffer;
-    private String serverStaffer;
-    private String hacker;
-    private String serverHacker;
+    private final String staffer;
+    private final String serverStaffer;
+    private final String hacker;
+    private final String serverHacker;
 
     public Control(String staffer, String serverStaffer, String hacker, String serverHacker) {
         this.staffer = staffer;

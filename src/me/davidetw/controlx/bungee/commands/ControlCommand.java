@@ -2,14 +2,13 @@ package me.davidetw.controlx.bungee.commands;
 
 import fr.xephi.authmebungee.data.AuthPlayer;
 import fr.xephi.authmebungee.services.AuthPlayerManager;
-import me.davidetw.controlx.bungee.Control;
+import me.davidetw.controlx.bungee.utils.Control;
 import me.davidetw.controlx.bungee.ControlXBungee;
 import me.davidetw.controlx.bungee.utils.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
 import net.md_5.bungee.BungeeCord;
 import net.md_5.bungee.api.CommandSender;
 import net.md_5.bungee.api.Title;
-import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.config.ServerInfo;
@@ -114,7 +113,7 @@ public class ControlCommand extends Command {
 
         if (Language.TITLE_ENABLED) {
             final Title title = BungeeCord.getInstance().createTitle();
-            title.title((BaseComponent)new TextComponent(Language.TITLE));
+            title.title(new TextComponent(Language.TITLE));
             title.stay(Language.TITLE_STAY);
             title.fadeIn(Language.TITLE_FADE_IN);
             title.fadeOut(Language.TITLE_FADE_OUT);
@@ -123,7 +122,7 @@ public class ControlCommand extends Command {
 
         if (Language.SUBTITLE_ENABLED) {
             final Title subtitle = BungeeCord.getInstance().createTitle();
-            subtitle.subTitle((BaseComponent)new TextComponent(Language.SUBTITLE));
+            subtitle.subTitle(new TextComponent(Language.SUBTITLE));
             subtitle.stay(Language.SUBTITLE_STAY);
             subtitle.fadeIn(Language.SUBTITLE_FADE_IN);
             subtitle.fadeOut(Language.SUBTITLE_FADE_OUT);

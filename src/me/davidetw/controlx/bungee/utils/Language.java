@@ -14,6 +14,7 @@ public class Language {
     public static String ONLY_PLAYER = "&cSolo i player possono eseguire questo comando.";
     public static String NO_PERMISSION = "&cNon hai il permesso di eseguire questo comando.";
     public static String CANNOT_CONTROL_YOURSELF = "&cNon puoi controllare te stesso!";
+    public static String NOT_IN_CONTROL  = "&cNon puoi useguire comandi in controllo!";
 
     public static String CONTROL_USAGE = "&eUsa: &d/control <nomePlayer>&e.";
     public static String FINISH_USAGE = "&eUsa &d/finish <nomePlayer>&e.";
@@ -61,6 +62,7 @@ public class Language {
         addDefault(config, "error.only_player", ONLY_PLAYER);
         addDefault(config, "error.no_permission", NO_PERMISSION);
         addDefault(config, "error.cannot_control_yourself", CANNOT_CONTROL_YOURSELF);
+        addDefault(config, "error.not_in_control", NOT_IN_CONTROL);
 
         addDefault(config, "usage.control", CONTROL_USAGE);
         addDefault(config, "usage.finish", FINISH_USAGE);
@@ -105,12 +107,13 @@ public class Language {
         ONLY_PLAYER = ChatColor.translateAlternateColorCodes('&', config.getString("error.only_player"));
         NO_PERMISSION = ChatColor.translateAlternateColorCodes('&', config.getString("error.no_permission"));
         CANNOT_CONTROL_YOURSELF = ChatColor.translateAlternateColorCodes('&', config.getString("error.cannot_control_yourself"));
+        NOT_IN_CONTROL = ChatColor.translateAlternateColorCodes('&', config.getString("error.not_in_control"));
 
         CONTROL_USAGE = ChatColor.translateAlternateColorCodes('&', config.getString("usage.control"));
         FINISH_USAGE = ChatColor.translateAlternateColorCodes('&',config.getString("usage.finish"));
 
         ISNT_LOGGED = ChatColor.translateAlternateColorCodes('&', config.getString("player.isnt_logged"));
-        PLAYER_NOT_FOUND = ChatColor.translateAlternateColorCodes('&', config.getString("player.isnt_logged"));
+        PLAYER_NOT_FOUND = ChatColor.translateAlternateColorCodes('&', config.getString("player.not_found"));
         PLAYER_EXEMPT = ChatColor.translateAlternateColorCodes('&', config.getString("player.exempt"));
         PLAYER_ALREADY_IN_CONTROL = ChatColor.translateAlternateColorCodes('&', config.getString("player.already_in_control"));
         NON_IN_CONTROL = ChatColor.translateAlternateColorCodes('&',config.getString("player.non_in_control"));

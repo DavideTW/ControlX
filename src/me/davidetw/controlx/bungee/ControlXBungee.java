@@ -4,6 +4,8 @@ import fr.xephi.authmebungee.AuthMeBungee;
 import me.davidetw.controlx.bungee.commands.ControlCommand;
 import me.davidetw.controlx.bungee.commands.FinishCommand;
 import me.davidetw.controlx.bungee.commands.HelpCommand;
+import me.davidetw.controlx.bungee.events.ChatListener;
+import me.davidetw.controlx.bungee.utils.Control;
 import me.davidetw.controlx.bungee.utils.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
 import net.md_5.bungee.BungeeCord;
@@ -22,7 +24,6 @@ import java.util.List;
 public class ControlXBungee extends Plugin implements Listener {
 
     private FileManager fm;
-
     private static boolean isAuthMeEnabled = false;
     private final List<Control> control = new ArrayList<>();
 
@@ -73,6 +74,7 @@ public class ControlXBungee extends Plugin implements Listener {
         this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new HelpCommand(fm));
         this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new ControlCommand(this));
         this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new FinishCommand(this));
+        this.getProxy().getPluginManager().registerListener(this,new ChatListener(this));
     }
 
     public boolean isAuthMeEnabled() { return isAuthMeEnabled; }

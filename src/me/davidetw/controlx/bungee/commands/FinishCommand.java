@@ -1,6 +1,6 @@
 package me.davidetw.controlx.bungee.commands;
 
-import me.davidetw.controlx.bungee.Control;
+import me.davidetw.controlx.bungee.utils.Control;
 import me.davidetw.controlx.bungee.ControlXBungee;
 import me.davidetw.controlx.bungee.utils.Language;
 import me.davidetw.controlx.bungee.utils.Utils;

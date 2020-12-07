@@ -23,7 +23,7 @@ public class ControlXBungee extends Plugin implements Listener {
 
     private FileManager fm;
 
-    private boolean isAuthMeEnabled = false;
+    private static boolean isAuthMeEnabled = false;
     private final List<Control> control = new ArrayList<>();
 
     @Override

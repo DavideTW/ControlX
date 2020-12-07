@@ -43,18 +43,28 @@ public class HelpCommand extends Command {
                 TextComponent message = new TextComponent(Utils.color("  &d/ControlX"));
                 message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eMostra questo menu")).create()));
                 p.sendMessage(message);
-                message = new TextComponent(Utils.color("  &d/ControlX set"));
-                message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eClicca per impostare il server dei controlli al server corrente")).create()));
-                message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,Utils.color("/ControlX set")));
-                p.sendMessage(message);
-                message = new TextComponent(Utils.color("  &d/Control <nomePlayer>"));
-                message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eControlla un player")).create()));
-                message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Control <nomePlayer>")));
-                p.sendMessage(message);
-                message = new TextComponent(Utils.color("  &d/Finish <nomePlayer>"));
-                message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eFinisci di controllare un player")).create()));
-                message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Finish <nomePlayer>")));
-                p.sendMessage(message);
+
+                if(p.hasPermission("ControlX.Set")){
+                    message = new TextComponent(Utils.color("  &d/ControlX set"));
+                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eClicca per impostare il server dei controlli al server corrente")).create()));
+                    message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,Utils.color("/ControlX set")));
+                    p.sendMessage(message);
+                }
+
+                if(p.hasPermission("ControlX.Control")){
+                    message = new TextComponent(Utils.color("  &d/Control <nomePlayer>"));
+                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eControlla un player")).create()));
+                    message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Control <nomePlayer>")));
+                    p.sendMessage(message);
+                }
+
+                if(p.hasPermission("ControlX.Finish")){
+                    message = new TextComponent(Utils.color("  &d/Finish <nomePlayer>"));
+                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eFinisci di controllare un player")).create()));
+                    message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Finish <nomePlayer>")));
+                    p.sendMessage(message);
+                }
+
                 p.sendMessage(Utils.colorConsole(""));
                 p.sendMessage(Utils.colorConsole("  &f&kI&r &aDeveloped by &cDavideTW &f&kI"));
                 p.sendMessage(Utils.colorConsole(""));
@@ -92,7 +102,7 @@ public class HelpCommand extends Command {
                 sender.sendMessage(Utils.colorConsolePrefix(Language.RELOAD));
             }else if (args[0].equalsIgnoreCase("Set")){
 
-                if(!sender.hasPermission("ControlX.Reload")){
+                if(!sender.hasPermission("ControlX.Set")){
                     sender.sendMessage(Utils.colorConsolePrefix(Language.NO_PERMISSION));
                     return;
                 }

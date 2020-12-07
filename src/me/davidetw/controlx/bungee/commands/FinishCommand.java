@@ -7,8 +7,6 @@ import me.davidetw.controlx.bungee.utils.Utils;
 import net.md_5.bungee.BungeeCord;
 import net.md_5.bungee.api.CommandSender;
 import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.ComponentBuilder;
-import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Command;
@@ -32,7 +30,7 @@ public class FinishCommand extends Command {
 
         ProxiedPlayer p = (ProxiedPlayer)sender;
 
-        if (!sender.hasPermission("ControlX.Control")){
+        if (!sender.hasPermission("ControlX.Finish")){
             sender.sendMessage(Utils.colorConsolePrefix(Language.NO_PERMISSION));
             return;
         }

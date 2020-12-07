@@ -13,11 +13,9 @@ import net.md_5.bungee.event.EventHandler;
 
 public class PlayerDisconnectListener implements Listener {
 
-    private final ControlXBungee plugin;
     private final ControlUtils controlUtils;
 
-    public PlayerDisconnectListener(ControlXBungee plugin,ControlUtils controlUtils){
-        this.plugin = plugin;
+    public PlayerDisconnectListener(ControlUtils controlUtils){
         this.controlUtils = controlUtils;
     }
 

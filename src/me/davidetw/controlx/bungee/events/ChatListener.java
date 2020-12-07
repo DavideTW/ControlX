@@ -1,6 +1,5 @@
 package me.davidetw.controlx.bungee.events;
 
-import me.davidetw.controlx.bungee.ControlXBungee;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
 import me.davidetw.controlx.bungee.utils.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
@@ -11,11 +10,9 @@ import net.md_5.bungee.event.EventHandler;
 
 public class ChatListener implements Listener {
 
-    private final ControlXBungee plugin;
     private final ControlUtils controlUtils;
 
-    public ChatListener(ControlXBungee plugin, ControlUtils controlUtils){
-        this.plugin = plugin;
+    public ChatListener(ControlUtils controlUtils){
         this.controlUtils = controlUtils;
     }
 

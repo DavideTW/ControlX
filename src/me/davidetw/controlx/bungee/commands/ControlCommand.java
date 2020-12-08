@@ -98,8 +98,13 @@ public class ControlCommand extends Command {
             }
         }
 
-        if (controlUtils.getControlFromName(name) != null){
+        if (controlUtils.getControlFromHacker(name) != null){
             p.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_ALREADY_IN_CONTROL.replaceAll("%hacker%",name)));
+            return;
+        }
+
+        if (controlUtils.getControlFromStaffer(p.getName()) != null){
+            p.sendMessage(Utils.colorConsolePrefix(Language.ONLY_ONE_CONTROL.replaceAll("%hacker%",name)));
             return;
         }
 

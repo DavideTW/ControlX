@@ -11,9 +11,18 @@ public class ControlUtils {
         control = new ArrayList<>();
     }
 
-    public Control getControlFromName(String hacker){
+    public Control getControlFromHacker(String hacker){
         for(Control c : this.getControl()){
             if (c.getHacker().equals(hacker)){
+                return c;
+            }
+        }
+        return null;
+    }
+
+    public Control getControlFromStaffer(String staffer){
+        for(Control c : this.getControl()){
+            if (c.getStaffer().equals(staffer)){
                 return c;
             }
         }

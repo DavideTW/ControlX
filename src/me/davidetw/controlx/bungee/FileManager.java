@@ -12,18 +12,24 @@ import java.io.IOException;
 public class FileManager {
 
     private final Plugin plugin;
+
     private Configuration config;
     private File configFile;
     public static ConfigurationProvider configProvider = ConfigurationProvider.getProvider(YamlConfiguration.class);
+
     private Configuration messages;
     private File messagesFile;
     public static ConfigurationProvider messagesProvider = ConfigurationProvider.getProvider(YamlConfiguration.class);
+
+    private Configuration count;
+    private File countFile;
+    public static ConfigurationProvider countProvider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
     public FileManager(Plugin plugin){
         this.plugin = plugin;
     }
 
-    public void createConfig() throws IOException {
+    public void createFile() throws IOException {
 
         File folder = new File(plugin.getDataFolder().getPath());
         if (!folder.exists()) {
@@ -36,6 +42,7 @@ public class FileManager {
         if (!configFile.exists()) {
             configFile.createNewFile();
         }
+
         if (!messagesFile.exists()) {
             messagesFile.createNewFile();
         }
@@ -53,11 +60,31 @@ public class FileManager {
         messagesProvider.save(messages, messagesFile);
     }
 
+    public void createCount() throws IOException{
+        countFile = new File(plugin.getDataFolder(), "count.yml");
+
+        if (!countFile.exists()) {
+            countFile.createNewFile();
+        }
+
+        count = countProvider.load(countFile);
+
+        countProvider.save(count, countFile);
+    }
+
+    public void saveCount() throws IOException {
+        countProvider.save(count, countFile);
+    }
+
+    public void loadCount() throws IOException {
+        count = countProvider.load(countFile);
+    }
+
     public void saveConfig() throws IOException {
         configProvider.save(config, configFile);
     }
 
-    public void loadConfig() throws IOException {
+    public void loadFile() throws IOException {
         config = configProvider.load(configFile);
         messages = messagesProvider.load(messagesFile);
         Language.loadConfig(config);
@@ -70,5 +97,9 @@ public class FileManager {
 
     public Configuration getMessages(){
         return messages;
+    }
+
+    public Configuration getCount(){
+        return count;
     }
 }

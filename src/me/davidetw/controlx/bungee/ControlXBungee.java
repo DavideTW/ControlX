@@ -3,10 +3,11 @@ package me.davidetw.controlx.bungee;
 import fr.xephi.authmebungee.AuthMeBungee;
 import me.davidetw.controlx.bungee.commands.ControlCommand;
 import me.davidetw.controlx.bungee.commands.FinishCommand;
-import me.davidetw.controlx.bungee.commands.HelpCommand;
+import me.davidetw.controlx.bungee.commands.MainCommand;
 import me.davidetw.controlx.bungee.events.ChatListener;
 import me.davidetw.controlx.bungee.events.PlayerDisconnectListener;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
+import me.davidetw.controlx.bungee.utils.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
 import net.md_5.bungee.BungeeCord;
 import net.md_5.bungee.api.CommandSender;
@@ -28,8 +29,12 @@ public class ControlXBungee extends Plugin implements Listener {
         fm = new FileManager(this);
         CommandSender console = this.getProxy().getConsole();
         try {
-            fm.createConfig();
-            fm.loadConfig();
+            fm.createFile();
+            fm.loadFile();
+            if(Language.CONTROL_STAFFER_COUNT){
+                fm.createCount();
+                fm.loadCount();
+            }
         } catch (IOException e) {
             console.sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare/creare i file."));
             e.printStackTrace();
@@ -73,9 +78,9 @@ public class ControlXBungee extends Plugin implements Listener {
     }
 
     private void registerCommand(){
-        this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new HelpCommand(fm));
+        this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new MainCommand(fm));
         this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new ControlCommand(this,controlUtils));
-        this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new FinishCommand(controlUtils));
+        this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new FinishCommand(controlUtils, fm));
     }
 
     public boolean isAuthMeEnabled() { return isAuthMeEnabled; }

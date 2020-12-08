@@ -15,6 +15,7 @@ public class Language {
     public static String NO_PERMISSION = "&cNon hai il permesso di eseguire questo comando.";
     public static String CANNOT_CONTROL_YOURSELF = "&cNon puoi controllare te stesso!";
     public static String NOT_IN_CONTROL  = "&cNon puoi useguire comandi in controllo!";
+    public static String ONLY_ONE_CONTROL = "&cSei gia' in un controllo con %4%hacker%,&efinisci quel controllo con &a/Finish %hacker%";
 
     public static String CONTROL_USAGE = "&eUsa: &d/control <nomePlayer>&e.";
     public static String FINISH_USAGE = "&eUsa &d/finish <nomePlayer>&e.";
@@ -36,25 +37,29 @@ public class Language {
     public static String SERVER_SET = "&eHai impostato &a&n%server%&r&e come server dei controlli.";
     public static String SERVER_ALREADY = "&a&n%server%&r&e e' gia' settato come server dei controlli.";
 
-
-
     /**
      * Config
      */
 
     public static String SERVER = "DEFAULT";
+
     public static Boolean TITLE_ENABLED = true;
     public static Boolean SUBTITLE_ENABLED = true;
+
     public static String TITLE = "&4Controllo Hack!";
     public static int TITLE_STAY = 100;
     public static int TITLE_FADE_IN = 10;
     public static int TITLE_FADE_OUT = 10;
+
     public static String SUBTITLE = "&cNon sloggare!";
     public static int SUBTITLE_STAY = 100;
     public static int SUBTITLE_FADE_IN = 10;
     public static int SUBTITLE_FADE_OUT = 10;
+
     public static Boolean RETURN_STAFFER = true;
     public static Boolean RETURN_HACKER = true;
+
+    public static Boolean CONTROL_STAFFER_COUNT = true;
 
     public static void createMessages(Configuration config) {
         addDefault(config, "prefix", PREFIX);
@@ -63,6 +68,7 @@ public class Language {
         addDefault(config, "error.no_permission", NO_PERMISSION);
         addDefault(config, "error.cannot_control_yourself", CANNOT_CONTROL_YOURSELF);
         addDefault(config, "error.not_in_control", NOT_IN_CONTROL);
+        addDefault(config, "error.only_one_control", ONLY_ONE_CONTROL);
 
         addDefault(config, "usage.control", CONTROL_USAGE);
         addDefault(config, "usage.finish", FINISH_USAGE);
@@ -99,6 +105,7 @@ public class Language {
         addDefault(config, "subtitle.fadeout", SUBTITLE_FADE_OUT);
         addDefault(config, "return.staffer", RETURN_STAFFER);
         addDefault(config, "return.hacker", RETURN_HACKER);
+        addDefault(config, "control-staffer-count-enable", CONTROL_STAFFER_COUNT);
     }
 
     public static void loadMessages(Configuration config) {
@@ -108,6 +115,7 @@ public class Language {
         NO_PERMISSION = ChatColor.translateAlternateColorCodes('&', config.getString("error.no_permission"));
         CANNOT_CONTROL_YOURSELF = ChatColor.translateAlternateColorCodes('&', config.getString("error.cannot_control_yourself"));
         NOT_IN_CONTROL = ChatColor.translateAlternateColorCodes('&', config.getString("error.not_in_control"));
+        ONLY_ONE_CONTROL = ChatColor.translateAlternateColorCodes('&', config.getString("error.only_one_control"));
 
         CONTROL_USAGE = ChatColor.translateAlternateColorCodes('&', config.getString("usage.control"));
         FINISH_USAGE = ChatColor.translateAlternateColorCodes('&',config.getString("usage.finish"));
@@ -142,8 +150,9 @@ public class Language {
         SUBTITLE_STAY = config.getInt("subtitle.stay");
         SUBTITLE_FADE_IN = config.getInt("subtitle.fadeIN");
         SUBTITLE_FADE_OUT = config.getInt("subtitle.fadeOut");
-        RETURN_STAFFER =  config.getBoolean("return.staffer");
-        RETURN_HACKER =  config.getBoolean("return.hacker");
+        RETURN_STAFFER = config.getBoolean("return.staffer");
+        RETURN_HACKER = config.getBoolean("return.hacker");
+        CONTROL_STAFFER_COUNT = config.getBoolean("control-staffer-count-enable");
     }
 
     private static void addDefault(Configuration config, String path, Object value) {

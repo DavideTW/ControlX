@@ -1,6 +1,5 @@
 package me.davidetw.controlx.bungee.events;
 
-import me.davidetw.controlx.bungee.ControlXBungee;
 import me.davidetw.controlx.bungee.utils.Control;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
 import me.davidetw.controlx.bungee.utils.Language;
@@ -21,7 +20,7 @@ public class PlayerDisconnectListener implements Listener {
 
     @EventHandler
     public void onPlayerDisconnect(PlayerDisconnectEvent e){
-        Control c = controlUtils.getControlFromName(e.getPlayer().getName());
+        Control c = controlUtils.getControlFromHacker(e.getPlayer().getName());
         if(c != null){
             String hacker = c.getHacker();
             String staffer = c.getStaffer();

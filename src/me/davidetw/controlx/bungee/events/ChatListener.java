@@ -25,7 +25,7 @@ public class ChatListener implements Listener {
         ProxiedPlayer player = (ProxiedPlayer) e.getSender();
         String playerName = player.getName();
 
-        if (controlUtils.getControlFromName(playerName) == null){
+        if (controlUtils.getControlFromHacker(playerName) == null){
             return;
         }
 

@@ -1,5 +1,6 @@
 package me.davidetw.controlx.bungee.commands;
 
+import me.davidetw.controlx.bungee.FileManager;
 import me.davidetw.controlx.bungee.utils.Control;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
 import me.davidetw.controlx.bungee.utils.Language;
@@ -11,13 +12,17 @@ import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Command;
 
+import java.io.IOException;
+
 public class FinishCommand extends Command {
 
     private final ControlUtils controlUtils;
+    private final FileManager fileManager;
 
-    public FinishCommand(ControlUtils controlUtils){
+    public FinishCommand(ControlUtils controlUtils, FileManager fileManager){
         super("Finish");
         this.controlUtils = controlUtils;
+        this.fileManager = fileManager;
     }
 
     @Override
@@ -43,7 +48,7 @@ public class FinishCommand extends Command {
         }
 
         String name = args[0];
-        Control c = controlUtils.getControlFromName(name);
+        Control c = controlUtils.getControlFromHacker(name);
 
         if(c == null){
             p.sendMessage(Utils.colorConsolePrefix(Language.NON_IN_CONTROL.replaceAll("%hacker%",name)));
@@ -76,6 +81,17 @@ public class FinishCommand extends Command {
         }
 
         controlUtils.getControl().remove(c);
+
+        if(Language.CONTROL_STAFFER_COUNT){
+            fileManager.getCount().set(p.getName(),fileManager.getCount().getInt(p.getName()) + 1);
+            try {
+                fileManager.saveCount();
+                fileManager.loadCount();
+            } catch (IOException e) {
+                BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel salvare/caricare i file."));
+                e.printStackTrace();
+            }
+        }
 
         for(ProxiedPlayer q : BungeeCord.getInstance().getPlayers()){
             if (q.hasPermission("ControlX.Finish.Notify")){

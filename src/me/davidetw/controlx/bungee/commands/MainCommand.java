@@ -14,11 +14,11 @@ import net.md_5.bungee.api.plugin.Command;
 
 import java.io.IOException;
 
-public class HelpCommand extends Command {
+public class MainCommand extends Command {
 
     private final FileManager fileManager;
 
-    public HelpCommand(FileManager fileManager){
+    public MainCommand(FileManager fileManager){
         super("ControlX");
         this.fileManager = fileManager;
     }
@@ -93,7 +93,7 @@ public class HelpCommand extends Command {
                 }
 
                 try {
-                    fileManager.loadConfig();
+                    fileManager.loadFile();
                 } catch (IOException e) {
                     BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare i file."));
                     e.printStackTrace();
@@ -124,12 +124,26 @@ public class HelpCommand extends Command {
 
                 try {
                     fileManager.saveConfig();
-                    fileManager.loadConfig();
+                    fileManager.loadFile();
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
 
                 p.sendMessage(Utils.colorConsolePrefix(Language.SERVER_SET.replaceAll("%server%",name)));
+            }else if (args[0].equalsIgnoreCase("Top")){
+
+                if(!sender.hasPermission("ControlX.Top")){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.NO_PERMISSION));
+                    return;
+                }
+
+                /** TO-DO
+                 *
+                 *  Se è abilitato mandare
+                 *  Senno mandare Tipo Funzione disabilitata da config
+                 *  Tutto da Messages
+                 *
+                 **/
             }
         }
     }

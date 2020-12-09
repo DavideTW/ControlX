@@ -5,11 +5,7 @@ import java.util.List;
 
 public class ControlUtils {
 
-    private final List<Control> control;
-
-    public ControlUtils(){
-        control = new ArrayList<>();
-    }
+    private final List<Control> control = new ArrayList<>();
 
     public Control getControlFromHacker(String hacker){
         for(Control c : this.getControl()){
@@ -30,5 +26,17 @@ public class ControlUtils {
     }
 
     public List<Control> getControl() { return control; }
+
+    public ControlTop getMax(List<ControlTop> lista){
+        double max = 0.0;
+        ControlTop controlTop = null;
+        for (ControlTop g : lista){
+            if (g.getnControlli() > max){
+                max = g.getnControlli();
+                controlTop = g;
+            }
+        }
+        return controlTop;
+    }
 }
 

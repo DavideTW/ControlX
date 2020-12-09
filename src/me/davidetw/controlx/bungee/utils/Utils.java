@@ -4,10 +4,17 @@ import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.TextComponent;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 public class Utils {
 
     public static String color(String message){
         return ChatColor.translateAlternateColorCodes('&',message);
+    }
+
+    public static List<String> color(List<String> lore){
+        return lore.stream().map(Utils::color).collect(Collectors.toList());
     }
 
     public static BaseComponent[] colorConsole(String message){

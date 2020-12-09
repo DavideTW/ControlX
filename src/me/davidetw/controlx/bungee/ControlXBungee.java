@@ -78,7 +78,7 @@ public class ControlXBungee extends Plugin implements Listener {
     }
 
     private void registerCommand(){
-        this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new MainCommand(fm));
+        this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new MainCommand(fm, controlUtils));
         this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new ControlCommand(this,controlUtils));
         this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new FinishCommand(controlUtils, fm));
     }

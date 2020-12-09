@@ -1,7 +1,9 @@
 package me.davidetw.controlx.bungee.utils;
 
-import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.config.Configuration;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Language {
 
@@ -14,8 +16,10 @@ public class Language {
     public static String ONLY_PLAYER = "&cSolo i player possono eseguire questo comando.";
     public static String NO_PERMISSION = "&cNon hai il permesso di eseguire questo comando.";
     public static String CANNOT_CONTROL_YOURSELF = "&cNon puoi controllare te stesso!";
-    public static String NOT_IN_CONTROL  = "&cNon puoi useguire comandi in controllo!";
+    public static String NOT_IN_CONTROL = "&cNon puoi useguire comandi in controllo!";
     public static String ONLY_ONE_CONTROL = "&cSei gia' in un controllo con %4%hacker%,&efinisci quel controllo con &a/Finish %hacker%";
+    public static String COMMAND_NOT_FOUND = "&cComando non trovato. &aUtilizza &a/ControlX&a per vedere tutti i comandi disponibili.";
+    public static String DISABLED = "&cFunzione disablitata da config.";
 
     public static String CONTROL_USAGE = "&eUsa: &d/control <nomePlayer>&e.";
     public static String FINISH_USAGE = "&eUsa &d/finish <nomePlayer>&e.";
@@ -36,6 +40,10 @@ public class Language {
     public static String SERVER_OFFLINE = "&cIl server dei &econtrolli&c risulta &4offline&e.";
     public static String SERVER_SET = "&eHai impostato &a&n%server%&r&e come server dei controlli.";
     public static String SERVER_ALREADY = "&a&n%server%&r&e e' gia' settato come server dei controlli.";
+
+    public static List<String> TOP_HEADER = new ArrayList<>();
+    public static String TOP_STAFFER = "     &e%pos%° &7| &b%staffer% &7- &a%amount%&b";
+    public static List<String> TOP_FOOTER = new ArrayList<>();
 
     /**
      * Config
@@ -69,6 +77,8 @@ public class Language {
         addDefault(config, "error.cannot_control_yourself", CANNOT_CONTROL_YOURSELF);
         addDefault(config, "error.not_in_control", NOT_IN_CONTROL);
         addDefault(config, "error.only_one_control", ONLY_ONE_CONTROL);
+        addDefault(config, "error.command_not_found", COMMAND_NOT_FOUND);
+        addDefault(config, "error.function_disabled",  DISABLED);
 
         addDefault(config, "usage.control", CONTROL_USAGE);
         addDefault(config, "usage.finish", FINISH_USAGE);
@@ -89,6 +99,17 @@ public class Language {
         addDefault(config, "server.offline", SERVER_OFFLINE);
         addDefault(config, "server.set", SERVER_SET);
         addDefault(config, "server.already", SERVER_ALREADY);
+
+
+        TOP_HEADER.add("&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|");
+        TOP_HEADER.add("");
+        addDefault(config, "top.header", TOP_HEADER);
+
+        addDefault(config, "top.staffer", TOP_STAFFER);
+
+        TOP_FOOTER.add("");
+        TOP_FOOTER.add("&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|");
+        addDefault(config, "top.footer", TOP_FOOTER);
     }
 
     public static void createConfig(Configuration config) {
@@ -109,44 +130,50 @@ public class Language {
     }
 
     public static void loadMessages(Configuration config) {
-        PREFIX = ChatColor.translateAlternateColorCodes('&', config.getString("prefix"));
+        PREFIX = Utils.color(config.getString("prefix"));
 
-        ONLY_PLAYER = ChatColor.translateAlternateColorCodes('&', config.getString("error.only_player"));
-        NO_PERMISSION = ChatColor.translateAlternateColorCodes('&', config.getString("error.no_permission"));
-        CANNOT_CONTROL_YOURSELF = ChatColor.translateAlternateColorCodes('&', config.getString("error.cannot_control_yourself"));
-        NOT_IN_CONTROL = ChatColor.translateAlternateColorCodes('&', config.getString("error.not_in_control"));
-        ONLY_ONE_CONTROL = ChatColor.translateAlternateColorCodes('&', config.getString("error.only_one_control"));
+        ONLY_PLAYER = Utils.color(config.getString("error.only_player"));
+        NO_PERMISSION = Utils.color(config.getString("error.no_permission"));
+        CANNOT_CONTROL_YOURSELF = Utils.color(config.getString("error.cannot_control_yourself"));
+        NOT_IN_CONTROL = Utils.color(config.getString("error.not_in_control"));
+        ONLY_ONE_CONTROL = Utils.color(config.getString("error.only_one_control"));
+        COMMAND_NOT_FOUND = Utils.color(config.getString("error.command_not_found"));
+        DISABLED = Utils.color(config.getString("error.function_disabled"));
 
-        CONTROL_USAGE = ChatColor.translateAlternateColorCodes('&', config.getString("usage.control"));
-        FINISH_USAGE = ChatColor.translateAlternateColorCodes('&',config.getString("usage.finish"));
+        CONTROL_USAGE = Utils.color(config.getString("usage.control"));
+        FINISH_USAGE = Utils.color(config.getString("usage.finish"));
 
-        ISNT_LOGGED = ChatColor.translateAlternateColorCodes('&', config.getString("player.isnt_logged"));
-        PLAYER_NOT_FOUND = ChatColor.translateAlternateColorCodes('&', config.getString("player.not_found"));
-        PLAYER_EXEMPT = ChatColor.translateAlternateColorCodes('&', config.getString("player.exempt"));
-        PLAYER_ALREADY_IN_CONTROL = ChatColor.translateAlternateColorCodes('&', config.getString("player.already_in_control"));
-        NON_IN_CONTROL = ChatColor.translateAlternateColorCodes('&',config.getString("player.non_in_control"));
-        PLAYER_SLOGGED = ChatColor.translateAlternateColorCodes('&',config.getString("player.slogged"));
+        ISNT_LOGGED = Utils.color(config.getString("player.isnt_logged"));
+        PLAYER_NOT_FOUND = Utils.color(config.getString("player.not_found"));
+        PLAYER_EXEMPT = Utils.color(config.getString("player.exempt"));
+        PLAYER_ALREADY_IN_CONTROL = Utils.color(config.getString("player.already_in_control"));
+        NON_IN_CONTROL = Utils.color(config.getString("player.non_in_control"));
+        PLAYER_SLOGGED = Utils.color(config.getString("player.slogged"));
 
-        CONTROLLING = ChatColor.translateAlternateColorCodes('&', config.getString("message.control"));
-        FINISHING = ChatColor.translateAlternateColorCodes('&',config.getString("message.finish"));
-        RELOAD = ChatColor.translateAlternateColorCodes('&',config.getString("message.reload"));
-        FINISHINGHACKER  = ChatColor.translateAlternateColorCodes('&',config.getString("message.finish-hacker"));
+        CONTROLLING = Utils.color(config.getString("message.control"));
+        FINISHING = Utils.color(config.getString("message.finish"));
+        RELOAD = Utils.color(config.getString("message.reload"));
+        FINISHINGHACKER = Utils.color(config.getString("message.finish-hacker"));
 
-        SERVER_NOT_SET = ChatColor.translateAlternateColorCodes('&', config.getString("server.not_set"));
-        SERVER_OFFLINE = ChatColor.translateAlternateColorCodes('&', config.getString("server.offline"));
-        SERVER_SET = ChatColor.translateAlternateColorCodes('&',config.getString("server.set"));
-        SERVER_ALREADY = ChatColor.translateAlternateColorCodes('&',config.getString("server.already"));
+        SERVER_NOT_SET = Utils.color(config.getString("server.not_set"));
+        SERVER_OFFLINE = Utils.color(config.getString("server.offline"));
+        SERVER_SET = Utils.color(config.getString("server.set"));
+        SERVER_ALREADY = Utils.color(config.getString("server.already"));
+
+        TOP_HEADER = Utils.color(config.getStringList("top.header"));
+        TOP_STAFFER = Utils.color(config.getString("top.staffer"));
+        TOP_FOOTER = Utils.color(config.getStringList("top.footer"));
     }
 
     public static void loadConfig(Configuration config) {
         SERVER = config.getString("controlServer");
         TITLE_ENABLED =  config.getBoolean("title.enabled");
-        TITLE = ChatColor.translateAlternateColorCodes('&', config.getString("title.title"));
+        TITLE = Utils.color(config.getString("title.title"));
         TITLE_STAY = config.getInt("title.stay");
         TITLE_FADE_IN  = config.getInt("title.fadeIN");
         TITLE_FADE_OUT  = config.getInt("title.fadeOut");
         SUBTITLE_ENABLED = config.getBoolean("subtitle.enabled");
-        SUBTITLE = ChatColor.translateAlternateColorCodes('&', config.getString("subtitle.subtitle"));
+        SUBTITLE = Utils.color(config.getString("subtitle.subtitle"));
         SUBTITLE_STAY = config.getInt("subtitle.stay");
         SUBTITLE_FADE_IN = config.getInt("subtitle.fadeIN");
         SUBTITLE_FADE_OUT = config.getInt("subtitle.fadeOut");

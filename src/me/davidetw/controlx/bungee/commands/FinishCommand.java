@@ -83,7 +83,7 @@ public class FinishCommand extends Command {
         controlUtils.getControl().remove(c);
 
         if(Language.CONTROL_STAFFER_COUNT){
-            fileManager.getCount().set(p.getName(),fileManager.getCount().getInt(p.getName()) + 1);
+            fileManager.getCount().set("amount." + p.getName(),fileManager.getCount().getInt("amount." + p.getName()) + 1);
             try {
                 fileManager.saveCount();
                 fileManager.loadCount();

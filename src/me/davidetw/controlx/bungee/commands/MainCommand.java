@@ -1,6 +1,8 @@
 package me.davidetw.controlx.bungee.commands;
 
 import me.davidetw.controlx.bungee.FileManager;
+import me.davidetw.controlx.bungee.utils.ControlTop;
+import me.davidetw.controlx.bungee.utils.ControlUtils;
 import me.davidetw.controlx.bungee.utils.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
 import net.md_5.bungee.BungeeCord;
@@ -13,14 +15,18 @@ import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Command;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class MainCommand extends Command {
 
     private final FileManager fileManager;
+    private final ControlUtils controlUtils;
 
-    public MainCommand(FileManager fileManager){
+    public MainCommand(FileManager fileManager, ControlUtils controlUtils){
         super("ControlX");
         this.fileManager = fileManager;
+        this.controlUtils = controlUtils;
     }
 
     @Override
@@ -36,13 +42,26 @@ public class MainCommand extends Command {
                 }
 
                 p.sendMessage(Utils.colorConsole(""));
-                p.sendMessage(Utils.colorConsole(""));
                 p.sendMessage(Utils.colorConsole("  &eControlX&bBungee  "));
                 p.sendMessage(Utils.colorConsole(""));
 
                 TextComponent message = new TextComponent(Utils.color("  &d/ControlX"));
                 message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eMostra questo menu")).create()));
                 p.sendMessage(message);
+
+                if(p.hasPermission("ControlX.Reload")){
+                    message = new TextComponent(Utils.color("  &d/ControlX reload"));
+                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eRicarica il plugin")).create()));
+                    message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,Utils.color("/ControlX reload")));
+                    p.sendMessage(message);
+                }
+
+                if(p.hasPermission("ControlX.Top")){
+                    message = new TextComponent(Utils.color("  &d/ControlX top"));
+                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eVisualizza la top degli staffer")).create()));
+                    message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,Utils.color("/ControlX top")));
+                    p.sendMessage(message);
+                }
 
                 if(p.hasPermission("ControlX.Set")){
                     message = new TextComponent(Utils.color("  &d/ControlX set"));
@@ -68,19 +87,18 @@ public class MainCommand extends Command {
                 p.sendMessage(Utils.colorConsole(""));
                 p.sendMessage(Utils.colorConsole("  &f&kI&r &aDeveloped by &cDavideTW &f&kI"));
                 p.sendMessage(Utils.colorConsole(""));
-                p.sendMessage(Utils.colorConsole(""));
             }else{
-                sender.sendMessage(Utils.colorConsole(""));
                 sender.sendMessage(Utils.colorConsole(""));
                 sender.sendMessage(Utils.colorConsole("  &eControlX&bBungee  "));
                 sender.sendMessage(Utils.colorConsole(""));
-                sender.sendMessage(Utils.colorConsole("  &d/ControlX &8- &7Mostra questo menu"));
-                sender.sendMessage(Utils.colorConsole("  &d/Control set &8- &7Imposta il server dei controlli"));
-                sender.sendMessage(Utils.colorConsole("  &d/Control <nomePlayer> &8- &7Controlla un player"));
-                sender.sendMessage(Utils.colorConsole("  &d/Finish <nomePlayer> &7- &7Finisci di controllare un player"));
+                sender.sendMessage(Utils.colorConsole("  &d/ControlX &8- &eMostra questo menu"));
+                sender.sendMessage(Utils.colorConsole("  &d/ControlX reload &8- &eRicarica il plugin"));
+                sender.sendMessage(Utils.colorConsole("  &d/ControlX top &8- &eVisualizza la top degli staffer"));
+                sender.sendMessage(Utils.colorConsole("  &d/ControlX set &8- &eImposta il server dei controlli"));
+                sender.sendMessage(Utils.colorConsole("  &d/Control <nomePlayer> &8- &e7Controlla un player"));
+                sender.sendMessage(Utils.colorConsole("  &d/Finish <nomePlayer> &7- &e7eFinisci di controllare un player"));
                 sender.sendMessage(Utils.colorConsole(""));
                 sender.sendMessage(Utils.colorConsole("  &aDeveloped by &cDavideTW"));
-                sender.sendMessage(Utils.colorConsole(""));
                 sender.sendMessage(Utils.colorConsole(""));
             }
         }else if(args.length == 1){
@@ -94,6 +112,7 @@ public class MainCommand extends Command {
 
                 try {
                     fileManager.loadFile();
+                    fileManager.loadCount();
                 } catch (IOException e) {
                     BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare i file."));
                     e.printStackTrace();
@@ -137,14 +156,45 @@ public class MainCommand extends Command {
                     return;
                 }
 
-                /** TO-DO
-                 *
-                 *  Se è abilitato mandare
-                 *  Senno mandare Tipo Funzione disabilitata da config
-                 *  Tutto da Messages
-                 *
-                 **/
+                if(!Language.CONTROL_STAFFER_COUNT){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.DISABLED));
+                    return;
+                }
+
+                for(String s : Language.TOP_HEADER){
+                    sender.sendMessage(Utils.colorConsole(s));
+                }
+
+                List<ControlTop> top = new ArrayList<>();
+
+                for (String s : fileManager.getCount().getSection("amount").getKeys()){
+                    ControlTop c = new ControlTop(s,fileManager.getCount().getInt("amount." + s));
+                    top.add(c);
+                }
+
+                if (top.size() >= 10){
+                    for(int i = 0; i < 10; i++){
+                        ControlTop c = controlUtils.getMax(top);
+                        sender.sendMessage(Utils.colorConsole(Language.TOP_STAFFER.replaceAll("%pos%","" + (i+1)).replaceAll("%staffer%",c.getStaffer()).replaceAll("%amount%","" + c.getnControlli())));
+                        top.remove(c);
+                    }
+                }else{
+                    int dim = top.size();
+                    for(int i = 0; i < dim; i++){
+                        ControlTop c = controlUtils.getMax(top);
+                        sender.sendMessage(Utils.colorConsole(Language.TOP_STAFFER.replaceAll("%pos%","" + (i+1)).replaceAll("%staffer%",c.getStaffer()).replaceAll("%amount%","" + c.getnControlli())));
+                        top.remove(c);
+                    }
+                }
+
+                for(String s : Language.TOP_FOOTER){
+                    sender.sendMessage(Utils.colorConsole(s));
+                }
+            }else{
+                sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));
             }
+        }else{
+            sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));
         }
     }
 }

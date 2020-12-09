@@ -16,6 +16,7 @@ import net.md_5.bungee.api.plugin.Listener;
 import net.md_5.bungee.api.plugin.Plugin;
 
 import java.io.IOException;
+import java.util.concurrent.TimeUnit;
 
 public class ControlXBungee extends Plugin implements Listener {
 
@@ -40,7 +41,7 @@ public class ControlXBungee extends Plugin implements Listener {
             e.printStackTrace();
             return;
         }
-        controlUtils = new ControlUtils();
+        controlUtils = new ControlUtils(fm);
         this.registerCommand();
         this.registerListener();
         Plugin p = BungeeCord.getInstance().getPluginManager().getPlugin("AuthMeBungee");
@@ -49,15 +50,21 @@ public class ControlXBungee extends Plugin implements Listener {
             console.sendMessage(Utils.colorConsole("[ControlXBungee] &ePlugin AuthMeBungee Trovato! "));
         }
         console.sendMessage((Utils.colorConsole("")));
-        console.sendMessage((Utils.colorConsole("")));
         console.sendMessage(Utils.colorConsole("&eControlX&bBungee&8 [&fv" + this.getDescription().getVersion() + "&8] &7- &aPlugin abilitato"));
         sendInfo(console);
+        if(Language.CONTROL_STAFFER_COUNT){
+            BungeeCord.getInstance().getScheduler().schedule(this, new Runnable() {
+                @Override
+                public void run() {
+                    controlUtils.calcTop();
+                }
+            },0,Language.CALC_TOP_TIME, TimeUnit.SECONDS);
+        }
     }
 
     @Override
     public void onDisable(){
         CommandSender console = this.getProxy().getConsole();
-        console.sendMessage(Utils.color(""));
         console.sendMessage(Utils.color(""));
         console.sendMessage(Utils.color("&eControlX&bBungee &8[&fv" + this.getDescription().getVersion() + "&8] &7- &cPlugin disabilitato"));
         sendInfo(console);
@@ -68,7 +75,6 @@ public class ControlXBungee extends Plugin implements Listener {
         console.sendMessage(Utils.color(""));
         console.sendMessage(Utils.color("&6Spigot &8» &7https://www.spigotmc.org/members/davidetw.1121928/"));
         console.sendMessage(Utils.color("&bTelegram &8» &7https://t.me/DavideTW &f-&7 @DavideTW"));
-        console.sendMessage(Utils.color(""));
         console.sendMessage(Utils.color(""));
     }
 

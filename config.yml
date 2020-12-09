@@ -1,0 +1,19 @@
+controlServer: DEFAULT
+title:
+  enabled: true
+  title: '&4Controllo Hack!'
+  stay: 100
+  fadein: 10
+  fadeout: 10
+subtitle:
+  enabled: true
+  subtitle: '&cNon sloggare!'
+  stay: 100
+  fadein: 10
+  fadeout: 10
+return:
+  staffer: true
+  hacker: true
+count:
+  staffer-count-control: true
+  top-time: 1800

@@ -1,4 +1,4 @@
-package me.davidetw.controlx.bungee.utils;
+package me.davidetw.controlx.bungee.utils.object;
 
 public class ControlTop {
 

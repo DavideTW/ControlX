@@ -1,7 +1,7 @@
 package me.davidetw.controlx.bungee.commands;
 
 import me.davidetw.controlx.bungee.FileManager;
-import me.davidetw.controlx.bungee.utils.ControlTop;
+import me.davidetw.controlx.bungee.utils.object.ControlTop;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
 import me.davidetw.controlx.bungee.utils.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
@@ -161,34 +161,21 @@ public class MainCommand extends Command {
                     return;
                 }
 
+                if(controlUtils.getTop().size() == 0){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_NO_DATA));
+                    return;
+                }
+
                 for(String s : Language.TOP_HEADER){
-                    sender.sendMessage(Utils.colorConsole(s));
+                    sender.sendMessage(Utils.colorConsole(s.replaceAll("%time%",controlUtils.getTime())));
                 }
 
-                List<ControlTop> top = new ArrayList<>();
-
-                for (String s : fileManager.getCount().getSection("amount").getKeys()){
-                    ControlTop c = new ControlTop(s,fileManager.getCount().getInt("amount." + s));
-                    top.add(c);
-                }
-
-                if (top.size() >= 10){
-                    for(int i = 0; i < 10; i++){
-                        ControlTop c = controlUtils.getMax(top);
-                        sender.sendMessage(Utils.colorConsole(Language.TOP_STAFFER.replaceAll("%pos%","" + (i+1)).replaceAll("%staffer%",c.getStaffer()).replaceAll("%amount%","" + c.getnControlli())));
-                        top.remove(c);
-                    }
-                }else{
-                    int dim = top.size();
-                    for(int i = 0; i < dim; i++){
-                        ControlTop c = controlUtils.getMax(top);
-                        sender.sendMessage(Utils.colorConsole(Language.TOP_STAFFER.replaceAll("%pos%","" + (i+1)).replaceAll("%staffer%",c.getStaffer()).replaceAll("%amount%","" + c.getnControlli())));
-                        top.remove(c);
-                    }
+                for(ControlTop c : controlUtils.getTop()){
+                    sender.sendMessage(Utils.colorConsole(Language.TOP_STAFFER.replaceAll("%pos%","" + (controlUtils.getTop().indexOf(c)+1)).replaceAll("%staffer%",c.getStaffer()).replaceAll("%amount%","" + c.getnControlli())));
                 }
 
                 for(String s : Language.TOP_FOOTER){
-                    sender.sendMessage(Utils.colorConsole(s));
+                    sender.sendMessage(Utils.colorConsole(s.replaceAll("%time%",controlUtils.getTime())));
                 }
             }else{
                 sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));

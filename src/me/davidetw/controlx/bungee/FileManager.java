@@ -1,13 +1,14 @@
 package me.davidetw.controlx.bungee;
 
+import com.google.common.io.ByteStreams;
 import me.davidetw.controlx.bungee.utils.Language;
+import net.md_5.bungee.BungeeCord;
 import net.md_5.bungee.api.plugin.Plugin;
 import net.md_5.bungee.config.Configuration;
 import net.md_5.bungee.config.ConfigurationProvider;
 import net.md_5.bungee.config.YamlConfiguration;
 
-import java.io.File;
-import java.io.IOException;
+import java.io.*;
 
 public class FileManager {
 
@@ -39,25 +40,31 @@ public class FileManager {
         configFile = new File(plugin.getDataFolder(), "config.yml");
         messagesFile = new File(plugin.getDataFolder(), "messages.yml");
 
+        File configFile = new File(plugin.getDataFolder(), "config.yml");
         if (!configFile.exists()) {
-            configFile.createNewFile();
+            try {
+                configFile.createNewFile();
+                try (InputStream is = plugin.getResourceAsStream("config.yml");
+                     OutputStream os = new FileOutputStream(configFile)) {
+                    ByteStreams.copy(is, os);
+                }
+            } catch (IOException e) {
+                throw new RuntimeException("Unable to create configuration file", e);
+            }
         }
 
         if (!messagesFile.exists()) {
-            messagesFile.createNewFile();
+            try {
+                configFile.createNewFile();
+                try (InputStream is = plugin.getResourceAsStream("messages.yml");
+                     OutputStream os = new FileOutputStream(messagesFile)) {
+                    ByteStreams.copy(is, os);
+                }
+            } catch (IOException e) {
+                throw new RuntimeException("Unable to create configuration file", e);
+            }
         }
 
-        config = configProvider.load(configFile);
-
-        Language.createConfig(config);
-
-        saveConfig();
-
-        messages = messagesProvider.load(messagesFile);
-
-        Language.createMessages(messages);
-
-        messagesProvider.save(messages, messagesFile);
     }
 
     public void createCount() throws IOException{

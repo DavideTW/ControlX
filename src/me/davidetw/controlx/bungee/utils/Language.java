@@ -44,6 +44,7 @@ public class Language {
     public static List<String> TOP_HEADER = new ArrayList<>();
     public static String TOP_STAFFER = "     &e%pos%° &7| &b%staffer% &7- &a%amount%&b";
     public static List<String> TOP_FOOTER = new ArrayList<>();
+    public static String TOP_NO_DATA ="&cNon ci sono staffer da mostrare.";
 
     /**
      * Config
@@ -68,8 +69,9 @@ public class Language {
     public static Boolean RETURN_HACKER = true;
 
     public static Boolean CONTROL_STAFFER_COUNT = true;
+    public static int CALC_TOP_TIME = 1800;
 
-    public static void createMessages(Configuration config) {
+    /*public static void createMessages(Configuration config) {
         addDefault(config, "prefix", PREFIX);
 
         addDefault(config, "error.only_player", ONLY_PLAYER);
@@ -78,7 +80,7 @@ public class Language {
         addDefault(config, "error.not_in_control", NOT_IN_CONTROL);
         addDefault(config, "error.only_one_control", ONLY_ONE_CONTROL);
         addDefault(config, "error.command_not_found", COMMAND_NOT_FOUND);
-        addDefault(config, "error.function_disabled",  DISABLED);
+        addDefault(config, "error.function_disabled", DISABLED);
 
         addDefault(config, "usage.control", CONTROL_USAGE);
         addDefault(config, "usage.finish", FINISH_USAGE);
@@ -103,6 +105,8 @@ public class Language {
 
         TOP_HEADER.add("&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|");
         TOP_HEADER.add("");
+        TOP_HEADER.add("&bUltimo reset: &a%tempo%");
+        TOP_HEADER.add("");
         addDefault(config, "top.header", TOP_HEADER);
 
         addDefault(config, "top.staffer", TOP_STAFFER);
@@ -110,6 +114,8 @@ public class Language {
         TOP_FOOTER.add("");
         TOP_FOOTER.add("&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|");
         addDefault(config, "top.footer", TOP_FOOTER);
+
+        addDefault(config, "top.no-data", TOP_NO_DATA);
     }
 
     public static void createConfig(Configuration config) {
@@ -126,8 +132,9 @@ public class Language {
         addDefault(config, "subtitle.fadeout", SUBTITLE_FADE_OUT);
         addDefault(config, "return.staffer", RETURN_STAFFER);
         addDefault(config, "return.hacker", RETURN_HACKER);
-        addDefault(config, "control-staffer-count-enable", CONTROL_STAFFER_COUNT);
-    }
+        addDefault(config, "count.staffer-count-control", CONTROL_STAFFER_COUNT);
+        addDefault(config, "count.top-time", CALC_TOP_TIME);
+    }*/
 
     public static void loadMessages(Configuration config) {
         PREFIX = Utils.color(config.getString("prefix"));
@@ -163,6 +170,7 @@ public class Language {
         TOP_HEADER = Utils.color(config.getStringList("top.header"));
         TOP_STAFFER = Utils.color(config.getString("top.staffer"));
         TOP_FOOTER = Utils.color(config.getStringList("top.footer"));
+        TOP_NO_DATA = Utils.color(config.getString("top.no-data"));
     }
 
     public static void loadConfig(Configuration config) {
@@ -179,7 +187,8 @@ public class Language {
         SUBTITLE_FADE_OUT = config.getInt("subtitle.fadeOut");
         RETURN_STAFFER = config.getBoolean("return.staffer");
         RETURN_HACKER = config.getBoolean("return.hacker");
-        CONTROL_STAFFER_COUNT = config.getBoolean("control-staffer-count-enable");
+        CONTROL_STAFFER_COUNT = config.getBoolean("count.staffer-count-control");
+        CALC_TOP_TIME = config.getInt("count.top-time");
     }
 
     private static void addDefault(Configuration config, String path, Object value) {

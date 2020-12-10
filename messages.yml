@@ -9,7 +9,7 @@ error:
   command-not-found: '&cComando non trovato. &aUtilizza &a/ControlX&a per vedere tutti
     i comandi disponibili.'
   function-disabled: '&cFunzione disablitata da config.'
-  nan: "&4%string%&c non risulta un numero."
+  nan: "&4%string%&c non risulta un numero valido."
   number-invalid: "&4%number%&c non e' un numero valido!"
 usage:
   control: '&eUsa: &d/control <nomePlayer>&e.'

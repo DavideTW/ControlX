@@ -2,7 +2,6 @@ package me.davidetw.controlx.bungee;
 
 import com.google.common.io.ByteStreams;
 import me.davidetw.controlx.bungee.utils.Language;
-import net.md_5.bungee.BungeeCord;
 import net.md_5.bungee.api.plugin.Plugin;
 import net.md_5.bungee.config.Configuration;
 import net.md_5.bungee.config.ConfigurationProvider;

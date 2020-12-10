@@ -1,5 +1,6 @@
 package me.davidetw.controlx.bungee.commands;
 
+import com.mysql.jdbc.StringUtils;
 import me.davidetw.controlx.bungee.FileManager;
 import me.davidetw.controlx.bungee.utils.object.ControlTop;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
@@ -15,6 +16,7 @@ import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Command;
 
 import java.io.IOException;
+import java.math.BigInteger;
 
 public class MainCommand extends Command {
 
@@ -68,6 +70,13 @@ public class MainCommand extends Command {
                     p.sendMessage(message);
                 }
 
+                if(p.hasPermission("ControlX.Top.Set")){
+                    message = new TextComponent(Utils.color("  &d/ControlX top set <nomePlayer> <amount> "));
+                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eImposta i controlli di un player")).create()));
+                    message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/ControlX top set <nomePlayer> <amount>")));
+                    p.sendMessage(message);
+                }
+
                 if(p.hasPermission("ControlX.Set")){
                     message = new TextComponent(Utils.color("  &d/ControlX set"));
                     message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eClicca per impostare il server dei controlli al server corrente")).create()));
@@ -101,6 +110,7 @@ public class MainCommand extends Command {
                 sender.sendMessage(Utils.colorConsole("  &d/ControlX set &8- &eImposta il server dei controlli"));
                 sender.sendMessage(Utils.colorConsole("  &d/ControlX top &8- &eVisualizza la top degli staffer"));
                 sender.sendMessage(Utils.colorConsole("  &d/ControlX top get <nomePlayer> &8- &eVisualizza i controlli totali di un player"));
+                sender.sendMessage(Utils.colorConsole("  &d/ControlX top set <nomePlayer> <amount> &8- &eImposta i controlli di un player"));
                 sender.sendMessage(Utils.colorConsole("  &d/Control <nomePlayer> &8- &e7Controlla un player"));
                 sender.sendMessage(Utils.colorConsole("  &d/Finish <nomePlayer> &7- &e7eFinisci di controllare un player"));
                 sender.sendMessage(Utils.colorConsole(""));
@@ -194,6 +204,11 @@ public class MainCommand extends Command {
                     return;
                 }
 
+                if(!Language.CONTROL_STAFFER_COUNT){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.DISABLED));
+                    return;
+                }
+
                 String name = args[2];
                 int amount = fileManager.getCount().getInt("amount." + name);
 
@@ -202,7 +217,49 @@ public class MainCommand extends Command {
                     return;
                 }
 
-                sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_PLAYER_AMOUNT.replaceAll("%name%",name).replaceAll("%count%","" + amount)));
+                sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_GET_PLAYER_AMOUNT.replaceAll("%name%",name).replaceAll("%count%","" + amount)));
+            }else{
+                sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));
+            }
+        }else if (args.length == 4){
+            if(args[0].equalsIgnoreCase("top") && args[1].equalsIgnoreCase("set")){
+
+                if(!sender.hasPermission("ControlX.Top.Set")){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.NO_PERMISSION));
+                    return;
+                }
+
+                if(!Language.CONTROL_STAFFER_COUNT){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.DISABLED));
+                    return;
+                }
+
+                String name = args[2];
+                String amountS = args[3];
+
+                if (!Utils.isNumber(amountS)){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.NAN.replaceAll("%string%",amountS)));
+                    return;
+                }
+
+                BigInteger maxInt = BigInteger.valueOf(Integer.MAX_VALUE);
+                BigInteger value = new BigInteger(amountS);
+
+                if (value.compareTo(maxInt) > 0) {
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.NUMBER_INVALID.replaceAll("%number%","" + value)));
+                    return;
+                }
+
+                fileManager.getCount().set("amount." + name, value);
+                try {
+                    fileManager.saveCount();
+                    fileManager.loadCount();
+                } catch (IOException e) {
+                    BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel salvare/caricare i file."));
+                    e.printStackTrace();
+                }
+
+                sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_SET_PLAYER_AMOUNT.replaceAll("%name%",name).replaceAll("%count%","" + value)));
             }else{
                 sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));
             }

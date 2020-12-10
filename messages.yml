@@ -1,23 +1,25 @@
 prefix: '&eControlX&bBungee&8 &7» '
 error:
-  only_player: '&cSolo i player possono eseguire questo comando.'
-  no_permission: '&cNon hai il permesso di eseguire questo comando.'
-  cannot_control_yourself: '&cNon puoi controllare te stesso!'
-  not_in_control: '&cNon puoi useguire comandi in controllo!'
-  only_one_control: '&cSei gia'' in un controllo con %4%hacker%,&efinisci quel controllo
+  only-Player: '&cSolo i player possono eseguire questo comando.'
+  no-Permission: '&cNon hai il permesso di eseguire questo comando.'
+  cannot-control-yourself: '&cNon puoi controllare te stesso!'
+  not-in-control: '&cNon puoi useguire comandi in controllo!'
+  only-one-control: '&cSei gia'' in un controllo con %4%hacker%,&efinisci quel controllo
     con &a/Finish %hacker%'
-  command_not_found: '&cComando non trovato. &aUtilizza &a/ControlX&a per vedere tutti
+  command-not-found: '&cComando non trovato. &aUtilizza &a/ControlX&a per vedere tutti
     i comandi disponibili.'
-  function_disabled: '&cFunzione disablitata da config.'
+  function-disabled: '&cFunzione disablitata da config.'
+  nan: "&4%string%&c non risulta un numero."
+  number-invalid: "&4%number%&c non e' un numero valido!"
 usage:
   control: '&eUsa: &d/control <nomePlayer>&e.'
   finish: '&eUsa &d/finish <nomePlayer>&e.'
 player:
-  isnt_logged: '&eIl player &c%hacker%&e non e'' loggato!'
-  not_found: '&eIl player &c%hacker%&e non esiste o non e'' online!'
+  isnt-logged: '&eIl player &c%hacker%&e non e'' loggato!'
+  not-found: '&eIl player &c%hacker%&e non esiste o non e'' online!'
   exempt: '&eNon puoi controllare il player &c%hacker%.'
-  already_in_control: '&eIl player &c%hacker%&e risulta gia'' in controllo.'
-  non_in_control: '&4%hacker%&c non risulta in controllo.'
+  already-in-control: '&eIl player &c%hacker%&e risulta gia'' in controllo.'
+  non-in-control: '&4%hacker%&c non risulta in controllo.'
   slogged: '&eControllo finito, &c%hacker%&e ha sloggato dal network!'
 message:
   control: '&e%staff%&c sta controllando &4%hacker%.'
@@ -25,7 +27,7 @@ message:
   reload: '&aPlugin ricaricato correttamente!'
   finish-hacker: '&aControllo terminato. Grazie della pazienza!'
 server:
-  not_set: '&eIl server dei controlli non risulta settato. &eUsa &d/ControlX set &eper
+  not-set: '&eIl server dei controlli non risulta settato. &eUsa &d/ControlX set &eper
     settarlo.'
   offline: '&cIl server dei &econtrolli&c risulta &4offline&e.'
   set: '&eHai impostato &a&n%server%&r&e come server dei controlli.'
@@ -37,9 +39,10 @@ top:
   staffer: '     &e%pos%° &7| &b%staffer% &7- &a%amount%&b'
   footer:
     - ''
-    - '&bCalcolata alle: &a%time%'
+    - '&bAggiornata alle: &a%time%'
     - ''
     - '&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|'
   no-data: '&cNon ci sono staffer da mostrare.'
   not-found: "&cPlayer %name% non trovato."
-  get_player: "&aIl player &e%name%&a ha effettuato &c%count%&a controlli."
+  get-player: "&aIl player &e%name%&a ha effettuato &c%count%&a controlli."
+  set-player: "&aHai impostato i controlli di &e%name%&a a &c%count%."

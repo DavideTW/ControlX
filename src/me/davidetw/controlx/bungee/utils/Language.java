@@ -20,6 +20,8 @@ public class Language {
     public static String ONLY_ONE_CONTROL = "&cSei gia' in un controllo con %4%hacker%,&efinisci quel controllo con &a/Finish %hacker%";
     public static String COMMAND_NOT_FOUND = "&cComando non trovato. &aUtilizza &a/ControlX&a per vedere tutti i comandi disponibili.";
     public static String DISABLED = "&cFunzione disablitata da config.";
+    public static String NAN = "&4%string%&c non risulta un numero.";
+    public static String NUMBER_INVALID = "&4%number%&c non e' un numero valido!";
 
     public static String CONTROL_USAGE = "&eUsa: &d/control <nomePlayer>&e.";
     public static String FINISH_USAGE = "&eUsa &d/finish <nomePlayer>&e.";
@@ -46,7 +48,9 @@ public class Language {
     public static List<String> TOP_FOOTER = new ArrayList<>();
     public static String TOP_NO_DATA = "&cNon ci sono staffer da mostrare.";
     public static String TOP_NOT_FOUND = "&cPlayer &4%name%&c non trovato.";
-    public static String TOP_PLAYER_AMOUNT = "&aIl player &e%name%&a ha effettuato &c%count%&a controlli.";
+    public static String TOP_GET_PLAYER_AMOUNT = "&aIl player &e%name%&a ha effettuato &c%count%&a controlli.";
+    public static String TOP_SET_PLAYER_AMOUNT = "&aHai impostato i controlli di &e%name%&a a &c%count%.";
+
 
     /**
      * Config
@@ -76,22 +80,24 @@ public class Language {
     public static void loadMessages(Configuration config) {
         PREFIX = Utils.color(config.getString("prefix"));
 
-        ONLY_PLAYER = Utils.color(config.getString("error.only_player"));
-        NO_PERMISSION = Utils.color(config.getString("error.no_permission"));
-        CANNOT_CONTROL_YOURSELF = Utils.color(config.getString("error.cannot_control_yourself"));
-        NOT_IN_CONTROL = Utils.color(config.getString("error.not_in_control"));
-        ONLY_ONE_CONTROL = Utils.color(config.getString("error.only_one_control"));
-        COMMAND_NOT_FOUND = Utils.color(config.getString("error.command_not_found"));
-        DISABLED = Utils.color(config.getString("error.function_disabled"));
+        ONLY_PLAYER = Utils.color(config.getString("error.only-player"));
+        NO_PERMISSION = Utils.color(config.getString("error.no-permission"));
+        CANNOT_CONTROL_YOURSELF = Utils.color(config.getString("error.cannot_control-yourself"));
+        NOT_IN_CONTROL = Utils.color(config.getString("error.not-in-control"));
+        ONLY_ONE_CONTROL = Utils.color(config.getString("error.only-one-control"));
+        COMMAND_NOT_FOUND = Utils.color(config.getString("error.command-not-found"));
+        DISABLED = Utils.color(config.getString("error.function-disabled"));
+        NAN = Utils.color(config.getString("error.nan"));
+        NUMBER_INVALID = Utils.color(config.getString("error.number-invalid"));
 
         CONTROL_USAGE = Utils.color(config.getString("usage.control"));
         FINISH_USAGE = Utils.color(config.getString("usage.finish"));
 
-        ISNT_LOGGED = Utils.color(config.getString("player.isnt_logged"));
-        PLAYER_NOT_FOUND = Utils.color(config.getString("player.not_found"));
+        ISNT_LOGGED = Utils.color(config.getString("player.isnt-logged"));
+        PLAYER_NOT_FOUND = Utils.color(config.getString("player.not-found"));
         PLAYER_EXEMPT = Utils.color(config.getString("player.exempt"));
-        PLAYER_ALREADY_IN_CONTROL = Utils.color(config.getString("player.already_in_control"));
-        NON_IN_CONTROL = Utils.color(config.getString("player.non_in_control"));
+        PLAYER_ALREADY_IN_CONTROL = Utils.color(config.getString("player.already-in-control"));
+        NON_IN_CONTROL = Utils.color(config.getString("player.non-in-control"));
         PLAYER_SLOGGED = Utils.color(config.getString("player.slogged"));
 
         CONTROLLING = Utils.color(config.getString("message.control"));
@@ -99,7 +105,7 @@ public class Language {
         RELOAD = Utils.color(config.getString("message.reload"));
         FINISHINGHACKER = Utils.color(config.getString("message.finish-hacker"));
 
-        SERVER_NOT_SET = Utils.color(config.getString("server.not_set"));
+        SERVER_NOT_SET = Utils.color(config.getString("server.not-set"));
         SERVER_OFFLINE = Utils.color(config.getString("server.offline"));
         SERVER_SET = Utils.color(config.getString("server.set"));
         SERVER_ALREADY = Utils.color(config.getString("server.already"));
@@ -109,7 +115,8 @@ public class Language {
         TOP_FOOTER = Utils.color(config.getStringList("top.footer"));
         TOP_NO_DATA = Utils.color(config.getString("top.no-data"));
         TOP_NOT_FOUND = Utils.color(config.getString("top.not-found"));
-        TOP_PLAYER_AMOUNT = Utils.color(config.getString("top.get_player"));
+        TOP_GET_PLAYER_AMOUNT = Utils.color(config.getString("top.get-player"));
+        TOP_SET_PLAYER_AMOUNT = Utils.color(config.getString("top.set-player"));
     }
 
     public static void loadConfig(Configuration config) {

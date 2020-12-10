@@ -28,4 +28,12 @@ public class Utils {
     public static String colorPrefix(String message){
         return ChatColor.translateAlternateColorCodes('&',Language.PREFIX + message);
     }
+
+    public static boolean isNumber(String s){
+        try {
+            return true;
+        }catch(NumberFormatException e) {
+            return false;
+        }
+    }
 }

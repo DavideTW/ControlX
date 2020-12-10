@@ -44,7 +44,9 @@ public class Language {
     public static List<String> TOP_HEADER = new ArrayList<>();
     public static String TOP_STAFFER = "     &e%pos%° &7| &b%staffer% &7- &a%amount%&b";
     public static List<String> TOP_FOOTER = new ArrayList<>();
-    public static String TOP_NO_DATA ="&cNon ci sono staffer da mostrare.";
+    public static String TOP_NO_DATA = "&cNon ci sono staffer da mostrare.";
+    public static String TOP_NOT_FOUND = "&cPlayer &4%name%&c non trovato.";
+    public static String TOP_PLAYER_AMOUNT = "&aIl player &e%name%&a ha effettuato &c%count%&a controlli.";
 
     /**
      * Config
@@ -70,71 +72,6 @@ public class Language {
 
     public static Boolean CONTROL_STAFFER_COUNT = true;
     public static int CALC_TOP_TIME = 1800;
-
-    /*public static void createMessages(Configuration config) {
-        addDefault(config, "prefix", PREFIX);
-
-        addDefault(config, "error.only_player", ONLY_PLAYER);
-        addDefault(config, "error.no_permission", NO_PERMISSION);
-        addDefault(config, "error.cannot_control_yourself", CANNOT_CONTROL_YOURSELF);
-        addDefault(config, "error.not_in_control", NOT_IN_CONTROL);
-        addDefault(config, "error.only_one_control", ONLY_ONE_CONTROL);
-        addDefault(config, "error.command_not_found", COMMAND_NOT_FOUND);
-        addDefault(config, "error.function_disabled", DISABLED);
-
-        addDefault(config, "usage.control", CONTROL_USAGE);
-        addDefault(config, "usage.finish", FINISH_USAGE);
-
-        addDefault(config, "player.isnt_logged", ISNT_LOGGED);
-        addDefault(config, "player.not_found", PLAYER_NOT_FOUND);
-        addDefault(config, "player.exempt", PLAYER_EXEMPT);
-        addDefault(config, "player.already_in_control", PLAYER_ALREADY_IN_CONTROL);
-        addDefault(config, "player.non_in_control", NON_IN_CONTROL);
-        addDefault(config, "player.slogged", PLAYER_SLOGGED);
-
-        addDefault(config, "message.control", CONTROLLING);
-        addDefault(config, "message.finish", FINISHING);
-        addDefault(config, "message.reload", RELOAD);
-        addDefault(config, "message.finish-hacker", FINISHINGHACKER);
-
-        addDefault(config, "server.not_set", SERVER_NOT_SET);
-        addDefault(config, "server.offline", SERVER_OFFLINE);
-        addDefault(config, "server.set", SERVER_SET);
-        addDefault(config, "server.already", SERVER_ALREADY);
-
-
-        TOP_HEADER.add("&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|");
-        TOP_HEADER.add("");
-        TOP_HEADER.add("&bUltimo reset: &a%tempo%");
-        TOP_HEADER.add("");
-        addDefault(config, "top.header", TOP_HEADER);
-
-        addDefault(config, "top.staffer", TOP_STAFFER);
-
-        TOP_FOOTER.add("");
-        TOP_FOOTER.add("&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|");
-        addDefault(config, "top.footer", TOP_FOOTER);
-
-        addDefault(config, "top.no-data", TOP_NO_DATA);
-    }
-
-    public static void createConfig(Configuration config) {
-        addDefault(config, "controlServer", SERVER);
-        addDefault(config, "title.enabled", TITLE_ENABLED);
-        addDefault(config, "title.title", TITLE);
-        addDefault(config, "title.stay", TITLE_STAY);
-        addDefault(config, "title.fadein", TITLE_FADE_IN);
-        addDefault(config, "title.fadeout", TITLE_FADE_OUT);
-        addDefault(config, "subtitle.enabled", SUBTITLE_ENABLED);
-        addDefault(config, "subtitle.subtitle", SUBTITLE);
-        addDefault(config, "subtitle.stay", SUBTITLE_STAY);
-        addDefault(config, "subtitle.fadein", SUBTITLE_FADE_IN);
-        addDefault(config, "subtitle.fadeout", SUBTITLE_FADE_OUT);
-        addDefault(config, "return.staffer", RETURN_STAFFER);
-        addDefault(config, "return.hacker", RETURN_HACKER);
-        addDefault(config, "count.staffer-count-control", CONTROL_STAFFER_COUNT);
-        addDefault(config, "count.top-time", CALC_TOP_TIME);
-    }*/
 
     public static void loadMessages(Configuration config) {
         PREFIX = Utils.color(config.getString("prefix"));
@@ -171,6 +108,8 @@ public class Language {
         TOP_STAFFER = Utils.color(config.getString("top.staffer"));
         TOP_FOOTER = Utils.color(config.getStringList("top.footer"));
         TOP_NO_DATA = Utils.color(config.getString("top.no-data"));
+        TOP_NOT_FOUND = Utils.color(config.getString("top.not-found"));
+        TOP_PLAYER_AMOUNT = Utils.color(config.getString("top.get_player"));
     }
 
     public static void loadConfig(Configuration config) {
@@ -191,9 +130,4 @@ public class Language {
         CALC_TOP_TIME = config.getInt("count.top-time");
     }
 
-    private static void addDefault(Configuration config, String path, Object value) {
-        if (!config.contains(path)) {
-            config.set(path, value);
-        }
-    }
 }

@@ -41,3 +41,5 @@ top:
     - ''
     - '&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|'
   no-data: '&cNon ci sono staffer da mostrare.'
+  not-found: "&cPlayer %name% non trovato."
+  get_player: "&aIl player &e%name%&a ha effettuato &c%count%&a controlli."

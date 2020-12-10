@@ -235,6 +235,13 @@ public class MainCommand extends Command {
                 }
 
                 String name = args[2];
+                int amountFile = fileManager.getCount().getInt("amount." + name);
+
+                if (amountFile == 0){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_NOT_FOUND.replaceAll("%name%",name)));
+                    return;
+                }
+
                 String amountS = args[3];
 
                 if (!Utils.isNumber(amountS)){
@@ -245,12 +252,19 @@ public class MainCommand extends Command {
                 BigInteger maxInt = BigInteger.valueOf(Integer.MAX_VALUE);
                 BigInteger value = new BigInteger(amountS);
 
-                if (value.compareTo(maxInt) > 0) {
+                if (value.compareTo(maxInt) > 0 || value.intValue() < 0) {
                     sender.sendMessage(Utils.colorConsolePrefix(Language.NUMBER_INVALID.replaceAll("%number%","" + value)));
                     return;
                 }
 
-                fileManager.getCount().set("amount." + name, value);
+                int amount = value.intValue();
+
+                if(amount == amountFile){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_SET_PLAYER_AMOUNT_ALREADY.replaceAll("%count%","" + amount).replaceAll("%name%","" + name)));
+                    return;
+                }
+
+                fileManager.getCount().set("amount." + name, amount);
                 try {
                     fileManager.saveCount();
                     fileManager.loadCount();
@@ -259,7 +273,7 @@ public class MainCommand extends Command {
                     e.printStackTrace();
                 }
 
-                sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_SET_PLAYER_AMOUNT.replaceAll("%name%",name).replaceAll("%count%","" + value)));
+                sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_SET_PLAYER_AMOUNT.replaceAll("%name%",name).replaceAll("%count%","" + amount)));
             }else{
                 sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));
             }

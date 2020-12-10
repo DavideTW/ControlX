@@ -50,7 +50,8 @@ public class ControlXBungee extends Plugin implements Listener {
             console.sendMessage(Utils.colorConsole("[ControlXBungee] &ePlugin AuthMeBungee Trovato! "));
         }
         console.sendMessage((Utils.colorConsole("")));
-        console.sendMessage(Utils.colorConsole("&eControlX&bBungee&8 [&fv" + this.getDescription().getVersion() + "&8] &7- &aPlugin abilitato"));
+        console.sendMessage(Utils.colorConsole("&eControlX&bBungee&8 [&fv" + this.getDescription().getVersion() + "&8]"));
+        console.sendMessage(Utils.colorConsole("&7- &aPlugin abilitato"));
         sendInfo(console);
         if(Language.CONTROL_STAFFER_COUNT){
             BungeeCord.getInstance().getScheduler().schedule(this, new Runnable() {
@@ -66,7 +67,8 @@ public class ControlXBungee extends Plugin implements Listener {
     public void onDisable(){
         CommandSender console = this.getProxy().getConsole();
         console.sendMessage(Utils.color(""));
-        console.sendMessage(Utils.color("&eControlX&bBungee &8[&fv" + this.getDescription().getVersion() + "&8] &7- &cPlugin disabilitato"));
+        console.sendMessage(Utils.color("&eControlX&bBungee &8[&fv" + this.getDescription().getVersion() + "&8]"));
+        console.sendMessage(Utils.color("&7- &cPlugin disabilitato"));
         sendInfo(console);
     }
 

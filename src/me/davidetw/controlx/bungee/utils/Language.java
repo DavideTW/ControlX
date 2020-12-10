@@ -20,7 +20,7 @@ public class Language {
     public static String ONLY_ONE_CONTROL = "&cSei gia' in un controllo con %4%hacker%,&efinisci quel controllo con &a/Finish %hacker%";
     public static String COMMAND_NOT_FOUND = "&cComando non trovato. &aUtilizza &a/ControlX&a per vedere tutti i comandi disponibili.";
     public static String DISABLED = "&cFunzione disablitata da config.";
-    public static String NAN = "&4%string%&c non risulta un numero.";
+    public static String NAN = "&4%string%&c non risulta un numero valido.";
     public static String NUMBER_INVALID = "&4%number%&c non e' un numero valido!";
 
     public static String CONTROL_USAGE = "&eUsa: &d/control <nomePlayer>&e.";
@@ -50,6 +50,7 @@ public class Language {
     public static String TOP_NOT_FOUND = "&cPlayer &4%name%&c non trovato.";
     public static String TOP_GET_PLAYER_AMOUNT = "&aIl player &e%name%&a ha effettuato &c%count%&a controlli.";
     public static String TOP_SET_PLAYER_AMOUNT = "&aHai impostato i controlli di &e%name%&a a &c%count%.";
+    public static String TOP_SET_PLAYER_AMOUNT_ALREADY = "&cIl player &4%name%&c possiede gia' &4%count%&c controlli.";
 
 
     /**
@@ -117,6 +118,7 @@ public class Language {
         TOP_NOT_FOUND = Utils.color(config.getString("top.not-found"));
         TOP_GET_PLAYER_AMOUNT = Utils.color(config.getString("top.get-player"));
         TOP_SET_PLAYER_AMOUNT = Utils.color(config.getString("top.set-player"));
+        TOP_SET_PLAYER_AMOUNT_ALREADY = Utils.color(config.getString("top.set-player-already"));
     }
 
     public static void loadConfig(Configuration config) {

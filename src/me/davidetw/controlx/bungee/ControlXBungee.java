@@ -58,7 +58,9 @@ public class ControlXBungee extends Plugin implements Listener {
             BungeeCord.getInstance().getScheduler().schedule(this, new Runnable() {
                 @Override
                 public void run() {
-                    controlUtils.calcTop();
+                    if (fm.getCount().getSection("amount").getKeys().size() != 0){
+                        controlUtils.calcTop();
+                    }
                 }
             },0,Language.CALC_TOP_TIME, TimeUnit.SECONDS);
         }

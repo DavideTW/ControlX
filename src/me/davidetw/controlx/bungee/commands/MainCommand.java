@@ -16,6 +16,7 @@ import net.md_5.bungee.api.plugin.Command;
 
 import java.io.IOException;
 import java.math.BigInteger;
+import java.util.List;
 
 public class MainCommand extends Command {
 
@@ -90,6 +91,13 @@ public class MainCommand extends Command {
                     p.sendMessage(message);
                 }
 
+                if(p.hasPermission("ControlX.Top.Delete")){
+                    message = new TextComponent(Utils.color("  &d/ControlX top delete"));
+                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eResetta la lista dei controlli")).create()));
+                    message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,Utils.color("/ControlX top delete")));
+                    p.sendMessage(message);
+                }
+
                 if(p.hasPermission("ControlX.Control")){
                     message = new TextComponent(Utils.color("  &d/Control <nomePlayer>"));
                     message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eControlla un player")).create()));
@@ -118,6 +126,7 @@ public class MainCommand extends Command {
                 sender.sendMessage(Utils.colorConsole("  &d/ControlX top get <nomePlayer> &8- &eVisualizza i controlli totali di un player"));
                 sender.sendMessage(Utils.colorConsole("  &d/ControlX top set <nomePlayer> <amount> &8- &eImposta i controlli di un player"));
                 sender.sendMessage(Utils.colorConsole("  &d/ControlX top reset <nomePlayer> &8- &eResetta i controlli di un player"));
+                sender.sendMessage(Utils.colorConsole("  &d/ControlX top delete &8- &eResetta la lista dei controlli"));
                 sender.sendMessage(Utils.colorConsole("  &d/Control <nomePlayer> &8- &e7Controlla un player"));
                 sender.sendMessage(Utils.colorConsole("  &d/Finish <nomePlayer> &7- &e7eFinisci di controllare un player"));
                 sender.sendMessage(Utils.colorConsole(""));
@@ -200,6 +209,37 @@ public class MainCommand extends Command {
                 for(String s : Language.TOP_FOOTER){
                     sender.sendMessage(Utils.colorConsole(s.replaceAll("%time%",controlUtils.getTime())));
                 }
+            }else{
+                sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));
+            }
+        }else if (args.length == 2){
+            if(args[0].equalsIgnoreCase("top") && args[1].equalsIgnoreCase("delete")){
+
+                    if(!sender.hasPermission("ControlX.Top.Delete")){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.NO_PERMISSION));
+                        return;
+                    }
+
+                    if(!Language.CONTROL_STAFFER_COUNT){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.DISABLED));
+                        return;
+                    }
+
+                    if (fileManager.getCount().getSection("amount").getKeys().size() == 0){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_LIST_EMPTY));
+                        return;
+                    }
+
+                    fileManager.getCount().set("amount",null);
+                    try {
+                        fileManager.saveCount();
+                        fileManager.loadCount();
+                    } catch (IOException e) {
+                        BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel salvare/caricare i file."));
+                        e.printStackTrace();
+                    }
+
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_LIST_DELETE));
             }else{
                 sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));
             }

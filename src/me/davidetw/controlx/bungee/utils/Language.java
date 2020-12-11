@@ -51,6 +51,7 @@ public class Language {
     public static String TOP_GET_PLAYER_AMOUNT = "&aIl player &e%name%&a ha effettuato &c%count%&a controlli.";
     public static String TOP_SET_PLAYER_AMOUNT = "&aHai impostato i controlli di &e%name%&a a &c%count%.";
     public static String TOP_SET_PLAYER_AMOUNT_ALREADY = "&cIl player &4%name%&c possiede gia' &4%count%&c controlli.";
+    public static String TOP_RESET_PLAYER_AMOUNT = "&cHai resettato i controlli di &e%name%.";
 
 
     /**
@@ -119,6 +120,7 @@ public class Language {
         TOP_GET_PLAYER_AMOUNT = Utils.color(config.getString("top.get-player"));
         TOP_SET_PLAYER_AMOUNT = Utils.color(config.getString("top.set-player"));
         TOP_SET_PLAYER_AMOUNT_ALREADY = Utils.color(config.getString("top.set-player-already"));
+        TOP_RESET_PLAYER_AMOUNT = Utils.color(config.getString("top.reset-player"));
     }
 
     public static void loadConfig(Configuration config) {

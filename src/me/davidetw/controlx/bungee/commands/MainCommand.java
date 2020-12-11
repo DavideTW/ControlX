@@ -55,6 +55,13 @@ public class MainCommand extends Command {
                     p.sendMessage(message);
                 }
 
+                if(p.hasPermission("ControlX.Set")){
+                    message = new TextComponent(Utils.color("  &d/ControlX set"));
+                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eClicca per impostare il server dei controlli al server corrente")).create()));
+                    message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,Utils.color("/ControlX set")));
+                    p.sendMessage(message);
+                }
+
                 if(p.hasPermission("ControlX.Top")){
                     message = new TextComponent(Utils.color("  &d/ControlX top"));
                     message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eVisualizza la top degli staffer")).create()));
@@ -76,10 +83,10 @@ public class MainCommand extends Command {
                     p.sendMessage(message);
                 }
 
-                if(p.hasPermission("ControlX.Set")){
-                    message = new TextComponent(Utils.color("  &d/ControlX set"));
-                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eClicca per impostare il server dei controlli al server corrente")).create()));
-                    message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,Utils.color("/ControlX set")));
+                if(p.hasPermission("ControlX.Top.Reset")){
+                    message = new TextComponent(Utils.color("  &d/ControlX top reset <nomePlayer> "));
+                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eResetta i controlli di un player")).create()));
+                    message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/ControlX top reset <nomePlayer>")));
                     p.sendMessage(message);
                 }
 
@@ -110,6 +117,7 @@ public class MainCommand extends Command {
                 sender.sendMessage(Utils.colorConsole("  &d/ControlX top &8- &eVisualizza la top degli staffer"));
                 sender.sendMessage(Utils.colorConsole("  &d/ControlX top get <nomePlayer> &8- &eVisualizza i controlli totali di un player"));
                 sender.sendMessage(Utils.colorConsole("  &d/ControlX top set <nomePlayer> <amount> &8- &eImposta i controlli di un player"));
+                sender.sendMessage(Utils.colorConsole("  &d/ControlX top reset <nomePlayer> &8- &eResetta i controlli di un player"));
                 sender.sendMessage(Utils.colorConsole("  &d/Control <nomePlayer> &8- &e7Controlla un player"));
                 sender.sendMessage(Utils.colorConsole("  &d/Finish <nomePlayer> &7- &e7eFinisci di controllare un player"));
                 sender.sendMessage(Utils.colorConsole(""));
@@ -196,27 +204,61 @@ public class MainCommand extends Command {
                 sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));
             }
         }else if (args.length == 3){
-            if(args[0].equalsIgnoreCase("top") && args[1].equalsIgnoreCase("get")){
+            if(args[0].equalsIgnoreCase("top")){
+                if (args[1].equalsIgnoreCase("get")){
 
-                if(!sender.hasPermission("ControlX.Top.Get")){
-                    sender.sendMessage(Utils.colorConsolePrefix(Language.NO_PERMISSION));
-                    return;
+                    if(!sender.hasPermission("ControlX.Top.Get")){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.NO_PERMISSION));
+                        return;
+                    }
+
+                    if(!Language.CONTROL_STAFFER_COUNT){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.DISABLED));
+                        return;
+                    }
+
+                    String name = args[2];
+                    Object amount = fileManager.getCount().get("amount." + name);
+
+                    if (!(amount instanceof Number)){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_NOT_FOUND.replaceAll("%name%",name)));
+                        return;
+                    }
+
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_GET_PLAYER_AMOUNT.replaceAll("%name%",name).replaceAll("%count%","" + amount)));
+                }else if(args[1].equalsIgnoreCase("reset")){
+
+                    if(!sender.hasPermission("ControlX.Top.Reset")){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.NO_PERMISSION));
+                        return;
+                    }
+
+                    if(!Language.CONTROL_STAFFER_COUNT){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.DISABLED));
+                        return;
+                    }
+
+                    String name = args[2];
+                    Object amount = fileManager.getCount().get("amount." + name);
+
+                    if (!(amount instanceof Number)){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_NOT_FOUND.replaceAll("%name%",name)));
+                        return;
+                    }
+
+                    fileManager.getCount().set("amount." + name, 0);
+                    try {
+                        fileManager.saveCount();
+                        fileManager.loadCount();
+                    } catch (IOException e) {
+                        BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel salvare/caricare i file."));
+                        e.printStackTrace();
+                    }
+
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_RESET_PLAYER_AMOUNT.replaceAll("%name%",name)));
+                }else{
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));
                 }
-
-                if(!Language.CONTROL_STAFFER_COUNT){
-                    sender.sendMessage(Utils.colorConsolePrefix(Language.DISABLED));
-                    return;
-                }
-
-                String name = args[2];
-                int amount = fileManager.getCount().getInt("amount." + name);
-
-                if (amount == 0){
-                    sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_NOT_FOUND.replaceAll("%name%",name)));
-                    return;
-                }
-
-                sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_GET_PLAYER_AMOUNT.replaceAll("%name%",name).replaceAll("%count%","" + amount)));
             }else{
                 sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));
             }
@@ -234,13 +276,14 @@ public class MainCommand extends Command {
                 }
 
                 String name = args[2];
-                int amountFile = fileManager.getCount().getInt("amount." + name);
+                Object amountFileObj = fileManager.getCount().get("amount." + name);
 
-                if (amountFile == 0){
+                if (!(amountFileObj instanceof Number)){
                     sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_NOT_FOUND.replaceAll("%name%",name)));
                     return;
                 }
 
+                int amountFile = ((Number) amountFileObj).intValue();
                 String amountS = args[3];
 
                 if (!Utils.isNumber(amountS)){

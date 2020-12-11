@@ -6,6 +6,7 @@ import me.davidetw.controlx.bungee.commands.FinishCommand;
 import me.davidetw.controlx.bungee.commands.MainCommand;
 import me.davidetw.controlx.bungee.events.ChatListener;
 import me.davidetw.controlx.bungee.events.PlayerDisconnectListener;
+import me.davidetw.controlx.bungee.events.TabCompleteListener;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
 import me.davidetw.controlx.bungee.utils.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
@@ -82,7 +83,8 @@ public class ControlXBungee extends Plugin implements Listener {
 
     private void registerListener() {
         this.getProxy().getPluginManager().registerListener(this,new ChatListener(controlUtils));
-        this.getProxy().getPluginManager().registerListener(this,new PlayerDisconnectListener(controlUtils));
+        this.getProxy().getPluginManager().registerListener(this,new PlayerDisconnectListener(controlUtils, fm));
+        this.getProxy().getPluginManager().registerListener(this,new TabCompleteListener(controlUtils));
     }
 
     private void registerCommand(){

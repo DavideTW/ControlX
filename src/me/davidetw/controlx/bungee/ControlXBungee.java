@@ -21,28 +21,28 @@ import java.util.concurrent.TimeUnit;
 
 public class ControlXBungee extends Plugin implements Listener {
 
-    private FileManager fm;
+    private FileManager fileManager;
     private ControlUtils controlUtils;
 
     private static boolean isAuthMeEnabled = false;
 
     @Override
     public void onEnable(){
-        fm = new FileManager(this);
+        fileManager = new FileManager(this);
         CommandSender console = this.getProxy().getConsole();
         try {
-            fm.createFile();
-            fm.loadFile();
+            fileManager.createFile();
+            fileManager.loadFile();
             if(Language.CONTROL_STAFFER_COUNT){
-                fm.createCount();
-                fm.loadCount();
+                fileManager.createCount();
+                fileManager.loadCount();
             }
         } catch (IOException e) {
             console.sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare/creare i file."));
             e.printStackTrace();
             return;
         }
-        controlUtils = new ControlUtils(fm);
+        controlUtils = new ControlUtils(fileManager);
         this.registerCommand();
         this.registerListener();
         Plugin p = BungeeCord.getInstance().getPluginManager().getPlugin("AuthMeBungee");
@@ -58,7 +58,7 @@ public class ControlXBungee extends Plugin implements Listener {
             BungeeCord.getInstance().getScheduler().schedule(this, new Runnable() {
                 @Override
                 public void run() {
-                    if (fm.getCount().getSection("amount").getKeys().size() != 0){
+                    if (fileManager.getCount().getSection("amount").getKeys().size() != 0){
                         controlUtils.calcTop();
                     }
                 }
@@ -85,14 +85,14 @@ public class ControlXBungee extends Plugin implements Listener {
 
     private void registerListener() {
         this.getProxy().getPluginManager().registerListener(this,new ChatListener(controlUtils));
-        this.getProxy().getPluginManager().registerListener(this,new PlayerDisconnectListener(controlUtils, fm));
-        this.getProxy().getPluginManager().registerListener(this,new TabCompleteListener(controlUtils));
+        this.getProxy().getPluginManager().registerListener(this,new PlayerDisconnectListener(controlUtils, fileManager));
+        this.getProxy().getPluginManager().registerListener(this,new TabCompleteListener(controlUtils, fileManager));
     }
 
     private void registerCommand(){
-        this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new MainCommand(fm, controlUtils));
+        this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new MainCommand(fileManager, controlUtils));
         this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new ControlCommand(this,controlUtils));
-        this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new FinishCommand(controlUtils, fm));
+        this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new FinishCommand(controlUtils, fileManager));
     }
 
     public boolean isAuthMeEnabled() { return isAuthMeEnabled; }

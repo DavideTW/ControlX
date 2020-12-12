@@ -78,14 +78,14 @@ public class MainCommand extends Command {
                 }
 
                 if(p.hasPermission("ControlX.Top.Set")){
-                    message = new TextComponent(Utils.color("  &d/ControlX top set <nomePlayer> <amount> "));
+                    message = new TextComponent(Utils.color("  &d/ControlX top set <nomePlayer> <amount>"));
                     message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eImposta i controlli di un player")).create()));
                     message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/ControlX top set <nomePlayer> <amount>")));
                     p.sendMessage(message);
                 }
 
                 if(p.hasPermission("ControlX.Top.Reset")){
-                    message = new TextComponent(Utils.color("  &d/ControlX top reset <nomePlayer> "));
+                    message = new TextComponent(Utils.color("  &d/ControlX top reset <nomePlayer>"));
                     message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eResetta i controlli di un player")).create()));
                     message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/ControlX top reset <nomePlayer>")));
                     p.sendMessage(message);

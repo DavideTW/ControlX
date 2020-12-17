@@ -1,6 +1,6 @@
 package me.davidetw.controlx.bungee.events;
 
-import me.davidetw.controlx.bungee.FileManager;
+import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
 import me.davidetw.controlx.bungee.utils.object.Control;
 import net.md_5.bungee.BungeeCord;

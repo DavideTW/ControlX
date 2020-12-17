@@ -1,9 +1,9 @@
 package me.davidetw.controlx.bungee.events;
 
-import me.davidetw.controlx.bungee.FileManager;
+import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.object.Control;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
-import me.davidetw.controlx.bungee.utils.Language;
+import me.davidetw.controlx.bungee.file.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
 import net.md_5.bungee.BungeeCord;
 import net.md_5.bungee.api.connection.ProxiedPlayer;

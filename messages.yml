@@ -1,6 +1,7 @@
 prefix: '&eControlX&bBungee&8 &7» '
+
 error:
-  only-Player: '&cSolo i player possono eseguire questo comando.'
+  only-player: '&cSolo i player possono eseguire questo comando.'
   no-Permission: '&cNon hai il permesso di eseguire questo comando.'
   cannot-control-yourself: '&cNon puoi controllare te stesso!'
   not-in-control: '&cNon puoi useguire comandi in controllo!'
@@ -11,9 +12,11 @@ error:
   function-disabled: '&cFunzione disablitata da config.'
   nan: "&4%string%&c non risulta un numero valido."
   number-invalid: "&4%number%&c non e' un numero valido!"
+
 usage:
   control: '&eUsa: &d/control <nomePlayer>&e.'
   finish: '&eUsa &d/finish <nomePlayer>&e.'
+
 player:
   isnt-logged: '&eIl player &c%hacker%&e non e'' loggato!'
   not-found: '&eIl player &c%hacker%&e non esiste o non e'' online!'
@@ -21,17 +24,20 @@ player:
   already-in-control: '&eIl player &c%hacker%&e risulta gia'' in controllo.'
   non-in-control: '&4%hacker%&c non risulta in controllo.'
   slogged: '&eControllo finito, &c%hacker%&e ha sloggato dal network!'
+
 message:
   control: '&e%staff%&c sta controllando &4%hacker%.'
   finish: '&e%staff%&c ha finito di controllare &4%hacker%.'
   reload: '&aPlugin ricaricato correttamente!'
   finish-hacker: '&aControllo terminato. Grazie della pazienza!'
+
 server:
   not-set: '&eIl server dei controlli non risulta settato. &eUsa &d/ControlX set &eper
     settarlo.'
   offline: '&cIl server dei &econtrolli&c risulta &4offline&e.'
   set: '&eHai impostato &a&n%server%&r&e come server dei controlli.'
   already: '&a&n%server%&r&e e'' gia'' settato come server dei controlli.'
+
 top:
   header:
     - '&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|'

@@ -1,9 +1,9 @@
 package me.davidetw.controlx.bungee.commands;
 
-import me.davidetw.controlx.bungee.FileManager;
+import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.object.ControlTop;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
-import me.davidetw.controlx.bungee.utils.Language;
+import me.davidetw.controlx.bungee.file.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
 import net.md_5.bungee.BungeeCord;
 import net.md_5.bungee.api.CommandSender;
@@ -16,7 +16,6 @@ import net.md_5.bungee.api.plugin.Command;
 
 import java.io.IOException;
 import java.math.BigInteger;
-import java.util.List;
 
 public class MainCommand extends Command {
 
@@ -63,39 +62,43 @@ public class MainCommand extends Command {
                     p.sendMessage(message);
                 }
 
-                if(p.hasPermission("ControlX.Top")){
-                    message = new TextComponent(Utils.color("  &d/ControlX top"));
-                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eVisualizza la top degli staffer")).create()));
-                    message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,Utils.color("/ControlX top")));
-                    p.sendMessage(message);
-                }
+                if (Language.CONTROL_STAFFER_COUNT){
 
-                if(p.hasPermission("ControlX.Top.Get")){
-                    message = new TextComponent(Utils.color("  &d/ControlX top get <nomePlayer>"));
-                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eVisualizza i controlli totali di un player")).create()));
-                    message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/ControlX top get <nomePlayer>")));
-                    p.sendMessage(message);
-                }
+                    if(p.hasPermission("ControlX.Top")){
+                        message = new TextComponent(Utils.color("  &d/ControlX top"));
+                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eVisualizza la top degli staffer")).create()));
+                        message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,Utils.color("/ControlX top")));
+                        p.sendMessage(message);
+                    }
 
-                if(p.hasPermission("ControlX.Top.Set")){
-                    message = new TextComponent(Utils.color("  &d/ControlX top set <nomePlayer> <amount>"));
-                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eImposta i controlli di un player")).create()));
-                    message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/ControlX top set <nomePlayer> <amount>")));
-                    p.sendMessage(message);
-                }
+                    if(p.hasPermission("ControlX.Top.Get")){
+                        message = new TextComponent(Utils.color("  &d/ControlX top get <nomePlayer>"));
+                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eVisualizza i controlli totali di un player")).create()));
+                        message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/ControlX top get <nomePlayer>")));
+                        p.sendMessage(message);
+                    }
 
-                if(p.hasPermission("ControlX.Top.Reset")){
-                    message = new TextComponent(Utils.color("  &d/ControlX top reset <nomePlayer>"));
-                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eResetta i controlli di un player")).create()));
-                    message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/ControlX top reset <nomePlayer>")));
-                    p.sendMessage(message);
-                }
+                    if(p.hasPermission("ControlX.Top.Set")){
+                        message = new TextComponent(Utils.color("  &d/ControlX top set <nomePlayer> <amount>"));
+                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eImposta i controlli di un player")).create()));
+                        message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/ControlX top set <nomePlayer> <amount>")));
+                        p.sendMessage(message);
+                    }
 
-                if(p.hasPermission("ControlX.Top.Delete")){
-                    message = new TextComponent(Utils.color("  &d/ControlX top delete"));
-                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eResetta la lista dei controlli")).create()));
-                    message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,Utils.color("/ControlX top delete")));
-                    p.sendMessage(message);
+                    if(p.hasPermission("ControlX.Top.Reset")){
+                        message = new TextComponent(Utils.color("  &d/ControlX top reset <nomePlayer>"));
+                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eResetta i controlli di un player")).create()));
+                        message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/ControlX top reset <nomePlayer>")));
+                        p.sendMessage(message);
+                    }
+
+                    if(p.hasPermission("ControlX.Top.Delete")){
+                        message = new TextComponent(Utils.color("  &d/ControlX top delete"));
+                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eResetta la lista dei controlli")).create()));
+                        message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,Utils.color("/ControlX top delete")));
+                        p.sendMessage(message);
+                    }
+
                 }
 
                 if(p.hasPermission("ControlX.Control")){
@@ -122,11 +125,15 @@ public class MainCommand extends Command {
                 sender.sendMessage(Utils.colorConsole("  &d/ControlX &8- &eMostra questo menu"));
                 sender.sendMessage(Utils.colorConsole("  &d/ControlX reload &8- &eRicarica il plugin"));
                 sender.sendMessage(Utils.colorConsole("  &d/ControlX set &8- &eImposta il server dei controlli"));
-                sender.sendMessage(Utils.colorConsole("  &d/ControlX top &8- &eVisualizza la top degli staffer"));
-                sender.sendMessage(Utils.colorConsole("  &d/ControlX top get <nomePlayer> &8- &eVisualizza i controlli totali di un player"));
-                sender.sendMessage(Utils.colorConsole("  &d/ControlX top set <nomePlayer> <amount> &8- &eImposta i controlli di un player"));
-                sender.sendMessage(Utils.colorConsole("  &d/ControlX top reset <nomePlayer> &8- &eResetta i controlli di un player"));
-                sender.sendMessage(Utils.colorConsole("  &d/ControlX top delete &8- &eResetta la lista dei controlli"));
+
+                if (Language.CONTROL_STAFFER_COUNT){
+                    sender.sendMessage(Utils.colorConsole("  &d/ControlX top &8- &eVisualizza la top degli staffer"));
+                    sender.sendMessage(Utils.colorConsole("  &d/ControlX top get <nomePlayer> &8- &eVisualizza i controlli totali di un player"));
+                    sender.sendMessage(Utils.colorConsole("  &d/ControlX top set <nomePlayer> <amount> &8- &eImposta i controlli di un player"));
+                    sender.sendMessage(Utils.colorConsole("  &d/ControlX top reset <nomePlayer> &8- &eResetta i controlli di un player"));
+                    sender.sendMessage(Utils.colorConsole("  &d/ControlX top delete &8- &eResetta la lista dei controlli"));
+                }
+
                 sender.sendMessage(Utils.colorConsole("  &d/Control <nomePlayer> &8- &e7Controlla un player"));
                 sender.sendMessage(Utils.colorConsole("  &d/Finish <nomePlayer> &7- &e7eFinisci di controllare un player"));
                 sender.sendMessage(Utils.colorConsole(""));

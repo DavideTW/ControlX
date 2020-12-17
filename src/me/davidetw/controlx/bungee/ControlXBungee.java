@@ -7,8 +7,9 @@ import me.davidetw.controlx.bungee.commands.MainCommand;
 import me.davidetw.controlx.bungee.events.ChatListener;
 import me.davidetw.controlx.bungee.events.PlayerDisconnectListener;
 import me.davidetw.controlx.bungee.events.TabCompleteListener;
+import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
-import me.davidetw.controlx.bungee.utils.Language;
+import me.davidetw.controlx.bungee.file.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
 import net.md_5.bungee.BungeeCord;
 import net.md_5.bungee.api.CommandSender;
@@ -92,7 +93,7 @@ public class ControlXBungee extends Plugin implements Listener {
     private void registerCommand(){
         this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new MainCommand(fileManager, controlUtils));
         this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new ControlCommand(this,controlUtils));
-        this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new FinishCommand(controlUtils, fileManager));
+        this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new FinishCommand(this, controlUtils, fileManager));
     }
 
     public boolean isAuthMeEnabled() { return isAuthMeEnabled; }

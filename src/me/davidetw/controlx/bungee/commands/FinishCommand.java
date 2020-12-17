@@ -1,9 +1,10 @@
 package me.davidetw.controlx.bungee.commands;
 
-import me.davidetw.controlx.bungee.FileManager;
+import me.davidetw.controlx.bungee.ControlXBungee;
+import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.object.Control;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
-import me.davidetw.controlx.bungee.utils.Language;
+import me.davidetw.controlx.bungee.file.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
 import net.md_5.bungee.BungeeCord;
 import net.md_5.bungee.api.CommandSender;
@@ -11,16 +12,26 @@ import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Command;
+import net.md_5.bungee.config.Configuration;
+import net.md_5.bungee.config.ConfigurationProvider;
+import net.md_5.bungee.config.YamlConfiguration;
 
+import java.io.File;
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 
 public class FinishCommand extends Command {
 
+    private final ControlXBungee instance;
     private final ControlUtils controlUtils;
     private final FileManager fileManager;
+    private final ConfigurationProvider provider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
-    public FinishCommand(ControlUtils controlUtils, FileManager fileManager){
+    public FinishCommand(ControlXBungee instance, ControlUtils controlUtils, FileManager fileManager){
         super("Finish");
+        this.instance = instance;
         this.controlUtils = controlUtils;
         this.fileManager = fileManager;
     }
@@ -80,8 +91,6 @@ public class FinishCommand extends Command {
             hacker.sendMessage(Utils.colorConsolePrefix(Language.FINISHINGHACKER));
         }
 
-        controlUtils.getControl().remove(c);
-
         if(Language.CONTROL_STAFFER_COUNT){
             fileManager.getCount().set("amount." + p.getName(),fileManager.getCount().getInt("amount." + p.getName()) + 1);
             try {
@@ -92,6 +101,51 @@ public class FinishCommand extends Command {
                 e.printStackTrace();
             }
         }
+
+        if (Language.SAVE_CONTROL){
+            Configuration playerConfig;
+            File playerFile = new File(instance.getDataFolder(), "users/" + name + ".yml");
+            if (!playerFile.exists()) {
+                try {
+                    playerFile.createNewFile();
+                } catch (IOException e) {
+                    BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel creare il file " + name + ".yml."));
+                    e.printStackTrace();
+                }
+            }
+            try {
+                playerConfig = provider.load(playerFile);
+            } catch (IOException e) {
+                BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare il file " + name + ".yml."));
+                e.printStackTrace();
+                return;
+            }
+            final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+            final LocalDateTime now = LocalDateTime.now();
+            String timeEnd = dtf.format(now);
+            String timeStart = c.getDate();
+
+            LocalDateTime tempDateTime = LocalDateTime.from(LocalDateTime.parse(timeStart,dtf));
+            long hours = tempDateTime.until(now,ChronoUnit.HOURS);
+            tempDateTime = tempDateTime.plusHours(hours);
+            long minutes = tempDateTime.until(now,ChronoUnit.MINUTES);
+
+            int playerCount = playerConfig.getSection("controls").getKeys().size();
+
+            playerConfig.set("controls." + playerCount + ".staff",c.getStaffer());
+            playerConfig.set("controls." + playerCount + ".duration",hours + "h " + minutes + "m" );
+            playerConfig.set("controls." + playerCount + ".endDate",timeEnd);
+            playerConfig.set("controls." + playerCount + ".startDate",timeStart);
+
+            try {
+                provider.save(playerConfig,playerFile);
+            } catch (IOException e) {
+                BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel salvare il file " + name + ".yml."));
+                e.printStackTrace();
+            }
+        }
+
+        controlUtils.getControl().remove(c);
 
         for(ProxiedPlayer q : BungeeCord.getInstance().getPlayers()){
             if (q.hasPermission("ControlX.Finish.Notify")){

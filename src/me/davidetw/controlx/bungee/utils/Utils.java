@@ -1,5 +1,6 @@
 package me.davidetw.controlx.bungee.utils;
 
+import me.davidetw.controlx.bungee.file.Language;
 import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.TextComponent;

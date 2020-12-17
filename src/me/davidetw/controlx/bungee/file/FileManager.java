@@ -1,7 +1,6 @@
-package me.davidetw.controlx.bungee;
+package me.davidetw.controlx.bungee.file;
 
 import com.google.common.io.ByteStreams;
-import me.davidetw.controlx.bungee.utils.Language;
 import net.md_5.bungee.api.plugin.Plugin;
 import net.md_5.bungee.config.Configuration;
 import net.md_5.bungee.config.ConfigurationProvider;
@@ -34,6 +33,13 @@ public class FileManager {
         File folder = new File(plugin.getDataFolder().getPath());
         if (!folder.exists()) {
             folder.mkdir();
+        }
+
+        if (Language.SAVE_CONTROL){
+            File playersFolder= new File("plugins/ControlX/users");
+            if (!playersFolder.exists()) {
+                playersFolder.mkdir();
+            }
         }
 
         configFile = new File(plugin.getDataFolder(), "config.yml");
@@ -99,10 +105,6 @@ public class FileManager {
 
     public Configuration getConfig(){
         return config;
-    }
-
-    public Configuration getMessages(){
-        return messages;
     }
 
     public Configuration getCount(){

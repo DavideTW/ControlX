@@ -5,7 +5,7 @@ import fr.xephi.authmebungee.services.AuthPlayerManager;
 import me.davidetw.controlx.bungee.utils.object.Control;
 import me.davidetw.controlx.bungee.ControlXBungee;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
-import me.davidetw.controlx.bungee.utils.Language;
+import me.davidetw.controlx.bungee.file.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
 import net.md_5.bungee.BungeeCord;
 import net.md_5.bungee.api.CommandSender;
@@ -19,6 +19,8 @@ import net.md_5.bungee.api.plugin.Command;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.Socket;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class ControlCommand extends Command {
 
@@ -108,7 +110,11 @@ public class ControlCommand extends Command {
             return;
         }
 
-        Control c = new Control(p.getName(),p.getServer().getInfo().getName(),hacker.getName(),hacker.getServer().getInfo().getName());
+        final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+        final LocalDateTime now = LocalDateTime.now();
+        String time = dtf.format(now);
+
+        Control c = new Control(p.getName(),p.getServer().getInfo().getName(),hacker.getName(),hacker.getServer().getInfo().getName(),time);
         controlUtils.getControl().add(c);
 
         if(!p.getServer().getInfo().equals(server)){

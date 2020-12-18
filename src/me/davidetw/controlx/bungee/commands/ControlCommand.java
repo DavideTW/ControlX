@@ -75,7 +75,7 @@ public class ControlCommand extends Command {
         ProxiedPlayer hacker = BungeeCord.getInstance().getPlayer(name);
 
         if (hacker == null || !hacker.isConnected()){
-            p.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%hacker%",name)));
+            p.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_EXIST.replaceAll("%hacker%",name)));
             return;
         }
 

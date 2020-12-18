@@ -28,11 +28,12 @@ public class Language {
     public static String FINISH_USAGE = "&eUsa &d/finish <nomePlayer>&e.";
 
     public static String ISNT_LOGGED = "&eIl player &c%hacker%&e non e' loggato!";
-    public static String PLAYER_NOT_FOUND = "&eIl player &c%hacker%&e non esiste o non e' online!";
+    public static String PLAYER_NOT_EXIST = "&eIl player &c%hacker%&e non esiste o non e' online!";
     public static String PLAYER_EXEMPT = "&eNon puoi controllare il player &c%hacker%.";
     public static String PLAYER_ALREADY_IN_CONTROL = "&eIl player &c%hacker%&e risulta gia' in controllo.";
     public static String NON_IN_CONTROL = "%hacker% non risulta in controllo.";
     public static String PLAYER_SLOGGED = "&eControllo finito, &c%hacker%&e ha sloggato dal network!";
+    public static String PLAYER_NOT_FOUND = "&cPlayer &4%name%&c non trovato.";
 
     public static String CONTROLLING = "&e%staff%&c sta controllando &4%hacker%.";
     public static String FINISHING = "&e%staff%&c ha finito di controllare &4%hacker%.";
@@ -48,7 +49,6 @@ public class Language {
     public static String TOP_STAFFER = "     &e%pos%° &7| &b%staffer% &7- &a%amount%&b";
     public static List<String> TOP_FOOTER = new ArrayList<>();
     public static String TOP_NO_DATA = "&cNon ci sono staffer da mostrare.";
-    public static String TOP_NOT_FOUND = "&cPlayer &4%name%&c non trovato.";
     public static String TOP_GET_PLAYER_AMOUNT = "&aIl player &e%name%&a ha effettuato &c%count%&a controlli.";
     public static String TOP_SET_PLAYER_AMOUNT = "&aHai impostato i controlli di &e%name%&a a &c%count%.";
     public static String TOP_SET_PLAYER_AMOUNT_ALREADY = "&cIl player &4%name%&c possiede gia' &4%count%&c controlli.";
@@ -56,6 +56,7 @@ public class Language {
     public static String TOP_LIST_EMPTY = "&cLa lista e' gia' vuota!";
     public static String TOP_LIST_DELETE = "&aLista controlli &cresettata.";
 
+    public static List<String> INFO_PLAYER = new ArrayList<>();
 
     /**
      * Config
@@ -89,7 +90,7 @@ public class Language {
 
         ONLY_PLAYER = Utils.color(config.getString("error.only-player"));
         NO_PERMISSION = Utils.color(config.getString("error.no-permission"));
-        CANNOT_CONTROL_YOURSELF = Utils.color(config.getString("error.cannot_control-yourself"));
+        CANNOT_CONTROL_YOURSELF = Utils.color(config.getString("error.cannot-control-yourself"));
         NOT_IN_CONTROL = Utils.color(config.getString("error.not-in-control"));
         ONLY_ONE_CONTROL = Utils.color(config.getString("error.only-one-control"));
         COMMAND_NOT_FOUND = Utils.color(config.getString("error.command-not-found"));
@@ -101,11 +102,12 @@ public class Language {
         FINISH_USAGE = Utils.color(config.getString("usage.finish"));
 
         ISNT_LOGGED = Utils.color(config.getString("player.isnt-logged"));
-        PLAYER_NOT_FOUND = Utils.color(config.getString("player.not-found"));
+        PLAYER_NOT_EXIST = Utils.color(config.getString("player.not-exist"));
         PLAYER_EXEMPT = Utils.color(config.getString("player.exempt"));
         PLAYER_ALREADY_IN_CONTROL = Utils.color(config.getString("player.already-in-control"));
         NON_IN_CONTROL = Utils.color(config.getString("player.non-in-control"));
         PLAYER_SLOGGED = Utils.color(config.getString("player.slogged"));
+        PLAYER_NOT_FOUND = Utils.color(config.getString("player.not-found"));
 
         CONTROLLING = Utils.color(config.getString("message.control"));
         FINISHING = Utils.color(config.getString("message.finish"));
@@ -121,13 +123,14 @@ public class Language {
         TOP_STAFFER = Utils.color(config.getString("top.staffer"));
         TOP_FOOTER = Utils.color(config.getStringList("top.footer"));
         TOP_NO_DATA = Utils.color(config.getString("top.no-data"));
-        TOP_NOT_FOUND = Utils.color(config.getString("top.not-found"));
         TOP_GET_PLAYER_AMOUNT = Utils.color(config.getString("top.get-player"));
         TOP_SET_PLAYER_AMOUNT = Utils.color(config.getString("top.set-player"));
         TOP_SET_PLAYER_AMOUNT_ALREADY = Utils.color(config.getString("top.set-player-already"));
         TOP_RESET_PLAYER_AMOUNT = Utils.color(config.getString("top.reset-player"));
         TOP_LIST_EMPTY = Utils.color(config.getString("top.list-empty"));
         TOP_LIST_DELETE = Utils.color(config.getString("top.list-delete"));
+
+        INFO_PLAYER = Utils.color(config.getStringList("info.player"));
     }
 
     public static void loadConfig(Configuration config) {
@@ -146,7 +149,7 @@ public class Language {
         RETURN_HACKER = config.getBoolean("return.hacker");
         CONTROL_STAFFER_COUNT = config.getBoolean("count.staffer-count-control");
         CALC_TOP_TIME = config.getInt("count.top-time");
-        SAVE_CONTROL = config.getBoolean("save-control");
+        SAVE_CONTROL = config.getBoolean("save-control-info");
     }
 
 }

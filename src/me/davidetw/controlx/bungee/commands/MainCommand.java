@@ -1,5 +1,6 @@
 package me.davidetw.controlx.bungee.commands;
 
+import me.davidetw.controlx.bungee.ControlXBungee;
 import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.object.ControlTop;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
@@ -13,17 +14,24 @@ import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Command;
+import net.md_5.bungee.config.Configuration;
+import net.md_5.bungee.config.ConfigurationProvider;
+import net.md_5.bungee.config.YamlConfiguration;
 
+import java.io.File;
 import java.io.IOException;
 import java.math.BigInteger;
 
 public class MainCommand extends Command {
 
+    private final ControlXBungee instance;
     private final FileManager fileManager;
     private final ControlUtils controlUtils;
+    private final ConfigurationProvider provider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
-    public MainCommand(FileManager fileManager, ControlUtils controlUtils){
+    public MainCommand(ControlXBungee instance, FileManager fileManager, ControlUtils controlUtils){
         super("ControlX");
+        this.instance = instance;
         this.fileManager = fileManager;
         this.controlUtils = controlUtils;
     }
@@ -247,6 +255,49 @@ public class MainCommand extends Command {
                     }
 
                     sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_LIST_DELETE));
+            }else if (args[0].equalsIgnoreCase("info")){
+
+                if(!sender.hasPermission("ControlX.Info")){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.NO_PERMISSION));
+                    return;
+                }
+
+                if(!Language.SAVE_CONTROL){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.DISABLED));
+                    return;
+                }
+
+                String name = args[1];
+
+                File playerFile = new File(instance.getDataFolder(), "users/" + name + ".yml");
+                if (!playerFile.exists()) {
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
+                    return;
+                }
+
+                Configuration playerConfig;
+
+                try {
+                    playerConfig = provider.load(playerFile);
+                } catch (IOException e) {
+                    BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare il file " + name + ".yml."));
+                    e.printStackTrace();
+                    return;
+                }
+
+                int num = playerConfig.getSection("controls").getKeys().size();
+                String dateFirst = "Mai";
+                String dateLast = "Mai";
+
+                if (num > 0){
+                    dateFirst = playerConfig.getString("controls.0.endDate");
+                    dateLast = playerConfig.getString("controls." + (num-1) + ".endDate");
+                }
+
+                for(String s : Language.INFO_PLAYER){
+                    sender.sendMessage(Utils.colorConsole(s.replaceAll("%num%","" + num).replaceAll("%data-first%",dateFirst).replaceAll("%data-last%",dateLast)));
+                }
+
             }else{
                 sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));
             }
@@ -268,7 +319,7 @@ public class MainCommand extends Command {
                     Object amount = fileManager.getCount().get("amount." + name);
 
                     if (!(amount instanceof Number)){
-                        sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_NOT_FOUND.replaceAll("%name%",name)));
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
                         return;
                     }
 
@@ -289,7 +340,7 @@ public class MainCommand extends Command {
                     Object amount = fileManager.getCount().get("amount." + name);
 
                     if (!(amount instanceof Number)){
-                        sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_NOT_FOUND.replaceAll("%name%",name)));
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
                         return;
                     }
 
@@ -326,7 +377,7 @@ public class MainCommand extends Command {
                 Object amountFileObj = fileManager.getCount().get("amount." + name);
 
                 if (!(amountFileObj instanceof Number)){
-                    sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_NOT_FOUND.replaceAll("%name%",name)));
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
                     return;
                 }
 

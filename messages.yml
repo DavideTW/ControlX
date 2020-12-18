@@ -19,11 +19,12 @@ usage:
 
 player:
   isnt-logged: '&eIl player &c%hacker%&e non e'' loggato!'
-  not-found: '&eIl player &c%hacker%&e non esiste o non e'' online!'
+  not-exist: '&eIl player &c%hacker%&e non esiste o non e'' online!'
   exempt: '&eNon puoi controllare il player &c%hacker%.'
   already-in-control: '&eIl player &c%hacker%&e risulta gia'' in controllo.'
   non-in-control: '&4%hacker%&c non risulta in controllo.'
   slogged: '&eControllo finito, &c%hacker%&e ha sloggato dal network!'
+  not-found: "&cPlayer &4%name%&c non trovato."
 
 message:
   control: '&e%staff%&c sta controllando &4%hacker%.'
@@ -49,10 +50,20 @@ top:
     - ''
     - '&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|'
   no-data: '&cNon ci sono staffer da mostrare.'
-  not-found: "&cPlayer &4%name%&c non trovato."
   get-player: "&aIl player &e%name%&a ha effettuato &c%count%&a controlli."
   set-player: "&aHai impostato i controlli di &e%name%&a a &c%count%."
   set-player-already: "&cIl player &4%name%&c possiede gia' &4%count%&c controlli."
   reset-player: "&cHai resettato i controlli di &e%name%."
   list-empty: "&cLa lista e' gia' vuota!"
   list-delete: "&aLista controlli &cresettata."
+
+info:
+  player:
+    - ''
+    - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
+    - ''
+    - ' • &5Numero controlli &7» &d%num%'
+    - ' • &5Primo controllo &7» &d%data-first%'
+    - ' • &5Ultimo controllo &7» &d%data-last%'
+    - ''
+    - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'

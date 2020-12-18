@@ -8,6 +8,7 @@ import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.event.TabCompleteEvent;
 import net.md_5.bungee.api.plugin.Listener;
 import net.md_5.bungee.event.EventHandler;
+import net.md_5.bungee.event.EventPriority;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -23,33 +24,46 @@ public class TabCompleteListener implements Listener {
         this.fileManager = fileManager;
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onTabComplete(TabCompleteEvent e){
         ProxiedPlayer p = (ProxiedPlayer)e.getSender();
+        List<String> suggestion = e.getSuggestions();
+
+        /*BungeeCord.getInstance().getConsole().sendMessage("Suggestions: ");
+        for (String s : e.getSuggestions()){
+            BungeeCord.getInstance().getConsole().sendMessage(s);
+        }*/
+
         if (e.getCursor().equalsIgnoreCase("/Control ")) {
+            suggestion.clear();
             if (p.hasPermission("ControlX.Control")) {
-                getControllable(e.getSuggestions());
+                getControllable(suggestion);
             }
         }
         if (e.getCursor().equalsIgnoreCase("/Finish ")) {
+            suggestion.clear();
             if (p.hasPermission("ControlX.Finish")){
-                getFinishable(e.getSuggestions());
+                getFinishable(suggestion);
             }
         }
         if (e.getCursor().equalsIgnoreCase("/ControlX ")) {
-            getHelpMain(e.getSuggestions(),p);
+            suggestion.clear();
+            getHelpMain(suggestion,p);
         }
         if (e.getCursor().equalsIgnoreCase("/ControlX top ")) {
-            getHelpTop(e.getSuggestions(),p);
+            suggestion.clear();
+            getHelpTop(suggestion,p);
         }
         if (e.getCursor().equalsIgnoreCase("/ControlX top get ")) {
+            suggestion.clear();
             if (p.hasPermission("ControlX.Top.Get")) {
-                getHelpTop(e.getSuggestions());
+                getHelpTop(suggestion);
             }
         }
         if (e.getCursor().equalsIgnoreCase("/ControlX top set ")) {
+            suggestion.clear();
             if (p.hasPermission("ControlX.Top.Set")) {
-                getHelpTop(e.getSuggestions());
+                getHelpTop(suggestion);
             }
         }
         if (p.hasPermission("ControlX.Top.Set")) {
@@ -57,21 +71,25 @@ public class TabCompleteListener implements Listener {
             if (list.size() != 0){
                 for (String s : list){
                     if (e.getCursor().equalsIgnoreCase("/ControlX top set " + s + " ")) {
-                        e.getSuggestions().clear();
-                        e.getSuggestions().add("<amount>");
+                        suggestion.add("<amount>");
                     }
                 }
             }
         }
         if (e.getCursor().equalsIgnoreCase("/ControlX top reset ")) {
+            suggestion.clear();
             if (p.hasPermission("ControlX.Top.Reset")) {
                 getHelpTop(e.getSuggestions());
             }
         }
+
+        /*BungeeCord.getInstance().getConsole().sendMessage("Suggestions: ");
+        for (String s : e.getSuggestions()){
+            BungeeCord.getInstance().getConsole().sendMessage(s);
+        }*/
     }
 
     private void getControllable(List<String> list){
-        list.clear();
         for(ProxiedPlayer p : BungeeCord.getInstance().getPlayers()){
             if (!p.hasPermission("ControlX.Control.Exempt")){
                 list.add(p.getName());
@@ -80,14 +98,12 @@ public class TabCompleteListener implements Listener {
     }
 
     private void getFinishable(List<String> list){
-        list.clear();
         for(Control c : controlUtils.getControl()){
             list.add(c.getHacker());
         }
     }
 
     private void getHelpMain(List<String> list,ProxiedPlayer p){
-        list.clear();
         if(p.hasPermission("ControlX.Reload")){
             list.add("Reload");
         }
@@ -100,7 +116,6 @@ public class TabCompleteListener implements Listener {
     }
 
     private void getHelpTop(List<String> list,ProxiedPlayer p){
-        list.clear();
         if(p.hasPermission("ControlX.Top.Get")){
             list.add("get");
         }
@@ -116,7 +131,6 @@ public class TabCompleteListener implements Listener {
     }
 
     private void getHelpTop(List<String> list){
-        list.clear();
         Collection<String> section = fileManager.getCount().getSection("amount").getKeys();
         if (section.size() != 0){
             list.addAll(section);

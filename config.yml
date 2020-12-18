@@ -22,5 +22,5 @@ count:
   staffer-count-control: true # Indica se contaare il numero di controlli di ogni staffer
   top-time: 1800 # Indica il tempo di ricalcolo della top degli staffer
 
-save-control: true # Indica se salvare informazioni ( come data, durata ecc ) per OGNI controllo
+save-control-info: true # Indica se salvare informazioni ( come data, durata ecc ) per OGNI controllo
 

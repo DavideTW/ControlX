@@ -1,24 +1,34 @@
 package me.davidetw.controlx.bungee.utils;
 
+import me.davidetw.controlx.bungee.ControlXBungee;
 import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.object.Control;
 import me.davidetw.controlx.bungee.utils.object.ControlTop;
 import net.md_5.bungee.BungeeCord;
+import net.md_5.bungee.config.Configuration;
+import net.md_5.bungee.config.ConfigurationProvider;
+import net.md_5.bungee.config.YamlConfiguration;
 
+import java.io.File;
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
 public class ControlUtils {
 
+    private final ControlXBungee instance;
     private final FileManager fileManager;
+    private final ConfigurationProvider provider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
     private final List<Control> control = new ArrayList<>();
     private final List<ControlTop> top = new ArrayList<>();
     private String time = "";
 
-    public ControlUtils(FileManager fileManager) {
+    public ControlUtils(ControlXBungee instance, FileManager fileManager) {
+        this.instance = instance;
         this.fileManager = fileManager;
     }
 
@@ -74,6 +84,50 @@ public class ControlUtils {
         time = dtf.format(now);
 
         BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&aTop calcolata con successo!"));
+    }
+
+    public void saveControl(Control c){
+        Configuration playerConfig;
+        String name = c.getHacker();
+        File playerFile = new File(instance.getDataFolder(), "users/" + name + ".yml");
+        if (!playerFile.exists()) {
+            try {
+                playerFile.createNewFile();
+            } catch (IOException e) {
+                BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel creare il file " + name + ".yml."));
+                e.printStackTrace();
+            }
+        }
+        try {
+            playerConfig = provider.load(playerFile);
+        } catch (IOException e) {
+            BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare il file " + name + ".yml."));
+            e.printStackTrace();
+            return;
+        }
+        final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+        final LocalDateTime now = LocalDateTime.now();
+        String timeEnd = dtf.format(now);
+        String timeStart = c.getDate();
+
+        LocalDateTime tempDateTime = LocalDateTime.from(LocalDateTime.parse(timeStart,dtf));
+        long hours = tempDateTime.until(now, ChronoUnit.HOURS);
+        tempDateTime = tempDateTime.plusHours(hours);
+        long minutes = tempDateTime.until(now,ChronoUnit.MINUTES);
+
+        int playerCount = playerConfig.getSection("controls").getKeys().size();
+
+        playerConfig.set("controls." + playerCount + ".staff",c.getStaffer());
+        playerConfig.set("controls." + playerCount + ".duration",hours + "h " + minutes + "m" );
+        playerConfig.set("controls." + playerCount + ".endDate",timeEnd);
+        playerConfig.set("controls." + playerCount + ".startDate",timeStart);
+
+        try {
+            provider.save(playerConfig,playerFile);
+        } catch (IOException e) {
+            BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel salvare il file " + name + ".yml."));
+            e.printStackTrace();
+        }
     }
 
     public List<Control> getControl() { return control; }

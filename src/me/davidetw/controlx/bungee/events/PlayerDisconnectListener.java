@@ -42,6 +42,9 @@ public class PlayerDisconnectListener implements Listener {
                         ex.printStackTrace();
                     }
                 }
+                if (Language.SAVE_CONTROL){
+                    controlUtils.saveControl(c);
+                }
                 if(Language.RETURN_STAFFER){
                     String serverStafferBefore = c.getServerStaffer();
                     String serverStaffer = staff.getServer().getInfo().getName();

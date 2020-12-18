@@ -43,7 +43,7 @@ public class ControlXBungee extends Plugin implements Listener {
             e.printStackTrace();
             return;
         }
-        controlUtils = new ControlUtils(fileManager);
+        controlUtils = new ControlUtils(this, fileManager);
         this.registerCommand();
         this.registerListener();
         Plugin p = BungeeCord.getInstance().getPluginManager().getPlugin("AuthMeBungee");
@@ -93,7 +93,7 @@ public class ControlXBungee extends Plugin implements Listener {
     private void registerCommand(){
         this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new MainCommand(fileManager, controlUtils));
         this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new ControlCommand(this,controlUtils));
-        this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new FinishCommand(this, controlUtils, fileManager));
+        this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new FinishCommand(controlUtils, fileManager));
     }
 
     public boolean isAuthMeEnabled() { return isAuthMeEnabled; }

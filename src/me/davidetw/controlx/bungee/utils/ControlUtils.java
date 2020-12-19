@@ -89,15 +89,18 @@ public class ControlUtils {
     public void saveControl(Control c){
         Configuration playerConfig;
         String name = c.getHacker();
-        File playerFile = new File(instance.getDataFolder(), "users/" + name + ".yml");
+        File playerFile = new File(instance.getDataFolder(), "users/" + name .toUpperCase() + ".yml");
+        boolean first = false;
         if (!playerFile.exists()) {
             try {
                 playerFile.createNewFile();
+                first = true;
             } catch (IOException e) {
                 BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel creare il file " + name + ".yml."));
                 e.printStackTrace();
             }
         }
+
         try {
             playerConfig = provider.load(playerFile);
         } catch (IOException e) {
@@ -105,6 +108,11 @@ public class ControlUtils {
             e.printStackTrace();
             return;
         }
+
+        if (first){
+            playerConfig.set("name",name);
+        }
+
         final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
         final LocalDateTime now = LocalDateTime.now();
         String timeEnd = dtf.format(now);

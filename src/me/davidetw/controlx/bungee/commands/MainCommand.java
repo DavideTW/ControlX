@@ -109,6 +109,17 @@ public class MainCommand extends Command {
 
                 }
 
+                if (Language.SAVE_CONTROL){
+
+                    if (p.hasPermission("ControlX.Info")){
+                        message = new TextComponent(Utils.color("  &d/ControlX info <nomePlayer>"));
+                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eVisualizza le info di un player")).create()));
+                        message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/ControlX info <nomePlayer>")));
+                        p.sendMessage(message);
+                    }
+
+                }
+
                 if(p.hasPermission("ControlX.Control")){
                     message = new TextComponent(Utils.color("  &d/Control <nomePlayer>"));
                     message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eControlla un player")).create()));
@@ -140,6 +151,10 @@ public class MainCommand extends Command {
                     sender.sendMessage(Utils.colorConsole("  &d/ControlX top set <nomePlayer> <amount> &8- &eImposta i controlli di un player"));
                     sender.sendMessage(Utils.colorConsole("  &d/ControlX top reset <nomePlayer> &8- &eResetta i controlli di un player"));
                     sender.sendMessage(Utils.colorConsole("  &d/ControlX top delete &8- &eResetta la lista dei controlli"));
+                }
+
+                if (Language.SAVE_CONTROL){
+                    sender.sendMessage(Utils.colorConsole("  &d/ControlX info <nomePlayer> &8- &eVisualizza le info di un player"));
                 }
 
                 sender.sendMessage(Utils.colorConsole("  &d/Control <nomePlayer> &8- &e7Controlla un player"));
@@ -269,7 +284,7 @@ public class MainCommand extends Command {
 
                 String name = args[1];
 
-                File playerFile = new File(instance.getDataFolder(), "users/" + name + ".yml");
+                File playerFile = new File(instance.getDataFolder(), "users/" + name.toUpperCase() + ".yml");
                 if (!playerFile.exists()) {
                     sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
                     return;
@@ -288,6 +303,7 @@ public class MainCommand extends Command {
                 int num = playerConfig.getSection("controls").getKeys().size();
                 String dateFirst = "Mai";
                 String dateLast = "Mai";
+                String nameFile = playerConfig.getString("name");
 
                 if (num > 0){
                     dateFirst = playerConfig.getString("controls.0.endDate");
@@ -295,7 +311,7 @@ public class MainCommand extends Command {
                 }
 
                 for(String s : Language.INFO_PLAYER){
-                    sender.sendMessage(Utils.colorConsole(s.replaceAll("%num%","" + num).replaceAll("%data-first%",dateFirst).replaceAll("%data-last%",dateLast)));
+                    sender.sendMessage(Utils.colorConsole(s.replaceAll("%num%","" + num).replaceAll("%data-first%",dateFirst).replaceAll("%data-last%",dateLast).replaceAll("%name%",nameFile)));
                 }
 
             }else{

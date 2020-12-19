@@ -62,6 +62,8 @@ info:
     - ''
     - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
     - ''
+    - ' • &dPlayer &7» &9&n%name%'
+    - ''
     - ' • &5Numero controlli &7» &d%num%'
     - ' • &5Primo controllo &7» &d%data-first%'
     - ' • &5Ultimo controllo &7» &d%data-last%'

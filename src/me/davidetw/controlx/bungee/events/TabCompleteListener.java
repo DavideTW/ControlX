@@ -2,14 +2,20 @@ package me.davidetw.controlx.bungee.events;
 
 import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
+import me.davidetw.controlx.bungee.utils.Utils;
 import me.davidetw.controlx.bungee.utils.object.Control;
 import net.md_5.bungee.BungeeCord;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.event.TabCompleteEvent;
 import net.md_5.bungee.api.plugin.Listener;
+import net.md_5.bungee.config.Configuration;
+import net.md_5.bungee.config.ConfigurationProvider;
+import net.md_5.bungee.config.YamlConfiguration;
 import net.md_5.bungee.event.EventHandler;
 import net.md_5.bungee.event.EventPriority;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -18,6 +24,7 @@ public class TabCompleteListener implements Listener {
 
     private final ControlUtils controlUtils;
     private final FileManager fileManager;
+    private final ConfigurationProvider provider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
     public TabCompleteListener(ControlUtils controlUtils, FileManager fileManager){
         this.controlUtils = controlUtils;
@@ -49,6 +56,10 @@ public class TabCompleteListener implements Listener {
         if (e.getCursor().equalsIgnoreCase("/ControlX ")) {
             suggestion.clear();
             getHelpMain(suggestion,p);
+        }
+        if (e.getCursor().equalsIgnoreCase("/ControlX info ")) {
+            suggestion.clear();
+            getInfo(suggestion);
         }
         if (e.getCursor().equalsIgnoreCase("/ControlX top ")) {
             suggestion.clear();
@@ -89,6 +100,23 @@ public class TabCompleteListener implements Listener {
         }*/
     }
 
+    private void getInfo(List<String> list) {
+        File folder = new File("plugins/ControlX/users");
+        for(File file : folder.listFiles()){
+            Configuration playerConfig;
+            try {
+                playerConfig = provider.load(file);
+            } catch (IOException e) {
+                BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare il file " + file.getName() + ".yml."));
+                e.printStackTrace();
+                return;
+            }
+
+            String name = playerConfig.getString("name");
+            list.add(name);
+        }
+    }
+
     private void getControllable(List<String> list){
         for(ProxiedPlayer p : BungeeCord.getInstance().getPlayers()){
             if (!p.hasPermission("ControlX.Control.Exempt")){
@@ -112,6 +140,9 @@ public class TabCompleteListener implements Listener {
         }
         if(p.hasPermission("ControlX.Top")){
             list.add("Top");
+        }
+        if(p.hasPermission("ControlX.Info")){
+            list.add("Info");
         }
     }
 

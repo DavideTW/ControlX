@@ -360,6 +360,13 @@ public class MainCommand extends Command {
                         return;
                     }
 
+                    int amountFile = ((Number) amount).intValue();
+
+                    if (amountFile == 0){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_SET_PLAYER_AMOUNT_ALREADY.replaceAll("%name%",name).replaceAll("%count%","" + 0)));
+                        return;
+                    }
+
                     fileManager.getCount().set("amount." + name, 0);
                     try {
                         fileManager.saveCount();
@@ -373,6 +380,37 @@ public class MainCommand extends Command {
                 }else{
                     sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));
                 }
+            }else if(args[0].equalsIgnoreCase("info")){
+
+                if(!sender.hasPermission("ControlX.Info.Inspect")){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.NO_PERMISSION));
+                    return;
+                }
+
+                if(!Language.SAVE_CONTROL){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.DISABLED));
+                    return;
+                }
+
+                String name = args[1];
+
+                File playerFile = new File(instance.getDataFolder(), "users/" + name.toUpperCase() + ".yml");
+                if (!playerFile.exists()) {
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
+                    return;
+                }
+
+                Configuration playerConfig;
+
+                try {
+                    playerConfig = provider.load(playerFile);
+                } catch (IOException e) {
+                    BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare il file " + name + ".yml."));
+                    e.printStackTrace();
+                    return;
+                }
+
+
             }else{
                 sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));
             }

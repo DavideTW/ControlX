@@ -123,7 +123,7 @@ public class ControlUtils {
         tempDateTime = tempDateTime.plusHours(hours);
         long minutes = tempDateTime.until(now,ChronoUnit.MINUTES);
 
-        int playerCount = playerConfig.getSection("controls").getKeys().size();
+        int playerCount = playerConfig.getSection("controls").getKeys().size() + 1;
 
         playerConfig.set("controls." + playerCount + ".staff",c.getStaffer());
         playerConfig.set("controls." + playerCount + ".duration",hours + "h " + minutes + "m" );

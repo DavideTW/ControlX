@@ -118,6 +118,13 @@ public class MainCommand extends Command {
                         p.sendMessage(message);
                     }
 
+                    if (p.hasPermission("ControlX.Info.Inspect")){
+                        message = new TextComponent(Utils.color("  &d/ControlX info <nomePlayer> <numero>"));
+                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eVisualizza le info di un controllo di un player")).create()));
+                        message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/ControlX info <nomePlayer> <numero>")));
+                        p.sendMessage(message);
+                    }
+
                 }
 
                 if(p.hasPermission("ControlX.Control")){
@@ -155,6 +162,7 @@ public class MainCommand extends Command {
 
                 if (Language.SAVE_CONTROL){
                     sender.sendMessage(Utils.colorConsole("  &d/ControlX info <nomePlayer> &8- &eVisualizza le info di un player"));
+                    sender.sendMessage(Utils.colorConsole("  &d/ControlX info <nomePlayer> <numero> &8- &eVisualizza le info di un controllo di un player"));
                 }
 
                 sender.sendMessage(Utils.colorConsole("  &d/Control <nomePlayer> &8- &e7Controlla un player"));
@@ -306,8 +314,8 @@ public class MainCommand extends Command {
                 String nameFile = playerConfig.getString("name");
 
                 if (num > 0){
-                    dateFirst = playerConfig.getString("controls.0.endDate");
-                    dateLast = playerConfig.getString("controls." + (num-1) + ".endDate");
+                    dateFirst = playerConfig.getString("controls.1.endDate");
+                    dateLast = playerConfig.getString("controls." + num + ".endDate");
                 }
 
                 for(String s : Language.INFO_PLAYER){
@@ -410,6 +418,34 @@ public class MainCommand extends Command {
                     return;
                 }
 
+                String numberS = args[2];
+
+                if (!Utils.isNumber(numberS)){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.NAN.replaceAll("%string%",numberS)));
+                    return;
+                }
+
+                int number = Integer.parseInt(numberS);
+
+                if (number <= 0){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.NUMBER_INVALID.replaceAll("%number%","" + number)));
+                    return;
+                }
+
+                int numberFile = playerConfig.getSection("controls").getKeys().size();
+
+                if (number > numberFile){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.INFO_DATA_WRONG.replaceAll("%name%",name).replaceAll("%count%","" + numberFile)));
+                    return;
+                }
+
+                String staffer = playerConfig.getString("controls." + number + ".staff");
+                String startDate = playerConfig.getString("controls." + number + ".startDate");
+                String endDate = playerConfig.getString("controls." + number + ".endDate");
+
+                for(String s : Language.INFO_PLAYER_INSPECT){
+                    sender.sendMessage(Utils.colorConsole(s.replaceAll("%name%",name).replaceAll("%num%","" + number).replaceAll("%staffer%",staffer).replaceAll("%data-start%",startDate).replaceAll("%data-end%",endDate)));
+                }
 
             }else{
                 sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));

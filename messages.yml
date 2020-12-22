@@ -58,8 +58,8 @@ top:
   list-delete: "&aLista controlli &cresettata."
 
 info:
-  player:
-    - ''
+  data-wrong: "&cIl player &4%name%&c possiede solo &a%count%&c controlli."
+  player-control:
     - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
     - ''
     - ' • &dPlayer &7» &9&n%name%'
@@ -67,5 +67,16 @@ info:
     - ' • &5Numero controlli &7» &d%num%'
     - ' • &5Primo controllo &7» &d%data-first%'
     - ' • &5Ultimo controllo &7» &d%data-last%'
+    - ''
+    - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
+  player-control-inspect:
+    - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
+    - ''
+    - ' • &dPlayer &7» &9%name%'
+    - ' • &dControllo &7» &b%num%'
+    - ''
+    - ' • &5Staffer &7» &d%staffer%'
+    - ' • &5Data inizio &7» &d%data-start%'
+    - ' • &5Data fine &7» &d%data-end%'
     - ''
     - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'

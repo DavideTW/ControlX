@@ -57,6 +57,8 @@ public class Language {
     public static String TOP_LIST_DELETE = "&aLista controlli &cresettata.";
 
     public static List<String> INFO_PLAYER = new ArrayList<>();
+    public static String INFO_DATA_WRONG = "&cIl player &4%name%&c possiede solo &a%count%&c controlli.";
+    public static List<String> INFO_PLAYER_INSPECT = new ArrayList<>();
 
     /**
      * Config
@@ -130,7 +132,9 @@ public class Language {
         TOP_LIST_EMPTY = Utils.color(config.getString("top.list-empty"));
         TOP_LIST_DELETE = Utils.color(config.getString("top.list-delete"));
 
-        INFO_PLAYER = Utils.color(config.getStringList("info.player"));
+        INFO_PLAYER = Utils.color(config.getStringList("info.player-control"));
+        INFO_DATA_WRONG = Utils.color(config.getString("info.data-wrong"));
+        INFO_PLAYER_INSPECT = Utils.color(config.getStringList("info.player-control-inspect"));
     }
 
     public static void loadConfig(Configuration config) {

@@ -304,7 +304,7 @@ public class MainCommand extends Command {
                 try {
                     playerConfig = provider.load(playerFile);
                 } catch (IOException e) {
-                    BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare il file " + name + ".yml."));
+                    BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare il file " + name + "."));
                     e.printStackTrace();
                     return;
                 }
@@ -415,7 +415,7 @@ public class MainCommand extends Command {
                 try {
                     playerConfig = provider.load(playerFile);
                 } catch (IOException e) {
-                    BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare il file " + name + ".yml."));
+                    BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare il file " + name + "."));
                     e.printStackTrace();
                     return;
                 }

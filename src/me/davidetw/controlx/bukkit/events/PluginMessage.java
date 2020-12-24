@@ -2,11 +2,21 @@ package me.davidetw.controlx.bukkit.events;
 
 import com.google.common.io.ByteArrayDataInput;
 import com.google.common.io.ByteStreams;
+import me.davidetw.controlx.bukkit.file.FileManager;
+import me.davidetw.controlx.bukkit.file.Language;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.messaging.PluginMessageListener;
 
 public class PluginMessage implements PluginMessageListener {
+
+    private final FileManager fileManager;
+
+    public PluginMessage(FileManager fileManager) {
+        this.fileManager = fileManager;
+    }
 
     @Override
     public void onPluginMessageReceived(String channel, Player player, byte[] bytes) {
@@ -21,5 +31,27 @@ public class PluginMessage implements PluginMessageListener {
 
         Player p = Bukkit.getPlayerExact(staffer);
         Player q = Bukkit.getPlayerExact(hacker);
+
+        if (Language.ENABLE_LOCATION){
+            World w = Bukkit.getWorld(fileManager.getLocationFileManager().getString("staffer.world"));
+            double x = fileManager.getLocationFileManager().getDouble("staffer.x");
+            double y = fileManager.getLocationFileManager().getDouble("staffer.y");
+            double z = fileManager.getLocationFileManager().getDouble("staffer.z");
+            float yaw = (float)fileManager.getLocationFileManager().getDouble("staffer.yaw");
+            float pitch = (float)fileManager.getLocationFileManager().getDouble("staffer.pitch");
+
+            Location l = new Location(w,x,y,z,yaw,pitch);
+            p.teleport(l);
+
+            w = Bukkit.getWorld(fileManager.getLocationFileManager().getString("hacker.world"));
+            x = fileManager.getLocationFileManager().getDouble("hacker.x");
+            y = fileManager.getLocationFileManager().getDouble("hacker.y");
+            z = fileManager.getLocationFileManager().getDouble("hacker.z");
+            yaw = (float)fileManager.getLocationFileManager().getDouble("hacker.yaw");
+            pitch = (float)fileManager.getLocationFileManager().getDouble("hacker.pitch");
+
+            l = new Location(w,x,y,z,yaw,pitch);
+            q.teleport(l);
+        }
     }
 }

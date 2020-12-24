@@ -49,7 +49,7 @@ public class FileManager {
         if (!configFile.exists()) {
             try {
                 configFile.createNewFile();
-                try (InputStream is = plugin.getResourceAsStream("config.yml");
+                try (InputStream is = plugin.getResourceAsStream("configBungee.yml");
                      OutputStream os = new FileOutputStream(configFile)) {
                     ByteStreams.copy(is, os);
                 }

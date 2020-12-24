@@ -17,9 +17,10 @@ public class FileManager {
     }
 
     private FileConfiguration messagesFileManager;
+    private FileConfiguration locationFileManager;
 
     public void loadFile(){
-        //Language.loadConfig(config);
+        Language.loadConfig(instance.getConfig());
         Language.loadMessages(messagesFileManager);
     }
 
@@ -37,6 +38,32 @@ public class FileManager {
             e.printStackTrace();
         }
     }
+
+    public void createLocationFileManager() {
+        File locationFile = new File(instance.getDataFolder(), "location.yml");
+        if (!locationFile.exists()) {
+            locationFile.getParentFile().mkdir();
+            instance.saveResource("location.yml", false);
+        }
+
+        locationFileManager = new YamlConfiguration();
+        try {
+            locationFileManager.load(locationFile);
+        } catch (IOException | InvalidConfigurationException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void saveLocation() {
+        File locationFile = new File(instance.getDataFolder(), "location.yml");
+        try {
+            locationFileManager.save(locationFile);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public FileConfiguration getLocationFileManager() { return locationFileManager; }
 
     public FileConfiguration getMessagesFileManager() {
         return messagesFileManager;

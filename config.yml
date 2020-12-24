@@ -1,26 +1,2 @@
-controlServer: DEFAULT # Nome del server dei controlli, per settarlo fai /ControlX set
-
-title:
-  enabled: true # Abilitare il titolo che apparirà al player quando viene controllato?
-  title: '&4Controllo Hack!'
-  stay: 100
-  fadein: 10
-  fadeout: 10
-
-subtitle:
-  enabled: true # Abilitare il sottotitolo che apparirà al player quando viene controllato?
-  subtitle: '&cNon sloggare!'
-  stay: 100
-  fadein: 10
-  fadeout: 10
-
-return:
-  staffer: true # Indica se lo staffer che esegue il controllo verrà riportato al server prima del controllo (dopo il comando /Finish o da uno slog del controllato)
-  hacker: true # Indica se il player controllato verrà riportato al server prima del controllo (dopo il comando /Finish)
-
-count:
-  staffer-count-control: true # Indica se contaare il numero di controlli di ogni staffer
-  top-time: 1800 # Indica il tempo di ricalcolo della top degli staffer
-
-save-control-info: true # Indica se salvare informazioni ( come data, durata ecc ) per OGNI controllo
-
+enable:
+  location: true

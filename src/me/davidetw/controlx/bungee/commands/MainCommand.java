@@ -59,14 +59,14 @@ public class MainCommand extends Command {
                 if(p.hasPermission("BControlX.Reload")){
                     message = new TextComponent(Utils.color("  &d/BControlX reload"));
                     message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eRicarica il plugin")).create()));
-                    message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,Utils.color("/BControlX reload")));
+                    message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/BControlX reload"));
                     p.sendMessage(message);
                 }
 
                 if(p.hasPermission("BControlX.Set")){
                     message = new TextComponent(Utils.color("  &d/BControlX set"));
                     message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eClicca per impostare il server dei controlli al server corrente")).create()));
-                    message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,Utils.color("/BControlX set")));
+                    message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/BControlX set"));
                     p.sendMessage(message);
                 }
 
@@ -75,35 +75,35 @@ public class MainCommand extends Command {
                     if(p.hasPermission("BControlX.Top")){
                         message = new TextComponent(Utils.color("  &d/BControlX top"));
                         message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eVisualizza la top degli staffer")).create()));
-                        message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,Utils.color("/BControlX top")));
+                        message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/BControlX top"));
                         p.sendMessage(message);
                     }
 
                     if(p.hasPermission("BControlX.Top.Get")){
                         message = new TextComponent(Utils.color("  &d/BControlX top get <nomePlayer>"));
                         message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eVisualizza i controlli totali di un player")).create()));
-                        message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/BControlX top get <nomePlayer>")));
+                        message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,"/BControlX top get <nomePlayer>"));
                         p.sendMessage(message);
                     }
 
                     if(p.hasPermission("BControlX.Top.Set")){
                         message = new TextComponent(Utils.color("  &d/BControlX top set <nomePlayer> <amount>"));
                         message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eImposta i controlli di un player")).create()));
-                        message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/BControlX top set <nomePlayer> <amount>")));
+                        message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,"/BControlX top set <nomePlayer> <amount>"));
                         p.sendMessage(message);
                     }
 
                     if(p.hasPermission("BControlX.Top.Reset")){
                         message = new TextComponent(Utils.color("  &d/BControlX top reset <nomePlayer>"));
                         message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eResetta i controlli di un player")).create()));
-                        message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/BControlX top reset <nomePlayer>")));
+                        message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,"/BControlX top reset <nomePlayer>"));
                         p.sendMessage(message);
                     }
 
                     if(p.hasPermission("BControlX.Top.Delete")){
                         message = new TextComponent(Utils.color("  &d/BControlX top delete"));
                         message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eResetta la lista dei controlli")).create()));
-                        message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,Utils.color("/BControlX top delete")));
+                        message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/BControlX top delete"));
                         p.sendMessage(message);
                     }
 
@@ -114,14 +114,14 @@ public class MainCommand extends Command {
                     if (p.hasPermission("BControlX.Info")){
                         message = new TextComponent(Utils.color("  &d/BControlX info <nomePlayer>"));
                         message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eVisualizza le info di un player")).create()));
-                        message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/BControlX info <nomePlayer>")));
+                        message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,"/BControlX info <nomePlayer>"));
                         p.sendMessage(message);
                     }
 
                     if (p.hasPermission("BControlX.Info.Inspect")){
                         message = new TextComponent(Utils.color("  &d/BControlX info <nomePlayer> <numero>"));
                         message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eVisualizza le info di un controllo di un player")).create()));
-                        message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/BControlX info <nomePlayer> <numero>")));
+                        message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,"/BControlX info <nomePlayer> <numero>"));
                         p.sendMessage(message);
                     }
 
@@ -130,14 +130,14 @@ public class MainCommand extends Command {
                 if(p.hasPermission("BControlX.Control")){
                     message = new TextComponent(Utils.color("  &d/Control <nomePlayer>"));
                     message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eControlla un player")).create()));
-                    message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Control <nomePlayer>")));
+                    message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,"/Control <nomePlayer>"));
                     p.sendMessage(message);
                 }
 
                 if(p.hasPermission("BControlX.Finish")){
                     message = new TextComponent(Utils.color("  &d/Finish <nomePlayer>"));
                     message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eFinisci di controllare un player")).create()));
-                    message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Finish <nomePlayer>")));
+                    message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,"/Finish <nomePlayer>"));
                     p.sendMessage(message);
                 }
 

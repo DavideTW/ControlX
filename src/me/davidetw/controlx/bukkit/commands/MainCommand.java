@@ -1,7 +1,12 @@
 package me.davidetw.controlx.bukkit.commands;
 
+import me.davidetw.controlx.bukkit.file.FileManager;
 import me.davidetw.controlx.bukkit.file.Language;
 import me.davidetw.controlx.bukkit.utils.Utils;
+import net.md_5.bungee.api.chat.ClickEvent;
+import net.md_5.bungee.api.chat.ComponentBuilder;
+import net.md_5.bungee.api.chat.HoverEvent;
+import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -9,32 +14,110 @@ import org.bukkit.entity.Player;
 
 public class MainCommand implements CommandExecutor {
 
+    private final FileManager fileManager;
+
+    public MainCommand(FileManager fileManager){
+        this.fileManager = fileManager;
+    }
+
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
         if (!cmd.getName().equalsIgnoreCase("controlx")){
             return true;
         }
 
-        if (!(sender instanceof Player)){
-            sender.sendMessage(Utils.colorPrefix(Language.ONLY_PLAYER));
-            return true;
-        }
+        if (args.length == 0){
+            if (sender instanceof Player){
 
-        if (args.length != 2){
-            sender.sendMessage(Utils.colorPrefix(Language.USAGE));
-            return true;
-        }
+                Player p = (Player)sender;
 
-        if (!args[0].equalsIgnoreCase("set")){
-            sender.sendMessage(Utils.colorPrefix(Language.USAGE));
-            return true;
-        }
+                if (!p.hasPermission("ControlX.Help")){
+                    sender.sendMessage(Utils.colorPrefix(Language.NO_PERMISSION));
+                    return true;
+                }
 
-        if (!args[1].equalsIgnoreCase("hacker") && !args[1].equalsIgnoreCase("staffer")){
-            sender.sendMessage(Utils.colorPrefix(Language.USAGE));
-            return true;
-        }
+                p.sendMessage(Utils.color(""));
+                p.sendMessage(Utils.color("  &eControlX&bBukkit  "));
+                p.sendMessage(Utils.color(""));
 
+                TextComponent message = new TextComponent(Utils.color("  &d/ControlX"));
+                message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eMostra questo menu")).create()));
+                p.spigot().sendMessage(message);
+
+                if (p.hasPermission("ControlX.Reload")){
+                    message = new TextComponent(Utils.color("  &d/ControlX reload"));
+                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eRicarica il plugin")).create()));
+                    message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/ControlX reload"));
+                    p.spigot().sendMessage(message);
+                }
+
+                if (Language.ENABLE_LOCATION){
+                    if (p.hasPermission("ControlX.Set")){
+                        message = new TextComponent(Utils.color("  &d/ControlX set hacker/staffer"));
+                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eImposta la posizione dell'hacker/staffer")).create()));
+                        message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,"/ControlX set hacker/staffer"));
+                        p.spigot().sendMessage(message);
+                    }
+                }
+
+                p.sendMessage(Utils.color(""));
+                p.sendMessage(Utils.color("  &aDeveloped by &cDavideTW"));
+                p.sendMessage(Utils.color(""));
+            }else{
+                sender.sendMessage(Utils.color(""));
+                sender.sendMessage(Utils.color("  &eControlX&bBukkit  "));
+                sender.sendMessage(Utils.color(""));
+                sender.sendMessage(Utils.color("  &d/ControlX &8- &eMostra questo menu"));
+                sender.sendMessage(Utils.color("  &d/ControlX Reload &8- &eRicarica il plugin"));
+                if (Language.ENABLE_LOCATION){
+                    sender.sendMessage(Utils.color("  &d/ControlX Set hacker/staffer &8- &eImposta la posizione dell'hacker/staffer"));
+                }
+                sender.sendMessage(Utils.color(""));
+                sender.sendMessage(Utils.color("  &f&kI&r &aDeveloped by &cDavideTW &f&kI&r"));
+                sender.sendMessage(Utils.color(""));
+            }
+        }else if (args.length == 2){
+            if (args[0].equalsIgnoreCase("set") && (args[1].equalsIgnoreCase("staffer") || args[1].equalsIgnoreCase("hacker"))){
+
+                if (!(sender instanceof Player)){
+                    sender.sendMessage(Utils.colorPrefix(Language.ONLY_PLAYER));
+                    return true;
+                }
+
+                Player p = (Player)sender;
+
+                if (!p.hasPermission("ControlX.Set")){
+                    sender.sendMessage(Utils.colorPrefix(Language.NO_PERMISSION));
+                    return true;
+                }
+
+                if (args[1].equals("staffer")) {
+                    fileManager.getLocationFileManager().set("staffer.world",p.getLocation().getWorld().getName());
+                    fileManager.getLocationFileManager().set("staffer.x",p.getLocation().getX());
+                    fileManager.getLocationFileManager().set("staffer.y",p.getLocation().getY());
+                    fileManager.getLocationFileManager().set("staffer.z",p.getLocation().getZ());
+                    fileManager.getLocationFileManager().set("staffer.yaw",p.getLocation().getYaw());
+                    fileManager.getLocationFileManager().set("staffer.pitch",p.getLocation().getPitch());
+                    fileManager.saveLocation();
+
+                    sender.sendMessage(Utils.colorPrefix(Language.LOCATION_STAFFER_SAVED));
+                }else{
+                    fileManager.getLocationFileManager().set("hacker.world",p.getLocation().getWorld().getName());
+                    fileManager.getLocationFileManager().set("hacker.x",p.getLocation().getX());
+                    fileManager.getLocationFileManager().set("hacker.y",p.getLocation().getY());
+                    fileManager.getLocationFileManager().set("hacker.z",p.getLocation().getZ());
+                    fileManager.getLocationFileManager().set("hacker.yaw",p.getLocation().getYaw());
+                    fileManager.getLocationFileManager().set("hacker.pitch",p.getLocation().getPitch());
+                    fileManager.saveLocation();
+
+                    sender.sendMessage(Utils.colorPrefix(Language.LOCATION_HACKER_SAVED));
+                }
+            }else {
+                sender.sendMessage(Utils.colorPrefix(Language.COMMAND_NOT_FOUND));
+            }
+        }else {
+            sender.sendMessage(Utils.colorPrefix(Language.COMMAND_NOT_FOUND));
+        }
 
         return true;
     }

@@ -1,5 +1,11 @@
 prefix: '&eControlX&bBukkit &7» '
 
+location:
+  saved:
+    staffer: "&ePosizione &aStaffer&e salvata."
+    hacker: "&ePosizione &aHacker&e salvata."
+
 error:
   only-player: '&cSolo i player possono eseguire questo comando.'
-  usage: "&eUsa &a/ControlX set staffer/hacker."
+  no-permission: '&cNon hai il permesso per eseguire questo comando.'
+  command-not-found: '&cComando non trovato. &aUtilizza &a/ControlX&a per vedere tutti i comandi disponibili.'

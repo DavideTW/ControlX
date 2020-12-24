@@ -4,14 +4,37 @@ import org.bukkit.configuration.file.FileConfiguration;
 
 public class Language {
 
+    /**
+     * Messaggi
+     */
+
     public static String PREFIX = "&eControlX &7» ";
 
     public static String ONLY_PLAYER = "&cSolo i player possono eseguire questo comando.";
-    public static String USAGE = "&cUsa &e/ControlX set staffer/hacker.";
+    public static String NO_PERMISSION = "&cNon hai il permesso per eseguire questo comando.";
+    public static String COMMAND_NOT_FOUND = "&cComando non trovato. &aUtilizza &a/ControlX&a per vedere tutti i comandi disponibili.";
+
+    public static String LOCATION_STAFFER_SAVED = "&";
+    public static String LOCATION_HACKER_SAVED = "&";
+
+    /**
+     * Config
+     */
+
+    public static boolean ENABLE_LOCATION = true;
 
     public static void loadMessages(FileConfiguration messages){
         PREFIX = messages.getString("prefix");
+
         ONLY_PLAYER = messages.getString("error.only-player");
-        USAGE = messages.getString("error.usage");
+        NO_PERMISSION = messages.getString("error.no-permission");
+        COMMAND_NOT_FOUND = messages.getString("error.command-not-found");
+
+        LOCATION_STAFFER_SAVED = messages.getString("location.saved.staffer");
+        LOCATION_HACKER_SAVED = messages.getString("location.saved.hacker");
+    }
+
+    public static void loadConfig(FileConfiguration config){
+        ENABLE_LOCATION = config.getBoolean("enable.location");
     }
 }

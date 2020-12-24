@@ -7,7 +7,7 @@ error:
   not-in-control: '&cNon puoi useguire comandi in controllo!'
   only-one-control: '&cSei gia'' in un controllo con %4%hacker%,&efinisci quel controllo
     con &a/Finish %hacker%'
-  command-not-found: '&cComando non trovato. &aUtilizza &a/ControlX&a per vedere tutti
+  command-not-found: '&cComando non trovato. &aUtilizza &a/BControlX&a per vedere tutti
     i comandi disponibili.'
   function-disabled: '&cFunzione disablitata da config.'
   nan: "&4%string%&c non risulta un numero valido."

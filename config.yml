@@ -1,2 +1,4 @@
 enable:
   location: true
+  playerMoveEvent: true
+  playerInteractEvent: true

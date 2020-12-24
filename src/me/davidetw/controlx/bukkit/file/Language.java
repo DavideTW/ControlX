@@ -22,6 +22,8 @@ public class Language {
      */
 
     public static boolean ENABLE_LOCATION = true;
+    public static boolean ENABLE_MOVE = true;
+    public static boolean ENABLE_INTERACT = true;
 
     public static void loadMessages(FileConfiguration messages){
         PREFIX = messages.getString("prefix");
@@ -36,5 +38,7 @@ public class Language {
 
     public static void loadConfig(FileConfiguration config){
         ENABLE_LOCATION = config.getBoolean("enable.location");
+        ENABLE_MOVE = config.getBoolean("enable.playerMoveEvent");
+        ENABLE_INTERACT = config.getBoolean("enable.playerInteractEvent");
     }
 }

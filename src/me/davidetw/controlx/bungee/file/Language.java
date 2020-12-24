@@ -87,6 +87,8 @@ public class Language {
 
     public static Boolean SAVE_CONTROL = true;
 
+    public static Boolean BLOCK_COMMANDS = true;
+
     public static void loadMessages(Configuration config) {
         PREFIX = Utils.color(config.getString("prefix"));
 
@@ -154,6 +156,7 @@ public class Language {
         CONTROL_STAFFER_COUNT = config.getBoolean("count.staffer-count-control");
         CALC_TOP_TIME = config.getInt("count.top-time");
         SAVE_CONTROL = config.getBoolean("save-control-info");
+        BLOCK_COMMANDS = config.getBoolean("block-control");
     }
 
 }

@@ -31,7 +31,7 @@ public class PlayerDisconnectListener implements Listener {
             String staffer = c.getStaffer();
             ProxiedPlayer staff = BungeeCord.getInstance().getPlayer(staffer);
             if(staff != null && staff.isConnected()){
-                staff.sendMessage(Utils.colorConsole(Language.PLAYER_SLOGGED.replaceAll("%hacker%",hacker)));
+                staff.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_SLOGGED.replaceAll("%hacker%",hacker)));
                 if(Language.CONTROL_STAFFER_COUNT){
                     fileManager.getCount().set("amount." + staffer,fileManager.getCount().getInt("amount." + staffer) + 1);
                     try {

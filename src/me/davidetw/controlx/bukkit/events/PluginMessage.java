@@ -2,6 +2,7 @@ package me.davidetw.controlx.bukkit.events;
 
 import com.google.common.io.ByteArrayDataInput;
 import com.google.common.io.ByteStreams;
+import me.davidetw.controlx.bukkit.ControlXBukkit;
 import me.davidetw.controlx.bukkit.file.FileManager;
 import me.davidetw.controlx.bukkit.file.Language;
 import org.bukkit.Bukkit;
@@ -13,9 +14,11 @@ import org.bukkit.plugin.messaging.PluginMessageListener;
 public class PluginMessage implements PluginMessageListener {
 
     private final FileManager fileManager;
+    private final ControlXBukkit instance;
 
-    public PluginMessage(FileManager fileManager) {
+    public PluginMessage(FileManager fileManager, ControlXBukkit instance) {
         this.fileManager = fileManager;
+        this.instance = instance;
     }
 
     @Override
@@ -53,5 +56,7 @@ public class PluginMessage implements PluginMessageListener {
             l = new Location(w,x,y,z,yaw,pitch);
             q.teleport(l);
         }
+
+        instance.getControlled().add(q.getName());
     }
 }

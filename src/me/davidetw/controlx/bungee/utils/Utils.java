@@ -4,7 +4,11 @@ import me.davidetw.controlx.bungee.file.Language;
 import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.TextComponent;
+import net.md_5.bungee.api.config.ServerInfo;
 
+import java.io.ByteArrayOutputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -37,5 +41,16 @@ public class Utils {
         }catch(NumberFormatException e) {
             return false;
         }
+    }
+
+    public static void sendToBukkit(String channel, String message, ServerInfo server) {
+        ByteArrayOutputStream stream = new ByteArrayOutputStream();
+        DataOutputStream out = new DataOutputStream(stream);
+        try {
+            //out.writeUTF("controlx:control");
+            out.writeUTF(message);
+        } catch (IOException ignored) {
+        }
+        server.sendData(channel, stream.toByteArray());
     }
 }

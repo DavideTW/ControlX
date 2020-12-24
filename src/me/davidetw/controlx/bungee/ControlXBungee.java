@@ -88,6 +88,7 @@ public class ControlXBungee extends Plugin implements Listener {
         this.getProxy().getPluginManager().registerListener(this,new ChatListener(controlUtils));
         this.getProxy().getPluginManager().registerListener(this,new PlayerDisconnectListener(controlUtils, fileManager));
         this.getProxy().getPluginManager().registerListener(this,new TabCompleteListener(controlUtils, fileManager));
+        this.getProxy().registerChannel("controlx:control");
     }
 
     private void registerCommand(){

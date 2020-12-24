@@ -98,6 +98,7 @@ public class ControlUtils {
             } catch (IOException e) {
                 BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel creare il file " + name + ".yml."));
                 e.printStackTrace();
+                return;
             }
         }
 

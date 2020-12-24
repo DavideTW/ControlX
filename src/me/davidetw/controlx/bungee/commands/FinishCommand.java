@@ -88,6 +88,7 @@ public class FinishCommand extends Command {
             } catch (IOException e) {
                 BungeeCord.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel salvare/caricare i file."));
                 e.printStackTrace();
+                return;
             }
         }
 

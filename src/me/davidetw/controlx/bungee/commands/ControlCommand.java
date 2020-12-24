@@ -125,6 +125,8 @@ public class ControlCommand extends Command {
             hacker.connect(server);
         }
 
+        Utils.sendToBukkit("controlx:control",p.getName() + ":" + hacker.getName(),server);
+
         if (Language.TITLE_ENABLED) {
             final Title title = BungeeCord.getInstance().createTitle();
             title.title(new TextComponent(Language.TITLE));

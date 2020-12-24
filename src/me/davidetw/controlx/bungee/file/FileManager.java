@@ -28,7 +28,7 @@ public class FileManager {
         this.plugin = plugin;
     }
 
-    public void createFile() throws IOException {
+    public void createFile() {
 
         File folder = new File(plugin.getDataFolder().getPath());
         if (!folder.exists()) {
@@ -61,7 +61,7 @@ public class FileManager {
         if (!messagesFile.exists()) {
             try {
                 configFile.createNewFile();
-                try (InputStream is = plugin.getResourceAsStream("messages.yml");
+                try (InputStream is = plugin.getResourceAsStream("messagesBungee.yml");
                      OutputStream os = new FileOutputStream(messagesFile)) {
                     ByteStreams.copy(is, os);
                 }

@@ -5,6 +5,7 @@ import com.google.common.io.ByteStreams;
 import me.davidetw.controlx.bukkit.ControlXBukkit;
 import me.davidetw.controlx.bukkit.file.FileManager;
 import me.davidetw.controlx.bukkit.file.Language;
+import me.davidetw.controlx.bukkit.utils.Utils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -59,6 +60,10 @@ public class PluginMessage implements PluginMessageListener {
                 q.teleport(l);
             }
 
+            if (Language.GUI_HACKER){
+                Utils.createGui(q,"hacker",fileManager);
+            }
+
             instance.getControlled().put(q.getName(),p.getName());
 
         }else{
@@ -66,4 +71,5 @@ public class PluginMessage implements PluginMessageListener {
             instance.getControlled().remove(q.getName());
         }
     }
+
 }

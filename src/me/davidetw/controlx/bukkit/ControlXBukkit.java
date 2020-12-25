@@ -7,7 +7,6 @@ import me.davidetw.controlx.bukkit.file.Language;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.HashMap;
-import java.util.List;
 
 public class ControlXBukkit extends JavaPlugin {
 
@@ -27,6 +26,9 @@ public class ControlXBukkit extends JavaPlugin {
         saveDefaultConfig();
         if (Language.ENABLE_LOCATION){
             fileManager.createLocationFileManager();
+        }
+        if (Language.GUI_STAFFER || Language.GUI_HACKER){
+            fileManager.createGuiFileManager();
         }
         fileManager.loadFile();
     }

@@ -18,6 +18,7 @@ public class FileManager {
 
     private FileConfiguration messagesFileManager;
     private FileConfiguration locationFileManager;
+    private FileConfiguration guiFileManager;
 
     public void loadFile(){
         Language.loadConfig(instance.getConfig());
@@ -34,6 +35,21 @@ public class FileManager {
         messagesFileManager = new YamlConfiguration();
         try {
             messagesFileManager.load(messagesFile);
+        } catch (IOException | InvalidConfigurationException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void createGuiFileManager() {
+        File guiFile = new File(instance.getDataFolder(), "gui.yml");
+        if (!guiFile.exists()) {
+            guiFile.getParentFile().mkdir();
+            instance.saveResource("gui.yml", false);
+        }
+
+        guiFileManager = new YamlConfiguration();
+        try {
+            guiFileManager.load(guiFile);
         } catch (IOException | InvalidConfigurationException e) {
             e.printStackTrace();
         }
@@ -68,4 +84,6 @@ public class FileManager {
     public FileConfiguration getMessagesFileManager() {
         return messagesFileManager;
     }
+
+    public FileConfiguration getGuiFileManager() { return guiFileManager; }
 }

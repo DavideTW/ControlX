@@ -1,6 +1,6 @@
 enable:
   location: true
-  # true se vuoi bloccare l'evento, falso se non lo vuoi bloccare
+  # true se vuoi bloccare l'evento, false se non lo vuoi bloccare
   playerMoveEvent: false
   playerDropItemEvent: true
   blockBreakEvent: true
@@ -11,3 +11,7 @@ chat:
   enable: true # true se vuoi abilitare la chat tra staffer e hacker
   enable-unique: true # true se vuoi che staffer e hacker vedano solo la loro chat
   format: "%name% &7» %message%"
+
+gui:
+  hacker: true # true se vuoi abilitare una gui all'hacker quando viene controllato, configurabile dal file gui.yml
+  staffer: true # true se vuoi abilitare una gui allo staffer quando finisce il controllo, configurabile dal file gui.yml

@@ -14,8 +14,8 @@ public class Language {
     public static String NO_PERMISSION = "&cNon hai il permesso per eseguire questo comando.";
     public static String COMMAND_NOT_FOUND = "&cComando non trovato. &aUtilizza &a/ControlX&a per vedere tutti i comandi disponibili.";
 
-    public static String LOCATION_STAFFER_SAVED = "&";
-    public static String LOCATION_HACKER_SAVED = "&";
+    public static String LOCATION_STAFFER_SAVED = "&ePosizione &aStaffer&e salvata";
+    public static String LOCATION_HACKER_SAVED = "&ePosizione &aHacker&e salvata.";
 
     /**
      * Config
@@ -31,6 +31,9 @@ public class Language {
     public static boolean ENABLE_CHAT = true;
     public static boolean ENABLE_UNIQUE_CHAT = true;
     public static String CHAT_FORMAT = "%name% &7» %message%";
+
+    public static boolean GUI_HACKER = true;
+    public static boolean GUI_STAFFER = true;
 
     public static void loadMessages(FileConfiguration messages){
         PREFIX = messages.getString("prefix");
@@ -53,5 +56,7 @@ public class Language {
         ENABLE_CHAT = config.getBoolean("chat.enable");
         ENABLE_UNIQUE_CHAT = config.getBoolean("chat.enable-unique");
         CHAT_FORMAT = config.getString("chat.format");
+        GUI_HACKER = config.getBoolean("gui.hacker");
+        GUI_STAFFER = config.getBoolean("gui.staffer");
     }
 }

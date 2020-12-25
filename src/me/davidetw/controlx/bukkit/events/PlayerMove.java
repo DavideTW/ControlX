@@ -17,7 +17,7 @@ public class PlayerMove implements Listener {
     @EventHandler
     public void onPlayerMove(PlayerMoveEvent e){
         Player p = e.getPlayer();
-        if (instance.getControlled().contains(p.getName())){
+        if (instance.getControlled().containsKey(p.getName())){
             e.setCancelled(true);
         }
     }

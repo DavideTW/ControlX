@@ -28,6 +28,10 @@ public class Language {
     public static boolean ENABLE_PLACE = true;
     public static boolean ENABLE_DAMAGE = true;
 
+    public static boolean ENABLE_CHAT = true;
+    public static boolean ENABLE_UNIQUE_CHAT = true;
+    public static String CHAT_FORMAT = "%name% &7» %message%";
+
     public static void loadMessages(FileConfiguration messages){
         PREFIX = messages.getString("prefix");
 
@@ -46,5 +50,8 @@ public class Language {
         ENABLE_BREAK = config.getBoolean("enable.blockBreakEvent");
         ENABLE_PLACE = config.getBoolean("enable.blockPlaceEvent");
         ENABLE_DAMAGE = config.getBoolean("enable.entityDamageByEntityEvent");
+        ENABLE_CHAT = config.getBoolean("chat.enable");
+        ENABLE_UNIQUE_CHAT = config.getBoolean("chat.enable-unique");
+        CHAT_FORMAT = config.getString("chat.format");
     }
 }

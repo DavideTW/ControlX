@@ -17,7 +17,7 @@ public class PlayerDropItem implements Listener {
     @EventHandler
     public void onPlayerDropItem(PlayerDropItemEvent e){
         Player p = e.getPlayer();
-        if (instance.getControlled().contains(p.getName())){
+        if (instance.getControlled().containsKey(p.getName())){
             e.setCancelled(true);
         }
     }

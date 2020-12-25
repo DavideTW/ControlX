@@ -20,7 +20,7 @@ public class EntityDamageByEntity implements Listener {
         Entity p = e.getEntity();
         Entity q = e.getDamager();
         if (e.getEntity() instanceof Player || e.getDamager() instanceof Player) {
-            if (instance.getControlled().contains(p.getName()) || instance.getControlled().contains(q.getName())){
+            if (instance.getControlled().containsKey(p.getName()) || instance.getControlled().containsKey(q.getName())){
                 e.setCancelled(true);
             }
         }

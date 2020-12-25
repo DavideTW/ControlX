@@ -6,13 +6,13 @@ import me.davidetw.controlx.bukkit.file.FileManager;
 import me.davidetw.controlx.bukkit.file.Language;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public class ControlXBukkit extends JavaPlugin {
 
     private FileManager fileManager;
-    private final List<String> controlled = new ArrayList<>();
+    private final HashMap<String,String> controlled = new HashMap<>();
 
     @Override
     public void onEnable() {
@@ -53,6 +53,12 @@ public class ControlXBukkit extends JavaPlugin {
         if (Language.ENABLE_DAMAGE){
             getServer().getPluginManager().registerEvents(new EntityDamageByEntity(this),this);
         }
+        if (Language.ENABLE_CHAT){
+            getServer().getPluginManager().registerEvents(new PlayerChat(this),this);
+            if (Language.ENABLE_UNIQUE_CHAT){
+                getServer().getPluginManager().registerEvents(new UniqueChat(this),this);
+            }
+        }
     }
 
     @Override
@@ -60,5 +66,5 @@ public class ControlXBukkit extends JavaPlugin {
 
     }
 
-    public List<String> getControlled() { return controlled; }
+    public HashMap<String,String> getControlled() { return controlled; }
 }

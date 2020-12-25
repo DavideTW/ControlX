@@ -59,7 +59,7 @@ public class PluginMessage implements PluginMessageListener {
                 q.teleport(l);
             }
 
-            instance.getControlled().add(q.getName());
+            instance.getControlled().put(q.getName(),p.getName());
 
         }else{
 

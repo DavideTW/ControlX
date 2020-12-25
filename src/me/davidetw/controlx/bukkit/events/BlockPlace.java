@@ -17,7 +17,7 @@ public class BlockPlace implements Listener {
     @EventHandler
     public void onBlockPlace(BlockPlaceEvent e){
         Player p = e.getPlayer();
-        if (instance.getControlled().contains(p.getName())){
+        if (instance.getControlled().containsKey(p.getName())){
             e.setCancelled(true);
         }
     }

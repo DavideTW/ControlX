@@ -1,4 +1,8 @@
 enable:
   location: true
-  playerMoveEvent: true
-  playerInteractEvent: true
+  # true se vuoi bloccare l'evento, falso se non lo vuoi bloccare
+  playerMoveEvent: false
+  playerDropItemEvent: true
+  blockBreakEvent: true
+  blockPlaceEvent: true
+  entityDamageByEntityEvent: true

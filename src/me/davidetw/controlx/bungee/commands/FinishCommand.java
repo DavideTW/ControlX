@@ -9,6 +9,7 @@ import net.md_5.bungee.BungeeCord;
 import net.md_5.bungee.api.CommandSender;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
+import net.md_5.bungee.api.config.ServerInfo;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Command;
 
@@ -75,6 +76,8 @@ public class FinishCommand extends Command {
                 p.connect(BungeeCord.getInstance().getServerInfo(serverStaffer));
             }
         }
+
+        Utils.sendToBukkit("controlx:finish",p.getName() + ":" + hacker.getName(), BungeeCord.getInstance().getServerInfo(Language.SERVER));
 
         if(hacker != null){
             hacker.sendMessage(Utils.colorConsolePrefix(Language.FINISHINGHACKER));

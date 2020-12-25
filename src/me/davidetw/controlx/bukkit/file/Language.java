@@ -22,8 +22,11 @@ public class Language {
      */
 
     public static boolean ENABLE_LOCATION = true;
-    public static boolean ENABLE_MOVE = true;
-    public static boolean ENABLE_INTERACT = true;
+    public static boolean ENABLE_MOVE = false;
+    public static boolean ENABLE_DROP = true;
+    public static boolean ENABLE_BREAK = true;
+    public static boolean ENABLE_PLACE = true;
+    public static boolean ENABLE_DAMAGE = true;
 
     public static void loadMessages(FileConfiguration messages){
         PREFIX = messages.getString("prefix");
@@ -39,6 +42,9 @@ public class Language {
     public static void loadConfig(FileConfiguration config){
         ENABLE_LOCATION = config.getBoolean("enable.location");
         ENABLE_MOVE = config.getBoolean("enable.playerMoveEvent");
-        ENABLE_INTERACT = config.getBoolean("enable.playerInteractEvent");
+        ENABLE_DROP = config.getBoolean("enable.playerDropItemEvent");
+        ENABLE_BREAK = config.getBoolean("enable.blockBreakEvent");
+        ENABLE_PLACE = config.getBoolean("enable.blockPlaceEvent");
+        ENABLE_DAMAGE = config.getBoolean("enable.entityDamageByEntityEvent");
     }
 }

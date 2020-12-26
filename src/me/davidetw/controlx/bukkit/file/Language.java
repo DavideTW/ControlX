@@ -14,6 +14,8 @@ public class Language {
     public static String NO_PERMISSION = "&cNon hai il permesso per eseguire questo comando.";
     public static String COMMAND_NOT_FOUND = "&cComando non trovato. &aUtilizza &a/ControlX&a per vedere tutti i comandi disponibili.";
 
+    public static String RELOAD = "&aPlugin ricaricato correttamente!";
+
     public static String LOCATION_STAFFER_SAVED = "&ePosizione &aStaffer&e salvata";
     public static String LOCATION_HACKER_SAVED = "&ePosizione &aHacker&e salvata.";
 
@@ -44,6 +46,8 @@ public class Language {
 
         LOCATION_STAFFER_SAVED = messages.getString("location.saved.staffer");
         LOCATION_HACKER_SAVED = messages.getString("location.saved.hacker");
+
+        RELOAD = messages.getString("message.reload");
     }
 
     public static void loadConfig(FileConfiguration config){

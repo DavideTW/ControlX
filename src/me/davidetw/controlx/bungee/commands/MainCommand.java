@@ -188,6 +188,7 @@ public class MainCommand extends Command {
                     e.printStackTrace();
                     return;
                 }
+
                 sender.sendMessage(Utils.colorConsolePrefix(Language.RELOAD));
             }else if (args[0].equalsIgnoreCase("Set")){
 

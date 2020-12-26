@@ -1,5 +1,8 @@
 prefix: '&eControlX&bBukkit &7» '
 
+message:
+  reload: '&aPlugin ricaricato correttamente!'
+
 location:
   saved:
     staffer: "&ePosizione &aStaffer&e salvata."

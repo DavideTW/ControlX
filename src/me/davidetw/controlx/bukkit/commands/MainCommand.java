@@ -1,5 +1,6 @@
 package me.davidetw.controlx.bukkit.commands;
 
+import me.davidetw.controlx.bukkit.ControlXBukkit;
 import me.davidetw.controlx.bukkit.file.FileManager;
 import me.davidetw.controlx.bukkit.file.Language;
 import me.davidetw.controlx.bukkit.utils.Utils;
@@ -14,9 +15,11 @@ import org.bukkit.entity.Player;
 
 public class MainCommand implements CommandExecutor {
 
+    private final ControlXBukkit instance;
     private final FileManager fileManager;
 
-    public MainCommand(FileManager fileManager){
+    public MainCommand(ControlXBukkit instance, FileManager fileManager){
+        this.instance = instance;
         this.fileManager = fileManager;
     }
 
@@ -76,6 +79,17 @@ public class MainCommand implements CommandExecutor {
                 sender.sendMessage(Utils.color("  &f&kI&r &aDeveloped by &cDavideTW &f&kI&r"));
                 sender.sendMessage(Utils.color(""));
             }
+        }else if (args.length == 1 && args[0].equalsIgnoreCase("reload")){
+
+            if (!sender.hasPermission("ControlX.reload")){
+                sender.sendMessage(Utils.colorPrefix(Language.NO_PERMISSION));
+                return true;
+            }
+
+            instance.reloadConfig();
+            fileManager.loadFile();
+
+            sender.sendMessage(Utils.colorPrefix(Language.RELOAD));
         }else if (args.length == 2){
             if (args[0].equalsIgnoreCase("set") && (args[1].equalsIgnoreCase("staffer") || args[1].equalsIgnoreCase("hacker"))){
 

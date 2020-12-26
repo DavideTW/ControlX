@@ -21,6 +21,17 @@ public class FileManager {
     private FileConfiguration guiFileManager;
 
     public void loadFile(){
+        File guiFile = new File(instance.getDataFolder(), "gui.yml");
+        File messagesFile = new File(instance.getDataFolder(), "messages.yml");
+        try {
+            messagesFileManager.load(messagesFile);
+            if (Language.GUI_HACKER || Language.GUI_STAFFER){
+                guiFileManager.load(guiFile);
+            }
+        } catch (IOException | InvalidConfigurationException e) {
+            e.printStackTrace();
+            return;
+        }
         Language.loadConfig(instance.getConfig());
         Language.loadMessages(messagesFileManager);
     }

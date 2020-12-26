@@ -34,7 +34,7 @@ public class ControlXBukkit extends JavaPlugin {
     }
 
     private void registerCommands() {
-        getCommand("controlx").setExecutor(new MainCommand(fileManager));
+        getCommand("controlx").setExecutor(new MainCommand(this, fileManager));
     }
 
     private void registerListener(){

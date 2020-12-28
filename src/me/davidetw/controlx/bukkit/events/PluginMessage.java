@@ -62,6 +62,7 @@ public class PluginMessage implements PluginMessageListener {
 
             if (Language.GUI_HACKER){
                 Utils.createGui(q,"hacker",fileManager);
+                instance.getControlledClick().put(hacker,false);
             }
 
             instance.getControlled().put(q.getName(),p.getName());

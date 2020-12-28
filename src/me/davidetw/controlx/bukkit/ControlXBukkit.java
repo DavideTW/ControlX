@@ -12,6 +12,7 @@ public class ControlXBukkit extends JavaPlugin {
 
     private FileManager fileManager;
     private final HashMap<String,String> controlled = new HashMap<>();
+    private final HashMap<String,Boolean> controlledClick = new HashMap<>();
 
     @Override
     public void onEnable() {
@@ -61,12 +62,17 @@ public class ControlXBukkit extends JavaPlugin {
                 getServer().getPluginManager().registerEvents(new UniqueChat(this),this);
             }
         }
+        if (Language.GUI_STAFFER || Language.GUI_HACKER){
+            getServer().getPluginManager().registerEvents(new InventoryListener(this,fileManager),this);
+        }
     }
 
     @Override
     public void onDisable() {
 
     }
+
+    public HashMap<String, Boolean> getControlledClick() { return controlledClick; }
 
     public HashMap<String,String> getControlled() { return controlled; }
 }

@@ -12,6 +12,8 @@ hacker:
         - ''
         - '&fCliccando questo item &aaccetterai'
         - '&fil controllo hack'
+      type: BROADCAST # Type of action on Click, available type: BROADCAST, BUNGEE_COMMAND, MESSAGE ( to staffer )
+      action: "%hacker% ha accettato il controllo!"
     '2':
       material: WOOL
       data: 4
@@ -22,6 +24,8 @@ hacker:
         - ''
         - '&fCliccando questo item &eammetterai'
         - '&fdi utilizzare hack!'
+      type: MESSAGE
+      action: "%hacker% ha ammesso di utilizzare hack!"
     '3':
       material: WOOL
       data: 14
@@ -32,3 +36,5 @@ hacker:
         - ''
         - '&fCliccando questo item &crifiuterai'
         - '&fil controllo hack'
+      type: BROADCAST
+      action: "%hacker% ha rifiutato il controllo!"

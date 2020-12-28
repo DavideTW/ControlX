@@ -18,5 +18,6 @@ public class PlayerQuit implements Listener {
     public void onPlayerQuit(PlayerQuitEvent e){
         Player p = e.getPlayer();
         instance.getControlled().remove(p.getName());
+        instance.getControlledClick().remove(p.getName());
     }
 }

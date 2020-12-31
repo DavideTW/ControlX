@@ -2,7 +2,7 @@ prefix: '&eControlX&bBungee&8 &7» '
 
 error:
   only-player: '&cSolo i player possono eseguire questo comando.'
-  no-Permission: '&cNon hai il permesso di eseguire questo comando.'
+  no-permission: '&cNon hai il permesso di eseguire questo comando.'
   cannot-control-yourself: '&cNon puoi controllare te stesso!'
   not-in-control: '&cNon puoi useguire comandi in controllo!'
   only-one-control: '&cSei gia'' in un controllo con %4%hacker%,&efinisci quel controllo
@@ -69,6 +69,15 @@ info:
     - ' • &5Ultimo controllo &7» &d%data-last%'
     - ''
     - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
+  player-control-only-1:
+    - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
+    - ''
+    - ' • &dPlayer &7» &9&n%name%'
+    - ''
+    - ' • &5Numero controlli &7» &d%num%'
+    - ' • &5Data controllo &7» &d%data%'
+    - ''
+    - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
   player-control-inspect:
     - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
     - ''
@@ -80,3 +89,20 @@ info:
     - ' • &5Data fine &7» &d%data-end%'
     - ''
     - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
+
+list:
+  empty:
+    - '&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|'
+    - ''
+    - '&cAl momento non sono in corso controlli.'
+    - ''
+    - '&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|'
+  header:
+    - '&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|'
+    - ''
+    - '&aAl momento sono in corso &c%num%&a controlli.'
+    - ''
+  control: '     &e%staffer% &7--> &c%hacker%'
+  footer:
+    - ''
+    - '&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|'

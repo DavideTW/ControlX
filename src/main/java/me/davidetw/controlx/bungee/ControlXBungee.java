@@ -34,6 +34,9 @@ public class ControlXBungee extends Plugin implements Listener {
         try {
             fileManager.createFile();
             fileManager.loadFile();
+            if (Language.CONTROL_STAFFER_COUNT){
+                fileManager.loadCount();
+            }
         } catch (IOException e) {
             console.sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare/creare i file."));
             e.printStackTrace();

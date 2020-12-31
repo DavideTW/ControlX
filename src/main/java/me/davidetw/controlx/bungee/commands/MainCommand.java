@@ -2,6 +2,7 @@ package me.davidetw.controlx.bungee.commands;
 
 import me.davidetw.controlx.bungee.ControlXBungee;
 import me.davidetw.controlx.bungee.file.FileManager;
+import me.davidetw.controlx.bungee.utils.object.Control;
 import me.davidetw.controlx.bungee.utils.object.ControlTop;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
 import me.davidetw.controlx.bungee.file.Language;
@@ -67,6 +68,13 @@ public class MainCommand extends Command {
                     message = new TextComponent(Utils.color("  &d/BControlX set"));
                     message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eClicca per impostare il server dei controlli al server corrente")).create()));
                     message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/BControlX set"));
+                    p.sendMessage(message);
+                }
+
+                if(p.hasPermission("BControlX.List")){
+                    message = new TextComponent(Utils.color("  &d/BControlX list"));
+                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eVisualizza gli attuali controlli in corso")).create()));
+                    message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/BControlX list"));
                     p.sendMessage(message);
                 }
 
@@ -150,7 +158,8 @@ public class MainCommand extends Command {
                 sender.sendMessage(Utils.colorConsole(""));
                 sender.sendMessage(Utils.colorConsole("  &d/BControlX &8- &eMostra questo menu"));
                 sender.sendMessage(Utils.colorConsole("  &d/BControlX reload &8- &eRicarica il plugin"));
-                sender.sendMessage(Utils.colorConsole("  &d/B set &8- &eImposta il server dei controlli"));
+                sender.sendMessage(Utils.colorConsole("  &d/BControlX set &8- &eImposta il server dei controlli"));
+                sender.sendMessage(Utils.colorConsole("  &d/BControlX list &8- &eVisualizza gli attuali controlli in corso"));
 
                 if (Language.CONTROL_STAFFER_COUNT){
                     sender.sendMessage(Utils.colorConsole("  &d/BControlX top &8- &eVisualizza la top degli staffer"));
@@ -182,7 +191,6 @@ public class MainCommand extends Command {
 
                 try {
                     fileManager.loadFile();
-                    fileManager.loadCount();
                 } catch (IOException e) {
                     ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare i file."));
                     e.printStackTrace();
@@ -247,6 +255,30 @@ public class MainCommand extends Command {
 
                 for(String s : Language.TOP_FOOTER){
                     sender.sendMessage(Utils.colorConsole(s.replaceAll("%time%",controlUtils.getTime())));
+                }
+            }else if (args[0].equalsIgnoreCase("List")){
+
+                if(!sender.hasPermission("BControlX.List")){
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.NO_PERMISSION));
+                    return;
+                }
+
+                if (controlUtils.getControl().size() == 0){
+                    for (String s : Language.LIST_EMPTY){
+                        sender.sendMessage(Utils.colorConsole(s));
+                    }
+                }else{
+                    for (String s : Language.LIST_HEADER){
+                        sender.sendMessage(Utils.colorConsole(s.replaceAll("%num%","" + controlUtils.getControl().size())));
+                    }
+
+                    for(Control c : controlUtils.getControl()){
+                        sender.sendMessage(Utils.colorConsole(Language.LIST_CONTROL.replaceAll("%staffer%",c.getStaffer()).replaceAll("%hacker%",c.getHacker())));
+                    }
+
+                    for (String s : Language.LIST_FOOTER){
+                        sender.sendMessage(Utils.colorConsole(s));
+                    }
                 }
             }else{
                 sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));
@@ -320,8 +352,14 @@ public class MainCommand extends Command {
                     dateLast = playerConfig.getString("controls." + num + ".endDate");
                 }
 
-                for(String s : Language.INFO_PLAYER){
-                    sender.sendMessage(Utils.colorConsole(s.replaceAll("%num%","" + num).replaceAll("%data-first%",dateFirst).replaceAll("%data-last%",dateLast).replaceAll("%name%",nameFile)));
+                if (num > 1){
+                    for(String s : Language.INFO_PLAYER){
+                        sender.sendMessage(Utils.colorConsole(s.replaceAll("%num%","" + num).replaceAll("%data-first%",dateFirst).replaceAll("%data-last%",dateLast).replaceAll("%name%",nameFile)));
+                    }
+                }else{
+                    for(String s : Language.INFO_PLAYER_ONLY_1){
+                        sender.sendMessage(Utils.colorConsole(s.replaceAll("%num%","" + num).replaceAll("%data%",dateFirst).replaceAll("%name%",nameFile)));
+                    }
                 }
 
             }else{

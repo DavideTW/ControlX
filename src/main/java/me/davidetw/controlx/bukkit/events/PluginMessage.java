@@ -69,6 +69,7 @@ public class PluginMessage implements PluginMessageListener {
 
         }else{
             instance.getControlled().remove(q.getName());
+            instance.getControlledClick().remove(q.getName());
         }
     }
 

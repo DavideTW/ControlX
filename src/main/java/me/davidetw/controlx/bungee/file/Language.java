@@ -57,8 +57,14 @@ public class Language {
     public static String TOP_LIST_DELETE = "&aLista controlli &cresettata.";
 
     public static List<String> INFO_PLAYER = new ArrayList<>();
+    public static List<String> INFO_PLAYER_ONLY_1 = new ArrayList<>();
     public static String INFO_DATA_WRONG = "&cIl player &4%name%&c possiede solo &a%count%&c controlli.";
     public static List<String> INFO_PLAYER_INSPECT = new ArrayList<>();
+
+    public static List<String> LIST_EMPTY = new ArrayList<>();
+    public static List<String> LIST_HEADER = new ArrayList<>();;
+    public static String LIST_CONTROL = "";
+    public static List<String> LIST_FOOTER = new ArrayList<>();
 
     /**
      * Config
@@ -135,8 +141,14 @@ public class Language {
         TOP_LIST_DELETE = Utils.color(config.getString("top.list-delete"));
 
         INFO_PLAYER = Utils.color(config.getStringList("info.player-control"));
+        INFO_PLAYER_ONLY_1 = Utils.color(config.getStringList("info.player-control-only-1"));
         INFO_DATA_WRONG = Utils.color(config.getString("info.data-wrong"));
         INFO_PLAYER_INSPECT = Utils.color(config.getStringList("info.player-control-inspect"));
+
+        LIST_EMPTY = Utils.color(config.getStringList("list.empty"));
+        LIST_HEADER = Utils.color(config.getStringList("list.header"));
+        LIST_CONTROL = Utils.color(config.getString("list.control"));
+        LIST_FOOTER = Utils.color(config.getStringList("list.footer"));
     }
 
     public static void loadConfig(Configuration config) {

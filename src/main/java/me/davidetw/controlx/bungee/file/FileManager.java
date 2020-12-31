@@ -44,7 +44,7 @@ public class FileManager {
 
         configFile = new File(plugin.getDataFolder(), "config.yml");
         messagesFile = new File(plugin.getDataFolder(), "messages.yml");
-        countFile = new File(plugin.getDataFolder(), "messages.yml");
+        countFile = new File(plugin.getDataFolder(), "count.yml");
 
         if (!configFile.exists()) {
             try {

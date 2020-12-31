@@ -43,29 +43,29 @@ public class TabCompleteListener implements Listener {
 
         if (e.getCursor().equalsIgnoreCase("/Control ")) {
             suggestion.clear();
-            if (p.hasPermission("ControlX.Control")) {
+            if (p.hasPermission("BControlX.Control")) {
                 getControllable(suggestion);
             }
         }
         if (e.getCursor().equalsIgnoreCase("/Finish ")) {
             suggestion.clear();
-            if (p.hasPermission("ControlX.Finish")){
+            if (p.hasPermission("BControlX.Finish")){
                 getFinishable(suggestion);
             }
         }
-        if (e.getCursor().equalsIgnoreCase("/ControlX ")) {
+        if (e.getCursor().equalsIgnoreCase("/BControlX ")) {
             suggestion.clear();
             getHelpMain(suggestion,p);
         }
-        if (e.getCursor().equalsIgnoreCase("/ControlX info ")) {
+        if (e.getCursor().equalsIgnoreCase("/BControlX info ")) {
             suggestion.clear();
             getInfo(suggestion);
         }
-        if (p.hasPermission("ControlX.Info.Inspect")){
+        if (p.hasPermission("BControlX.Info.Inspect")){
             List<String> list = getInfo();
             if (list != null && list.size() != 0){
                 for (String s : list){
-                    if (e.getCursor().equalsIgnoreCase("/ControlX info " + s + " ")){
+                    if (e.getCursor().equalsIgnoreCase("/BControlX info " + s + " ")){
                         File file = new File("plugins/ControlX/users/" + s.toUpperCase() + ".yml");
                         Configuration playerConfig;
                         try {
@@ -85,35 +85,35 @@ public class TabCompleteListener implements Listener {
                 }
             }
         }
-        if (e.getCursor().equalsIgnoreCase("/ControlX top ")) {
+        if (e.getCursor().equalsIgnoreCase("/BControlX top ")) {
             suggestion.clear();
             getHelpTop(suggestion,p);
         }
-        if (e.getCursor().equalsIgnoreCase("/ControlX top get ")) {
+        if (e.getCursor().equalsIgnoreCase("/BControlX top get ")) {
             suggestion.clear();
-            if (p.hasPermission("ControlX.Top.Get")) {
+            if (p.hasPermission("BControlX.Top.Get")) {
                 getHelpTop(suggestion);
             }
         }
-        if (e.getCursor().equalsIgnoreCase("/ControlX top set ")) {
+        if (e.getCursor().equalsIgnoreCase("/BControlX top set ")) {
             suggestion.clear();
-            if (p.hasPermission("ControlX.Top.Set")) {
+            if (p.hasPermission("BControlX.Top.Set")) {
                 getHelpTop(suggestion);
             }
         }
-        if (p.hasPermission("ControlX.Top.Set")) {
+        if (p.hasPermission("BControlX.Top.Set")) {
             List<String> list = getHelpTop();
             if (list.size() != 0){
                 for (String s : list){
-                    if (e.getCursor().equalsIgnoreCase("/ControlX top set " + s + " ")) {
+                    if (e.getCursor().equalsIgnoreCase("/BControlX top set " + s + " ")) {
                         suggestion.add("<amount>");
                     }
                 }
             }
         }
-        if (e.getCursor().equalsIgnoreCase("/ControlX top reset ")) {
+        if (e.getCursor().equalsIgnoreCase("/BControlX top reset ")) {
             suggestion.clear();
-            if (p.hasPermission("ControlX.Top.Reset")) {
+            if (p.hasPermission("BControlX.Top.Reset")) {
                 getHelpTop(e.getSuggestions());
             }
         }
@@ -162,7 +162,7 @@ public class TabCompleteListener implements Listener {
 
     private void getControllable(List<String> list){
         for(ProxiedPlayer p : ProxyServer.getInstance().getPlayers()){
-            if (!p.hasPermission("ControlX.Control.Exempt")){
+            if (!p.hasPermission("BControlX.Control.Exempt")){
                 list.add(p.getName());
             }
         }
@@ -175,31 +175,34 @@ public class TabCompleteListener implements Listener {
     }
 
     private void getHelpMain(List<String> list,ProxiedPlayer p){
-        if(p.hasPermission("ControlX.Reload")){
+        if(p.hasPermission("BControlX.Reload")){
             list.add("Reload");
         }
-        if(p.hasPermission("ControlX.Set")){
+        if(p.hasPermission("BControlX.Set")){
             list.add("Set");
         }
-        if(p.hasPermission("ControlX.Top")){
+        if(p.hasPermission("BControlX.List")){
+            list.add("List");
+        }
+        if(p.hasPermission("BControlX.Top")){
             list.add("Top");
         }
-        if(p.hasPermission("ControlX.Info")){
+        if(p.hasPermission("BControlX.Info")){
             list.add("Info");
         }
     }
 
     private void getHelpTop(List<String> list,ProxiedPlayer p){
-        if(p.hasPermission("ControlX.Top.Get")){
+        if(p.hasPermission("BControlX.Top.Get")){
             list.add("get");
         }
-        if(p.hasPermission("ControlX.Top.Set")){
+        if(p.hasPermission("BControlX.Top.Set")){
             list.add("set");
         }
-        if(p.hasPermission("ControlX.Top.Reset")){
+        if(p.hasPermission("BControlX.Top.Reset")){
             list.add("reset");
         }
-        if(p.hasPermission("ControlX.Top.Delete")){
+        if(p.hasPermission("BControlX.Top.Delete")){
             list.add("delete");
         }
     }

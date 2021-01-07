@@ -25,4 +25,6 @@ count:
 save-control-info: true # Indica se salvare informazioni ( come data, durata ecc ) per OGNI controllo
 
 block-control-commands: true
+command-whilitest: # Comandi da non bloccare in controllo
+  - /Invsee
 

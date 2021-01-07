@@ -11,6 +11,8 @@ import net.md_5.bungee.api.CommandSender;
 import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.Title;
 import net.md_5.bungee.api.chat.ClickEvent;
+import net.md_5.bungee.api.chat.ComponentBuilder;
+import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.config.ServerInfo;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
@@ -24,12 +26,12 @@ import java.time.format.DateTimeFormatter;
 
 public class ControlCommand extends Command {
 
-    private final ControlXBungee plugin;
+    private final ControlXBungee instance;
     private final ControlUtils controlUtils;
 
-    public ControlCommand(ControlXBungee plugin,ControlUtils controlUtils){
+    public ControlCommand(ControlXBungee instance, ControlUtils controlUtils){
         super("Control");
-        this.plugin = plugin;
+        this.instance = instance;
         this.controlUtils = controlUtils;
     }
 
@@ -57,7 +59,10 @@ public class ControlCommand extends Command {
         }
 
         if (Language.SERVER.equals("DEFAULT")){
-            p.sendMessage(Utils.colorConsolePrefix(Language.SERVER_NOT_SET));
+            TextComponent message = new TextComponent(Utils.colorPrefix(Language.SERVER_NOT_SET));
+            message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eClicca per impostare il server dei controlli al server corrente.")).create()));
+            message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/BControlX set"));
+            p.sendMessage(message);
             return;
         }
 
@@ -89,7 +94,7 @@ public class ControlCommand extends Command {
             return;
         }
 
-        if (plugin.isAuthMeEnabled()){
+        if (instance.isAuthMeEnabled()){
 
             AuthPlayerManager authPlayerManager = new AuthPlayerManager();
             AuthPlayer toRegister = authPlayerManager.getAuthPlayer(hacker);

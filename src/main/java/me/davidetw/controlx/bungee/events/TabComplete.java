@@ -20,13 +20,13 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-public class TabCompleteListener implements Listener {
+public class TabComplete implements Listener {
 
     private final ControlUtils controlUtils;
     private final FileManager fileManager;
     private final ConfigurationProvider provider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
-    public TabCompleteListener(ControlUtils controlUtils, FileManager fileManager){
+    public TabComplete(ControlUtils controlUtils, FileManager fileManager){
         this.controlUtils = controlUtils;
         this.fileManager = fileManager;
     }

@@ -13,12 +13,12 @@ import net.md_5.bungee.event.EventHandler;
 
 import java.io.IOException;
 
-public class PlayerDisconnectListener implements Listener {
+public class PlayerDisconnect implements Listener {
 
     private final ControlUtils controlUtils;
     private final FileManager fileManager;
 
-    public PlayerDisconnectListener(ControlUtils controlUtils, FileManager fileManager){
+    public PlayerDisconnect(ControlUtils controlUtils, FileManager fileManager){
         this.controlUtils = controlUtils;
         this.fileManager = fileManager;
     }

@@ -19,7 +19,7 @@ public class Language {
     public static String CANNOT_CONTROL_YOURSELF = "&cNon puoi controllare te stesso!";
     public static String NOT_IN_CONTROL = "&cNon puoi useguire comandi in controllo!";
     public static String ONLY_ONE_CONTROL = "&cSei gia' in un controllo con %4%hacker%,&efinisci quel controllo con &a/Finish %hacker%";
-    public static String COMMAND_NOT_FOUND = "&cComando non trovato. &aUtilizza &a/ControlX&a per vedere tutti i comandi disponibili.";
+    public static String COMMAND_NOT_FOUND = "&cComando non trovato. &aPer vedere tutti i comandi disponibili utilizza &a/BControlX&a.";
     public static String DISABLED = "&cFunzione disablitata da config.";
     public static String NAN = "&4%string%&c non risulta un numero valido.";
     public static String NUMBER_INVALID = "&4%number%&c non e' un numero valido!";
@@ -40,7 +40,7 @@ public class Language {
     public static String FINISHINGHACKER = "&aControllo terminato. Grazie della pazienza!";
     public static String RELOAD = "&aPlugin ricaricato correttamente!";
 
-    public static String SERVER_NOT_SET = "&eIl server dei controlli non risulta settato. &eUsa &d/ControlX set &eper settarlo.";
+    public static String SERVER_NOT_SET = "&eIl server dei controlli non risulta settato. Per settarlo &eUsa &d/BControlX.";
     public static String SERVER_OFFLINE = "&cIl server dei &econtrolli&c risulta &4offline&e.";
     public static String SERVER_SET = "&eHai impostato &a&n%server%&r&e come server dei controlli.";
     public static String SERVER_ALREADY = "&a&n%server%&r&e e' gia' settato come server dei controlli.";

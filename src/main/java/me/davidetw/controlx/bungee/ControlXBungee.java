@@ -4,9 +4,9 @@ import fr.xephi.authmebungee.AuthMeBungee;
 import me.davidetw.controlx.bungee.commands.ControlCommand;
 import me.davidetw.controlx.bungee.commands.FinishCommand;
 import me.davidetw.controlx.bungee.commands.MainCommand;
-import me.davidetw.controlx.bungee.events.ChatListener;
-import me.davidetw.controlx.bungee.events.PlayerDisconnectListener;
-import me.davidetw.controlx.bungee.events.TabCompleteListener;
+import me.davidetw.controlx.bungee.events.Chat;
+import me.davidetw.controlx.bungee.events.PlayerDisconnect;
+import me.davidetw.controlx.bungee.events.TabComplete;
 import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
 import me.davidetw.controlx.bungee.file.Language;
@@ -52,7 +52,7 @@ public class ControlXBungee extends Plugin implements Listener {
         }
         console.sendMessage((Utils.colorConsole("")));
         console.sendMessage(Utils.colorConsole("&eControlX&bBungee&8 [&fv" + this.getDescription().getVersion() + "&8]"));
-        console.sendMessage(Utils.colorConsole("&7- &aPlugin abilitato"));
+        console.sendMessage(Utils.colorConsole("&aPlugin abilitato"));
         sendInfo(console);
         if(Language.CONTROL_STAFFER_COUNT){
             ProxyServer.getInstance().getScheduler().schedule(this, new Runnable() {
@@ -71,7 +71,7 @@ public class ControlXBungee extends Plugin implements Listener {
         CommandSender console = this.getProxy().getConsole();
         console.sendMessage(Utils.color(""));
         console.sendMessage(Utils.color("&eControlX&bBungee &8[&fv" + this.getDescription().getVersion() + "&8]"));
-        console.sendMessage(Utils.color("&7- &cPlugin disabilitato"));
+        console.sendMessage(Utils.color("&cPlugin disabilitato"));
         sendInfo(console);
     }
 
@@ -85,10 +85,10 @@ public class ControlXBungee extends Plugin implements Listener {
 
     private void registerListener() {
         if (Language.BLOCK_COMMANDS){
-            this.getProxy().getPluginManager().registerListener(this,new ChatListener(controlUtils));
+            this.getProxy().getPluginManager().registerListener(this,new Chat(fileManager, controlUtils));
         }
-        this.getProxy().getPluginManager().registerListener(this,new PlayerDisconnectListener(controlUtils, fileManager));
-        this.getProxy().getPluginManager().registerListener(this,new TabCompleteListener(controlUtils, fileManager));
+        this.getProxy().getPluginManager().registerListener(this,new PlayerDisconnect(controlUtils, fileManager));
+        this.getProxy().getPluginManager().registerListener(this,new TabComplete(controlUtils, fileManager));
         this.getProxy().registerChannel("controlx:control");
         this.getProxy().registerChannel("controlx:finish");
     }

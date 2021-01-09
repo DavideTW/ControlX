@@ -4,7 +4,6 @@ import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
 import me.davidetw.controlx.bungee.file.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
-import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.event.ChatEvent;
 import net.md_5.bungee.api.plugin.Listener;

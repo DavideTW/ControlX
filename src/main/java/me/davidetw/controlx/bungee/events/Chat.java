@@ -34,7 +34,7 @@ public class Chat implements Listener {
             return;
         }
 
-        if (containsIgnoreCase(fileManager.getConfig().getStringList("command-whilitest"),e.getMessage())){
+        if (containsIgnoreCase(fileManager.getConfig().getStringList("command-whitelist"),e.getMessage())){
             return;
         }
 

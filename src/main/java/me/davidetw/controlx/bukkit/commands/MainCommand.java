@@ -78,7 +78,8 @@ public class MainCommand implements CommandExecutor {
                 sender.sendMessage(Utils.color("  &d/ControlX &8- &eMostra questo menu"));
                 sender.sendMessage(Utils.color("  &d/ControlX Reload &8- &eRicarica il plugin"));
                 if (Language.ENABLE_LOCATION){
-                    sender.sendMessage(Utils.color("  &d/ControlX Set hacker/staffer &8- &eImposta la posizione dell'hacker/staffer"));
+                    sender.sendMessage(Utils.color("  &d/ControlX Set hacker &8- &eImposta la posizione dell'hacker"));
+                    sender.sendMessage(Utils.color("  &d/ControlX Set staffer &8- &eImposta la posizione dello staffer"));
                 }
                 sender.sendMessage(Utils.color(""));
                 sender.sendMessage(Utils.color("  &f&kI&r &aDeveloped by &cDavideTW &f&kI&r"));

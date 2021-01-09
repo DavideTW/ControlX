@@ -1,6 +1,7 @@
 package me.davidetw.controlx.bungee.events;
 
 import me.davidetw.controlx.bungee.file.FileManager;
+import me.davidetw.controlx.bungee.file.Language;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
 import me.davidetw.controlx.bungee.utils.Utils;
 import me.davidetw.controlx.bungee.utils.object.Control;
@@ -57,64 +58,70 @@ public class TabComplete implements Listener {
             suggestion.clear();
             getHelpMain(suggestion,p);
         }
-        if (e.getCursor().equalsIgnoreCase("/BControlX info ")) {
-            suggestion.clear();
-            getInfo(suggestion);
+        if (Language.SAVE_CONTROL){
+            if (e.getCursor().equalsIgnoreCase("/BControlX info ")) {
+                suggestion.clear();
+                getInfo(suggestion);
+            }
         }
-        if (p.hasPermission("BControlX.Info.Inspect")){
-            List<String> list = getInfo();
-            if (list != null && list.size() != 0){
-                for (String s : list){
-                    if (e.getCursor().equalsIgnoreCase("/BControlX info " + s + " ")){
-                        File file = new File("plugins/ControlX/users/" + s.toUpperCase() + ".yml");
-                        Configuration playerConfig;
-                        try {
-                            playerConfig = provider.load(file);
-                        } catch (IOException ex) {
-                            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare il file " + file.getName() + "."));
-                            ex.printStackTrace();
-                            return;
-                        }
+        if (Language.SAVE_CONTROL){
+            if (p.hasPermission("BControlX.Info.Inspect")){
+                List<String> list = getInfo();
+                if (list != null && list.size() != 0){
+                    for (String s : list){
+                        if (e.getCursor().equalsIgnoreCase("/BControlX info " + s + " ")){
+                            File file = new File("plugins/ControlX/users/" + s.toUpperCase() + ".yml");
+                            Configuration playerConfig;
+                            try {
+                                playerConfig = provider.load(file);
+                            } catch (IOException ex) {
+                                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare il file " + file.getName() + "."));
+                                ex.printStackTrace();
+                                return;
+                            }
 
-                        suggestion.clear();
+                            suggestion.clear();
 
-                        for (int i = 1; i <= playerConfig.getSection("controls").getKeys().size(); i++){
-                            suggestion.add("" + i);
+                            for (int i = 1; i <= playerConfig.getSection("controls").getKeys().size(); i++){
+                                suggestion.add("" + i);
+                            }
                         }
                     }
                 }
             }
         }
-        if (e.getCursor().equalsIgnoreCase("/BControlX top ")) {
-            suggestion.clear();
-            getHelpTop(suggestion,p);
-        }
-        if (e.getCursor().equalsIgnoreCase("/BControlX top get ")) {
-            suggestion.clear();
-            if (p.hasPermission("BControlX.Top.Get")) {
-                getHelpTop(suggestion);
+        if (Language.CONTROL_STAFFER_COUNT){
+            if (e.getCursor().equalsIgnoreCase("/BControlX top ")) {
+                suggestion.clear();
+                getHelpTop(suggestion,p);
             }
-        }
-        if (e.getCursor().equalsIgnoreCase("/BControlX top set ")) {
-            suggestion.clear();
+            if (e.getCursor().equalsIgnoreCase("/BControlX top get ")) {
+                suggestion.clear();
+                if (p.hasPermission("BControlX.Top.Get")) {
+                    getHelpTop(suggestion);
+                }
+            }
+            if (e.getCursor().equalsIgnoreCase("/BControlX top set ")) {
+                suggestion.clear();
+                if (p.hasPermission("BControlX.Top.Set")) {
+                    getHelpTop(suggestion);
+                }
+            }
             if (p.hasPermission("BControlX.Top.Set")) {
-                getHelpTop(suggestion);
-            }
-        }
-        if (p.hasPermission("BControlX.Top.Set")) {
-            List<String> list = getHelpTop();
-            if (list.size() != 0){
-                for (String s : list){
-                    if (e.getCursor().equalsIgnoreCase("/BControlX top set " + s + " ")) {
-                        suggestion.add("<amount>");
+                List<String> list = getHelpTop();
+                if (list.size() != 0){
+                    for (String s : list){
+                        if (e.getCursor().equalsIgnoreCase("/BControlX top set " + s + " ")) {
+                            suggestion.add("<amount>");
+                        }
                     }
                 }
             }
-        }
-        if (e.getCursor().equalsIgnoreCase("/BControlX top reset ")) {
-            suggestion.clear();
-            if (p.hasPermission("BControlX.Top.Reset")) {
-                getHelpTop(e.getSuggestions());
+            if (e.getCursor().equalsIgnoreCase("/BControlX top reset ")) {
+                suggestion.clear();
+                if (p.hasPermission("BControlX.Top.Reset")) {
+                    getHelpTop(e.getSuggestions());
+                }
             }
         }
 
@@ -184,8 +191,10 @@ public class TabComplete implements Listener {
         if(p.hasPermission("BControlX.List")){
             list.add("List");
         }
-        if(p.hasPermission("BControlX.Top")){
-            list.add("Top");
+        if (Language.CONTROL_STAFFER_COUNT){
+            if(p.hasPermission("BControlX.Top")){
+                list.add("Top");
+            }
         }
         if(p.hasPermission("BControlX.Info")){
             list.add("Info");

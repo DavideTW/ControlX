@@ -13,6 +13,7 @@ import java.util.HashMap;
 public class ControlXBukkit extends JavaPlugin {
 
     private FileManager fileManager;
+    private PluginMessage pluginMessage;
     private final HashMap<String,String> controlled = new HashMap<>();
     private final HashMap<String,Boolean> controlledClick = new HashMap<>();
 
@@ -21,9 +22,19 @@ public class ControlXBukkit extends JavaPlugin {
         createLoad();
         registerListener();
         registerCommands();
+        sendInfo();
+    }
+
+    @Override
+    public void onDisable() {
+        sendInfo();
+        getServer().getMessenger().unregisterIncomingPluginChannel(this,"controlx:control");
+        getServer().getMessenger().unregisterIncomingPluginChannel(this,"controlx:finish");
+    }
+
+    private void sendInfo(){
         Bukkit.getLogger().info(Utils.color(""));
         Bukkit.getLogger().info(Utils.color("&eControlX&bBukkit&8 [&fv" + this.getDescription().getVersion() + "&8]"));
-        Bukkit.getLogger().info(Utils.color("&aPlugin abilitato"));
         Bukkit.getLogger().info(Utils.color("&3Autore &8» &5DavideTW"));
         Bukkit.getLogger().info(Utils.color(""));
         Bukkit.getLogger().info(Utils.color("&6Spigot &8» &7https://www.spigotmc.org/members/davidetw.1121928/"));
@@ -49,8 +60,9 @@ public class ControlXBukkit extends JavaPlugin {
     }
 
     private void registerListener(){
-        getServer().getMessenger().registerIncomingPluginChannel(this, "controlx:control", new PluginMessage(fileManager,this));
-        getServer().getMessenger().registerIncomingPluginChannel(this, "controlx:finish", new PluginMessage(fileManager,this));
+        pluginMessage = new PluginMessage(fileManager,this);
+        getServer().getMessenger().registerIncomingPluginChannel(this, "controlx:control", pluginMessage);
+        getServer().getMessenger().registerIncomingPluginChannel(this, "controlx:finish", pluginMessage);
         if (Language.ENABLE_MOVE){
             getServer().getPluginManager().registerEvents(new PlayerMove(this),this);
         }
@@ -73,20 +85,9 @@ public class ControlXBukkit extends JavaPlugin {
             }
         }
         if (Language.GUI_HACKER){
-            getServer().getPluginManager().registerEvents(new InventoryListener(this,fileManager),this);
+            getServer().getMessenger().registerOutgoingPluginChannel(this, "controlx:command");
+            getServer().getPluginManager().registerEvents(new Inventory(this,fileManager, pluginMessage),this);
         }
-    }
-
-    @Override
-    public void onDisable() {
-        Bukkit.getLogger().info(Utils.color(""));
-        Bukkit.getLogger().info(Utils.color("&eControlX&bBukkit&8 [&fv" + this.getDescription().getVersion() + "&8]"));
-        Bukkit.getLogger().info(Utils.color("&cPlugin disabilitato"));
-        Bukkit.getLogger().info(Utils.color("&3Autore &8» &5DavideTW"));
-        Bukkit.getLogger().info(Utils.color(""));
-        Bukkit.getLogger().info(Utils.color("&6Spigot &8» &7https://www.spigotmc.org/members/davidetw.1121928/"));
-        Bukkit.getLogger().info(Utils.color("&bTelegram &8» &7https://t.me/DavideTW &f-&7 @DavideTW"));
-        Bukkit.getLogger().info(Utils.color(""));
     }
 
     public HashMap<String, Boolean> getControlledClick() { return controlledClick; }

@@ -12,6 +12,10 @@ import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.messaging.PluginMessageListener;
 
+import java.io.ByteArrayOutputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
+
 public class PluginMessage implements PluginMessageListener {
 
     private final FileManager fileManager;
@@ -71,6 +75,17 @@ public class PluginMessage implements PluginMessageListener {
             instance.getControlled().remove(q.getName());
             instance.getControlledClick().remove(q.getName());
         }
+    }
+
+    public void sendBungeecord(Player p, String subChannel, String message) {
+        ByteArrayOutputStream b = new ByteArrayOutputStream();
+        DataOutputStream out = new DataOutputStream(b);
+        try{
+            out.writeUTF(subChannel);
+            out.writeUTF(message);
+        }catch (IOException ex) {
+        }
+        p.sendPluginMessage(instance, "controlx:command", b.toByteArray());
     }
 
 }

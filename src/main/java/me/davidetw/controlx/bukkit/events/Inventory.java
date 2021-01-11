@@ -13,14 +13,16 @@ import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 
-public class InventoryListener implements Listener {
+public class Inventory implements Listener {
 
     private final ControlXBukkit instance;
     private final FileManager fileManager;
+    private final PluginMessage pluginMessage;
 
-    public InventoryListener(ControlXBukkit instance, FileManager fileManager) {
+    public Inventory(ControlXBukkit instance, FileManager fileManager, PluginMessage pluginMessage) {
         this.instance = instance;
         this.fileManager = fileManager;
+        this.pluginMessage = pluginMessage;
     }
 
     @EventHandler
@@ -34,7 +36,8 @@ public class InventoryListener implements Listener {
             }
 
             String itemConfig = getItemFromSlot(e);
-            String name = e.getWhoClicked().getName();
+            Player p = (Player) e.getWhoClicked();
+            String name = p.getName();
             instance.getControlledClick().put(name,true);
             if (itemConfig != null){
                 String type = fileManager.getGuiFileManager().getString("hacker.items." + itemConfig + ".type");
@@ -46,12 +49,13 @@ public class InventoryListener implements Listener {
                             instance.getServer().broadcastMessage(Utils.colorPrefix(action.replaceAll("%hacker%",name)));
                             break;
                         case "BUNGEE_COMMAND":
+                            pluginMessage.sendBungeecord(p,"ControlXCommand",action.replaceAll("%hacker%",name));
                             break;
                         case "MESSAGE":
                             String stafferName = instance.getControlled().get(e.getWhoClicked().getName());
                             if (stafferName != null){
-                                Player p = Bukkit.getPlayerExact(stafferName);
-                                if (p != null && p.isOnline()){
+                                Player q = Bukkit.getPlayerExact(stafferName);
+                                if (q != null && q.isOnline()){
                                     p.sendMessage(Utils.colorPrefix(action.replaceAll("%hacker%",name)));
                                 }
                             }
@@ -72,7 +76,7 @@ public class InventoryListener implements Listener {
                     public void run() {
                         Utils.createGui((Player) e.getPlayer(),"hacker",fileManager);
                     }
-                }.runTaskLater(instance, 1L);
+                }.runTask(instance);
             }else{
                 instance.getControlledClick().remove(e.getPlayer().getName());
             }

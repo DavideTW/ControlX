@@ -32,24 +32,6 @@ public class ControlUtils {
         this.fileManager = fileManager;
     }
 
-    public Control getControlFromHacker(String hacker){
-        for(Control c : this.getControl()){
-            if (c.getHacker().equals(hacker)){
-                return c;
-            }
-        }
-        return null;
-    }
-
-    public Control getControlFromStaffer(String staffer){
-        for(Control c : this.getControl()){
-            if (c.getStaffer().equals(staffer)){
-                return c;
-            }
-        }
-        return null;
-    }
-
     public ControlTop getMax(List<ControlTop> lista){
         double max = 0.0;
         ControlTop controlTop = null;
@@ -66,6 +48,7 @@ public class ControlUtils {
         ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&7Sto calcolando la top..."));
         top.clear();
         List<ControlTop> temp = new ArrayList<>();
+
         for (String s : fileManager.getCount().getSection("amount").getKeys()){
             ControlTop c = new ControlTop(s,fileManager.getCount().getInt("amount." + s));
             temp.add(c);
@@ -137,6 +120,24 @@ public class ControlUtils {
             ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel salvare il file " + name + ".yml."));
             e.printStackTrace();
         }
+    }
+
+    public Control getControlFromHacker(String hacker){
+        for(Control c : this.getControl()){
+            if (c.getHacker().equals(hacker)){
+                return c;
+            }
+        }
+        return null;
+    }
+
+    public Control getControlFromStaffer(String staffer){
+        for(Control c : this.getControl()){
+            if (c.getStaffer().equals(staffer)){
+                return c;
+            }
+        }
+        return null;
     }
 
     public List<Control> getControl() { return control; }

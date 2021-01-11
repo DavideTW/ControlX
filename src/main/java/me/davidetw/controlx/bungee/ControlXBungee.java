@@ -1,19 +1,20 @@
 package me.davidetw.controlx.bungee;
 
 import fr.xephi.authmebungee.AuthMeBungee;
+
 import me.davidetw.controlx.bungee.commands.ControlCommand;
 import me.davidetw.controlx.bungee.commands.FinishCommand;
 import me.davidetw.controlx.bungee.commands.MainCommand;
 import me.davidetw.controlx.bungee.events.Chat;
 import me.davidetw.controlx.bungee.events.PlayerDisconnect;
+import me.davidetw.controlx.bungee.events.PluginMessage;
 import me.davidetw.controlx.bungee.events.TabComplete;
 import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
 import me.davidetw.controlx.bungee.file.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
-import net.md_5.bungee.api.CommandSender;
+
 import net.md_5.bungee.api.ProxyServer;
-import net.md_5.bungee.api.plugin.Command;
 import net.md_5.bungee.api.plugin.Listener;
 import net.md_5.bungee.api.plugin.Plugin;
 
@@ -25,35 +26,18 @@ public class ControlXBungee extends Plugin implements Listener {
     private FileManager fileManager;
     private ControlUtils controlUtils;
 
-    private static boolean isAuthMeEnabled = false;
+    private boolean isAuthMeEnabled = false;
 
     @Override
     public void onEnable(){
         fileManager = new FileManager(this);
-        CommandSender console = this.getProxy().getConsole();
-        try {
-            fileManager.createFile();
-            fileManager.loadFile();
-            if (Language.CONTROL_STAFFER_COUNT){
-                fileManager.loadCount();
-            }
-        } catch (IOException e) {
-            console.sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare/creare i file."));
-            e.printStackTrace();
-            return;
-        }
+        this.createLoadFile();
         controlUtils = new ControlUtils(this, fileManager);
         this.registerCommand();
         this.registerListener();
-        Plugin p = ProxyServer.getInstance().getPluginManager().getPlugin("AuthMeBungee");
-        if (p instanceof AuthMeBungee){
-            isAuthMeEnabled = true;
-            console.sendMessage(Utils.colorConsole("[ControlXBungee] &ePlugin AuthMeBungee Trovato! "));
-        }
-        console.sendMessage((Utils.colorConsole("")));
-        console.sendMessage(Utils.colorConsole("&eControlX&bBungee&8 [&fv" + this.getDescription().getVersion() + "&8]"));
-        console.sendMessage(Utils.colorConsole("&aPlugin abilitato"));
-        sendInfo(console);
+        this.checkForAuthme();
+        this.sendInfo();
+
         if(Language.CONTROL_STAFFER_COUNT){
             ProxyServer.getInstance().getScheduler().schedule(this, new Runnable() {
                 @Override
@@ -68,19 +52,33 @@ public class ControlXBungee extends Plugin implements Listener {
 
     @Override
     public void onDisable(){
-        CommandSender console = this.getProxy().getConsole();
-        console.sendMessage(Utils.color(""));
-        console.sendMessage(Utils.color("&eControlX&bBungee &8[&fv" + this.getDescription().getVersion() + "&8]"));
-        console.sendMessage(Utils.color("&cPlugin disabilitato"));
-        sendInfo(console);
+        this.sendInfo();
+        this.getProxy().unregisterChannel("controlx:control");
+        this.getProxy().unregisterChannel("controlx:finish");
+        this.getProxy().unregisterChannel("controlx:command");
     }
 
-    private void sendInfo(CommandSender console) {
-        console.sendMessage(Utils.color("&3Autore &8» &5DavideTW"));
-        console.sendMessage(Utils.color(""));
-        console.sendMessage(Utils.color("&6Spigot &8» &7https://www.spigotmc.org/members/davidetw.1121928/"));
-        console.sendMessage(Utils.color("&bTelegram &8» &7https://t.me/DavideTW &f-&7 @DavideTW"));
-        console.sendMessage(Utils.color(""));
+    private void sendInfo() {
+        this.getProxy().getConsole().sendMessage((Utils.color("")));
+        this.getProxy().getConsole().sendMessage(Utils.color("&eControlX&bBungee&8 [&fv" + this.getDescription().getVersion() + "&8]"));
+        this.getProxy().getConsole().sendMessage(Utils.color("&3Autore &8» &5DavideTW"));
+        this.getProxy().getConsole().sendMessage(Utils.color(""));
+        this.getProxy().getConsole().sendMessage(Utils.color("&6Spigot &8» &7https://www.spigotmc.org/members/davidetw.1121928/"));
+        this.getProxy().getConsole().sendMessage(Utils.color("&bTelegram &8» &7https://t.me/DavideTW &f-&7 @DavideTW"));
+        this.getProxy().getConsole().sendMessage(Utils.color(""));
+    }
+
+    private void createLoadFile(){
+        try {
+            fileManager.createFile();
+            fileManager.loadFile();
+            if (Language.CONTROL_STAFFER_COUNT){
+                fileManager.loadCount();
+            }
+        } catch (IOException e) {
+            this.getProxy().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare/creare i file."));
+            e.printStackTrace();
+        }
     }
 
     private void registerListener() {
@@ -89,14 +87,24 @@ public class ControlXBungee extends Plugin implements Listener {
         }
         this.getProxy().getPluginManager().registerListener(this,new PlayerDisconnect(controlUtils, fileManager));
         this.getProxy().getPluginManager().registerListener(this,new TabComplete(controlUtils, fileManager));
+        this.getProxy().getPluginManager().registerListener(this,new PluginMessage());
         this.getProxy().registerChannel("controlx:control");
         this.getProxy().registerChannel("controlx:finish");
+        this.getProxy().registerChannel("controlx:command");
     }
 
     private void registerCommand(){
-        this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new MainCommand(this, fileManager, controlUtils));
-        this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new ControlCommand(this,controlUtils));
-        this.getProxy().getPluginManager().registerCommand((Plugin)this, (Command)new FinishCommand(controlUtils, fileManager));
+        this.getProxy().getPluginManager().registerCommand(this, new MainCommand(this, fileManager, controlUtils));
+        this.getProxy().getPluginManager().registerCommand(this, new ControlCommand(this,controlUtils));
+        this.getProxy().getPluginManager().registerCommand(this, new FinishCommand(controlUtils, fileManager));
+    }
+
+    private void checkForAuthme(){
+        Plugin p = ProxyServer.getInstance().getPluginManager().getPlugin("AuthMeBungee");
+        if (p instanceof AuthMeBungee){
+            isAuthMeEnabled = true;
+            this.getProxy().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] &ePlugin AuthMeBungee Trovato! "));
+        }
     }
 
     public boolean isAuthMeEnabled() { return isAuthMeEnabled; }

@@ -47,7 +47,6 @@ public class Utils {
         ByteArrayOutputStream stream = new ByteArrayOutputStream();
         DataOutputStream out = new DataOutputStream(stream);
         try {
-            //out.writeUTF("controlx:control");
             out.writeUTF(message);
         } catch (IOException ignored) {
         }

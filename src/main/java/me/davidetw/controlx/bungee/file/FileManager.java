@@ -16,7 +16,6 @@ public class FileManager {
     private File configFile;
     public static ConfigurationProvider configProvider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
-    private Configuration messages;
     private File messagesFile;
     public static ConfigurationProvider messagesProvider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
@@ -100,7 +99,7 @@ public class FileManager {
 
     public void loadFile() throws IOException {
         config = configProvider.load(configFile);
-        messages = messagesProvider.load(messagesFile);
+        Configuration messages = messagesProvider.load(messagesFile);
         Language.loadConfig(config);
         Language.loadMessages(messages);
     }

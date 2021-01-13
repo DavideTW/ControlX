@@ -1,7 +1,6 @@
 package me.davidetw.controlx.bukkit;
 
 import me.davidetw.controlx.bukkit.commands.MainCommand;
-import me.davidetw.controlx.bukkit.commands.TabComplete;
 import me.davidetw.controlx.bukkit.events.*;
 import me.davidetw.controlx.bukkit.file.FileManager;
 import me.davidetw.controlx.bukkit.file.Language;
@@ -35,13 +34,13 @@ public class ControlXBukkit extends JavaPlugin {
     }
 
     private void sendInfo(){
-        Bukkit.getLogger().info(Utils.color(""));
-        Bukkit.getLogger().info(Utils.color("&eControlX&bBukkit&8 [&fv" + this.getDescription().getVersion() + "&8]"));
-        Bukkit.getLogger().info(Utils.color("&3Autore &8» &5DavideTW"));
-        Bukkit.getLogger().info(Utils.color(""));
-        Bukkit.getLogger().info(Utils.color("&6Spigot &8» &7https://www.spigotmc.org/members/davidetw.1121928/"));
-        Bukkit.getLogger().info(Utils.color("&bTelegram &8» &7https://t.me/DavideTW &f-&7 @DavideTW"));
-        Bukkit.getLogger().info(Utils.color(""));
+        Bukkit.getConsoleSender().sendMessage(Utils.color(""));
+        Bukkit.getConsoleSender().sendMessage(Utils.color("&eControlX&bBukkit&8 [&fv" + this.getDescription().getVersion() + "&8]"));
+        Bukkit.getConsoleSender().sendMessage(Utils.color("&3Autore &8» &5DavideTW"));
+        Bukkit.getConsoleSender().sendMessage(Utils.color(""));
+        Bukkit.getConsoleSender().sendMessage(Utils.color("&6Spigot &8» &7https://www.spigotmc.org/members/davidetw.1121928/"));
+        Bukkit.getConsoleSender().sendMessage(Utils.color("&bTelegram &8» &7https://t.me/DavideTW &f-&7 @DavideTW"));
+        Bukkit.getConsoleSender().sendMessage(Utils.color(""));
     }
 
     private void createLoad(){
@@ -60,7 +59,7 @@ public class ControlXBukkit extends JavaPlugin {
     private void registerCommands() {
         PluginCommand command = getCommand("controlx");
         command.setExecutor(new MainCommand(this, fileManager));
-        command.setTabCompleter(new TabComplete());
+        command.setTabCompleter(new MainCommand(this,fileManager));
     }
 
     private void registerListener(){

@@ -1,11 +1,13 @@
 package me.davidetw.controlx.bukkit;
 
 import me.davidetw.controlx.bukkit.commands.MainCommand;
+import me.davidetw.controlx.bukkit.commands.TabComplete;
 import me.davidetw.controlx.bukkit.events.*;
 import me.davidetw.controlx.bukkit.file.FileManager;
 import me.davidetw.controlx.bukkit.file.Language;
 import me.davidetw.controlx.bukkit.utils.Utils;
 import org.bukkit.Bukkit;
+import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.HashMap;
@@ -56,7 +58,9 @@ public class ControlXBukkit extends JavaPlugin {
     }
 
     private void registerCommands() {
-        getCommand("controlx").setExecutor(new MainCommand(this, fileManager));
+        PluginCommand command = getCommand("controlx");
+        command.setExecutor(new MainCommand(this, fileManager));
+        command.setTabCompleter(new TabComplete());
     }
 
     private void registerListener(){

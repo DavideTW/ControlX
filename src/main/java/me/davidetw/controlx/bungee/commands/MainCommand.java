@@ -15,6 +15,7 @@ import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Command;
+import net.md_5.bungee.api.plugin.TabExecutor;
 import net.md_5.bungee.config.Configuration;
 import net.md_5.bungee.config.ConfigurationProvider;
 import net.md_5.bungee.config.YamlConfiguration;
@@ -23,7 +24,7 @@ import java.io.File;
 import java.io.IOException;
 import java.math.BigInteger;
 
-public class MainCommand extends Command {
+public class MainCommand extends Command implements TabExecutor {
 
     private final ControlXBungee instance;
     private final FileManager fileManager;
@@ -552,5 +553,11 @@ public class MainCommand extends Command {
         }else{
             sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));
         }
+    }
+
+    @Override
+    public Iterable<String> onTabComplete(CommandSender commandSender, String[] args) {
+        ProxyServer.getInstance().getLogger().info("TabExecutor by " + commandSender);
+        return null;
     }
 }

@@ -1,12 +1,12 @@
 package me.davidetw.controlx.bukkit.file;
 
+import com.google.common.io.ByteStreams;
 import me.davidetw.controlx.bukkit.ControlXBukkit;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 
-import java.io.File;
-import java.io.IOException;
+import java.io.*;
 
 public class FileManager {
 
@@ -36,11 +36,41 @@ public class FileManager {
         Language.loadMessages(messagesFileManager);
     }
 
+    public void createConfig() {
+        File file = new File(instance.getDataFolder(),"config.yml");
+        if (!file.exists()) {
+            try {
+                file.createNewFile();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            try {
+                try (InputStream is = instance.getResource("bukkit/config.yml");
+                     OutputStream os = new FileOutputStream(file)) {
+                    ByteStreams.copy(is, os);
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
     public void createMessagesFileManager() {
         File messagesFile = new File(instance.getDataFolder(), "messages.yml");
         if (!messagesFile.exists()) {
-            messagesFile.getParentFile().mkdir();
-            instance.saveResource("bukkit/messages.yml", false);
+            try {
+                messagesFile.createNewFile();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            try {
+                try (InputStream is = instance.getResource("bukkit/messages.yml");
+                     OutputStream os = new FileOutputStream(messagesFile)) {
+                    ByteStreams.copy(is, os);
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
 
         messagesFileManager = new YamlConfiguration();
@@ -54,8 +84,19 @@ public class FileManager {
     public void createGuiFileManager() {
         File guiFile = new File(instance.getDataFolder(), "gui.yml");
         if (!guiFile.exists()) {
-            guiFile.getParentFile().mkdir();
-            instance.saveResource("bukkit/gui.yml", false);
+            try {
+                guiFile.createNewFile();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            try {
+                try (InputStream is = instance.getResource("bukkit/gui.yml");
+                     OutputStream os = new FileOutputStream(guiFile)) {
+                    ByteStreams.copy(is, os);
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
 
         guiFileManager = new YamlConfiguration();
@@ -69,8 +110,19 @@ public class FileManager {
     public void createLocationFileManager() {
         File locationFile = new File(instance.getDataFolder(), "location.yml");
         if (!locationFile.exists()) {
-            locationFile.getParentFile().mkdir();
-            instance.saveResource("bukkit/location.yml", false);
+            try {
+                locationFile.createNewFile();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            try {
+                try (InputStream is = instance.getResource("bukkit/location.yml");
+                     OutputStream os = new FileOutputStream(locationFile)) {
+                    ByteStreams.copy(is, os);
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
 
         locationFileManager = new YamlConfiguration();

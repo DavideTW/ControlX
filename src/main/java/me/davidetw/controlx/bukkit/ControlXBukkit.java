@@ -1,6 +1,7 @@
 package me.davidetw.controlx.bukkit;
 
 import me.davidetw.controlx.bukkit.commands.MainCommand;
+import me.davidetw.controlx.bukkit.commands.TabComplete;
 import me.davidetw.controlx.bukkit.events.*;
 import me.davidetw.controlx.bukkit.file.FileManager;
 import me.davidetw.controlx.bukkit.file.Language;
@@ -44,9 +45,10 @@ public class ControlXBukkit extends JavaPlugin {
     }
 
     private void createLoad(){
+        if (!getDataFolder().exists()) getDataFolder().mkdir();
         fileManager = new FileManager(this);
         fileManager.createMessagesFileManager();
-        saveDefaultConfig();
+        fileManager.createConfig();
         if (Language.ENABLE_LOCATION){
             fileManager.createLocationFileManager();
         }
@@ -59,7 +61,7 @@ public class ControlXBukkit extends JavaPlugin {
     private void registerCommands() {
         PluginCommand command = getCommand("controlx");
         command.setExecutor(new MainCommand(this, fileManager));
-        command.setTabCompleter(new MainCommand(this,fileManager));
+        command.setTabCompleter(new TabComplete(this));
     }
 
     private void registerListener(){

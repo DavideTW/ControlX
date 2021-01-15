@@ -12,3 +12,4 @@ error:
   only-player: '&cSolo i player possono eseguire questo comando.'
   no-permission: '&cNon hai il permesso per eseguire questo comando.'
   command-not-found: '&cComando non trovato. &aUtilizza &a/ControlX&a per vedere tutti i comandi disponibili.'
+  function-disabled: '&cFunzione disabilitata da config.'

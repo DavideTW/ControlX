@@ -61,7 +61,7 @@ public class ControlXBukkit extends JavaPlugin {
     private void registerCommands() {
         PluginCommand command = getCommand("controlx");
         command.setExecutor(new MainCommand(this, fileManager));
-        command.setTabCompleter(new TabComplete(this));
+        command.setTabCompleter(new TabComplete());
     }
 
     private void registerListener(){

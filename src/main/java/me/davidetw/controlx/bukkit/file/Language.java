@@ -13,6 +13,7 @@ public class Language {
     public static String ONLY_PLAYER = "&cSolo i player possono eseguire questo comando.";
     public static String NO_PERMISSION = "&cNon hai il permesso per eseguire questo comando.";
     public static String COMMAND_NOT_FOUND = "&cComando non trovato. &aUtilizza &a/ControlX&a per vedere tutti i comandi disponibili.";
+    public static String DISABLED = "&cFunzione disabilitata da config.";
 
     public static String RELOAD = "&aPlugin ricaricato correttamente!";
 
@@ -42,6 +43,7 @@ public class Language {
         ONLY_PLAYER = messages.getString("error.only-player");
         NO_PERMISSION = messages.getString("error.no-permission");
         COMMAND_NOT_FOUND = messages.getString("error.command-not-found");
+        DISABLED = messages.getString("error.function-disabled");
 
         LOCATION_STAFFER_SAVED = messages.getString("location.saved.staffer");
         LOCATION_HACKER_SAVED = messages.getString("location.saved.hacker");

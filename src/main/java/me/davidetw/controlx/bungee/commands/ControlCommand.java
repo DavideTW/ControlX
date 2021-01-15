@@ -94,7 +94,7 @@ public class ControlCommand extends Command {
             return;
         }
 
-        if (instance.isAuthMeEnabled()){
+        if (instance.isAuthMeEnabled()){ // TODO: AuthMeBungee Hook
 
             AuthPlayerManager authPlayerManager = new AuthPlayerManager();
             AuthPlayer toRegister = authPlayerManager.getAuthPlayer(hacker);

@@ -8,7 +8,7 @@ import net.md_5.bungee.config.YamlConfiguration;
 
 import java.io.*;
 
-public class FileManager {
+public class FileManager { //TODO: Language from config en it
 
     private final Plugin plugin;
 

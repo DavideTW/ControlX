@@ -104,6 +104,11 @@ public class MainCommand implements CommandExecutor {
 
                 Player p = (Player)sender;
 
+                if (!Language.ENABLE_LOCATION){
+                    sender.sendMessage(Utils.colorPrefix(Language.DISABLED));
+                    return true;
+                }
+
                 if (!p.hasPermission("ControlX.Set")){
                     sender.sendMessage(Utils.colorPrefix(Language.NO_PERMISSION));
                     return true;

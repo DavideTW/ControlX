@@ -1,5 +1,6 @@
 name: ControlX
-version: 0.1
+version: 1.0
 author: DavideTW
 description: ControlX - Bungee
 main: me.davidetw.controlx.bungee.ControlXBungee
+softdepend: [AuthMeBungee]

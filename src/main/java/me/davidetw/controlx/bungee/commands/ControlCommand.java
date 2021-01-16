@@ -94,14 +94,16 @@ public class ControlCommand extends Command {
             return;
         }
 
-        if (instance.isAuthMeEnabled()){ // TODO: AuthMeBungee Hook
+        if (instance.isAuthMeEnabled()){
 
             AuthPlayerManager authPlayerManager = new AuthPlayerManager();
             AuthPlayer toRegister = authPlayerManager.getAuthPlayer(hacker);
 
-            if (!toRegister.isLogged()){
-                p.sendMessage(Utils.colorConsolePrefix(Language.ISNT_LOGGED.replaceAll("%hacker%",name)));
-                return;
+            if (toRegister != null){
+                if (!toRegister.isLogged()){
+                    p.sendMessage(Utils.colorConsolePrefix(Language.ISNT_LOGGED.replaceAll("%hacker%",name)));
+                    return;
+                }
             }
         }
 
@@ -163,7 +165,7 @@ public class ControlCommand extends Command {
     private boolean isOnline(String ADDRESS, String PORT){
         try {
             Socket s = new Socket();
-            s.connect(new InetSocketAddress(ADDRESS, Integer.parseInt(PORT)), 10);
+            s.connect(new InetSocketAddress(ADDRESS, Integer.parseInt(PORT)), 20);
             s.close();
             return true;
         } catch (IOException e) {

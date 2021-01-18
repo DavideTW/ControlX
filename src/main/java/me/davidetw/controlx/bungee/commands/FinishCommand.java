@@ -11,10 +11,14 @@ import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Command;
+import net.md_5.bungee.api.plugin.TabExecutor;
+import org.bukkit.entity.Player;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
-public class FinishCommand extends Command {
+public class FinishCommand extends Command implements TabExecutor {
 
     private final ControlUtils controlUtils;
     private final FileManager fileManager;
@@ -108,5 +112,17 @@ public class FinishCommand extends Command {
 
         ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix(Language.FINISHING.replaceAll("%hacker%",name).replaceAll("%staff%",p.getName())));
 
+    }
+
+    @Override
+    public Iterable<String> onTabComplete(CommandSender commandSender, String[] strings) {
+        if (commandSender instanceof Player && commandSender.hasPermission("BControlX.Finish")){
+            List<String> suggestion = new ArrayList<>();
+            for(Control c : controlUtils.getControl()){
+                suggestion.add(c.getHacker());
+            }
+            return suggestion;
+        }
+        return new ArrayList<>();
     }
 }

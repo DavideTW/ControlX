@@ -17,14 +17,18 @@ import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.config.ServerInfo;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Command;
+import net.md_5.bungee.api.plugin.TabExecutor;
+import org.bukkit.entity.Player;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
-public class ControlCommand extends Command {
+public class ControlCommand extends Command implements TabExecutor {
 
     private final ControlXBungee instance;
     private final ControlUtils controlUtils;
@@ -97,13 +101,11 @@ public class ControlCommand extends Command {
         if (instance.isAuthMeEnabled()){
 
             AuthPlayerManager authPlayerManager = new AuthPlayerManager();
-            AuthPlayer toRegister = authPlayerManager.getAuthPlayer(hacker);
+            AuthPlayer toRegister = authPlayerManager.getAuthPlayer(name);
 
-            if (toRegister != null){
-                if (!toRegister.isLogged()){
-                    p.sendMessage(Utils.colorConsolePrefix(Language.ISNT_LOGGED.replaceAll("%hacker%",name)));
-                    return;
-                }
+            if (!toRegister.isLogged()){
+                p.sendMessage(Utils.colorConsolePrefix(Language.ISNT_LOGGED.replaceAll("%hacker%",name)));
+                return;
             }
         }
 
@@ -171,5 +173,19 @@ public class ControlCommand extends Command {
         } catch (IOException e) {
             return false;
         }
+    }
+
+    @Override
+    public Iterable<String> onTabComplete(CommandSender commandSender, String[] strings) {
+        if (commandSender instanceof Player && commandSender.hasPermission("BControlX.Control")){
+            List<String> suggestion = new ArrayList<>();
+            for(ProxiedPlayer p : ProxyServer.getInstance().getPlayers()){
+                if (!p.hasPermission("BControlX.Control.Exempt")){
+                    suggestion.add(p.getName());
+                }
+            }
+            return suggestion;
+        }
+        return new ArrayList<>();
     }
 }

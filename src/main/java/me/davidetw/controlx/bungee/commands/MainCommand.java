@@ -29,13 +29,15 @@ public class MainCommand extends Command implements TabExecutor {
     private final ControlXBungee instance;
     private final FileManager fileManager;
     private final ControlUtils controlUtils;
+    private final TabComplete tabComplete;
     private final ConfigurationProvider provider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
-    public MainCommand(ControlXBungee instance, FileManager fileManager, ControlUtils controlUtils){
+    public MainCommand(ControlXBungee instance, FileManager fileManager, ControlUtils controlUtils, TabComplete tabComplete){
         super("BControlX");
         this.instance = instance;
         this.fileManager = fileManager;
         this.controlUtils = controlUtils;
+        this.tabComplete = tabComplete;
     }
 
     @Override
@@ -557,7 +559,6 @@ public class MainCommand extends Command implements TabExecutor {
 
     @Override
     public Iterable<String> onTabComplete(CommandSender commandSender, String[] args) {
-        ProxyServer.getInstance().getLogger().info("TabExecutor by " + commandSender);
-        return null;
+        return tabComplete.onTabComplete(commandSender,args);
     }
 }

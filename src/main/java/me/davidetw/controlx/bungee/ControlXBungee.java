@@ -5,6 +5,7 @@ import fr.xephi.authmebungee.AuthMeBungee;
 import me.davidetw.controlx.bungee.commands.ControlCommand;
 import me.davidetw.controlx.bungee.commands.FinishCommand;
 import me.davidetw.controlx.bungee.commands.MainCommand;
+import me.davidetw.controlx.bungee.commands.TabComplete;
 import me.davidetw.controlx.bungee.events.Chat;
 import me.davidetw.controlx.bungee.events.PlayerDisconnect;
 import me.davidetw.controlx.bungee.events.PluginMessage;
@@ -24,6 +25,7 @@ public class ControlXBungee extends Plugin implements Listener {
 
     private FileManager fileManager;
     private ControlUtils controlUtils;
+    private TabComplete tabComplete;
 
     private boolean isAuthMeEnabled = false;
 
@@ -32,6 +34,7 @@ public class ControlXBungee extends Plugin implements Listener {
         fileManager = new FileManager(this);
         this.createLoadFile();
         controlUtils = new ControlUtils(this, fileManager);
+        tabComplete = new TabComplete(fileManager);
         this.registerCommand();
         this.registerListener();
         this.checkForAuthme();
@@ -92,7 +95,7 @@ public class ControlXBungee extends Plugin implements Listener {
     }
 
     private void registerCommand(){
-        this.getProxy().getPluginManager().registerCommand(this, new MainCommand(this, fileManager, controlUtils));
+        this.getProxy().getPluginManager().registerCommand(this, new MainCommand(this, fileManager, controlUtils, tabComplete));
         this.getProxy().getPluginManager().registerCommand(this, new ControlCommand(this,controlUtils));
         this.getProxy().getPluginManager().registerCommand(this, new FinishCommand(controlUtils, fileManager));
     }

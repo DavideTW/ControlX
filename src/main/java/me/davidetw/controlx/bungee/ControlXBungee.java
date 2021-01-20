@@ -2,6 +2,9 @@ package me.davidetw.controlx.bungee;
 
 import fr.xephi.authmebungee.AuthMeBungee;
 
+import fr.xephi.authmebungee.libs.jalu.injector.Injector;
+import fr.xephi.authmebungee.libs.jalu.injector.InjectorBuilder;
+import fr.xephi.authmebungee.services.AuthPlayerManager;
 import me.davidetw.controlx.bungee.commands.ControlCommand;
 import me.davidetw.controlx.bungee.commands.FinishCommand;
 import me.davidetw.controlx.bungee.commands.MainCommand;
@@ -28,6 +31,7 @@ public class ControlXBungee extends Plugin implements Listener {
     private TabComplete tabComplete;
 
     private boolean isAuthMeEnabled = false;
+    private AuthPlayerManager authPlayerManager;
 
     @Override
     public void onEnable(){
@@ -35,9 +39,9 @@ public class ControlXBungee extends Plugin implements Listener {
         this.createLoadFile();
         controlUtils = new ControlUtils(this, fileManager);
         tabComplete = new TabComplete(fileManager);
+        this.checkForAuthme();
         this.registerCommand();
         this.registerListener();
-        this.checkForAuthme();
         this.sendInfo();
 
         if(Language.CONTROL_STAFFER_COUNT){
@@ -96,7 +100,7 @@ public class ControlXBungee extends Plugin implements Listener {
 
     private void registerCommand(){
         this.getProxy().getPluginManager().registerCommand(this, new MainCommand(this, fileManager, controlUtils, tabComplete));
-        this.getProxy().getPluginManager().registerCommand(this, new ControlCommand(this,controlUtils));
+        this.getProxy().getPluginManager().registerCommand(this, new ControlCommand(this,controlUtils, authPlayerManager));
         this.getProxy().getPluginManager().registerCommand(this, new FinishCommand(controlUtils, fileManager));
     }
 
@@ -105,6 +109,8 @@ public class ControlXBungee extends Plugin implements Listener {
         if (p instanceof AuthMeBungee){
             isAuthMeEnabled = true;
             this.getProxy().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] &ePlugin AuthMeBungee Trovato! "));
+            Injector injector = new InjectorBuilder().addDefaultHandlers("").create();
+            authPlayerManager = injector.getSingleton(AuthPlayerManager.class);
         }
     }
 

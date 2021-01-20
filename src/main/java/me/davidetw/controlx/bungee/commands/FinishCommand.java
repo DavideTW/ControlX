@@ -12,7 +12,6 @@ import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Command;
 import net.md_5.bungee.api.plugin.TabExecutor;
-import org.bukkit.entity.Player;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -116,7 +115,7 @@ public class FinishCommand extends Command implements TabExecutor {
 
     @Override
     public Iterable<String> onTabComplete(CommandSender commandSender, String[] strings) {
-        if (commandSender instanceof Player && commandSender.hasPermission("BControlX.Finish")){
+        if (commandSender instanceof ProxiedPlayer && commandSender.hasPermission("BControlX.Finish")){
             List<String> suggestion = new ArrayList<>();
             for(Control c : controlUtils.getControl()){
                 suggestion.add(c.getHacker());

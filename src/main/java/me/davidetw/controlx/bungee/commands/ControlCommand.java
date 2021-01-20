@@ -18,7 +18,6 @@ import net.md_5.bungee.api.config.ServerInfo;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Command;
 import net.md_5.bungee.api.plugin.TabExecutor;
-import org.bukkit.entity.Player;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
@@ -33,10 +32,13 @@ public class ControlCommand extends Command implements TabExecutor {
     private final ControlXBungee instance;
     private final ControlUtils controlUtils;
 
-    public ControlCommand(ControlXBungee instance, ControlUtils controlUtils){
+    private final AuthPlayerManager authPlayerManager;
+
+    public ControlCommand(ControlXBungee instance, ControlUtils controlUtils, AuthPlayerManager authPlayerManager){
         super("Control");
         this.instance = instance;
         this.controlUtils = controlUtils;
+        this.authPlayerManager = authPlayerManager;
     }
 
     @Override
@@ -100,7 +102,9 @@ public class ControlCommand extends Command implements TabExecutor {
 
         if (instance.isAuthMeEnabled()){
 
-            AuthPlayerManager authPlayerManager = new AuthPlayerManager();
+            ProxyServer.getInstance().getLogger().info("AuthManager: " + authPlayerManager);
+            ProxyServer.getInstance().getLogger().info("AuthPlayer: " + authPlayerManager.getAuthPlayer(hacker));
+            ProxyServer.getInstance().getLogger().info("AuthPlayer: " + authPlayerManager.getAuthPlayer(name));
             AuthPlayer toRegister = authPlayerManager.getAuthPlayer(name);
 
             if (!toRegister.isLogged()){
@@ -177,7 +181,7 @@ public class ControlCommand extends Command implements TabExecutor {
 
     @Override
     public Iterable<String> onTabComplete(CommandSender commandSender, String[] strings) {
-        if (commandSender instanceof Player && commandSender.hasPermission("BControlX.Control")){
+        if (commandSender instanceof ProxiedPlayer && commandSender.hasPermission("BControlX.Control")){
             List<String> suggestion = new ArrayList<>();
             for(ProxiedPlayer p : ProxyServer.getInstance().getPlayers()){
                 if (!p.hasPermission("BControlX.Control.Exempt")){

@@ -3,4 +3,4 @@ version: 1.0
 author: DavideTW
 description: ControlX - Bungee
 main: me.davidetw.controlx.bungee.ControlXBungee
-softdepend: [AuthMeBungee]
+depends: ["AuthMeBungee"]

@@ -102,7 +102,7 @@ public class ControlXBungee extends Plugin implements Listener {
 
     private void registerListener() {
         if (Language.BLOCK_COMMANDS){
-            this.getProxy().getPluginManager().registerListener(this,new Chat(fileManager, controlUtils));
+            this.getProxy().getPluginManager().registerListener(this,new Chat(controlUtils));
         }
         this.getProxy().getPluginManager().registerListener(this,new PlayerDisconnect(controlUtils, fileManager));
         this.getProxy().getPluginManager().registerListener(this,new PluginMessage());

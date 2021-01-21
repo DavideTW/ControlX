@@ -1,6 +1,5 @@
 package me.davidetw.controlx.bungee.events;
 
-import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
 import me.davidetw.controlx.bungee.file.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
@@ -12,12 +11,9 @@ import net.md_5.bungee.event.EventHandler;
 import java.util.List;
 
 public class Chat implements Listener {
-
-    private final FileManager fileManager;
     private final ControlUtils controlUtils;
 
-    public Chat(FileManager fileManager, ControlUtils controlUtils){
-        this.fileManager = fileManager;
+    public Chat(ControlUtils controlUtils){
         this.controlUtils = controlUtils;
     }
 
@@ -34,7 +30,7 @@ public class Chat implements Listener {
             return;
         }
 
-        if (containsIgnoreCase(fileManager.getConfig().getStringList("command-whitelist"),e.getMessage())){
+        if (containsIgnoreCase(Language.COMMAND_WHITELIST,e.getMessage())){
             return;
         }
 

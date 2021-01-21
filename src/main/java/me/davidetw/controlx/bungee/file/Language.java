@@ -94,6 +94,7 @@ public class Language {
     public static Boolean SAVE_CONTROL = true;
 
     public static Boolean BLOCK_COMMANDS = true;
+    public static List<String> COMMAND_WHITELIST = new ArrayList<>();
 
     public static void loadMessages(Configuration config) {
         PREFIX = Utils.color(config.getString("prefix"));
@@ -152,7 +153,7 @@ public class Language {
     }
 
     public static void loadConfig(Configuration config) {
-        SERVER = config.getString("controlServer");
+        SERVER = config.getString("control.server");
         TITLE_ENABLED =  config.getBoolean("title.enabled");
         TITLE = Utils.color(config.getString("title.title"));
         TITLE_STAY = config.getInt("title.stay");
@@ -167,8 +168,9 @@ public class Language {
         RETURN_HACKER = config.getBoolean("return.hacker");
         CONTROL_STAFFER_COUNT = config.getBoolean("count.staffer-count-control");
         CALC_TOP_TIME = config.getInt("count.top-time");
-        SAVE_CONTROL = config.getBoolean("save-control-info");
-        BLOCK_COMMANDS = config.getBoolean("block-control-commands");
+        SAVE_CONTROL = config.getBoolean("control.save-info");
+        BLOCK_COMMANDS = config.getBoolean("control.command.deny");
+        COMMAND_WHITELIST = config.getStringList("control.command.whitelist");
     }
 
 }

@@ -1,5 +1,6 @@
 package me.davidetw.controlx.bungee.commands;
 
+import com.tchristofferson.configupdater.ConfigUpdater;
 import me.davidetw.controlx.bungee.ControlXBungee;
 import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.object.Control;
@@ -23,6 +24,7 @@ import net.md_5.bungee.config.YamlConfiguration;
 import java.io.File;
 import java.io.IOException;
 import java.math.BigInteger;
+import java.util.Arrays;
 
 public class MainCommand extends Command implements TabExecutor {
 
@@ -216,12 +218,12 @@ public class MainCommand extends Command implements TabExecutor {
                 ProxiedPlayer p = (ProxiedPlayer)sender;
                 String name = p.getServer().getInfo().getName();
 
-                if(name.equals(fileManager.getConfig().getString("controlServer"))){
+                if(name.equals(Language.SERVER)){
                     p.sendMessage(Utils.colorConsolePrefix(Language.SERVER_ALREADY.replaceAll("%server%",name)));
                     return;
                 }
 
-                fileManager.getConfig().set("controlServer",name);
+                fileManager.getConfig().set("control.server",name);
 
                 try {
                     fileManager.saveConfig();

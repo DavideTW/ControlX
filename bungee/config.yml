@@ -4,12 +4,43 @@
 #   | |__| (_) | | | | |_| | | (_) | |/  \
 #    \____\___/|_| |_|\__|_|  \___/|_/_/\_\
 #
-# DISCORD: LINK
+# Mady by TWProject ❤️ [DavideTW,RobyFasa]
 #
+# DISCORD: LINK
+# TELEGRAM: LINK
+# SITE: LINK
+#
+
+# ---------------------------------------- #
+#                                          #
+#           LICENSE & DATABASE             #
+#                                          #
+# ---------------------------------------- #
 
 license: "null"
 
-controlServer: DEFAULT # Nome del server dei controlli, per settarlo fai /ControlX set
+database:
+  type: FILE # FILE or MySQL
+  MySQL:
+    Host: "localhost"
+    Username: "username"
+    Password: "password"
+    Port: 3306
+    Database: "ControlX"
+
+# ---------------------------------------- #
+#                                          #
+#           OPTION & CONFIGURATION         #
+#                                          #
+# ---------------------------------------- #
+
+control:
+  server: DEFAULT # Nome del server dei controlli, per settarlo fai /ControlX set
+  save-info: true # Indica se salvare informazioni ( come data, durata ecc ) per OGNI controllo
+  command:
+    deny: true
+    whilitest: # Comandi da non bloccare in controllo
+    - /Invsee
 
 title:
   enabled: true # Abilitare il titolo che apparirà al player quando viene controllato?
@@ -32,10 +63,4 @@ return:
 count:
   staffer-count-control: true # Indica se contaare il numero di controlli di ogni staffer
   top-time: 1800 # Indica il tempo di ricalcolo della top degli staffer
-
-save-control-info: true # Indica se salvare informazioni ( come data, durata ecc ) per OGNI controllo
-
-block-control-commands: true
-command-whitelist: # Comandi da non bloccare in controllo
-  - /Invsee
 

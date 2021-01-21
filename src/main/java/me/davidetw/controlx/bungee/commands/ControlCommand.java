@@ -102,9 +102,6 @@ public class ControlCommand extends Command implements TabExecutor {
 
         if (instance.isAuthMeEnabled()){
 
-            ProxyServer.getInstance().getLogger().info("AuthManager: " + authPlayerManager);
-            ProxyServer.getInstance().getLogger().info("AuthPlayer: " + authPlayerManager.getAuthPlayer(hacker));
-            ProxyServer.getInstance().getLogger().info("AuthPlayer: " + authPlayerManager.getAuthPlayer(name));
             AuthPlayer toRegister = authPlayerManager.getAuthPlayer(name);
 
             if (!toRegister.isLogged()){

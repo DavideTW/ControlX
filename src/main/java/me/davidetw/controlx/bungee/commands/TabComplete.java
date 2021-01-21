@@ -13,7 +13,6 @@ import net.md_5.bungee.config.YamlConfiguration;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class TabComplete{
@@ -27,7 +26,65 @@ public class TabComplete{
     public Iterable<String> onTabComplete(CommandSender sender, String[] args) {
         List<String> suggestion = new ArrayList<>();
         if (sender instanceof ProxiedPlayer){
-
+            switch (args.length){
+                case 1:
+                    if (sender.hasPermission("BControlX.Reload")){
+                        suggestion.add("reload");
+                    }
+                    if (sender.hasPermission("BControlX.Set")) {
+                        suggestion.add("set");
+                    }
+                    if (sender.hasPermission("BControlX.List")){
+                        suggestion.add("list");
+                    }
+                    if (Language.CONTROL_STAFFER_COUNT){
+                        if (sender.hasPermission("BControlX.List")){
+                            suggestion.add("top");
+                        }
+                    }
+                    if (Language.SAVE_CONTROL){
+                        if (sender.hasPermission("BControlX.Info")){
+                            suggestion.add("info");
+                        }
+                    }
+                    suggestion.removeIf(s -> !s.toLowerCase().startsWith(args[0].toLowerCase()));
+                    break;
+                case 2:
+                    if (Language.CONTROL_STAFFER_COUNT && args[0].equalsIgnoreCase("top")){
+                        if (sender.hasPermission("BControlX.Top.Get")){
+                            suggestion.add("get");
+                        }
+                        if (sender.hasPermission("BControlX.Top.Set")){
+                            suggestion.add("set");
+                        }
+                        if (sender.hasPermission("BControlX.Top.Reset")){
+                            suggestion.add("reset");
+                        }
+                        if (sender.hasPermission("BControlX.Top.Delete")){
+                            suggestion.add("reset");
+                        }
+                    }
+                    if (Language.SAVE_CONTROL && args[0].equalsIgnoreCase("info")){
+                        if (sender.hasPermission("BControlX.Info")){
+                            getUsers(suggestion);
+                        }
+                    }
+                    suggestion.removeIf(s -> !s.toLowerCase().startsWith(args[1].toLowerCase()));
+                    break;
+                case 3:
+                    if (Language.CONTROL_STAFFER_COUNT && args[0].equalsIgnoreCase("top")){
+                        if ((args[1].equalsIgnoreCase("get") && sender.hasPermission("BControlX.Top.Get")) || (args[1].equalsIgnoreCase("set") && sender.hasPermission("BControlX.Top.Set")) || (args[1].equalsIgnoreCase("reset")&& sender.hasPermission("BControlX.Top.Reset"))){
+                            suggestion.addAll(fileManager.getCount().getSection("amount").getKeys());
+                        }
+                    }
+                    if (Language.SAVE_CONTROL && args[0].equalsIgnoreCase("info")){
+                        if (sender.hasPermission("BControlX.Info.Inspect")){
+                            getUsersInspect(suggestion,args);
+                        }
+                    }
+                    suggestion.removeIf(s -> !s.toLowerCase().startsWith(args[2].toLowerCase()));
+                    break;
+                }
         }else{
             switch (args.length){
                 case 1:
@@ -50,12 +107,7 @@ public class TabComplete{
                         suggestion.add("delete");
                     }
                     if (Language.SAVE_CONTROL && args[0].equalsIgnoreCase("info")){
-                        File playersFolder = new File("plugins/ControlX/users");
-                        if (playersFolder.listFiles() != null){
-                            for (File file : playersFolder.listFiles()){
-                                suggestion.add(file.getName().replace(".yml",""));
-                            }
-                        }
+                        getUsers(suggestion);
                     }
                     suggestion.removeIf(s -> !s.toLowerCase().startsWith(args[1].toLowerCase()));
                     break;
@@ -66,23 +118,36 @@ public class TabComplete{
                         }
                     }
                     if (Language.SAVE_CONTROL && args[0].equalsIgnoreCase("info")){
-                        File playerData = new File("plugins/ControlX/users/" + args[1] + ".yml");
-                        Configuration playerConfig = null;
-                        try {
-                            playerConfig = provider.load(playerData);
-                        } catch (IOException e) {
-                            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare il file " + args[1] + ".yml."));
-                            e.printStackTrace();
-                        }
-
-                        for (int i = 1; i <= playerConfig.getSection("controls").getKeys().size(); i++){
-                            suggestion.add("" + i);
-                        }
+                        getUsersInspect(suggestion,args);
                     }
                     suggestion.removeIf(s -> !s.toLowerCase().startsWith(args[2].toLowerCase()));
                     break;
             }
         }
         return suggestion;
+    }
+
+    private void getUsers(List<String> suggestion){
+        File playersFolder = new File("plugins/ControlX/users");
+        if (playersFolder.listFiles() != null){
+            for (File file : playersFolder.listFiles()){
+                suggestion.add(file.getName().replace(".yml",""));
+            }
+        }
+    }
+
+    private void getUsersInspect(List<String> suggestion,String[] args){
+        File playerData = new File("plugins/ControlX/users/" + args[1] + ".yml");
+        Configuration playerConfig = null;
+        try {
+            playerConfig = provider.load(playerData);
+        } catch (IOException e) {
+            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare il file " + args[1] + ".yml."));
+            e.printStackTrace();
+        }
+
+        for (int i = 1; i <= playerConfig.getSection("controls").getKeys().size(); i++){
+            suggestion.add("" + i);
+        }
     }
 }

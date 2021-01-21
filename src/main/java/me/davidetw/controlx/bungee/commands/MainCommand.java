@@ -447,6 +447,7 @@ public class MainCommand extends Command implements TabExecutor {
                 String name = args[1];
 
                 File playerFile = new File(instance.getDataFolder(), "users/" + name.toUpperCase() + ".yml");
+
                 if (!playerFile.exists()) {
                     sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
                     return;
@@ -483,12 +484,13 @@ public class MainCommand extends Command implements TabExecutor {
                     return;
                 }
 
+                String namePlayer = playerConfig.getString("name");
                 String staffer = playerConfig.getString("controls." + number + ".staff");
                 String startDate = playerConfig.getString("controls." + number + ".startDate");
                 String endDate = playerConfig.getString("controls." + number + ".endDate");
 
                 for(String s : Language.INFO_PLAYER_INSPECT){
-                    sender.sendMessage(Utils.colorConsole(s.replaceAll("%name%",name).replaceAll("%num%","" + number).replaceAll("%staffer%",staffer).replaceAll("%data-start%",startDate).replaceAll("%data-end%",endDate)));
+                    sender.sendMessage(Utils.colorConsole(s.replaceAll("%name%",namePlayer).replaceAll("%num%","" + number).replaceAll("%staffer%",staffer).replaceAll("%data-start%",startDate).replaceAll("%data-end%",endDate)));
                 }
 
             }else{

@@ -62,7 +62,7 @@ public class Language {
     public static List<String> INFO_PLAYER_INSPECT = new ArrayList<>();
 
     public static List<String> LIST_EMPTY = new ArrayList<>();
-    public static List<String> LIST_HEADER = new ArrayList<>();;
+    public static List<String> LIST_HEADER = new ArrayList<>();
     public static String LIST_CONTROL = "";
     public static List<String> LIST_FOOTER = new ArrayList<>();
 

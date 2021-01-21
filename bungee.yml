@@ -1,6 +1,6 @@
 name: ControlX
 version: 1.0
-author: DavideTW
+author: DavideTW, RobyFasa
 description: ControlX - Bungee
 main: me.davidetw.controlx.bungee.ControlXBungee
 depends: ["AuthMeBungee"]

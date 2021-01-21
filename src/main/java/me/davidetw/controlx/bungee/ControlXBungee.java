@@ -15,6 +15,7 @@ import me.davidetw.controlx.bungee.events.PluginMessage;
 import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
 import me.davidetw.controlx.bungee.file.Language;
+import me.davidetw.controlx.bungee.utils.License;
 import me.davidetw.controlx.bungee.utils.Utils;
 
 import net.md_5.bungee.api.ProxyServer;
@@ -37,6 +38,7 @@ public class ControlXBungee extends Plugin implements Listener {
     public void onEnable(){
         fileManager = new FileManager(this);
         this.createLoadFile();
+        checkLicense();
         controlUtils = new ControlUtils(this, fileManager);
         tabComplete = new TabComplete(fileManager);
         this.checkForAuthme();
@@ -64,11 +66,22 @@ public class ControlXBungee extends Plugin implements Listener {
         this.getProxy().unregisterChannel("controlx:command");
     }
 
+    private void checkLicense(){
+        License l = new License(this,fileManager);
+        l.checkLicense();
+        l.checkBan();
+        l.checkInfo();
+    }
+
     private void sendInfo() {
         this.getProxy().getConsole().sendMessage((Utils.color("")));
-        this.getProxy().getConsole().sendMessage(Utils.color("&eControlX&bBungee&8 [&fv" + this.getDescription().getVersion() + "&8]"));
-        this.getProxy().getConsole().sendMessage(Utils.color("&3Autore &8» &5DavideTW"));
-        this.getProxy().getConsole().sendMessage(Utils.color(""));
+        this.getProxy().getConsole().sendMessage((Utils.color("   ____            _             ___  __")));
+        this.getProxy().getConsole().sendMessage((Utils.color("  / ___|___  _ __ | |_ _ __ ___ | \\ \\/ /")));
+        this.getProxy().getConsole().sendMessage((Utils.color(" | |   / _ \\| '_ \\| __| '__/ _ \\| |\\  / ")));
+        this.getProxy().getConsole().sendMessage((Utils.color(" | |__| (_) | | | | |_| | | (_) | |/  \\ ")));
+        this.getProxy().getConsole().sendMessage((Utils.color("  \\____\\___/|_| |_|\\__|_|  \\___/|_/_/\\_\\")));
+        this.getProxy().getConsole().sendMessage((Utils.color("")));
+        this.getProxy().getConsole().sendMessage(Utils.color("&3Autore &8» &5DavideTW &8[&fv" + this.getDescription().getVersion() + "&8]"));
         this.getProxy().getConsole().sendMessage(Utils.color("&6Spigot &8» &7https://www.spigotmc.org/members/davidetw.1121928/"));
         this.getProxy().getConsole().sendMessage(Utils.color("&bTelegram &8» &7https://t.me/DavideTW &f-&7 @DavideTW"));
         this.getProxy().getConsole().sendMessage(Utils.color(""));
@@ -108,11 +121,15 @@ public class ControlXBungee extends Plugin implements Listener {
         Plugin p = ProxyServer.getInstance().getPluginManager().getPlugin("AuthMeBungee");
         if (p instanceof AuthMeBungee){
             isAuthMeEnabled = true;
-            this.getProxy().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] &ePlugin AuthMeBungee Trovato! "));
+            this.getProxy().getConsole().sendMessage(Utils.colorPrefix("&ePlugin AuthMeBungee Trovato!"));
             Injector injector = new InjectorBuilder().addDefaultHandlers("").create();
             authPlayerManager = injector.getSingleton(AuthPlayerManager.class);
         }
     }
+
+    public String getVersione(){ return "1.0"; }
+
+    public String getNome(){ return "ControlX"; }
 
     public boolean isAuthMeEnabled() { return isAuthMeEnabled; }
 

@@ -104,9 +104,7 @@ public class FileManager {
         Language.loadMessages(messages);
     }
 
-    public Configuration getConfig(){
-        return config;
-    }
+    public Configuration getConfig(){ return config; }
 
     public Configuration getCount(){
         return count;

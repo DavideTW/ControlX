@@ -142,7 +142,7 @@ public class TabComplete{
         try {
             playerConfig = provider.load(playerData);
         } catch (IOException e) {
-            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare il file " + args[1] + ".yml."));
+            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading file " + args[1] + ".yml."));
             e.printStackTrace();
         }
 

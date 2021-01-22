@@ -38,7 +38,7 @@ public class PlayerDisconnect implements Listener {
                         fileManager.saveCount();
                         fileManager.loadCount();
                     } catch (IOException ex) {
-                        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel salvare/caricare i file."));
+                        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files"));
                         ex.printStackTrace();
                     }
                 }

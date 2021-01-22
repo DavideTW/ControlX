@@ -90,7 +90,7 @@ public class License {
                     if (result.getString("ip").equals(macchina.toString())) {
                         invalidLicense();
                     }
-                    else if (result.getString("versione").equals(instance.getVersione())) {
+                    else if (result.getString("versione").equals(instance.getVersion())) {
                         invalidInfo();
                     }
                 }
@@ -103,7 +103,7 @@ public class License {
 
     public void checkInfo() {
         PluginDescription pdf = instance.getDescription();
-        if (!pdf.getVersion().equals(instance.getVersione())) {
+        if (!pdf.getVersion().equals(instance.getVersion())) {
             invalidInfo();
         }
         if (!pdf.getName().equals(instance.getNome())) {
@@ -112,30 +112,30 @@ public class License {
     }
 
     private void invalidInfo() {
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorPrefix("&cFile is not valid or banned on our system"));
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorPrefix("&cPlease contact support on our Discord"));
+        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&cFile is not valid or banned on our system"));
+        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&cPlease contact support on our Discord"));
         ProxyServer.getInstance().stop();
     }
 
     private void newAddress(String address) {
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorPrefix("&6This is a new address for your license, i'm going to register it"));
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorPrefix("&6Ip address: " + address));
+        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&6This is a new address for your license, i'm going to register it"));
+        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&6Ip address: " + address));
     }
 
     private void otherAddress() {
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorPrefix("&c6Another address is connected to your license or there is an error with your server's address, please"));
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorPrefix("&ccontact support on our Discord"));
+        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&c6Another address is connected to your license or there is an error with your server's address, please"));
+        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&ccontact support on our Discord"));
         ProxyServer.getInstance().stop();
     }
 
     private void validLicense() {
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorPrefix("&aGreat news, license valid"));
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorPrefix("&aEnjoy"));
+        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&aGreat news, license valid"));
+        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&aEnjoy!"));
     }
 
     private void invalidLicense() {
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorPrefix("&cLicense is not valid, please put your license in config.yml"));
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorPrefix("&cIf you don't have a license, contact support on our Discord"));
+        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&cLicense is not valid, please put your license in config.yml"));
+        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&cIf you don't have a license, contact support on our Discord"));
         ProxyServer.getInstance().stop();
     }
 }

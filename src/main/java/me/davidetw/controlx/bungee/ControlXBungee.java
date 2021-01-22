@@ -81,9 +81,7 @@ public class ControlXBungee extends Plugin implements Listener {
         this.getProxy().getConsole().sendMessage((Utils.color(" | |__| (_) | | | | |_| | | (_) | |/  \\ ")));
         this.getProxy().getConsole().sendMessage((Utils.color("  \\____\\___/|_| |_|\\__|_|  \\___/|_/_/\\_\\")));
         this.getProxy().getConsole().sendMessage((Utils.color("")));
-        this.getProxy().getConsole().sendMessage(Utils.color("&3Autore &8» &5DavideTW &8[&fv" + this.getDescription().getVersion() + "&8]"));
-        this.getProxy().getConsole().sendMessage(Utils.color("&6Spigot &8» &7https://www.spigotmc.org/members/davidetw.1121928/"));
-        this.getProxy().getConsole().sendMessage(Utils.color("&bTelegram &8» &7https://t.me/DavideTW &f-&7 @DavideTW"));
+        this.getProxy().getConsole().sendMessage(Utils.color("&3Author &8» &5DavideTW &8[&fv" + this.getDescription().getVersion() + "&8]"));
         this.getProxy().getConsole().sendMessage(Utils.color(""));
     }
 
@@ -95,7 +93,7 @@ public class ControlXBungee extends Plugin implements Listener {
                 fileManager.loadCount();
             }
         } catch (IOException e) {
-            this.getProxy().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare/creare i file."));
+            this.getProxy().getConsole().sendMessage(Utils.colorConsolePrefix("Error while creating/loading files."));
             e.printStackTrace();
         }
     }
@@ -121,13 +119,13 @@ public class ControlXBungee extends Plugin implements Listener {
         Plugin p = ProxyServer.getInstance().getPluginManager().getPlugin("AuthMeBungee");
         if (p instanceof AuthMeBungee){
             isAuthMeEnabled = true;
-            this.getProxy().getConsole().sendMessage(Utils.colorPrefix("&ePlugin AuthMeBungee Trovato!"));
+            this.getProxy().getConsole().sendMessage(Utils.colorConsolePrefix("&ePlugin AuthMeBungee found!"));
             Injector injector = new InjectorBuilder().addDefaultHandlers("").create();
             authPlayerManager = injector.getSingleton(AuthPlayerManager.class);
         }
     }
 
-    public String getVersione(){ return "1.0"; }
+    public String getVersion(){ return "1.0"; }
 
     public String getNome(){ return "ControlX"; }
 

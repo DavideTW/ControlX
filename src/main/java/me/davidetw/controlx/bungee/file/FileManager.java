@@ -53,7 +53,7 @@ public class FileManager {
                     ByteStreams.copy(is, os);
                 }
             } catch (IOException e) {
-                throw new RuntimeException("Unable to create configuration file", e);
+                throw new RuntimeException("Unable to create configuration file ", e);
             }
         }
 
@@ -65,7 +65,7 @@ public class FileManager {
                     ByteStreams.copy(is, os);
                 }
             } catch (IOException e) {
-                throw new RuntimeException("Unable to create configuration file", e);
+                throw new RuntimeException("Unable to create configuration file ", e);
             }
         }
 
@@ -78,7 +78,7 @@ public class FileManager {
                         ByteStreams.copy(is, os);
                     }
                 } catch (IOException e) {
-                    throw new RuntimeException("Unable to create configuration file", e);
+                    throw new RuntimeException("Unable to create configuration file ", e);
                 }
             }
         }

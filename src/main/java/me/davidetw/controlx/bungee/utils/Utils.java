@@ -37,10 +37,10 @@ public class Utils {
     public static boolean isNumber(String s){
         try {
             Integer.parseInt(s);
-            return true;
         }catch(NumberFormatException e) {
             return false;
         }
+        return true;
     }
 
     public static void sendToBukkit(String channel, String message, ServerInfo server) {

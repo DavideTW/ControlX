@@ -37,10 +37,7 @@ public class ControlXBukkit extends JavaPlugin {
     private void sendInfo(){
         Bukkit.getConsoleSender().sendMessage(Utils.color(""));
         Bukkit.getConsoleSender().sendMessage(Utils.color("&eControlX&bBukkit&8 [&fv" + this.getDescription().getVersion() + "&8]"));
-        Bukkit.getConsoleSender().sendMessage(Utils.color("&3Autore &8» &5DavideTW"));
-        Bukkit.getConsoleSender().sendMessage(Utils.color(""));
-        Bukkit.getConsoleSender().sendMessage(Utils.color("&6Spigot &8» &7https://www.spigotmc.org/members/davidetw.1121928/"));
-        Bukkit.getConsoleSender().sendMessage(Utils.color("&bTelegram &8» &7https://t.me/DavideTW &f-&7 @DavideTW"));
+        Bukkit.getConsoleSender().sendMessage(Utils.color("&3Author &8» &5DavideTW &8[&fv" + this.getDescription().getVersion() + "&8]"));
         Bukkit.getConsoleSender().sendMessage(Utils.color(""));
     }
 

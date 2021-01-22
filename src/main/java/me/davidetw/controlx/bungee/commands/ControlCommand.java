@@ -11,8 +11,6 @@ import net.md_5.bungee.api.CommandSender;
 import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.Title;
 import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.ComponentBuilder;
-import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.config.ServerInfo;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
@@ -59,16 +57,13 @@ public class ControlCommand extends Command implements TabExecutor {
 
         if (args.length != 1){
             TextComponent message = new TextComponent(Utils.colorPrefix(Language.CONTROL_USAGE));
-            message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Control <nomePlayer>")));
+            message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Control <playerName>")));
             p.sendMessage(message);
             return;
         }
 
         if (Language.SERVER.equals("DEFAULT")){
-            TextComponent message = new TextComponent(Utils.colorPrefix(Language.SERVER_NOT_SET));
-            message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eClicca per impostare il server dei controlli al server corrente.")).create()));
-            message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/BControlX set"));
-            p.sendMessage(message);
+            sender.sendMessage(Utils.colorConsolePrefix(Language.SERVER_NOT_SET));
             return;
         }
 
@@ -105,7 +100,7 @@ public class ControlCommand extends Command implements TabExecutor {
             AuthPlayer toRegister = authPlayerManager.getAuthPlayer(name);
 
             if (!toRegister.isLogged()){
-                p.sendMessage(Utils.colorConsolePrefix(Language.ISNT_LOGGED.replaceAll("%hacker%",name)));
+                p.sendMessage(Utils.colorConsolePrefix(Language.NOT_LOGGED.replaceAll("%hacker%",name)));
                 return;
             }
         }

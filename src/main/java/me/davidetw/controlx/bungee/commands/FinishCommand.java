@@ -45,7 +45,7 @@ public class FinishCommand extends Command implements TabExecutor {
 
         if (args.length != 1){
             TextComponent message = new TextComponent(Utils.colorPrefix(Language.FINISH_USAGE));
-            message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Finish <nomePlayer>")));
+            message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,Utils.color("/Finish <playerName>")));
             p.sendMessage(message);
             return;
         }
@@ -91,7 +91,7 @@ public class FinishCommand extends Command implements TabExecutor {
                 fileManager.saveCount();
                 fileManager.loadCount();
             } catch (IOException e) {
-                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel salvare/caricare i file."));
+                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files."));
                 e.printStackTrace();
                 return;
             }

@@ -27,7 +27,7 @@ public class Language {
     public static String CONTROL_USAGE = "&eUsa: &d/control <nomePlayer>&e.";
     public static String FINISH_USAGE = "&eUsa &d/finish <nomePlayer>&e.";
 
-    public static String ISNT_LOGGED = "&eIl player &c%hacker%&e non e' loggato!";
+    public static String NOT_LOGGED = "&eIl player &c%hacker%&e non e' loggato!";
     public static String PLAYER_NOT_EXIST = "&eIl player &c%hacker%&e non esiste o non e' online!";
     public static String PLAYER_EXEMPT = "&eNon puoi controllare il player &c%hacker%.";
     public static String PLAYER_ALREADY_IN_CONTROL = "&eIl player &c%hacker%&e risulta gia' in controllo.";
@@ -40,7 +40,7 @@ public class Language {
     public static String FINISHINGHACKER = "&aControllo terminato. Grazie della pazienza!";
     public static String RELOAD = "&aPlugin ricaricato correttamente!";
 
-    public static String SERVER_NOT_SET = "&eIl server dei controlli non risulta settato. Per settarlo &eUsa &d/BControlX.";
+    public static String SERVER_NOT_SET = "&eIl server dei controlli non risulta settato. Settalo nel config.";
     public static String SERVER_OFFLINE = "&cIl server dei &econtrolli&c risulta &4offline&e.";
     public static String SERVER_SET = "&eHai impostato &a&n%server%&r&e come server dei controlli.";
     public static String SERVER_ALREADY = "&a&n%server%&r&e e' gia' settato come server dei controlli.";
@@ -112,7 +112,7 @@ public class Language {
         CONTROL_USAGE = Utils.color(config.getString("usage.control"));
         FINISH_USAGE = Utils.color(config.getString("usage.finish"));
 
-        ISNT_LOGGED = Utils.color(config.getString("player.isnt-logged"));
+        NOT_LOGGED = Utils.color(config.getString("player.isnt-logged"));
         PLAYER_NOT_EXIST = Utils.color(config.getString("player.not-exist"));
         PLAYER_EXEMPT = Utils.color(config.getString("player.exempt"));
         PLAYER_ALREADY_IN_CONTROL = Utils.color(config.getString("player.already-in-control"));
@@ -166,9 +166,9 @@ public class Language {
         SUBTITLE_FADE_OUT = config.getInt("subtitle.fadeOut");
         RETURN_STAFFER = config.getBoolean("return.staffer");
         RETURN_HACKER = config.getBoolean("return.hacker");
-        CONTROL_STAFFER_COUNT = config.getBoolean("count.staffer-count-control");
-        CALC_TOP_TIME = config.getInt("count.top-time");
-        SAVE_CONTROL = config.getBoolean("control.save-info");
+        CONTROL_STAFFER_COUNT = config.getBoolean("save.count.staffer-control");
+        CALC_TOP_TIME = config.getInt("save.count.top-time");
+        SAVE_CONTROL = config.getBoolean("save.control-info");
         BLOCK_COMMANDS = config.getBoolean("control.command.deny");
         COMMAND_WHITELIST = config.getStringList("control.command.whitelist");
     }

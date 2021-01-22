@@ -1,6 +1,6 @@
 package me.davidetw.controlx.bungee.utils.object;
 
-public class ControlTop {
+public class ControlTop implements Comparable<ControlTop>{
 
     private final String staffer;
     private final int nControlli;
@@ -16,5 +16,10 @@ public class ControlTop {
 
     public int getnControlli() {
         return nControlli;
+    }
+
+    @Override
+    public int compareTo(ControlTop o) {
+        return Integer.compare(nControlli, o.nControlli);
     }
 }

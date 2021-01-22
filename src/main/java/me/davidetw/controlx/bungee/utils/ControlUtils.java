@@ -15,6 +15,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class ControlUtils {
@@ -32,20 +33,8 @@ public class ControlUtils {
         this.fileManager = fileManager;
     }
 
-    public ControlTop getMax(List<ControlTop> lista){
-        double max = 0.0;
-        ControlTop controlTop = null;
-        for (ControlTop g : lista){
-            if (g.getnControlli() > max){
-                max = g.getnControlli();
-                controlTop = g;
-            }
-        }
-        return controlTop;
-    }
-
     public void calcTop(){
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&7Sto calcolando la top..."));
+        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&7Calculating the top..."));
         top.clear();
         List<ControlTop> temp = new ArrayList<>();
 
@@ -54,19 +43,19 @@ public class ControlUtils {
             temp.add(c);
         }
 
-        for(int i = 0; i < 10; i++){
-            ControlTop c = this.getMax(temp);
-            if (c != null){
-                top.add(c);
-                temp.remove(c);
-            }
+        int size = Math.min(temp.size(), 10);
+
+        for(int i = 0; i < size; i++){
+            ControlTop c = Collections.max(temp);
+            top.add(c);
+            temp.remove(c);
         }
 
         final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("HH:mm");
         final LocalDateTime now = LocalDateTime.now();
         time = dtf.format(now);
 
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&aTop calcolata con successo!"));
+        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&aTop calculated successfully!"));
     }
 
     public void saveControl(Control c){
@@ -79,7 +68,7 @@ public class ControlUtils {
                 playerFile.createNewFile();
                 first = true;
             } catch (IOException e) {
-                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel creare il file " + name + ".yml."));
+                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while creating file " + name + ".yml."));
                 e.printStackTrace();
                 return;
             }
@@ -88,7 +77,7 @@ public class ControlUtils {
         try {
             playerConfig = provider.load(playerFile);
         } catch (IOException e) {
-            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel caricare il file " + name + ".yml."));
+            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading file " + name + ".yml."));
             e.printStackTrace();
             return;
         }
@@ -117,7 +106,7 @@ public class ControlUtils {
         try {
             provider.save(playerConfig,playerFile);
         } catch (IOException e) {
-            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsole("[ControlXBungee] Errore nel salvare il file " + name + ".yml."));
+            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving file " + name + ".yml."));
             e.printStackTrace();
         }
     }

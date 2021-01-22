@@ -7,7 +7,6 @@
 # Mady by TWProject ❤️ [DavideTW,RobyFasa]
 #
 # DISCORD: LINK
-# TELEGRAM: LINK
 # SITE: LINK
 #
 
@@ -17,7 +16,7 @@
 #                                          #
 # ---------------------------------------- #
 
-license: "null"
+license: "null" # The license of the plugin, if you dont have it, contact us in our Discord.
 
 database:
   type: FILE # FILE or MySQL
@@ -30,37 +29,50 @@ database:
 
 # ---------------------------------------- #
 #                                          #
-#           OPTION & CONFIGURATION         #
+#               MAIN OPTION                #
 #                                          #
 # ---------------------------------------- #
 
 control:
-  server: DEFAULT # Nome del server dei controlli, per settarlo fai /ControlX set
-  save-info: true # Indica se salvare informazioni ( come data, durata ecc ) per OGNI controllo
+  server: DEFAULT # Name of the ScreenShare Server
   command:
-    deny: true
-    whilitest: # Comandi da non bloccare in controllo
-    - /Invsee
+    deny: true # true if you want to deny command in ScreenShare
+    whilitest: # List of the command whitelisted in ScreenShare
+      - /Invsee
+
+return:
+  staffer: true # true if you want to send back the staffer at the server he was ( on command /Finish or on an eventual slog of the player checked )
+  hacker: true # true if you want to send back the player checked at the server he was( on command /Finish of the staffer )
+
+# ---------------------------------------- #
+#                                          #
+#            TITLE & SUBTITLE              #
+#                                          #
+# ---------------------------------------- #
 
 title:
-  enabled: true # Abilitare il titolo che apparirà al player quando viene controllato?
-  title: '&4Controllo Hack!'
+  enabled: true # true if you want to enable the title in the Screen of the player checked.
+  title: '&4Hack Control!' # The message of the title, ChatColor enabled
   stay: 100
   fadein: 10
   fadeout: 10
 
 subtitle:
-  enabled: true # Abilitare il sottotitolo che apparirà al player quando viene controllato?
-  subtitle: '&cNon sloggare!'
+  enabled: true # true if you want to enable the subTitle in the Screen of the player checked.
+  subtitle: '&cDont'' slog!' # The message of the subTitle, ChatColor enabled
   stay: 100
   fadein: 10
   fadeout: 10
 
-return:
-  staffer: true # Indica se lo staffer che esegue il controllo verrà riportato al server prima del controllo (dopo il comando /Finish o da uno slog del controllato)
-  hacker: true # Indica se il player controllato verrà riportato al server prima del controllo (dopo il comando /Finish)
+# ---------------------------------------- #
+#                                          #
+#              SAVING DATA                 #
+#                                          #
+# ---------------------------------------- #
 
-count:
-  staffer-count-control: true # Indica se contaare il numero di controlli di ogni staffer
-  top-time: 1800 # Indica il tempo di ricalcolo della top degli staffer
+save:
+  count:
+    staffer-control: true # true if you want to count every ScreenShare ( and enable top ScreenShare ) made by staffer
+    top-time: 1800 # Second of time to recalculate the top of the ScreenShare
+  control-info: true # true if you want to save information ( like date,duration etc ) of ScreenShare
 

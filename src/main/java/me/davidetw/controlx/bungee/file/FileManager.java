@@ -42,7 +42,6 @@ public class FileManager {
         }
 
         configFile = new File(plugin.getDataFolder(), "config.yml");
-        messagesFile = new File(plugin.getDataFolder(), "messages.yml");
         countFile = new File(plugin.getDataFolder(), "count.yml");
 
         if (!configFile.exists()) {
@@ -50,18 +49,6 @@ public class FileManager {
                 configFile.createNewFile();
                 try (InputStream is = plugin.getResourceAsStream("bungee/config.yml");
                      OutputStream os = new FileOutputStream(configFile)) {
-                    ByteStreams.copy(is, os);
-                }
-            } catch (IOException e) {
-                throw new RuntimeException("Unable to create configuration file ", e);
-            }
-        }
-
-        if (!messagesFile.exists()) {
-            try {
-                messagesFile.createNewFile();
-                try (InputStream is = plugin.getResourceAsStream("bungee/messages.yml");
-                     OutputStream os = new FileOutputStream(messagesFile)) {
                     ByteStreams.copy(is, os);
                 }
             } catch (IOException e) {
@@ -85,6 +72,22 @@ public class FileManager {
 
     }
 
+    public void createMessages(String lang){
+        messagesFile = new File(plugin.getDataFolder(), "messages.yml");
+
+        if (!messagesFile.exists()) {
+            try {
+                messagesFile.createNewFile();
+                try (InputStream is = plugin.getResourceAsStream("bungee/messages_" + lang + ".yml");
+                     OutputStream os = new FileOutputStream(messagesFile)) {
+                    ByteStreams.copy(is, os);
+                }
+            } catch (IOException e) {
+                throw new RuntimeException("Unable to create configuration file ", e);
+            }
+        }
+    }
+
     public void saveCount() throws IOException {
         countProvider.save(count, countFile);
     }
@@ -97,10 +100,13 @@ public class FileManager {
         configProvider.save(config, configFile);
     }
 
-    public void loadFile() throws IOException {
+    public void loadConfig() throws IOException {
         config = configProvider.load(configFile);
-        Configuration messages = messagesProvider.load(messagesFile);
         Language.loadConfig(config);
+    }
+
+    public void loadMessage() throws IOException {
+        Configuration messages = messagesProvider.load(messagesFile);
         Language.loadMessages(messages);
     }
 

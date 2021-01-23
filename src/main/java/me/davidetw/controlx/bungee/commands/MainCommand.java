@@ -193,7 +193,7 @@ public class MainCommand extends Command implements TabExecutor {
                 }
 
                 try {
-                    fileManager.loadFile();
+                    fileManager.loadConfig();
                 } catch (IOException e) {
                     ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading files."));
                     e.printStackTrace();

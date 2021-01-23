@@ -33,11 +33,8 @@ message:
   finish-hacker: '&aControllo terminato. Grazie della pazienza!'
 
 server:
-  not-set: '&eIl server dei controlli non risulta settato. &eUsa &d/ControlX set &eper
-    settarlo.'
+  not-set: '&eIl server dei controlli non risulta settato.'
   offline: '&cIl server dei &econtrolli&c risulta &4offline&e.'
-  set: '&eHai impostato &a&n%server%&r&e come server dei controlli.'
-  already: '&a&n%server%&r&e e'' gia'' settato come server dei controlli.'
 
 top:
   header:

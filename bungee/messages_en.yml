@@ -1,0 +1,103 @@
+prefix: '&eControlX&bBungee&8 &7» '
+
+error:
+  only-player: '&cOnly player can execute this command.'
+  no-permission: '&cYou don''t have permission to do this command.'
+  cannot-control-yourself: '&cYou can''t control yourself!'
+  not-in-control: '&cYou cant execute this command in control!'
+  only-one-control: '&cYou are already in control with %4%hacker%,&efinish that control with &a/Finish %hacker%'
+  command-not-found: '&cCommand not found. &aUse &a/BControlX&a to see all available command.'
+  function-disabled: '&cFuncion disabled from config.'
+  nan: "&4%string%&c it is not a number."
+  number-invalid: "&4%number%&c it is not a valid number!"
+
+usage:
+  control: '&eUse: &d/control <playerName>&e.'
+  finish: '&eUse &d/finish <playerName>&e.'
+
+player:
+  isnt-logged: '&eThe player &c%hacker%&e is not logged!'
+  not-exist: '&eThe player &c%hacker%&e does not exist or is not online!'
+  exempt: '&eYou cant control the player &c%hacker%.'
+  already-in-control: '&eThe player &c%hacker%&e is already in control.'
+  non-in-control: '&4%hacker%&c is not in control.'
+  slogged: '&eControl finished, &c%hacker%&e has quit!'
+  not-found: "&cPlayer &4%name%&c not found."
+
+message:
+  control: '&e%staff%&c is controlling &4%hacker%.'
+  finish: '&e%staff%&c has finished to control &4%hacker%.'
+  reload: '&aPlugin reloaded successfully!'
+  finish-hacker: '&aControl finished. Thank you for the patience!'
+
+server:
+  not-set: '&eThe server of controls is not set. Configure it via config.yml!'
+  offline: '&cThe server of &econtrols&c is &4offline&e.'
+
+top:
+  header:
+    - '&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|'
+    - ''
+  staffer: '     &e%pos%° &7| &b%staffer% &7- &a%amount%&b'
+  footer:
+    - ''
+    - '&bUpdated at: &a%time%'
+    - ''
+    - '&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|'
+  no-data: '&cThere are no staffer to show.'
+  get-player: "&aThe player &e%name%&a has done &c%count%&a controls."
+  set-player: "&aYou have set the controls of &e%name%&a to &c%count%."
+  set-player-already: "&cThe player &4%name%&c has already &4%count%&c controls."
+  reset-player: "&cYou have reset the controls of &e%name%."
+  list-empty: "&cThe top is already empty!"
+  list-delete: "&aTop of controls &cdeleted."
+
+info:
+  data-wrong: "&cThe player &4%name%&c has only &a%count%&c controls."
+  player-control:
+    - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
+    - ''
+    - ' • &dPlayer &7» &9&n%name%'
+    - ''
+    - ' • &5Number of controls &7» &d%num%'
+    - ' • &5First control &7» &d%data-first%'
+    - ' • &5Last control &7» &d%data-last%'
+    - ''
+    - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
+  player-control-only-1:
+    - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
+    - ''
+    - ' • &dPlayer &7» &9&n%name%'
+    - ''
+    - ' • &5Number of controls &7» &d%num%'
+    - ' • &5Control date &7» &d%data%'
+    - ''
+    - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
+  player-control-inspect:
+    - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
+    - ''
+    - ' • &dPlayer &7» &9%name%'
+    - ' • &dControl &7» &b%num%'
+    - ''
+    - ' • &5Staffer &7» &d%staffer%'
+    - ' • &5Date start &7» &d%data-start%'
+    - ' • &5Date end &7» &d%data-end%'
+    - ''
+    - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
+
+list:
+  empty:
+    - '&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|'
+    - ''
+    - '&cAt the moment there are no controls in progress.'
+    - ''
+    - '&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|'
+  header:
+    - '&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|'
+    - ''
+    - '&aAt the moment there are &c%num%&a controls in progress.'
+    - ''
+  control: '     &e%staffer% &7--> &c%hacker%'
+  footer:
+    - ''
+    - '&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|'

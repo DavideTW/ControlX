@@ -40,6 +40,8 @@ control:
     whilitest: # List of the command whitelisted in ScreenShare
       - /Invsee
 
+language: en # en or it
+
 return:
   staffer: true # true if you want to send back the staffer at the server he was ( on command /Finish or on an eventual slog of the player checked )
   hacker: true # true if you want to send back the player checked at the server he was( on command /Finish of the staffer )

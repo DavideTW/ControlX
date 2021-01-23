@@ -88,7 +88,9 @@ public class ControlXBungee extends Plugin implements Listener {
     private void createLoadFile(){
         try {
             fileManager.createFile();
-            fileManager.loadFile();
+            fileManager.loadConfig();
+            fileManager.createMessages(Language.LANG);
+            fileManager.loadMessage();
             if (Language.CONTROL_STAFFER_COUNT){
                 fileManager.loadCount();
             }

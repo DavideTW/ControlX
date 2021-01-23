@@ -42,8 +42,8 @@ public class Language {
 
     public static String SERVER_NOT_SET = "&eIl server dei controlli non risulta settato. Settalo nel config.";
     public static String SERVER_OFFLINE = "&cIl server dei &econtrolli&c risulta &4offline&e.";
-    public static String SERVER_SET = "&eHai impostato &a&n%server%&r&e come server dei controlli.";
-    public static String SERVER_ALREADY = "&a&n%server%&r&e e' gia' settato come server dei controlli.";
+    //public static String SERVER_SET = "&eHai impostato &a&n%server%&r&e come server dei controlli.";
+    //public static String SERVER_ALREADY = "&a&n%server%&r&e e' gia' settato come server dei controlli.";
 
     public static List<String> TOP_HEADER = new ArrayList<>();
     public static String TOP_STAFFER = "     &e%pos%° &7| &b%staffer% &7- &a%amount%&b";
@@ -96,6 +96,8 @@ public class Language {
     public static Boolean BLOCK_COMMANDS = true;
     public static List<String> COMMAND_WHITELIST = new ArrayList<>();
 
+    public static String LANG = "en";
+
     public static void loadMessages(Configuration config) {
         PREFIX = Utils.color(config.getString("prefix"));
 
@@ -127,8 +129,8 @@ public class Language {
 
         SERVER_NOT_SET = Utils.color(config.getString("server.not-set"));
         SERVER_OFFLINE = Utils.color(config.getString("server.offline"));
-        SERVER_SET = Utils.color(config.getString("server.set"));
-        SERVER_ALREADY = Utils.color(config.getString("server.already"));
+        //SERVER_SET = Utils.color(config.getString("server.set"));
+        //SERVER_ALREADY = Utils.color(config.getString("server.already"));
 
         TOP_HEADER = Utils.color(config.getStringList("top.header"));
         TOP_STAFFER = Utils.color(config.getString("top.staffer"));
@@ -171,6 +173,7 @@ public class Language {
         SAVE_CONTROL = config.getBoolean("save.control-info");
         BLOCK_COMMANDS = config.getBoolean("control.command.deny");
         COMMAND_WHITELIST = config.getStringList("control.command.whitelist");
+        LANG = config.getString("language").toLowerCase();
     }
 
 }

@@ -1,6 +1,18 @@
+#     ____            _             ___  __
+#    / ___|___  _ __ | |_ _ __ ___ | \ \/ /
+#   | |   / _ \| '_ \| __| '__/ _ \| |\  /
+#   | |__| (_) | | | | |_| | | (_) | |/  \
+#    \____\___/|_| |_|\__|_|  \___/|_/_/\_\
+#
+# Mady by TWProject ❤️ [DavideTW,RobyFasa]
+#
+# DISCORD: LINK
+# SITE: LINK
+
 enable:
+  # true if you want to set the location of staffer and player checked when there is a /Control command
   location: true
-  # true se vuoi bloccare l'evento, false se non lo vuoi bloccare
+  # true if you want to block the event at the player checked
   playerMoveEvent: false
   playerDropItemEvent: true
   blockBreakEvent: true
@@ -8,9 +20,9 @@ enable:
   entityDamageByEntityEvent: true
 
 chat:
-  enable: true # true se vuoi abilitare la chat tra staffer e hacker
-  enable-unique: true # true se vuoi che staffer e hacker vedano solo la loro chat
-  format: "%name% &7» %message%"
+  enable: true # true if you want to enable custom chat between staffer and player checked
+  enable-unique: true # true if you want that staffer and player checked has a private chat ( the message between them will not be sent to others )
+  format: "&8[&cCONTROL&8] %name% &7» %message%" # Format of the custom chat
 
 gui:
-  hacker: true # true se vuoi abilitare una gui all'hacker quando viene controllato, configurabile dal file gui.yml
+  hacker: true # true if you want to enable the gui that will be opened at the /Control command at the player checked, configurable via gui.yml

@@ -21,11 +21,11 @@ license: "null" # The license of the plugin, if you dont have it, contact us in 
 database:
   type: FILE # FILE or MySQL
   MySQL:
-    Host: "localhost"
-    Username: "username"
-    Password: "password"
-    Port: 3306
-    Database: "ControlX"
+    host: "localhost"
+    database: "ControlX"
+    username: "username"
+    password: "password"
+    port: 3306
 
 # ---------------------------------------- #
 #                                          #

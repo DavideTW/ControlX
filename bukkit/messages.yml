@@ -1,15 +1,15 @@
 prefix: '&eControlX&bBukkit &7» '
 
 message:
-  reload: '&aPlugin ricaricato correttamente!'
+  reload: '&aPlugin reloaded successfully!'
 
 location:
   saved:
-    staffer: "&ePosizione &aStaffer&e salvata."
-    hacker: "&ePosizione &aHacker&e salvata."
+    staffer: "&eLocation &aStaffer&e saved."
+    hacker: "&eLocation &aHacker&e saved."
 
 error:
-  only-player: '&cSolo i player possono eseguire questo comando.'
-  no-permission: '&cNon hai il permesso per eseguire questo comando.'
-  command-not-found: '&cComando non trovato. &aUtilizza &a/ControlX&a per vedere tutti i comandi disponibili.'
-  function-disabled: '&cFunzione disabilitata da config.'
+  only-player: '&cOnly player can execute this command.'
+  no-permission: '&cYou don''t have permission to execute this command.'
+  command-not-found: '&cCommand not found. &aUse &a/ControlX&a to see all available commands.'
+  function-disabled: '&cFunction disable from config.'

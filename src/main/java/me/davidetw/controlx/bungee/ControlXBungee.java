@@ -15,7 +15,6 @@ import me.davidetw.controlx.bungee.events.PluginMessage;
 import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
 import me.davidetw.controlx.bungee.file.Language;
-import me.davidetw.controlx.bungee.utils.License;
 import me.davidetw.controlx.bungee.utils.Utils;
 
 import net.md_5.bungee.api.ProxyServer;
@@ -30,6 +29,7 @@ public class ControlXBungee extends Plugin implements Listener {
     private FileManager fileManager;
     private ControlUtils controlUtils;
     private TabComplete tabComplete;
+    private MySQL mySQL;
 
     private boolean isAuthMeEnabled = false;
     private AuthPlayerManager authPlayerManager;
@@ -38,6 +38,10 @@ public class ControlXBungee extends Plugin implements Listener {
     public void onEnable(){
         fileManager = new FileManager(this);
         this.createLoadFile();
+        if (Language.DBTYPE.equals("MySQL")){
+            mySQL = new MySQL(this);
+            mySQL.createTable();
+        }
         checkLicense();
         controlUtils = new ControlUtils(this, fileManager);
         tabComplete = new TabComplete(fileManager);
@@ -113,7 +117,7 @@ public class ControlXBungee extends Plugin implements Listener {
 
     private void registerCommand(){
         this.getProxy().getPluginManager().registerCommand(this, new MainCommand(this, fileManager, controlUtils, tabComplete));
-        this.getProxy().getPluginManager().registerCommand(this, new ControlCommand(this,controlUtils, authPlayerManager));
+        this.getProxy().getPluginManager().registerCommand(this, new ControlCommand(this,controlUtils,authPlayerManager));
         this.getProxy().getPluginManager().registerCommand(this, new FinishCommand(controlUtils, fileManager));
     }
 

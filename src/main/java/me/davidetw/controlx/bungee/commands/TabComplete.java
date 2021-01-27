@@ -137,12 +137,12 @@ public class TabComplete{
     }
 
     private void getUsersInspect(List<String> suggestion,String[] args){
-        File playerData = new File("plugins/ControlX/users/" + args[1] + ".yml");
+        File playerData = new File("plugins/ControlX/users/" + args[1].toUpperCase() + ".yml");
         Configuration playerConfig = null;
         try {
             playerConfig = provider.load(playerData);
         } catch (IOException e) {
-            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading file " + args[1] + ".yml."));
+            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading file " + args[1].toUpperCase() + ".yml."));
             e.printStackTrace();
         }
 

@@ -98,6 +98,13 @@ public class Language {
 
     public static String LANG = "en";
 
+    public static String DBTYPE = "FILE";
+    public static String SQLHOST = "localhost";
+    public static String SQLDATABASE = "ControlX";
+    public static String SQLUSERNAME = "root";
+    public static String SQLPASSWORD = "";
+    public static int SQLPORT = 3306;
+
     public static void loadMessages(Configuration config) {
         PREFIX = Utils.color(config.getString("prefix"));
 
@@ -174,6 +181,14 @@ public class Language {
         BLOCK_COMMANDS = config.getBoolean("control.command.deny");
         COMMAND_WHITELIST = config.getStringList("control.command.whitelist");
         LANG = config.getString("language").toLowerCase();
+        DBTYPE = config.getString("database.type");
+        if (DBTYPE.equals("MySQL")){
+            SQLHOST = config.getString("database.MySQL.host");
+            SQLDATABASE = config.getString("database.MySQL.database");
+            SQLUSERNAME = config.getString("database.MySQL.username");
+            SQLPASSWORD = config.getString("database.MySQL.password");
+            SQLPORT = config.getInt("database.MySQL.port");
+        }
     }
 
 }

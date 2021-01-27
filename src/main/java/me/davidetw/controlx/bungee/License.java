@@ -1,7 +1,7 @@
-package me.davidetw.controlx.bungee.utils;
+package me.davidetw.controlx.bungee;
 
-import me.davidetw.controlx.bungee.ControlXBungee;
 import me.davidetw.controlx.bungee.file.FileManager;
+import me.davidetw.controlx.bungee.utils.Utils;
 import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.plugin.PluginDescription;
 

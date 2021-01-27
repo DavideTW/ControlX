@@ -2,6 +2,7 @@ package me.davidetw.controlx.bungee.utils;
 
 import me.davidetw.controlx.bungee.ControlXBungee;
 import me.davidetw.controlx.bungee.file.FileManager;
+import me.davidetw.controlx.bungee.file.Language;
 import me.davidetw.controlx.bungee.utils.object.Control;
 import me.davidetw.controlx.bungee.utils.object.ControlTop;
 import net.md_5.bungee.api.ProxyServer;
@@ -59,55 +60,59 @@ public class ControlUtils {
     }
 
     public void saveControl(Control c){
-        Configuration playerConfig;
-        String name = c.getHacker();
-        File playerFile = new File(instance.getDataFolder(), "users/" + name .toUpperCase() + ".yml");
-        boolean first = false;
-        if (!playerFile.exists()) {
+        if (Language.DBTYPE.equals("MySQL")){
+            // TODO
+        }else{
+            Configuration playerConfig;
+            String name = c.getHacker();
+            File playerFile = new File(instance.getDataFolder(), "users/" + name .toUpperCase() + ".yml");
+            boolean first = false;
+            if (!playerFile.exists()) {
+                try {
+                    playerFile.createNewFile();
+                    first = true;
+                } catch (IOException e) {
+                    ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while creating file " + name + ".yml."));
+                    e.printStackTrace();
+                    return;
+                }
+            }
+
             try {
-                playerFile.createNewFile();
-                first = true;
+                playerConfig = provider.load(playerFile);
             } catch (IOException e) {
-                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while creating file " + name + ".yml."));
+                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading file " + name + ".yml."));
                 e.printStackTrace();
                 return;
             }
-        }
 
-        try {
-            playerConfig = provider.load(playerFile);
-        } catch (IOException e) {
-            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading file " + name + ".yml."));
-            e.printStackTrace();
-            return;
-        }
+            if (first){
+                playerConfig.set("name",name);
+            }
 
-        if (first){
-            playerConfig.set("name",name);
-        }
+            final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+            final LocalDateTime now = LocalDateTime.now();
+            String timeEnd = dtf.format(now);
+            String timeStart = c.getDate();
 
-        final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
-        final LocalDateTime now = LocalDateTime.now();
-        String timeEnd = dtf.format(now);
-        String timeStart = c.getDate();
+            LocalDateTime tempDateTime = LocalDateTime.from(LocalDateTime.parse(timeStart,dtf));
+            long hours = tempDateTime.until(now, ChronoUnit.HOURS);
+            tempDateTime = tempDateTime.plusHours(hours);
+            long minutes = tempDateTime.until(now,ChronoUnit.MINUTES);
 
-        LocalDateTime tempDateTime = LocalDateTime.from(LocalDateTime.parse(timeStart,dtf));
-        long hours = tempDateTime.until(now, ChronoUnit.HOURS);
-        tempDateTime = tempDateTime.plusHours(hours);
-        long minutes = tempDateTime.until(now,ChronoUnit.MINUTES);
+            int playerCount = playerConfig.getSection("controls").getKeys().size() + 1;
 
-        int playerCount = playerConfig.getSection("controls").getKeys().size() + 1;
+            playerConfig.set("controls." + playerCount + ".staff",c.getStaffer());
+            playerConfig.set("controls." + playerCount + ".duration",hours + "h " + minutes + "m" );
+            playerConfig.set("controls." + playerCount + ".endDate",timeEnd);
+            playerConfig.set("controls." + playerCount + ".startDate",timeStart);
 
-        playerConfig.set("controls." + playerCount + ".staff",c.getStaffer());
-        playerConfig.set("controls." + playerCount + ".duration",hours + "h " + minutes + "m" );
-        playerConfig.set("controls." + playerCount + ".endDate",timeEnd);
-        playerConfig.set("controls." + playerCount + ".startDate",timeStart);
-
-        try {
-            provider.save(playerConfig,playerFile);
-        } catch (IOException e) {
-            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving file " + name + ".yml."));
-            e.printStackTrace();
+            try {
+                provider.save(playerConfig,playerFile);
+            } catch (IOException e) {
+                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving file " + name + ".yml."));
+                e.printStackTrace();
+            }
         }
     }
 

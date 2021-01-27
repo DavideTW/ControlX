@@ -86,14 +86,19 @@ public class FinishCommand extends Command implements TabExecutor {
         }
 
         if(Language.CONTROL_STAFFER_COUNT){
-            fileManager.getCount().set("amount." + p.getName(),fileManager.getCount().getInt("amount." + p.getName()) + 1);
-            try {
-                fileManager.saveCount();
-                fileManager.loadCount();
-            } catch (IOException e) {
-                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files."));
-                e.printStackTrace();
-                return;
+
+            if (Language.DBTYPE.equals("MySQL")){
+                // TODO
+            }else{
+                fileManager.getCount().set("amount." + p.getName(),fileManager.getCount().getInt("amount." + p.getName()) + 1);
+                try {
+                    fileManager.saveCount();
+                    fileManager.loadCount();
+                } catch (IOException e) {
+                    ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files."));
+                    e.printStackTrace();
+                    return;
+                }
             }
         }
 

@@ -42,7 +42,7 @@ public class ControlCommand extends Command implements TabExecutor {
     @Override
     public void execute(CommandSender sender, String[] args) {
 
-        if (!sender.hasPermission("ControlX.Control")){
+        if (!sender.hasPermission("BControlX.Control")){
             sender.sendMessage(Utils.colorConsolePrefix(Language.NO_PERMISSION));
             return;
         }
@@ -95,7 +95,7 @@ public class ControlCommand extends Command implements TabExecutor {
             return;
         }
 
-        if (instance.isAuthMeEnabled()){
+        /*if (instance.isAuthMeEnabled()){
 
             AuthPlayer toRegister = authPlayerManager.getAuthPlayer(name);
 
@@ -103,7 +103,7 @@ public class ControlCommand extends Command implements TabExecutor {
                 p.sendMessage(Utils.colorConsolePrefix(Language.NOT_LOGGED.replaceAll("%hacker%",name)));
                 return;
             }
-        }
+        }*/
 
         if (controlUtils.getControlFromHacker(name) != null){
             p.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_ALREADY_IN_CONTROL.replaceAll("%hacker%",name)));
@@ -151,7 +151,7 @@ public class ControlCommand extends Command implements TabExecutor {
         }
 
         for(ProxiedPlayer q : ProxyServer.getInstance().getPlayers()){
-            if (q.hasPermission("ControlX.Control.Notify")){
+            if (q.hasPermission("BControlX.Control.Notify")){
                 q.sendMessage(Utils.colorConsolePrefix(Language.CONTROLLING.replaceAll("%hacker%",name).replaceAll("%staff%",p.getName())));
             }
         }

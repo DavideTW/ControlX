@@ -18,13 +18,12 @@ import me.davidetw.controlx.bungee.file.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
 
 import net.md_5.bungee.api.ProxyServer;
-import net.md_5.bungee.api.plugin.Listener;
 import net.md_5.bungee.api.plugin.Plugin;
 
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 
-public class ControlXBungee extends Plugin implements Listener {
+public class ControlXBungee extends Plugin {
 
     private FileManager fileManager;
     private ControlUtils controlUtils;
@@ -39,11 +38,12 @@ public class ControlXBungee extends Plugin implements Listener {
         fileManager = new FileManager(this);
         this.createLoadFile();
         if (Language.DBTYPE.equals("MySQL")){
-            mySQL = new MySQL(this);
+            mySQL = new MySQL();
+            mySQL.dataSource();
             mySQL.createTable();
         }
         checkLicense();
-        controlUtils = new ControlUtils(this, fileManager);
+        controlUtils = new ControlUtils(this, fileManager, mySQL);
         tabComplete = new TabComplete(fileManager);
         this.checkForAuthme();
         this.registerCommand();
@@ -54,7 +54,11 @@ public class ControlXBungee extends Plugin implements Listener {
             ProxyServer.getInstance().getScheduler().schedule(this, new Runnable() {
                 @Override
                 public void run() {
-                    if (fileManager.getCount().getSection("amount").getKeys().size() != 0){
+                    if (Language.DBTYPE.equals("MySQL")) {
+                        if (!mySQL.isEmpty("ControlX_Top")) {
+                            controlUtils.calcTop();
+                        }
+                    } else if (fileManager.getCount().getSection("amount").getKeys().size() != 0){
                         controlUtils.calcTop();
                     }
                 }
@@ -78,7 +82,6 @@ public class ControlXBungee extends Plugin implements Listener {
     }
 
     private void sendInfo() {
-        this.getProxy().getConsole().sendMessage((Utils.color("")));
         this.getProxy().getConsole().sendMessage((Utils.color("   ____            _             ___  __")));
         this.getProxy().getConsole().sendMessage((Utils.color("  / ___|___  _ __ | |_ _ __ ___ | \\ \\/ /")));
         this.getProxy().getConsole().sendMessage((Utils.color(" | |   / _ \\| '_ \\| __| '__/ _ \\| |\\  / ")));
@@ -86,7 +89,6 @@ public class ControlXBungee extends Plugin implements Listener {
         this.getProxy().getConsole().sendMessage((Utils.color("  \\____\\___/|_| |_|\\__|_|  \\___/|_/_/\\_\\")));
         this.getProxy().getConsole().sendMessage((Utils.color("")));
         this.getProxy().getConsole().sendMessage(Utils.color("&3Author &8» &5DavideTW &8[&fv" + this.getDescription().getVersion() + "&8]"));
-        this.getProxy().getConsole().sendMessage(Utils.color(""));
     }
 
     private void createLoadFile(){
@@ -116,9 +118,9 @@ public class ControlXBungee extends Plugin implements Listener {
     }
 
     private void registerCommand(){
-        this.getProxy().getPluginManager().registerCommand(this, new MainCommand(this, fileManager, controlUtils, tabComplete));
+        this.getProxy().getPluginManager().registerCommand(this, new MainCommand(this, fileManager, controlUtils, tabComplete, mySQL));
         this.getProxy().getPluginManager().registerCommand(this, new ControlCommand(this,controlUtils,authPlayerManager));
-        this.getProxy().getPluginManager().registerCommand(this, new FinishCommand(controlUtils, fileManager));
+        this.getProxy().getPluginManager().registerCommand(this, new FinishCommand(controlUtils, fileManager, mySQL));
     }
 
     private void checkForAuthme(){

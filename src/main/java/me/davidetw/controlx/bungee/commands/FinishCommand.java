@@ -1,5 +1,6 @@
 package me.davidetw.controlx.bungee.commands;
 
+import me.davidetw.controlx.bungee.MySQL;
 import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.object.Control;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
@@ -21,11 +22,13 @@ public class FinishCommand extends Command implements TabExecutor {
 
     private final ControlUtils controlUtils;
     private final FileManager fileManager;
+    private final MySQL mySQL;
 
-    public FinishCommand(ControlUtils controlUtils, FileManager fileManager){
+    public FinishCommand(ControlUtils controlUtils, FileManager fileManager, MySQL mySQL){
         super("Finish");
         this.controlUtils = controlUtils;
         this.fileManager = fileManager;
+        this.mySQL = mySQL;
     }
 
     @Override
@@ -38,7 +41,7 @@ public class FinishCommand extends Command implements TabExecutor {
 
         ProxiedPlayer p = (ProxiedPlayer)sender;
 
-        if (!sender.hasPermission("ControlX.Finish")){
+        if (!sender.hasPermission("BControlX.Finish")){
             sender.sendMessage(Utils.colorConsolePrefix(Language.NO_PERMISSION));
             return;
         }
@@ -88,7 +91,7 @@ public class FinishCommand extends Command implements TabExecutor {
         if(Language.CONTROL_STAFFER_COUNT){
 
             if (Language.DBTYPE.equals("MySQL")){
-                // TODO
+                mySQL.saveTop(p.getName());
             }else{
                 fileManager.getCount().set("amount." + p.getName(),fileManager.getCount().getInt("amount." + p.getName()) + 1);
                 try {
@@ -109,7 +112,7 @@ public class FinishCommand extends Command implements TabExecutor {
         controlUtils.getControl().remove(c);
 
         for(ProxiedPlayer q : ProxyServer.getInstance().getPlayers()){
-            if (q.hasPermission("ControlX.Finish.Notify")){
+            if (q.hasPermission("BControlX.Finish.Notify")){
                 q.sendMessage(Utils.colorConsolePrefix(Language.FINISHING.replaceAll("%hacker%",name).replaceAll("%staff%",p.getName())));
             }
         }

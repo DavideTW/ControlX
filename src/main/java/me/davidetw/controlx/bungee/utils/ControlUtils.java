@@ -1,6 +1,7 @@
 package me.davidetw.controlx.bungee.utils;
 
 import me.davidetw.controlx.bungee.ControlXBungee;
+import me.davidetw.controlx.bungee.MySQL;
 import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.file.Language;
 import me.davidetw.controlx.bungee.utils.object.Control;
@@ -23,33 +24,40 @@ public class ControlUtils {
 
     private final ControlXBungee instance;
     private final FileManager fileManager;
+    private final MySQL mySQL;
     private final ConfigurationProvider provider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
     private final List<Control> control = new ArrayList<>();
     private final List<ControlTop> top = new ArrayList<>();
     private String time = "";
 
-    public ControlUtils(ControlXBungee instance, FileManager fileManager) {
+    public ControlUtils(ControlXBungee instance, FileManager fileManager, MySQL mySQL) {
         this.instance = instance;
         this.fileManager = fileManager;
+        this.mySQL = mySQL;
     }
 
     public void calcTop(){
         ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&7Calculating the top..."));
         top.clear();
-        List<ControlTop> temp = new ArrayList<>();
 
-        for (String s : fileManager.getCount().getSection("amount").getKeys()){
-            ControlTop c = new ControlTop(s,fileManager.getCount().getInt("amount." + s));
-            temp.add(c);
-        }
+        if (Language.DBTYPE.equals("MySQL")){
+            mySQL.getTop(top);
+        }else{
+            List<ControlTop> temp = new ArrayList<>();
 
-        int size = Math.min(temp.size(), 10);
+            for (String s : fileManager.getCount().getSection("amount").getKeys()){
+                ControlTop c = new ControlTop(s,fileManager.getCount().getInt("amount." + s));
+                temp.add(c);
+            }
 
-        for(int i = 0; i < size; i++){
-            ControlTop c = Collections.max(temp);
-            top.add(c);
-            temp.remove(c);
+            int size = Math.min(temp.size(), 10);
+
+            for(int i = 0; i < size; i++){
+                ControlTop c = Collections.max(temp);
+                top.add(c);
+                temp.remove(c);
+            }
         }
 
         final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("HH:mm");
@@ -61,7 +69,18 @@ public class ControlUtils {
 
     public void saveControl(Control c){
         if (Language.DBTYPE.equals("MySQL")){
-            // TODO
+            int id = mySQL.getLastIdWithName("ControlX_History", c.getHacker());
+            id++;
+            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+            LocalDateTime now = LocalDateTime.now();
+            String timeEnd = dtf.format(now);
+            String timeStart = c.getDate();
+
+            LocalDateTime tempDateTime = LocalDateTime.from(LocalDateTime.parse(timeStart,dtf));
+            long hours = tempDateTime.until(now, ChronoUnit.HOURS);
+            tempDateTime = tempDateTime.plusHours(hours);
+            long minutes = tempDateTime.until(now,ChronoUnit.MINUTES);
+            mySQL.addControllo(id, c.getHacker(), c.getStaffer(), hours + "h " + minutes + "m", timeStart, timeEnd);
         }else{
             Configuration playerConfig;
             String name = c.getHacker();
@@ -90,8 +109,8 @@ public class ControlUtils {
                 playerConfig.set("name",name);
             }
 
-            final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
-            final LocalDateTime now = LocalDateTime.now();
+            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+            LocalDateTime now = LocalDateTime.now();
             String timeEnd = dtf.format(now);
             String timeStart = c.getDate();
 

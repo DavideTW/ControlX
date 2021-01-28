@@ -1,6 +1,7 @@
 package me.davidetw.controlx.bungee.commands;
 
 import me.davidetw.controlx.bungee.ControlXBungee;
+import me.davidetw.controlx.bungee.MySQL;
 import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.object.Control;
 import me.davidetw.controlx.bungee.utils.object.ControlTop;
@@ -30,14 +31,17 @@ public class MainCommand extends Command implements TabExecutor {
     private final FileManager fileManager;
     private final ControlUtils controlUtils;
     private final TabComplete tabComplete;
+    private final MySQL mySQL;
+
     private final ConfigurationProvider provider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
-    public MainCommand(ControlXBungee instance, FileManager fileManager, ControlUtils controlUtils, TabComplete tabComplete){
+    public MainCommand(ControlXBungee instance, FileManager fileManager, ControlUtils controlUtils, TabComplete tabComplete, MySQL mySQL){
         super("BControlX");
         this.instance = instance;
         this.fileManager = fileManager;
         this.controlUtils = controlUtils;
         this.tabComplete = tabComplete;
+        this.mySQL = mySQL;
     }
 
     @Override
@@ -243,7 +247,12 @@ public class MainCommand extends Command implements TabExecutor {
                     return;
                 }
 
-                if(controlUtils.getTop().size() == 0){
+                if (Language.DBTYPE.equals("MySQL")){
+                    if (mySQL.isEmpty("ControlX_Top")){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_NO_DATA));
+                        return;
+                    }
+                }else if(controlUtils.getTop().size() == 0){
                     sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_NO_DATA));
                     return;
                 }
@@ -299,19 +308,29 @@ public class MainCommand extends Command implements TabExecutor {
                         return;
                     }
 
-                    if (fileManager.getCount().getSection("amount").getKeys().size() == 0){
-                        sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_LIST_EMPTY));
-                        return;
-                    }
+                    if (Language.DBTYPE.equals("MySQL")){
+                        if (mySQL.isEmpty("ControlX_Top")){
+                            sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_LIST_EMPTY));
+                            return;
+                        }
 
-                    fileManager.getCount().set("amount",null);
-                    try {
-                        fileManager.saveCount();
-                        fileManager.loadCount();
-                    } catch (IOException e) {
-                        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files."));
-                        e.printStackTrace();
-                        return;
+                        mySQL.clearTable("ControlX_Top");
+                    }else{
+
+                        if (fileManager.getCount().getSection("amount").getKeys().size() == 0){
+                            sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_LIST_EMPTY));
+                            return;
+                        }
+
+                        fileManager.getCount().set("amount",null);
+                        try {
+                            fileManager.saveCount();
+                            fileManager.loadCount();
+                        } catch (IOException e) {
+                            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files."));
+                            e.printStackTrace();
+                            return;
+                        }
                     }
 
                     sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_LIST_DELETE));
@@ -383,11 +402,18 @@ public class MainCommand extends Command implements TabExecutor {
                     }
 
                     String name = args[2];
-                    Object amount = fileManager.getCount().get("amount." + name);
 
-                    if (!(amount instanceof Number)){
-                        sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
-                        return;
+                    Object amount;
+
+                    if (Language.DBTYPE.equals("MySQL")){
+                        amount = mySQL.getControlliStaffer(name);
+                    }else{
+                        amount = fileManager.getCount().get("amount." + name);
+
+                        if (!(amount instanceof Number)){
+                            sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
+                            return;
+                        }
                     }
 
                     sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_GET_PLAYER_AMOUNT.replaceAll("%name%",name).replaceAll("%count%","" + amount)));
@@ -404,28 +430,37 @@ public class MainCommand extends Command implements TabExecutor {
                     }
 
                     String name = args[2];
-                    Object amount = fileManager.getCount().get("amount." + name);
+                    if (Language.DBTYPE.equals("MySQL")) {
+                        if(mySQL.hasNoValue(name,"ControlX_Top")){
+                            sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_SET_PLAYER_AMOUNT_ALREADY.replaceAll("%name%",name).replaceAll("%count%","" + 0)));
+                            return;
+                        }
 
-                    if (!(amount instanceof Number)){
-                        sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
-                        return;
-                    }
+                        mySQL.resetValue(name,"ControlX_Top");
+                    } else{
+                        Object amount = fileManager.getCount().get("amount." + name);
 
-                    int amountFile = ((Number) amount).intValue();
+                        if (!(amount instanceof Number)){
+                            sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
+                            return;
+                        }
 
-                    if (amountFile == 0){
-                        sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_SET_PLAYER_AMOUNT_ALREADY.replaceAll("%name%",name).replaceAll("%count%","" + 0)));
-                        return;
-                    }
+                        int amountFile = ((Number) amount).intValue();
 
-                    fileManager.getCount().set("amount." + name, 0);
-                    try {
-                        fileManager.saveCount();
-                        fileManager.loadCount();
-                    } catch (IOException e) {
-                        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files."));
-                        e.printStackTrace();
-                        return;
+                        if (amountFile == 0){
+                            sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_SET_PLAYER_AMOUNT_ALREADY.replaceAll("%name%",name).replaceAll("%count%","" + 0)));
+                            return;
+                        }
+
+                        fileManager.getCount().set("amount." + name, 0);
+                        try {
+                            fileManager.saveCount();
+                            fileManager.loadCount();
+                        } catch (IOException e) {
+                            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files."));
+                            e.printStackTrace();
+                            return;
+                        }
                     }
 
                     sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_RESET_PLAYER_AMOUNT.replaceAll("%name%",name)));
@@ -510,47 +545,79 @@ public class MainCommand extends Command implements TabExecutor {
                 }
 
                 String name = args[2];
-                Object amountFileObj = fileManager.getCount().get("amount." + name);
 
-                if (!(amountFileObj instanceof Number)){
-                    sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
-                    return;
+                if (Language.DBTYPE.equals("MySQL")){
+                   if (!mySQL.isPresent("ControlX_Top",name)) {
+                       sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
+                       return;
+                   }
+
+                    String amountS = args[3];
+
+                    if (!Utils.isNumber(amountS)){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.NAN.replaceAll("%string%",amountS)));
+                        return;
+                    }
+
+                    BigInteger maxInt = BigInteger.valueOf(Integer.MAX_VALUE);
+                    BigInteger value = new BigInteger(amountS);
+
+                    if (value.compareTo(maxInt) > 0 || value.intValue() < 0) {
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.NUMBER_INVALID.replaceAll("%number%","" + value)));
+                        return;
+                    }
+
+                    int amount = value.intValue();
+
+                    if (mySQL.getControlliStaffer(name) == amount){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_SET_PLAYER_AMOUNT_ALREADY.replaceAll("%count%","" + amount).replaceAll("%name%","" + name)));
+                        return;
+                    }
+
+                    mySQL.updateValue(name,amount,"ControlX_Top");
+                }else{
+                    Object amountFileObj = fileManager.getCount().get("amount." + name);
+
+                    if (!(amountFileObj instanceof Number)){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
+                        return;
+                    }
+
+                    int amountFile = ((Number) amountFileObj).intValue();
+                    String amountS = args[3];
+
+                    if (!Utils.isNumber(amountS)){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.NAN.replaceAll("%string%",amountS)));
+                        return;
+                    }
+
+                    BigInteger maxInt = BigInteger.valueOf(Integer.MAX_VALUE);
+                    BigInteger value = new BigInteger(amountS);
+
+                    if (value.compareTo(maxInt) > 0 || value.intValue() < 0) {
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.NUMBER_INVALID.replaceAll("%number%","" + value)));
+                        return;
+                    }
+
+                    int amount = value.intValue();
+
+                    if(amount == amountFile){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_SET_PLAYER_AMOUNT_ALREADY.replaceAll("%count%","" + amount).replaceAll("%name%","" + name)));
+                        return;
+                    }
+
+                    fileManager.getCount().set("amount." + name, amount);
+                    try {
+                        fileManager.saveCount();
+                        fileManager.loadCount();
+                    } catch (IOException e) {
+                        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files."));
+                        e.printStackTrace();
+                        return;
+                    }
                 }
 
-                int amountFile = ((Number) amountFileObj).intValue();
-                String amountS = args[3];
-
-                if (!Utils.isNumber(amountS)){
-                    sender.sendMessage(Utils.colorConsolePrefix(Language.NAN.replaceAll("%string%",amountS)));
-                    return;
-                }
-
-                BigInteger maxInt = BigInteger.valueOf(Integer.MAX_VALUE);
-                BigInteger value = new BigInteger(amountS);
-
-                if (value.compareTo(maxInt) > 0 || value.intValue() < 0) {
-                    sender.sendMessage(Utils.colorConsolePrefix(Language.NUMBER_INVALID.replaceAll("%number%","" + value)));
-                    return;
-                }
-
-                int amount = value.intValue();
-
-                if(amount == amountFile){
-                    sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_SET_PLAYER_AMOUNT_ALREADY.replaceAll("%count%","" + amount).replaceAll("%name%","" + name)));
-                    return;
-                }
-
-                fileManager.getCount().set("amount." + name, amount);
-                try {
-                    fileManager.saveCount();
-                    fileManager.loadCount();
-                } catch (IOException e) {
-                    ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files."));
-                    e.printStackTrace();
-                    return;
-                }
-
-                sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_SET_PLAYER_AMOUNT.replaceAll("%name%",name).replaceAll("%count%","" + amount)));
+                sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_SET_PLAYER_AMOUNT.replaceAll("%name%",name).replaceAll("%count%","" + args[3])));
             }else{
                 sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));
             }

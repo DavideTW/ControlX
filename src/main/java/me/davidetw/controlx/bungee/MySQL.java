@@ -3,7 +3,6 @@ package me.davidetw.controlx.bungee;
 import com.zaxxer.hikari.HikariDataSource;
 import me.davidetw.controlx.bungee.file.Language;
 import me.davidetw.controlx.bungee.utils.object.ControlTop;
-import net.md_5.bungee.api.ProxyServer;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -62,7 +61,7 @@ public class MySQL {
         }
     }
 
-    public void saveTop(String name){
+    public void addValueTop(String name){
         try {
             Connection connection = hikari.getConnection();
             if (isPresent("ControlX_Top", name)) {

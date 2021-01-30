@@ -34,6 +34,7 @@ public class PlayerChat implements Listener {
     }
 
     private void chatMessage(AsyncPlayerChatEvent e, Player p, String qName) {
+        e.setCancelled(true);
         Player q = Bukkit.getPlayerExact(qName);
 
         if (q != null && q.isOnline()){

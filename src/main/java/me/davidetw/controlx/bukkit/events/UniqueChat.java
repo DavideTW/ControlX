@@ -17,11 +17,12 @@ public class UniqueChat implements Listener {
 
     @EventHandler
     public void onPlayerChat(AsyncPlayerChatEvent e){
-        for (Player p : Bukkit.getOnlinePlayers()) {
-            if (instance.getControlled().containsKey(p.getName())){
-                e.getRecipients().remove(p);
-            }
-            if (instance.getControlled().containsValue(p.getName())){
+        for(String s : instance.getControlled().keySet()){
+            e.getRecipients().remove(Bukkit.getPlayer(s));
+        }
+        for(String s : instance.getControlled().values()){
+            Player p = Bukkit.getPlayer(s);
+            if (p != null){
                 e.getRecipients().remove(p);
             }
         }

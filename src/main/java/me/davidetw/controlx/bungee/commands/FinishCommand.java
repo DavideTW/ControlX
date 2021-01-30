@@ -91,7 +91,7 @@ public class FinishCommand extends Command implements TabExecutor {
         if(Language.CONTROL_STAFFER_COUNT){
 
             if (Language.DBTYPE.equals("MySQL")){
-                mySQL.saveTop(p.getName());
+                mySQL.addValueTop(p.getName());
             }else{
                 fileManager.getCount().set("amount." + p.getName(),fileManager.getCount().getInt("amount." + p.getName()) + 1);
                 try {

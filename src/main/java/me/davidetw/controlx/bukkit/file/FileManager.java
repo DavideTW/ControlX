@@ -1,6 +1,7 @@
 package me.davidetw.controlx.bukkit.file;
 
 import com.google.common.io.ByteStreams;
+
 import me.davidetw.controlx.bukkit.ControlXBukkit;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.FileConfiguration;

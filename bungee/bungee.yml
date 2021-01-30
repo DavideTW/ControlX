@@ -3,4 +3,3 @@ version: 1.0
 author: DavideTW, RobyFasa
 description: ControlX - Bungee
 main: me.davidetw.controlx.bungee.ControlXBungee
-depends: ["AuthMeBungee"]

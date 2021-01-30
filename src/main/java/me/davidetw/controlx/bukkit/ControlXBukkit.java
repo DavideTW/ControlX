@@ -17,6 +17,7 @@ public class ControlXBukkit extends JavaPlugin {
 
     private FileManager fileManager;
     private PluginMessage pluginMessage;
+
     private final HashMap<String,String> controlled = new HashMap<>();
     private final HashMap<String,Boolean> controlledClick = new HashMap<>();
 
@@ -66,6 +67,7 @@ public class ControlXBukkit extends JavaPlugin {
         pluginMessage = new PluginMessage(fileManager,this);
         getServer().getMessenger().registerIncomingPluginChannel(this, "controlx:control", pluginMessage);
         getServer().getMessenger().registerIncomingPluginChannel(this, "controlx:finish", pluginMessage);
+        getServer().getPluginManager().registerEvents(new PlayerQuit(this),this);
         if (Language.ENABLE_MOVE){
             getServer().getPluginManager().registerEvents(new PlayerMove(this),this);
         }
@@ -83,9 +85,9 @@ public class ControlXBukkit extends JavaPlugin {
         }
         if (Language.ENABLE_CHAT){
             getServer().getPluginManager().registerEvents(new PlayerChat(this),this);
-            if (Language.ENABLE_UNIQUE_CHAT){
-                getServer().getPluginManager().registerEvents(new UniqueChat(this),this);
-            }
+        }
+        if (Language.ENABLE_UNIQUE_CHAT){
+            getServer().getPluginManager().registerEvents(new UniqueChat(this),this);
         }
         if (Language.GUI_HACKER){
             getServer().getMessenger().registerOutgoingPluginChannel(this, "controlx:command");

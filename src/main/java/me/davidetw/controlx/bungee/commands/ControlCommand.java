@@ -110,8 +110,9 @@ public class ControlCommand extends Command implements TabExecutor {
             return;
         }
 
-        if (controlUtils.getControlFromStaffer(p.getName()) != null){
-            p.sendMessage(Utils.colorConsolePrefix(Language.ONLY_ONE_CONTROL.replaceAll("%hacker%",name)));
+        Control control = controlUtils.getControlFromStaffer(p.getName());
+        if (control != null){
+            p.sendMessage(Utils.colorConsolePrefix(Language.ONLY_ONE_CONTROL.replaceAll("%hacker%",control.getHacker())));
             return;
         }
 
@@ -129,8 +130,6 @@ public class ControlCommand extends Command implements TabExecutor {
         if(!hacker.getServer().getInfo().equals(server)){
             hacker.connect(server);
         }
-
-        Utils.sendToBukkit("controlx:control",p.getName() + ":" + hacker.getName(),server);
 
         if (Language.TITLE_ENABLED) {
             final Title title = ProxyServer.getInstance().createTitle();
@@ -158,6 +157,7 @@ public class ControlCommand extends Command implements TabExecutor {
 
         ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix(Language.CONTROLLING.replaceAll("%hacker%",name).replaceAll("%staff%",p.getName())));
 
+        Utils.sendToBukkit("controlx:control",p.getName() + ":" + hacker.getName(),server);
     }
 
     private boolean isOnline(String ADDRESS, String PORT){
@@ -180,6 +180,7 @@ public class ControlCommand extends Command implements TabExecutor {
                     suggestion.add(p.getName());
                 }
             }
+            suggestion.removeIf(s -> !s.toLowerCase().startsWith(strings[0].toLowerCase()));
             return suggestion;
         }
         return new ArrayList<>();

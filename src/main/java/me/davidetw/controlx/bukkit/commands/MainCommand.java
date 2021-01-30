@@ -67,7 +67,7 @@ public class MainCommand implements CommandExecutor {
                 }
 
                 p.sendMessage(Utils.color(""));
-                p.sendMessage(Utils.color("  &aDeveloped by &cDavideTW"));
+                p.sendMessage(Utils.color("  &f&kI&r &aDeveloped by &cDavideTW &f&kI&r"));
                 p.sendMessage(Utils.color(""));
             }else{
                 sender.sendMessage(Utils.color(""));
@@ -80,7 +80,7 @@ public class MainCommand implements CommandExecutor {
                     sender.sendMessage(Utils.color("  &d/ControlX Set staffer &8- &eImposta la posizione dello staffer"));
                 }
                 sender.sendMessage(Utils.color(""));
-                sender.sendMessage(Utils.color("  &f&kI&r &aDeveloped by &cDavideTW &f&kI&r"));
+                sender.sendMessage(Utils.color(" &aDeveloped by &cDavideTW "));
                 sender.sendMessage(Utils.color(""));
             }
         }else if (args.length == 1 && args[0].equalsIgnoreCase("reload")){

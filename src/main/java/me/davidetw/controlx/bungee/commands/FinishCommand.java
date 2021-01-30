@@ -69,7 +69,7 @@ public class FinishCommand extends Command implements TabExecutor {
             if(hacker.isConnected()){
                 String serverHacker = hacker.getServer().getInfo().getName();
                 if(!serverHackerBefore.equals(serverHacker)){
-                    hacker.connect(ProxyServer.getInstance().getServerInfo(serverHacker));
+                    hacker.connect(ProxyServer.getInstance().getServerInfo(serverHackerBefore));
                 }
             }
         }
@@ -78,7 +78,7 @@ public class FinishCommand extends Command implements TabExecutor {
             String serverStafferBefore = c.getServerStaffer();
             String serverStaffer = p.getServer().getInfo().getName();
             if(!serverStafferBefore.equals(serverStaffer)){
-                p.connect(ProxyServer.getInstance().getServerInfo(serverStaffer));
+                p.connect(ProxyServer.getInstance().getServerInfo(serverStafferBefore));
             }
         }
 
@@ -128,6 +128,7 @@ public class FinishCommand extends Command implements TabExecutor {
             for(Control c : controlUtils.getControl()){
                 suggestion.add(c.getHacker());
             }
+            suggestion.removeIf(s -> !s.toLowerCase().startsWith(strings[0].toLowerCase()));
             return suggestion;
         }
         return new ArrayList<>();

@@ -11,6 +11,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -47,5 +48,14 @@ public class Utils {
             }
             p.openInventory(inv);
         }
+    }
+
+    public static String getKeyFromValue(Map<String,String> hm, String value) {
+        for (String o : hm.keySet()) {
+            if (hm.get(o).equals(value)) {
+                return o;
+            }
+        }
+        return null;
     }
 }

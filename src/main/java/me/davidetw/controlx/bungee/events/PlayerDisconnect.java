@@ -1,5 +1,6 @@
 package me.davidetw.controlx.bungee.events;
 
+import me.davidetw.controlx.bungee.MySQL;
 import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.object.Control;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
@@ -17,10 +18,12 @@ public class PlayerDisconnect implements Listener {
 
     private final ControlUtils controlUtils;
     private final FileManager fileManager;
+    private final MySQL mySQL;
 
-    public PlayerDisconnect(ControlUtils controlUtils, FileManager fileManager){
+    public PlayerDisconnect(ControlUtils controlUtils, FileManager fileManager, MySQL mySQL){
         this.controlUtils = controlUtils;
         this.fileManager = fileManager;
+        this.mySQL = mySQL;
     }
 
     @EventHandler
@@ -33,13 +36,17 @@ public class PlayerDisconnect implements Listener {
             if(staff != null && staff.isConnected()){
                 staff.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_SLOGGED.replaceAll("%hacker%",hacker)));
                 if(Language.CONTROL_STAFFER_COUNT){
-                    fileManager.getCount().set("amount." + staffer,fileManager.getCount().getInt("amount." + staffer) + 1);
-                    try {
-                        fileManager.saveCount();
-                        fileManager.loadCount();
-                    } catch (IOException ex) {
-                        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files"));
-                        ex.printStackTrace();
+                    if (Language.DBTYPE.equals("MySQL")) {
+                        mySQL.addValueTop(staffer);
+                    }else{
+                        fileManager.getCount().set("amount." + staffer,fileManager.getCount().getInt("amount." + staffer) + 1);
+                        try {
+                            fileManager.saveCount();
+                            fileManager.loadCount();
+                        } catch (IOException ex) {
+                            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files"));
+                            ex.printStackTrace();
+                        }
                     }
                 }
                 if (Language.SAVE_CONTROL){
@@ -49,7 +56,7 @@ public class PlayerDisconnect implements Listener {
                     String serverStafferBefore = c.getServerStaffer();
                     String serverStaffer = staff.getServer().getInfo().getName();
                     if(!serverStafferBefore.equals(serverStaffer)){
-                        staff.connect(ProxyServer.getInstance().getServerInfo(serverStaffer));
+                        staff.connect(ProxyServer.getInstance().getServerInfo(serverStafferBefore));
                     }
                 }
             }

@@ -137,7 +137,7 @@ public class ControlUtils {
 
     public Control getControlFromHacker(String hacker){
         for(Control c : this.getControl()){
-            if (c.getHacker().equals(hacker)){
+            if (c.getHacker().equalsIgnoreCase(hacker)){
                 return c;
             }
         }

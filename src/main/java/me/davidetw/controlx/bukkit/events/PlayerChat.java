@@ -9,8 +9,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 
-import java.util.Map;
-
 public class PlayerChat implements Listener {
 
     private final ControlXBukkit instance;
@@ -28,7 +26,7 @@ public class PlayerChat implements Listener {
             chatMessage(e, p, qName);
         }else if (instance.getControlled().containsValue(p.getName())){
 
-            String qName = getKeyFromValue(instance.getControlled(),p.getName());
+            String qName = Utils.getKeyFromValue(instance.getControlled(),p.getName());
             chatMessage(e, p, qName);
         }
     }
@@ -38,17 +36,9 @@ public class PlayerChat implements Listener {
         Player q = Bukkit.getPlayerExact(qName);
 
         if (q != null && q.isOnline()){
+            Bukkit.getConsoleSender().sendMessage(Utils.color(Language.CHAT_FORMAT.replaceAll("%name%",p.getName()).replaceAll("%message%",e.getMessage())));
             q.sendMessage(Utils.color(Language.CHAT_FORMAT.replaceAll("%name%",p.getName()).replaceAll("%message%",e.getMessage())));
             p.sendMessage(Utils.color(Language.CHAT_FORMAT.replaceAll("%name%",p.getName()).replaceAll("%message%",e.getMessage())));
         }
-    }
-
-    public static String getKeyFromValue(Map<String,String> hm, String value) {
-        for (String o : hm.keySet()) {
-            if (hm.get(o).equals(value)) {
-                return o;
-            }
-        }
-        return null;
     }
 }

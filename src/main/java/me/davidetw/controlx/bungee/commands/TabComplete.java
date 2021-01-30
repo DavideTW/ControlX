@@ -35,10 +35,10 @@ public class TabComplete{
                 case 1:
                     if (sender.hasPermission("BControlX.Reload")){
                         suggestion.add("reload");
-                    }
+                    }/*
                     if (sender.hasPermission("BControlX.Set")) {
                         suggestion.add("set");
-                    }
+                    }*/
                     if (sender.hasPermission("BControlX.List")){
                         suggestion.add("list");
                     }
@@ -98,7 +98,7 @@ public class TabComplete{
             switch (args.length){
                 case 1:
                     suggestion.add("reload");
-                    suggestion.add("set");
+                    //suggestion.add("set");
                     suggestion.add("list");
                     if (Language.CONTROL_STAFFER_COUNT){
                         suggestion.add("top");
@@ -163,16 +163,18 @@ public class TabComplete{
         }else{
             File playerData = new File("plugins/ControlX/users/" + args[1].toUpperCase() + ".yml");
             Configuration playerConfig = null;
-            try {
-                playerConfig = provider.load(playerData);
-            } catch (IOException e) {
-                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading file " + args[1].toUpperCase() + ".yml."));
-                e.printStackTrace();
-            }
+            if (playerData.exists()){
+                try {
+                    playerConfig = provider.load(playerData);
+                } catch (IOException e) {
+                    ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading file " + args[1].toUpperCase() + ".yml."));
+                    e.printStackTrace();
+                }
 
-            if (playerConfig != null){
-                for (int i = 1; i <= playerConfig.getSection("controls").getKeys().size(); i++){
-                    suggestion.add("" + i);
+                if (playerConfig != null){
+                    for (int i = 1; i <= playerConfig.getSection("controls").getKeys().size(); i++){
+                        suggestion.add("" + i);
+                    }
                 }
             }
         }

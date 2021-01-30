@@ -18,13 +18,9 @@ public class Control {
 
     public String getStaffer() { return staffer; }
 
-    public String getServerStaffer() {
-        return serverStaffer;
-    }
+    public String getServerStaffer() { return serverStaffer; }
 
-    public String getHacker() {
-        return hacker;
-    }
+    public String getHacker() { return hacker; }
 
     public String getServerHacker() {
         return serverHacker;

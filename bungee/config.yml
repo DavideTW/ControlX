@@ -37,7 +37,7 @@ control:
   server: DEFAULT # Name of the ScreenShare Server
   command:
     deny: true # true if you want to deny command in ScreenShare
-    whilitest: # List of the command whitelisted in ScreenShare
+    whitelist: # List of the command whitelisted in ScreenShare
       - /Invsee
 
 language: en # en or it

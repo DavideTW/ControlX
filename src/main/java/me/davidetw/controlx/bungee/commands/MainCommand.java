@@ -250,12 +250,7 @@ public class MainCommand extends Command implements TabExecutor {
                     return;
                 }
 
-                if (Language.DBTYPE.equals("MySQL")){
-                    if (mySQL.isEmpty("ControlX_Top")){
-                        sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_NO_DATA));
-                        return;
-                    }
-                }else if(controlUtils.getTop().size() == 0){
+                if(controlUtils.getTop().size() == 0){
                     sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_NO_DATA));
                     return;
                 }
@@ -329,6 +324,7 @@ public class MainCommand extends Command implements TabExecutor {
                         try {
                             fileManager.saveCount();
                             fileManager.loadCount();
+                            controlUtils.getTop().clear();
                         } catch (IOException e) {
                             ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files."));
                             e.printStackTrace();
@@ -583,13 +579,13 @@ public class MainCommand extends Command implements TabExecutor {
                     }
 
                     int numberFile = playerConfig.getSection("controls").getKeys().size();
+                    namePlayer = playerConfig.getString("name");
 
                     if (number > numberFile){
-                        sender.sendMessage(Utils.colorConsolePrefix(Language.INFO_DATA_WRONG.replaceAll("%name%",name).replaceAll("%count%","" + numberFile)));
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.INFO_DATA_WRONG.replaceAll("%name%",namePlayer).replaceAll("%count%","" + numberFile)));
                         return;
                     }
 
-                    namePlayer = playerConfig.getString("name");
                     staffer = playerConfig.getString("controls." + number + ".staff");
                     startDate = playerConfig.getString("controls." + number + ".startDate");
                     endDate = playerConfig.getString("controls." + number + ".endDate");

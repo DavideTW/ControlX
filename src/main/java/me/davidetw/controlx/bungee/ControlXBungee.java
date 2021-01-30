@@ -110,7 +110,7 @@ public class ControlXBungee extends Plugin {
         if (Language.BLOCK_COMMANDS){
             this.getProxy().getPluginManager().registerListener(this,new Chat(controlUtils));
         }
-        this.getProxy().getPluginManager().registerListener(this,new PlayerDisconnect(controlUtils, fileManager));
+        this.getProxy().getPluginManager().registerListener(this,new PlayerDisconnect(controlUtils, fileManager, mySQL));
         this.getProxy().getPluginManager().registerListener(this,new PluginMessage());
         this.getProxy().registerChannel("controlx:control");
         this.getProxy().registerChannel("controlx:finish");

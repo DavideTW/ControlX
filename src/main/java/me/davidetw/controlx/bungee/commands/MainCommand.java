@@ -4,10 +4,12 @@ import me.davidetw.controlx.bungee.ControlXBungee;
 import me.davidetw.controlx.bungee.MySQL;
 import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.object.Control;
+import me.davidetw.controlx.bungee.utils.object.ControlDB;
 import me.davidetw.controlx.bungee.utils.object.ControlTop;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
 import me.davidetw.controlx.bungee.file.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
+
 import net.md_5.bungee.api.CommandSender;
 import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.chat.ClickEvent;
@@ -198,6 +200,7 @@ public class MainCommand extends Command implements TabExecutor {
 
                 try {
                     fileManager.loadConfig();
+                    fileManager.loadMessage();
                 } catch (IOException e) {
                     ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading files."));
                     e.printStackTrace();
@@ -347,31 +350,56 @@ public class MainCommand extends Command implements TabExecutor {
                 }
 
                 String name = args[1];
+                int num;
+                String dateFirst;
+                String dateLast;
+                String nameFile;
 
-                File playerFile = new File(instance.getDataFolder(), "users/" + name.toUpperCase() + ".yml");
-                if (!playerFile.exists()) {
-                    sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
-                    return;
-                }
+                if (Language.DBTYPE.equals("MySQL")){
 
-                Configuration playerConfig;
+                    if (!mySQL.isPresent("ControlX_History",name)){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
+                        return;
+                    }
 
-                try {
-                    playerConfig = provider.load(playerFile);
-                } catch (IOException e) {
-                    ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading file " + name + "."));
-                    e.printStackTrace();
-                    return;
-                }
+                    num = mySQL.getLastIdWithName("ControlX_History",name);
 
-                int num = playerConfig.getSection("controls").getKeys().size();
-                String dateFirst = "Mai";
-                String dateLast = "Mai";
-                String nameFile = playerConfig.getString("name");
+                    ControlDB control = mySQL.getControllo(name,num);
 
-                if (num > 0){
-                    dateFirst = playerConfig.getString("controls.1.endDate");
-                    dateLast = playerConfig.getString("controls." + num + ".endDate");
+                    dateFirst = control.getDateFirst();
+                    dateLast = control.getDateLast();
+                    nameFile = control.getHacker();
+
+                    control.cancel();
+                    control = null;
+                }else{
+
+                    File playerFile = new File(instance.getDataFolder(), "users/" + name.toUpperCase() + ".yml");
+                    if (!playerFile.exists()) {
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
+                        return;
+                    }
+
+                    Configuration playerConfig;
+
+                    try {
+                        playerConfig = provider.load(playerFile);
+                    } catch (IOException e) {
+                        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading file " + name + "."));
+                        e.printStackTrace();
+                        return;
+                    }
+
+                    num = playerConfig.getSection("controls").getKeys().size();
+                    dateFirst = "Mai";
+                    dateLast = "Mai";
+                    nameFile = playerConfig.getString("name");
+
+                    if (num > 0){
+                        dateFirst = playerConfig.getString("controls.1.endDate");
+                        dateLast = playerConfig.getString("controls." + num + ".endDate");
+                    }
+
                 }
 
                 if (num > 1){
@@ -481,48 +509,91 @@ public class MainCommand extends Command implements TabExecutor {
 
                 String name = args[1];
 
-                File playerFile = new File(instance.getDataFolder(), "users/" + name.toUpperCase() + ".yml");
+                String namePlayer;
+                String staffer;
+                String startDate;
+                String endDate;
+                int number;
 
-                if (!playerFile.exists()) {
-                    sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
-                    return;
+                if (Language.DBTYPE.equals("MySQL")){
+
+                    if(!mySQL.isPresent("ControlX_History",name)){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
+                        return;
+                    }
+
+                    String numberS = args[2];
+
+                    if (!Utils.isNumber(numberS)){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.NAN.replaceAll("%string%",numberS)));
+                        return;
+                    }
+
+                    number = Integer.parseInt(numberS);
+
+                    if (number <= 0){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.NUMBER_INVALID.replaceAll("%number%","" + number)));
+                        return;
+                    }
+
+                    int numberDB = mySQL.getLastIdWithName("ControlX_History",name);
+
+                    if (number > numberDB){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.INFO_DATA_WRONG.replaceAll("%name%",name).replaceAll("%count%","" + numberDB)));
+                        return;
+                    }
+
+                    ControlDB control = mySQL.getControlloInspect(name,number);
+
+                    namePlayer = control.getHacker();
+                    staffer = control.getStaffer();
+                    startDate = control.getDateFirst();
+                    endDate = control.getDateLast();
+                }else{
+
+                    File playerFile = new File(instance.getDataFolder(), "users/" + name.toUpperCase() + ".yml");
+
+                    if (!playerFile.exists()) {
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
+                        return;
+                    }
+
+                    Configuration playerConfig;
+
+                    try {
+                        playerConfig = provider.load(playerFile);
+                    } catch (IOException e) {
+                        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading file " + name + "."));
+                        e.printStackTrace();
+                        return;
+                    }
+
+                    String numberS = args[2];
+
+                    if (!Utils.isNumber(numberS)){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.NAN.replaceAll("%string%",numberS)));
+                        return;
+                    }
+
+                    number = Integer.parseInt(numberS);
+
+                    if (number <= 0){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.NUMBER_INVALID.replaceAll("%number%","" + number)));
+                        return;
+                    }
+
+                    int numberFile = playerConfig.getSection("controls").getKeys().size();
+
+                    if (number > numberFile){
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.INFO_DATA_WRONG.replaceAll("%name%",name).replaceAll("%count%","" + numberFile)));
+                        return;
+                    }
+
+                    namePlayer = playerConfig.getString("name");
+                    staffer = playerConfig.getString("controls." + number + ".staff");
+                    startDate = playerConfig.getString("controls." + number + ".startDate");
+                    endDate = playerConfig.getString("controls." + number + ".endDate");
                 }
-
-                Configuration playerConfig;
-
-                try {
-                    playerConfig = provider.load(playerFile);
-                } catch (IOException e) {
-                    ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading file " + name + "."));
-                    e.printStackTrace();
-                    return;
-                }
-
-                String numberS = args[2];
-
-                if (!Utils.isNumber(numberS)){
-                    sender.sendMessage(Utils.colorConsolePrefix(Language.NAN.replaceAll("%string%",numberS)));
-                    return;
-                }
-
-                int number = Integer.parseInt(numberS);
-
-                if (number <= 0){
-                    sender.sendMessage(Utils.colorConsolePrefix(Language.NUMBER_INVALID.replaceAll("%number%","" + number)));
-                    return;
-                }
-
-                int numberFile = playerConfig.getSection("controls").getKeys().size();
-
-                if (number > numberFile){
-                    sender.sendMessage(Utils.colorConsolePrefix(Language.INFO_DATA_WRONG.replaceAll("%name%",name).replaceAll("%count%","" + numberFile)));
-                    return;
-                }
-
-                String namePlayer = playerConfig.getString("name");
-                String staffer = playerConfig.getString("controls." + number + ".staff");
-                String startDate = playerConfig.getString("controls." + number + ".startDate");
-                String endDate = playerConfig.getString("controls." + number + ".endDate");
 
                 for(String s : Language.INFO_PLAYER_INSPECT){
                     sender.sendMessage(Utils.colorConsole(s.replaceAll("%name%",namePlayer).replaceAll("%num%","" + number).replaceAll("%staffer%",staffer).replaceAll("%data-start%",startDate).replaceAll("%data-end%",endDate)));

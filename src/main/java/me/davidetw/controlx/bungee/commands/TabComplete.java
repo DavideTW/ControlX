@@ -1,5 +1,6 @@
 package me.davidetw.controlx.bungee.commands;
 
+import me.davidetw.controlx.bungee.MySQL;
 import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.file.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
@@ -16,11 +17,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TabComplete{
+
     private final FileManager fileManager;
+    private final MySQL mySQL;
+
     private final ConfigurationProvider provider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
-    public TabComplete(FileManager fileManager){
+    public TabComplete(FileManager fileManager, MySQL mySQL){
         this.fileManager = fileManager;
+        this.mySQL = mySQL;
     }
 
     public Iterable<String> onTabComplete(CommandSender sender, String[] args) {
@@ -74,7 +79,11 @@ public class TabComplete{
                 case 3:
                     if (Language.CONTROL_STAFFER_COUNT && args[0].equalsIgnoreCase("top")){
                         if ((args[1].equalsIgnoreCase("get") && sender.hasPermission("BControlX.Top.Get")) || (args[1].equalsIgnoreCase("set") && sender.hasPermission("BControlX.Top.Set")) || (args[1].equalsIgnoreCase("reset")&& sender.hasPermission("BControlX.Top.Reset"))){
-                            suggestion.addAll(fileManager.getCount().getSection("amount").getKeys());
+                            if (Language.DBTYPE.equals("MySQL")){
+                                mySQL.getTopTab(suggestion);
+                            }else{
+                                suggestion.addAll(fileManager.getCount().getSection("amount").getKeys());
+                            }
                         }
                     }
                     if (Language.SAVE_CONTROL && args[0].equalsIgnoreCase("info")){
@@ -114,7 +123,11 @@ public class TabComplete{
                 case 3:
                     if (Language.CONTROL_STAFFER_COUNT && args[0].equalsIgnoreCase("top")){
                         if (args[1].equalsIgnoreCase("get") || args[1].equalsIgnoreCase("set") || args[1].equalsIgnoreCase("reset")){
-                            suggestion.addAll(fileManager.getCount().getSection("amount").getKeys());
+                            if (Language.DBTYPE.equals("MySQL")){
+                                mySQL.getTopTab(suggestion);
+                            }else{
+                                suggestion.addAll(fileManager.getCount().getSection("amount").getKeys());
+                            }
                         }
                     }
                     if (Language.SAVE_CONTROL && args[0].equalsIgnoreCase("info")){
@@ -128,26 +141,40 @@ public class TabComplete{
     }
 
     private void getUsers(List<String> suggestion){
-        File playersFolder = new File("plugins/ControlX/users");
-        if (playersFolder.listFiles() != null){
-            for (File file : playersFolder.listFiles()){
-                suggestion.add(file.getName().replace(".yml",""));
+        if (Language.DBTYPE.equals("MySQL")){
+            mySQL.getUsers(suggestion);
+        }else{
+            File playersFolder = new File("plugins/ControlX/users");
+            if (playersFolder.listFiles() != null){
+                for (File file : playersFolder.listFiles()){
+                    suggestion.add(file.getName().replace(".yml",""));
+                }
             }
         }
     }
 
     private void getUsersInspect(List<String> suggestion,String[] args){
-        File playerData = new File("plugins/ControlX/users/" + args[1].toUpperCase() + ".yml");
-        Configuration playerConfig = null;
-        try {
-            playerConfig = provider.load(playerData);
-        } catch (IOException e) {
-            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading file " + args[1].toUpperCase() + ".yml."));
-            e.printStackTrace();
-        }
+        if (Language.DBTYPE.equals("MySQL")){
+            if (mySQL.isPresent("ControlX_History",args[1])){
+                for (int i = 1; i <= mySQL.getLastIdWithName("ControlX_History",args[1]); i++){
+                    suggestion.add("" + i);
+                }
+            }
+        }else{
+            File playerData = new File("plugins/ControlX/users/" + args[1].toUpperCase() + ".yml");
+            Configuration playerConfig = null;
+            try {
+                playerConfig = provider.load(playerData);
+            } catch (IOException e) {
+                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading file " + args[1].toUpperCase() + ".yml."));
+                e.printStackTrace();
+            }
 
-        for (int i = 1; i <= playerConfig.getSection("controls").getKeys().size(); i++){
-            suggestion.add("" + i);
+            if (playerConfig != null){
+                for (int i = 1; i <= playerConfig.getSection("controls").getKeys().size(); i++){
+                    suggestion.add("" + i);
+                }
+            }
         }
     }
 }

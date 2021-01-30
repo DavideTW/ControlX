@@ -44,7 +44,7 @@ public class ControlXBungee extends Plugin {
         }
         checkLicense();
         controlUtils = new ControlUtils(this, fileManager, mySQL);
-        tabComplete = new TabComplete(fileManager);
+        tabComplete = new TabComplete(fileManager, mySQL);
         this.checkForAuthme();
         this.registerCommand();
         this.registerListener();

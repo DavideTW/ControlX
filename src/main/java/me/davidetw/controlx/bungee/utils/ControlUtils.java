@@ -146,7 +146,7 @@ public class ControlUtils {
 
     public Control getControlFromStaffer(String staffer){
         for(Control c : this.getControl()){
-            if (c.getStaffer().equals(staffer)){
+            if (c.getStaffer().equalsIgnoreCase(staffer)){
                 return c;
             }
         }

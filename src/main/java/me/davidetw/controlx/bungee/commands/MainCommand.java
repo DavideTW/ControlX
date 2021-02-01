@@ -430,6 +430,11 @@ public class MainCommand extends Command implements TabExecutor {
                     Object amount;
 
                     if (Language.DBTYPE.equals("MySQL")){
+                        if (!mySQL.isPresent("ControlX_Top",name)){
+                            sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
+                            return;
+                        }
+
                         amount = mySQL.getControlliStaffer(name);
                     }else{
                         amount = fileManager.getCount().get("amount." + name);

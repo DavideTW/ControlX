@@ -77,8 +77,10 @@ public class FinishCommand extends Command implements TabExecutor {
         if (Language.RETURN_STAFFER){
             String serverStafferBefore = c.getServerStaffer();
             String serverStaffer = p.getServer().getInfo().getName();
-            if(!serverStafferBefore.equals(serverStaffer)){
-                p.connect(ProxyServer.getInstance().getServerInfo(serverStafferBefore));
+            if (c.getStaffer().equals(p.getName())){
+                if(!serverStafferBefore.equals(serverStaffer)){
+                    p.connect(ProxyServer.getInstance().getServerInfo(serverStafferBefore));
+                }
             }
         }
 

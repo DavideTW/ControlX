@@ -3,17 +3,17 @@ prefix: '&eControlX&bBungee&8 &7» '
 error:
   only-player: '&cOnly player can execute this command.'
   no-permission: '&cYou don''t have permission to do this command.'
-  cannot-control-yourself: '&cYou can''t control yourself!'
-  not-in-control: '&cYou cant execute this command in control!'
+  cannot-control-yourself: '&cYou can''t check yourself!'
+  not-in-control: '&cYou cannot execute this command while in control!'
   only-one-control: '&cYou are already in control with %4%hacker%,&efinish that control with &a/Finish %hacker%'
   command-not-found: '&cCommand not found. &aUse &a/BControlX&a to see all available command.'
   function-disabled: '&cFuncion disabled from config.'
   nan: "&4%string%&c it is not a number."
-  number-invalid: "&4%number%&c it is not a valid number!"
+  number-invalid: "&4%number%&c is not a valid number!"
 
 usage:
-  control: '&eUse: &d/control <playerName>&e.'
-  finish: '&eUse &d/finish <playerName>&e.'
+  control: '&eUse: &d/Control <playerName>&e.'
+  finish: '&eUse &d/Finish <playerName>&e.'
 
 player:
   isnt-logged: '&eThe player &c%hacker%&e is not logged!'
@@ -25,7 +25,7 @@ player:
   not-found: "&cPlayer &4%name%&c not found."
 
 message:
-  control: '&e%staff%&c is controlling &4%hacker%.'
+  control: '&e%staff%&c is checking &4%hacker%.'
   finish: '&e%staff%&c has finished to control &4%hacker%.'
   reload: '&aPlugin reloaded successfully!'
   finish-hacker: '&aControl finished. Thank you for the patience!'
@@ -50,7 +50,7 @@ top:
   set-player-already: "&cThe player &4%name%&c has already &4%count%&c controls."
   reset-player: "&cYou have reset the controls of &e%name%."
   list-empty: "&cThe top is already empty!"
-  list-delete: "&aTop of controls &cdeleted."
+  list-delete: "&aTop controls &cdeleted."
 
 info:
   data-wrong: "&cThe player &4%name%&c has only &a%count%&c controls."
@@ -59,7 +59,7 @@ info:
     - ''
     - ' • &dPlayer &7» &9&n%name%'
     - ''
-    - ' • &5Number of controls &7» &d%num%'
+    - ' • &5Controls &7» &d%num%'
     - ' • &5First control &7» &d%data-first%'
     - ' • &5Last control &7» &d%data-last%'
     - ''
@@ -69,7 +69,7 @@ info:
     - ''
     - ' • &dPlayer &7» &9&n%name%'
     - ''
-    - ' • &5Number of controls &7» &d%num%'
+    - ' • &5Control &7» &d%num%'
     - ' • &5Control date &7» &d%data%'
     - ''
     - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'

@@ -36,7 +36,9 @@ public class PlayerChat implements Listener {
         Player q = Bukkit.getPlayerExact(qName);
 
         if (q != null && q.isOnline()){
-            Bukkit.getConsoleSender().sendMessage(Utils.color(Language.CHAT_FORMAT.replaceAll("%name%",p.getName()).replaceAll("%message%",e.getMessage())));
+            if (Language.CHAT_LOGGER){
+                Bukkit.getConsoleSender().sendMessage(Utils.color(Language.CHAT_FORMAT.replaceAll("%name%",p.getName()).replaceAll("%message%",e.getMessage())));
+            }
             q.sendMessage(Utils.color(Language.CHAT_FORMAT.replaceAll("%name%",p.getName()).replaceAll("%message%",e.getMessage())));
             p.sendMessage(Utils.color(Language.CHAT_FORMAT.replaceAll("%name%",p.getName()).replaceAll("%message%",e.getMessage())));
         }

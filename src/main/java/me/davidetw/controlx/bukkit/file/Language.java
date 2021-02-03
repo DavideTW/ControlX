@@ -34,6 +34,7 @@ public class Language {
     public static boolean ENABLE_CHAT = true;
     public static boolean ENABLE_UNIQUE_CHAT = true;
     public static String CHAT_FORMAT = "%name% &7» %message%";
+    public static boolean CHAT_LOGGER = true;
 
     public static boolean GUI_HACKER = true;
 
@@ -62,5 +63,6 @@ public class Language {
         ENABLE_UNIQUE_CHAT = config.getBoolean("chat.enable-unique");
         CHAT_FORMAT = config.getString("chat.format");
         GUI_HACKER = config.getBoolean("gui.hacker");
+        CHAT_LOGGER = config.getBoolean("chat.logger");
     }
 }

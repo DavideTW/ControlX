@@ -80,7 +80,7 @@ public class MySQL {
             }
             ResultSet result2 = statement2.executeQuery();
             while(result2.next()){
-                dateFirst = result.getString("endDate");
+                dateFirst = result2.getString("endDate");
             }
             return new ControlDB(hacker,dateLast,dateFirst,"");
         } catch (SQLException e) {

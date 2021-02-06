@@ -5,10 +5,13 @@ import me.davidetw.controlx.bukkit.file.Language;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.util.NumberConversions;
 
 import java.util.List;
 import java.util.Map;
@@ -35,16 +38,37 @@ public class Utils {
                     item = new ItemStack(Material.getMaterial(fileManager.getGuiFileManager().getString(name + ".items." + i + ".material")),1,(short)fileManager.getGuiFileManager().getDouble(name + ".items." + i + ".data"));
                 }
                 ItemMeta meta = item.getItemMeta();
-                if (fileManager.getGuiFileManager().getString(name + ".items." + i + ".display_name") != null) {
-                    meta.setDisplayName(Utils.color(fileManager.getGuiFileManager().getString(name + ".items." + i + ".display_name")));
+                String displayName = fileManager.getGuiFileManager().getString(name + ".items." + i + ".display_name");
+                if (displayName != null) {
+                    meta.setDisplayName(Utils.color(displayName));
                 }
-                if (fileManager.getGuiFileManager().getStringList(name + ".items." + i + ".lore") != null){
-                    List<String> itemL;
-                    itemL = fileManager.getGuiFileManager().getStringList(name + ".items." + i + ".lore");
+                List<String> itemL = fileManager.getGuiFileManager().getStringList(name + ".items." + i + ".lore");
+                if (itemL != null){
                     meta.setLore(Utils.color(itemL));
                 }
+                boolean enchant = fileManager.getGuiFileManager().getBoolean(name + ".items." + i + ".enchant");
+                if (enchant){
+                    meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+                }
                 item.setItemMeta(meta);
-                inv.setItem(fileManager.getGuiFileManager().getInt(name + ".items." + i + ".slot"), item);
+                if (enchant) {
+                    item.addUnsafeEnchantment(Enchantment.DAMAGE_ALL, 1);
+                }
+                Object obj = fileManager.getGuiFileManager().get(name + ".items." + i + ".slot");
+                if (obj instanceof Number){
+                    inv.setItem(NumberConversions.toInt(obj), item);
+                }else{
+                    for(String s : fileManager.getGuiFileManager().getStringList(name + ".items." + i + ".slots")){
+                        if (s.contains("-")){
+                            String [] indexes = s.split("-");
+                            for(int j = Integer.parseInt(indexes[0]); j <= Integer.parseInt(indexes[1]); j++){
+                                inv.setItem(j,item);
+                            }
+                        }else{
+                            inv.setItem(Integer.parseInt(s), item);
+                        }
+                    }
+                }
             }
             p.openInventory(inv);
         }

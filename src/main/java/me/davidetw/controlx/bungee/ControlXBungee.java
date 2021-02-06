@@ -1,10 +1,10 @@
 package me.davidetw.controlx.bungee;
 
 import fr.xephi.authmebungee.AuthMeBungee;
-
 import fr.xephi.authmebungee.libs.jalu.injector.Injector;
 import fr.xephi.authmebungee.libs.jalu.injector.InjectorBuilder;
 import fr.xephi.authmebungee.services.AuthPlayerManager;
+
 import me.davidetw.controlx.bungee.commands.ControlCommand;
 import me.davidetw.controlx.bungee.commands.FinishCommand;
 import me.davidetw.controlx.bungee.commands.MainCommand;

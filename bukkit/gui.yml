@@ -1,5 +1,5 @@
 hacker:
-  gui_name: "&cControllo Hack"
+  gui_name: "&cHack Control"
   size: 45
   items:
     '1':
@@ -38,3 +38,12 @@ hacker:
         - '&fil controllo hack'
       type: BROADCAST
       action: "%hacker% ha rifiutato il controllo!"
+    '4':
+       material: STAINED_GLASS_PANE
+       data: 15
+       display_name: ' '
+       slots:
+         - 0-9
+         - 17-18
+         - 26-27
+         - 35-44

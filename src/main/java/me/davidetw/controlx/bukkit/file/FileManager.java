@@ -26,15 +26,14 @@ public class FileManager {
         File messagesFile = new File(instance.getDataFolder(), "messages.yml");
         try {
             messagesFileManager.load(messagesFile);
+            Language.loadConfig(instance.getConfig());
+            Language.loadMessages(messagesFileManager);
             if (Language.GUI_HACKER){
                 guiFileManager.load(guiFile);
             }
         } catch (IOException | InvalidConfigurationException e) {
             e.printStackTrace();
-            return;
         }
-        Language.loadConfig(instance.getConfig());
-        Language.loadMessages(messagesFileManager);
     }
 
     public void createConfig() {

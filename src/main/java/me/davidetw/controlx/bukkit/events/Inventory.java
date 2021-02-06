@@ -70,15 +70,17 @@ public class Inventory implements Listener {
     @EventHandler
     public void onInventoryClose(InventoryCloseEvent e){
         if (e.getView().getTitle().equals(Utils.color(fileManager.getGuiFileManager().getString("hacker.gui_name")))){
-            if (!instance.getControlledClick().get(e.getPlayer().getName())){
-                new BukkitRunnable() {
-                    @Override
-                    public void run() {
-                        Utils.createGui((Player) e.getPlayer(),"hacker",fileManager);
-                    }
-                }.runTask(instance);
-            }else{
-                instance.getControlledClick().remove(e.getPlayer().getName());
+            if (instance.getControlled().containsKey(e.getPlayer().getName())){
+                if (!instance.getControlledClick().get(e.getPlayer().getName())){
+                    new BukkitRunnable() {
+                        @Override
+                        public void run() {
+                            Utils.createGui((Player) e.getPlayer(),"hacker",fileManager);
+                        }
+                    }.runTask(instance);
+                }else{
+                    instance.getControlledClick().remove(e.getPlayer().getName());
+                }
             }
         }
     }

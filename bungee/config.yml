@@ -61,7 +61,7 @@ title:
 
 subtitle:
   enabled: true # true if you want to enable the subTitle in the Screen of the player checked.
-  subtitle: '&cDont'' slog!' # The message of the subTitle, ChatColor enabled
+  subtitle: '&cDon''t slog!' # The message of the subTitle, ChatColor enabled
   stay: 100
   fadein: 10
   fadeout: 10

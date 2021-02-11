@@ -6,7 +6,7 @@ error:
   cannot-control-yourself: '&cYou can''t check yourself!'
   not-in-control: '&cYou cannot execute this command while in control!'
   only-one-control: '&cYou are already under control with %4%hacker%,&efinish that control with &a/Finish %hacker%'
-  command-not-found: '&cCommand not found. &aUse &a/BControlX&a to see all available command.'
+  command-not-found: '&cCommand not found. &aUse &a/BControlX&a to see all available commands.'
   function-disabled: '&cFuncion disabled from config.'
   nan: "&4%string%&c it is not a number."
   number-invalid: "&4%number%&c is not a valid number!"
@@ -18,7 +18,7 @@ usage:
 player:
   isnt-logged: '&eThe player &c%hacker%&e is not logged!'
   not-exist: '&eThe player &c%hacker%&e does not exist or is not online!'
-  exempt: '&eYou cant control the player &c%hacker%.'
+  exempt: '&eYou can't control the player &c%hacker%.'
   already-in-control: '&eThe player &c%hacker%&e is already under control.'
   non-in-control: '&4%hacker%&c is not under control.'
   slogged: '&eControl finished, &c%hacker%&e has quit!'
@@ -26,7 +26,7 @@ player:
 
 message:
   control: '&e%staff%&c is checking &4%hacker%.'
-  finish: '&e%staff%&c has finished to control &4%hacker%.'
+  finish: '&e%staff%&c has finished checking &4%hacker%.'
   reload: '&aPlugin reloaded successfully!'
   finish-hacker: '&aControl finished. Thank you for the patience!'
 
@@ -49,7 +49,7 @@ top:
   set-player: "&aYou have set the controls of &e%name%&a to &c%count%."
   set-player-already: "&cThe player &4%name%&c has already &4%count%&c controls."
   reset-player: "&cYou have resetted the controls of &e%name%."
-  list-empty: "&cThe top is already empty!"
+  list-empty: "&cThe top list is already empty!"
   list-delete: "&aTop controls &cdeleted."
 
 info:

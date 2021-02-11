@@ -6,44 +6,44 @@ hacker:
       material: WOOL
       data: 5
       slot: 20
-      display_name: '&aAccetto'
+      display_name: '&aI Accept'
       lore:
-        - '&aAccetto il controllo'
+        - '&aI accept the control'
         - ''
-        - '&fCliccando questo item &aaccetterai'
-        - '&fil controllo hack'
+        - '&fBy clicking this item &ayou will accept'
+        - '&fthe hack control'
       type: BROADCAST # Type of action on Click, available type: BROADCAST, BUNGEE_COMMAND, MESSAGE ( to staffer )
-      action: "%hacker% ha accettato il controllo!"
+      action: "%hacker% has accepted your control!"
     '2':
       material: WOOL
       data: 4
       slot: 22
-      display_name: '&eAmmetto'
+      display_name: '&eI admit'
       lore:
-        - '&eAmmetto di utilizzare hack'
+        - '&eI admit to using hack'
         - ''
-        - '&fCliccando questo item &eammetterai'
-        - '&fdi utilizzare hack!'
+        - '&fBy clicking this item &eyou will admit'
+        - '&fto use hack!'
       type: BROADCAST
-      action: "%hacker% ha ammesso di utilizzare hack!"
+      action: "%hacker% has admitted to using hack!"
     '3':
       material: WOOL
       data: 14
       slot: 24
-      display_name: '&cRefusal'
+      display_name: '&cI Refuse'
       lore:
-        - '&cRefuse the hack check'
+        - '&cI Refuse the control'
         - ''
-        - '&fCliccando questo item &crifiuterai'
-        - '&fil controllo hack'
+        - '&fBy clicking this item &cyou will refuse'
+        - '&fthe hack control'
       type: BROADCAST
-      action: "%hacker% ha rifiutato il controllo!"
+      action: "%hacker% has refused the control!"
     '4':
-       material: STAINED_GLASS_PANE
-       data: 15
-       display_name: ' '
-       slots:
-         - 0-9
-         - 17-18
-         - 26-27
-         - 35-44
+      material: STAINED_GLASS_PANE
+      data: 15
+      display_name: ' '
+      slots:
+        - 0-9
+        - 17-18
+        - 26-27
+        - 35-44

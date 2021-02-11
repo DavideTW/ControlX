@@ -30,9 +30,9 @@ hacker:
       material: WOOL
       data: 14
       slot: 24
-      display_name: '&cRifiuto'
+      display_name: '&cRefusal'
       lore:
-        - '&cRifiuto il controllo hack'
+        - '&cRefuse the hack check'
         - ''
         - '&fCliccando questo item &crifiuterai'
         - '&fil controllo hack'

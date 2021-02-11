@@ -51,7 +51,9 @@ public class PluginMessage implements PluginMessageListener {
                 float pitch = (float)fileManager.getLocationFileManager().getDouble("staffer.pitch");
 
                 Location l = new Location(w,x,y,z,yaw,pitch);
-                p.teleport(l);
+                if (p != null){
+                    p.teleport(l);
+                }
 
                 w = Bukkit.getWorld(fileManager.getLocationFileManager().getString("hacker.world"));
                 x = fileManager.getLocationFileManager().getDouble("hacker.x");
@@ -61,15 +63,21 @@ public class PluginMessage implements PluginMessageListener {
                 pitch = (float)fileManager.getLocationFileManager().getDouble("hacker.pitch");
 
                 l = new Location(w,x,y,z,yaw,pitch);
-                q.teleport(l);
+                if (q != null){
+                    q.teleport(l);
+                }
             }
 
             if (Language.GUI_HACKER){
-                Utils.createGui(q,"hacker",fileManager);
-                instance.getControlledClick().put(hacker,false);
+                if (q != null){
+                    Utils.createGui(q,"hacker",fileManager);
+                    instance.getControlledClick().put(hacker,false);
+                }
             }
 
-            instance.getControlled().put(q.getName(),p.getName());
+            if (p != null && q != null){
+                instance.getControlled().put(q.getName(),p.getName());
+            }
 
         }else{
             instance.getControlled().remove(q.getName());

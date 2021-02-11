@@ -1,6 +1,5 @@
 package me.davidetw.controlx.bungee.commands;
 
-import fr.xephi.authmebungee.data.AuthPlayer;
 import fr.xephi.authmebungee.services.AuthPlayerManager;
 import me.davidetw.controlx.bungee.utils.object.Control;
 import me.davidetw.controlx.bungee.ControlXBungee;
@@ -46,7 +45,6 @@ public class ControlCommand extends Command implements TabExecutor {
             sender.sendMessage(Utils.colorConsolePrefix(Language.NO_PERMISSION));
             return;
         }
-
 
         if(!(sender instanceof ProxiedPlayer)){
             sender.sendMessage(Utils.colorConsolePrefix(Language.ONLY_PLAYER));

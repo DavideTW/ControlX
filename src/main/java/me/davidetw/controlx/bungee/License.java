@@ -16,9 +16,9 @@ public class License {
 
     private Connection licenseConnection;
 
-    public License(ControlXBungee instance, FileManager fileManager) {
+    public License(ControlXBungee instance) {
         this.instance = instance;
-        this.fileManager = fileManager;
+        this.fileManager = instance.getFileManager();
     }
 
     public void checkLicense() {

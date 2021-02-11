@@ -77,7 +77,7 @@ info:
     - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
     - ''
     - ' • &dPlayer &7» &9%name%'
-    - ' • &dControl &7» &b%num%'
+    - ' • &dControl number &7» &b%num%'
     - ''
     - ' • &5Staffer &7» &d%staffer%'
     - ' • &5Date start &7» &d%data-start%'

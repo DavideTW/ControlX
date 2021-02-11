@@ -1,11 +1,13 @@
 package me.davidetw.controlx.bungee.commands;
 
 import fr.xephi.authmebungee.services.AuthPlayerManager;
+
 import me.davidetw.controlx.bungee.utils.object.Control;
 import me.davidetw.controlx.bungee.ControlXBungee;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
 import me.davidetw.controlx.bungee.file.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
+
 import net.md_5.bungee.api.CommandSender;
 import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.Title;
@@ -26,16 +28,13 @@ import java.util.List;
 
 public class ControlCommand extends Command implements TabExecutor {
 
-    private final ControlXBungee instance;
     private final ControlUtils controlUtils;
-
     private final AuthPlayerManager authPlayerManager;
 
-    public ControlCommand(ControlXBungee instance, ControlUtils controlUtils, AuthPlayerManager authPlayerManager){
+    public ControlCommand(ControlXBungee instance){
         super("Control");
-        this.instance = instance;
-        this.controlUtils = controlUtils;
-        this.authPlayerManager = authPlayerManager;
+        this.controlUtils = instance.getControlUtils();
+        this.authPlayerManager = instance.getAuthPlayerManager();
     }
 
     @Override

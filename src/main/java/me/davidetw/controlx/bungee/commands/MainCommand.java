@@ -37,13 +37,13 @@ public class MainCommand extends Command implements TabExecutor {
 
     private final ConfigurationProvider provider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
-    public MainCommand(ControlXBungee instance, FileManager fileManager, ControlUtils controlUtils, TabComplete tabComplete, MySQL mySQL){
+    public MainCommand(ControlXBungee instance){
         super("BControlX");
         this.instance = instance;
-        this.fileManager = fileManager;
-        this.controlUtils = controlUtils;
-        this.tabComplete = tabComplete;
-        this.mySQL = mySQL;
+        this.fileManager = instance.getFileManager();
+        this.controlUtils = instance.getControlUtils();
+        this.tabComplete = instance.getTabComplete();
+        this.mySQL = instance.getMySQL();
     }
 
     @Override

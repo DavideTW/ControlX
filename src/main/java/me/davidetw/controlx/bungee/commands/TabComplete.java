@@ -1,5 +1,6 @@
 package me.davidetw.controlx.bungee.commands;
 
+import me.davidetw.controlx.bungee.ControlXBungee;
 import me.davidetw.controlx.bungee.MySQL;
 import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.file.Language;
@@ -23,9 +24,9 @@ public class TabComplete{
 
     private final ConfigurationProvider provider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
-    public TabComplete(FileManager fileManager, MySQL mySQL){
-        this.fileManager = fileManager;
-        this.mySQL = mySQL;
+    public TabComplete(ControlXBungee instance){
+        this.fileManager = instance.getFileManager();
+        this.mySQL = instance.getMySQL();
     }
 
     public Iterable<String> onTabComplete(CommandSender sender, String[] args) {

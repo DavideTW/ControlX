@@ -36,100 +36,99 @@ public class ControlXBungee extends Plugin {
     @Override
     public void onEnable(){
         fileManager = new FileManager(this);
-        this.createLoadFile();
+        createLoadFile();
+        checkLicense();
         if (Language.DBTYPE.equals("MySQL")){
             mySQL = new MySQL();
-            mySQL.dataSource();
-            mySQL.createTable();
         }
-        checkLicense();
-        controlUtils = new ControlUtils(this, fileManager, mySQL);
-        tabComplete = new TabComplete(fileManager, mySQL);
-        this.checkForAuthme();
-        this.registerCommand();
-        this.registerListener();
-        this.sendInfo();
-
-        if(Language.CONTROL_STAFFER_COUNT){
-            ProxyServer.getInstance().getScheduler().schedule(this, new Runnable() {
-                @Override
-                public void run() {
-                    if (Language.DBTYPE.equals("MySQL")) {
-                        if (!mySQL.isEmpty("ControlX_Top")) {
-                            controlUtils.calcTop();
-                        }
-                    } else if (fileManager.getCount().getSection("amount").getKeys().size() != 0){
-                        controlUtils.calcTop();
-                    }
-                }
-            },0,Language.CALC_TOP_TIME, TimeUnit.SECONDS);
-        }
+        controlUtils = new ControlUtils(this);
+        tabComplete = new TabComplete(this);
+        checkForAuthme();
+        registerCommand();
+        registerListener();
+        sendInfo();
+        runTop();
     }
 
     @Override
     public void onDisable(){
-        this.sendInfo();
-        this.getProxy().unregisterChannel("controlx:control");
-        this.getProxy().unregisterChannel("controlx:finish");
-        this.getProxy().unregisterChannel("controlx:command");
+        sendInfo();
+        getProxy().unregisterChannel("controlx:control");
+        getProxy().unregisterChannel("controlx:finish");
+        getProxy().unregisterChannel("controlx:command");
     }
 
     private void checkLicense(){
-        License l = new License(this,fileManager);
+        License l = new License(this);
         l.checkLicense();
         l.checkBan();
         l.checkInfo();
     }
 
     private void sendInfo() {
-        this.getProxy().getConsole().sendMessage((Utils.color("   ____            _             ___  __")));
-        this.getProxy().getConsole().sendMessage((Utils.color("  / ___|___  _ __ | |_ _ __ ___ | \\ \\/ /")));
-        this.getProxy().getConsole().sendMessage((Utils.color(" | |   / _ \\| '_ \\| __| '__/ _ \\| |\\  / ")));
-        this.getProxy().getConsole().sendMessage((Utils.color(" | |__| (_) | | | | |_| | | (_) | |/  \\ ")));
-        this.getProxy().getConsole().sendMessage((Utils.color("  \\____\\___/|_| |_|\\__|_|  \\___/|_/_/\\_\\")));
-        this.getProxy().getConsole().sendMessage((Utils.color("")));
-        this.getProxy().getConsole().sendMessage(Utils.color("&3Author &8» &5DavideTW &8[&fv" + this.getDescription().getVersion() + "&8]"));
+        getProxy().getConsole().sendMessage((Utils.color("   ____            _             ___  __")));
+        getProxy().getConsole().sendMessage((Utils.color("  / ___|___  _ __ | |_ _ __ ___ | \\ \\/ /")));
+        getProxy().getConsole().sendMessage((Utils.color(" | |   / _ \\| '_ \\| __| '__/ _ \\| |\\  / ")));
+        getProxy().getConsole().sendMessage((Utils.color(" | |__| (_) | | | | |_| | | (_) | |/  \\ ")));
+        getProxy().getConsole().sendMessage((Utils.color("  \\____\\___/|_| |_|\\__|_|  \\___/|_/_/\\_\\")));
+        getProxy().getConsole().sendMessage((Utils.color("")));
+        getProxy().getConsole().sendMessage(Utils.color("&3Author &8» &5DavideTW &8[&fv" + getDescription().getVersion() + "&8]"));
     }
 
     private void createLoadFile(){
         try {
-            fileManager.createFile();
+            fileManager.createConfig();
             fileManager.loadConfig();
             fileManager.createMessages(Language.LANG);
             fileManager.loadMessage();
-            if (Language.CONTROL_STAFFER_COUNT){
+            if (Language.CONTROL_STAFFER_COUNT && !Language.DBTYPE.equals("MySQL")){
+                fileManager.createCount();
                 fileManager.loadCount();
             }
         } catch (IOException e) {
-            this.getProxy().getConsole().sendMessage(Utils.colorConsolePrefix("Error while creating/loading files."));
+            getProxy().getConsole().sendMessage(Utils.colorConsolePrefix("Error while creating/loading files."));
             e.printStackTrace();
         }
     }
 
     private void registerListener() {
         if (Language.BLOCK_COMMANDS){
-            this.getProxy().getPluginManager().registerListener(this,new Chat(controlUtils));
+            getProxy().getPluginManager().registerListener(this,new Chat(this));
         }
-        this.getProxy().getPluginManager().registerListener(this,new PlayerDisconnect(controlUtils, fileManager, mySQL));
-        this.getProxy().getPluginManager().registerListener(this,new PluginMessage());
-        this.getProxy().registerChannel("controlx:control");
-        this.getProxy().registerChannel("controlx:finish");
-        this.getProxy().registerChannel("controlx:command");
+        getProxy().getPluginManager().registerListener(this,new PlayerDisconnect(this));
+        getProxy().getPluginManager().registerListener(this,new PluginMessage());
+        getProxy().registerChannel("controlx:control");
+        getProxy().registerChannel("controlx:finish");
+        getProxy().registerChannel("controlx:command");
     }
 
     private void registerCommand(){
-        this.getProxy().getPluginManager().registerCommand(this, new MainCommand(this, fileManager, controlUtils, tabComplete, mySQL));
-        this.getProxy().getPluginManager().registerCommand(this, new ControlCommand(this,controlUtils,authPlayerManager));
-        this.getProxy().getPluginManager().registerCommand(this, new FinishCommand(controlUtils, fileManager, mySQL));
+        getProxy().getPluginManager().registerCommand(this, new MainCommand(this));
+        getProxy().getPluginManager().registerCommand(this, new ControlCommand(this));
+        getProxy().getPluginManager().registerCommand(this, new FinishCommand(this));
     }
 
     private void checkForAuthme(){
         Plugin p = ProxyServer.getInstance().getPluginManager().getPlugin("AuthMeBungee");
         if (p instanceof AuthMeBungee){
             isAuthMeEnabled = true;
-            this.getProxy().getConsole().sendMessage(Utils.colorConsolePrefix("&ePlugin AuthMeBungee found!"));
+            getProxy().getConsole().sendMessage(Utils.colorConsolePrefix("&ePlugin AuthMeBungee found!"));
             Injector injector = new InjectorBuilder().addDefaultHandlers("").create();
             authPlayerManager = injector.getSingleton(AuthPlayerManager.class);
+        }
+    }
+
+    private void runTop(){
+        if(Language.CONTROL_STAFFER_COUNT){
+            ProxyServer.getInstance().getScheduler().schedule(this, () -> {
+                if (Language.DBTYPE.equals("MySQL")) {
+                    if (!mySQL.isEmpty("ControlX_Top")) {
+                        controlUtils.calcTop();
+                    }
+                } else if (fileManager.getCount().getSection("amount").getKeys().size() != 0){
+                    controlUtils.calcTop();
+                }
+            },0,Language.CALC_TOP_TIME, TimeUnit.SECONDS);
         }
     }
 
@@ -138,5 +137,15 @@ public class ControlXBungee extends Plugin {
     public String getNome(){ return "ControlX"; }
 
     public boolean isAuthMeEnabled() { return isAuthMeEnabled; }
+
+    public FileManager getFileManager() { return fileManager; }
+
+    public ControlUtils getControlUtils() { return controlUtils; }
+
+    public TabComplete getTabComplete() { return tabComplete; }
+
+    public MySQL getMySQL() { return mySQL; }
+
+    public AuthPlayerManager getAuthPlayerManager() { return authPlayerManager; }
 
 }

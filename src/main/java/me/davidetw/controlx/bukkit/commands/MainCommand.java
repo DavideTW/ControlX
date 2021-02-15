@@ -16,9 +16,9 @@ public class MainCommand implements CommandExecutor {
     private final ControlXBukkit instance;
     private final FileManager fileManager;
 
-    public MainCommand(ControlXBukkit instance, FileManager fileManager){
+    public MainCommand(ControlXBukkit instance){
         this.instance = instance;
-        this.fileManager = fileManager;
+        this.fileManager = instance.getFileManager();
     }
 
     @Override
@@ -105,27 +105,8 @@ public class MainCommand implements CommandExecutor {
                     return true;
                 }
 
-                if (args[1].equals("staffer")) {
-                    fileManager.getLocationFileManager().set("staffer.world",p.getLocation().getWorld().getName());
-                    fileManager.getLocationFileManager().set("staffer.x",p.getLocation().getX());
-                    fileManager.getLocationFileManager().set("staffer.y",p.getLocation().getY());
-                    fileManager.getLocationFileManager().set("staffer.z",p.getLocation().getZ());
-                    fileManager.getLocationFileManager().set("staffer.yaw",p.getLocation().getYaw());
-                    fileManager.getLocationFileManager().set("staffer.pitch",p.getLocation().getPitch());
-                    fileManager.saveLocation();
-
-                    sender.sendMessage(Utils.colorPrefix(Language.LOCATION_STAFFER_SAVED));
-                }else{
-                    fileManager.getLocationFileManager().set("hacker.world",p.getLocation().getWorld().getName());
-                    fileManager.getLocationFileManager().set("hacker.x",p.getLocation().getX());
-                    fileManager.getLocationFileManager().set("hacker.y",p.getLocation().getY());
-                    fileManager.getLocationFileManager().set("hacker.z",p.getLocation().getZ());
-                    fileManager.getLocationFileManager().set("hacker.yaw",p.getLocation().getYaw());
-                    fileManager.getLocationFileManager().set("hacker.pitch",p.getLocation().getPitch());
-                    fileManager.saveLocation();
-
-                    sender.sendMessage(Utils.colorPrefix(Language.LOCATION_HACKER_SAVED));
-                }
+                setLocation(args[1].toLowerCase(),p);
+                sender.sendMessage(Utils.colorPrefix(Language.LOCATION_HACKER_SAVED));
             }else {
                 sender.sendMessage(Utils.colorPrefix(Language.COMMAND_NOT_FOUND));
             }
@@ -134,5 +115,15 @@ public class MainCommand implements CommandExecutor {
         }
 
         return true;
+    }
+
+    private void setLocation(String type,Player p){
+        fileManager.getLocationFileManager().set(type + ".world",p.getLocation().getWorld().getName());
+        fileManager.getLocationFileManager().set(type + ".x",p.getLocation().getX());
+        fileManager.getLocationFileManager().set(type + ".y",p.getLocation().getY());
+        fileManager.getLocationFileManager().set(type + ".z",p.getLocation().getZ());
+        fileManager.getLocationFileManager().set(type + ".yaw",p.getLocation().getYaw());
+        fileManager.getLocationFileManager().set(type + ".pitch",p.getLocation().getPitch());
+        fileManager.saveLocation();
     }
 }

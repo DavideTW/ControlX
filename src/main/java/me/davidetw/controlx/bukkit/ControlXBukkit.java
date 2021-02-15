@@ -57,12 +57,12 @@ public class ControlXBukkit extends JavaPlugin {
 
     private void registerCommands() {
         PluginCommand command = getCommand("controlx");
-        command.setExecutor(new MainCommand(this, fileManager));
+        command.setExecutor(new MainCommand(this));
         command.setTabCompleter(new TabComplete());
     }
 
     private void registerListener(){
-        pluginMessage = new PluginMessage(fileManager,this);
+        pluginMessage = new PluginMessage(this);
         getServer().getMessenger().registerIncomingPluginChannel(this, "controlx:control", pluginMessage);
         getServer().getMessenger().registerIncomingPluginChannel(this, "controlx:finish", pluginMessage);
         getServer().getPluginManager().registerEvents(new PlayerQuit(this),this);
@@ -89,11 +89,15 @@ public class ControlXBukkit extends JavaPlugin {
         }
         if (Language.GUI_HACKER){
             getServer().getMessenger().registerOutgoingPluginChannel(this, "controlx:command");
-            getServer().getPluginManager().registerEvents(new Inventory(this,fileManager, pluginMessage),this);
+            getServer().getPluginManager().registerEvents(new Inventory(this),this);
         }
     }
 
     public HashMap<String, Boolean> getControlledClick() { return controlledClick; }
 
     public HashMap<String,String> getControlled() { return controlled; }
+
+    public FileManager getFileManager() { return fileManager; }
+
+    public PluginMessage getPluginMessage() { return pluginMessage; }
 }

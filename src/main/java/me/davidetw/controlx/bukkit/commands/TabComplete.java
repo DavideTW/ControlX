@@ -1,6 +1,5 @@
 package me.davidetw.controlx.bukkit.commands;
 
-import me.davidetw.controlx.bukkit.file.Language;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;

@@ -19,10 +19,10 @@ public class Inventory implements Listener {
     private final FileManager fileManager;
     private final PluginMessage pluginMessage;
 
-    public Inventory(ControlXBukkit instance, FileManager fileManager, PluginMessage pluginMessage) {
+    public Inventory(ControlXBukkit instance) {
         this.instance = instance;
-        this.fileManager = fileManager;
-        this.pluginMessage = pluginMessage;
+        this.fileManager = instance.getFileManager();
+        this.pluginMessage = instance.getPluginMessage();
     }
 
     @EventHandler

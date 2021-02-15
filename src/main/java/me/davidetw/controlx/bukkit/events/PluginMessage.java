@@ -21,9 +21,9 @@ public class PluginMessage implements PluginMessageListener {
     private final FileManager fileManager;
     private final ControlXBukkit instance;
 
-    public PluginMessage(FileManager fileManager, ControlXBukkit instance) {
-        this.fileManager = fileManager;
+    public PluginMessage(ControlXBukkit instance) {
         this.instance = instance;
+        this.fileManager = instance.getFileManager();
     }
 
     @Override

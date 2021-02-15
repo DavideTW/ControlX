@@ -1,5 +1,6 @@
 package me.davidetw.controlx.bungee.commands;
 
+import me.davidetw.controlx.bungee.ControlXBungee;
 import me.davidetw.controlx.bungee.MySQL;
 import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.object.Control;
@@ -24,11 +25,11 @@ public class FinishCommand extends Command implements TabExecutor {
     private final FileManager fileManager;
     private final MySQL mySQL;
 
-    public FinishCommand(ControlUtils controlUtils, FileManager fileManager, MySQL mySQL){
+    public FinishCommand(ControlXBungee instance){
         super("Finish");
-        this.controlUtils = controlUtils;
-        this.fileManager = fileManager;
-        this.mySQL = mySQL;
+        this.controlUtils = instance.getControlUtils();
+        this.fileManager = instance.getFileManager();
+        this.mySQL = instance.getMySQL();
     }
 
     @Override

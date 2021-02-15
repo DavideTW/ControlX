@@ -26,16 +26,17 @@ public class ControlUtils {
     private final ControlXBungee instance;
     private final FileManager fileManager;
     private final MySQL mySQL;
+
     private final ConfigurationProvider provider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
     private final List<Control> control = new ArrayList<>();
     private final List<ControlTop> top = new ArrayList<>();
     private String time = "";
 
-    public ControlUtils(ControlXBungee instance, FileManager fileManager, MySQL mySQL) {
+    public ControlUtils(ControlXBungee instance) {
         this.instance = instance;
-        this.fileManager = fileManager;
-        this.mySQL = mySQL;
+        this.fileManager = instance.getFileManager();
+        this.mySQL = instance.getMySQL();
     }
 
     public void calcTop(){

@@ -1,5 +1,6 @@
 package me.davidetw.controlx.bungee.events;
 
+import me.davidetw.controlx.bungee.ControlXBungee;
 import me.davidetw.controlx.bungee.MySQL;
 import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.object.Control;
@@ -20,10 +21,10 @@ public class PlayerDisconnect implements Listener {
     private final FileManager fileManager;
     private final MySQL mySQL;
 
-    public PlayerDisconnect(ControlUtils controlUtils, FileManager fileManager, MySQL mySQL){
-        this.controlUtils = controlUtils;
-        this.fileManager = fileManager;
-        this.mySQL = mySQL;
+    public PlayerDisconnect(ControlXBungee instance){
+        this.controlUtils = instance.getControlUtils();
+        this.fileManager = instance.getFileManager();
+        this.mySQL = instance.getMySQL();
     }
 
     @EventHandler

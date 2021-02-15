@@ -51,8 +51,8 @@ top:
   set-player: "&aHai impostato i controlli di &e%name%&a a &c%count%."
   set-player-already: "&cIl player &4%name%&c possiede gia' &4%count%&c controlli."
   reset-player: "&cHai resettato i controlli di &e%name%."
-  list-empty: "&cLa lista e' gia' vuota!"
-  list-delete: "&aLista controlli &cresettata."
+  list-empty: "&cLa top e' gia' vuota!"
+  list-delete: "&aTop controlli &cresettata."
 
 info:
   data-wrong: "&cIl player &4%name%&c possiede solo &a%count%&c controlli."
@@ -79,7 +79,7 @@ info:
     - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
     - ''
     - ' • &dPlayer &7» &9%name%'
-    - ' • &dControllo &7» &b%num%'
+    - ' • &dNumero controllo &7» &b%num%'
     - ''
     - ' • &5Staffer &7» &d%staffer%'
     - ' • &5Data inizio &7» &d%data-start%'

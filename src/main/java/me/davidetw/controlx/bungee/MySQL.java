@@ -15,6 +15,11 @@ public class MySQL {
 
     private HikariDataSource hikari;
 
+    public MySQL(){
+        dataSource();
+        createTable();
+    }
+
     public void dataSource() {
         String address = Language.SQLHOST;
         String name = Language.SQLDATABASE;
@@ -34,6 +39,7 @@ public class MySQL {
         hikari.addDataSourceProperty("prepStmtCacheSqlLimit", 2048);
         hikari.addDataSourceProperty("useServerPrepStmts", true);
         hikari.addDataSourceProperty("cacheResultSetMetadata", true);
+        hikari.addDataSourceProperty("autoReconnect",true);
         hikari.setMaximumPoolSize(16);
         hikari.setConnectionTimeout(30000);
     }

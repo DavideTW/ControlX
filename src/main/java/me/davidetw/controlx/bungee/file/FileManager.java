@@ -27,22 +27,14 @@ public class FileManager {
         this.plugin = plugin;
     }
 
-    public void createFile() {
+    public void createConfig() {
 
         File folder = new File(plugin.getDataFolder().getPath());
         if (!folder.exists()) {
             folder.mkdir();
         }
 
-        if (Language.SAVE_CONTROL){
-            File playersFolder= new File("plugins/ControlX/users");
-            if (!playersFolder.exists()) {
-                playersFolder.mkdir();
-            }
-        }
-
         configFile = new File(plugin.getDataFolder(), "config.yml");
-        countFile = new File(plugin.getDataFolder(), "count.yml");
 
         if (!configFile.exists()) {
             try {
@@ -55,6 +47,19 @@ public class FileManager {
                 throw new RuntimeException("Unable to create configuration file ", e);
             }
         }
+
+    }
+
+    public void createCount(){
+
+        if (Language.SAVE_CONTROL){
+            File playersFolder = new File("plugins/ControlX/users");
+            if (!playersFolder.exists()) {
+                playersFolder.mkdir();
+            }
+        }
+
+        countFile = new File(plugin.getDataFolder(), "count.yml");
 
         if (Language.CONTROL_STAFFER_COUNT){
             if (!countFile.exists()) {
@@ -69,7 +74,6 @@ public class FileManager {
                 }
             }
         }
-
     }
 
     public void createMessages(String lang){

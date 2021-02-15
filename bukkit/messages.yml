@@ -11,5 +11,4 @@ location:
 error:
   only-player: '&cOnly player can execute this command.'
   no-permission: '&cYou don''t have permission to execute this command.'
-  command-not-found: '&cCommand not found. &aUse &a/ControlX&a to see all available commands.'
-  function-disabled: '&cFunction disable from config.'
+  command-not-found: '&cCommand not found. &aUse &a/ControlX&a to see all avaiable commands.'

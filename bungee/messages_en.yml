@@ -6,7 +6,7 @@ error:
   cannot-control-yourself: '&cYou can''t check yourself!'
   not-in-control: '&cYou cannot execute this command while in control!'
   only-one-control: '&cYou are already under control with %4%hacker%,&efinish that control with &a/Finish %hacker%'
-  command-not-found: '&cCommand not found. &aUse &a/BControlX&a to see all available commands.'
+  command-not-found: '&cCommand not found. &aUse &a/BControlX&a to see all avaiable commands.'
   function-disabled: '&cFuncion disabled from config.'
   nan: "&4%string%&c it is not a number."
   number-invalid: "&4%number%&c is not a valid number!"

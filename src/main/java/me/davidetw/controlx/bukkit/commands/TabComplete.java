@@ -20,35 +20,27 @@ public class TabComplete implements TabCompleter {
                     if (sender.hasPermission("ControlX.Reload")){
                         suggestion.add("reload");
                     }
-                    if (Language.ENABLE_LOCATION){
-                        if (sender.hasPermission("ControlX.Set")){
-                            suggestion.add("set");
-                        }
+                    if (sender.hasPermission("ControlX.Set")){
+                        suggestion.add("set");
                     }
                     suggestion.removeIf(s -> !s.toLowerCase().startsWith(args[0].toLowerCase()));
                 }else if (args.length == 2 && args[0].equalsIgnoreCase("set")){
-                    if (Language.ENABLE_LOCATION){
-                        if (sender.hasPermission("ControlX.Set")){
-                            suggestion.add("staffer");
-                            suggestion.add("hacker");
-                            suggestion.removeIf(s -> !s.toLowerCase().startsWith(args[1].toLowerCase()));
-                        }
+                    if (sender.hasPermission("ControlX.Set")){
+                        suggestion.add("staffer");
+                        suggestion.add("hacker");
+                        suggestion.removeIf(s -> !s.toLowerCase().startsWith(args[1].toLowerCase()));
                     }
                 }
                 return suggestion;
             }else{
                 if (args.length == 1){
                     suggestion.add("reload");
-                    if (Language.ENABLE_LOCATION){
-                        suggestion.add("set");
-                    }
+                    suggestion.add("set");
                     suggestion.removeIf(s -> !s.toLowerCase().startsWith(args[0].toLowerCase()));
                 }else if (args.length == 2 && args[0].equalsIgnoreCase("set")){
-                    if (Language.ENABLE_LOCATION) {
-                        suggestion.add("staffer");
-                        suggestion.add("hacker");
-                        suggestion.removeIf(s -> !s.toLowerCase().startsWith(args[1].toLowerCase()));
-                    }
+                    suggestion.add("staffer");
+                    suggestion.add("hacker");
+                    suggestion.removeIf(s -> !s.toLowerCase().startsWith(args[1].toLowerCase()));
                 }
             }
             return suggestion;

@@ -52,18 +52,16 @@ public class MainCommand implements CommandExecutor {
                     p.spigot().sendMessage(message);
                 }
 
-                if (Language.ENABLE_LOCATION){
-                    if (p.hasPermission("ControlX.Set")){
-                        message = new TextComponent(Utils.color("  &d/ControlX set hacker"));
-                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eImposta la posizione dell'hacker")).create()));
-                        message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/ControlX set hacker"));
-                        p.spigot().sendMessage(message);
+                if (p.hasPermission("ControlX.Set")){
+                    message = new TextComponent(Utils.color("  &d/ControlX set hacker"));
+                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eImposta la posizione dell'hacker")).create()));
+                    message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/ControlX set hacker"));
+                    p.spigot().sendMessage(message);
 
-                        message = new TextComponent(Utils.color("  &d/ControlX set staffer"));
-                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eImposta la posizione dello staffer")).create()));
-                        message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/ControlX set staffer"));
-                        p.spigot().sendMessage(message);
-                    }
+                    message = new TextComponent(Utils.color("  &d/ControlX set staffer"));
+                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eImposta la posizione dello staffer")).create()));
+                    message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/ControlX set staffer"));
+                    p.spigot().sendMessage(message);
                 }
 
                 p.sendMessage(Utils.color(""));
@@ -75,10 +73,8 @@ public class MainCommand implements CommandExecutor {
                 sender.sendMessage(Utils.color(""));
                 sender.sendMessage(Utils.color("  &d/ControlX &8- &eMostra questo menu"));
                 sender.sendMessage(Utils.color("  &d/ControlX Reload &8- &eRicarica il plugin"));
-                if (Language.ENABLE_LOCATION){
-                    sender.sendMessage(Utils.color("  &d/ControlX Set hacker &8- &eImposta la posizione dell'hacker"));
-                    sender.sendMessage(Utils.color("  &d/ControlX Set staffer &8- &eImposta la posizione dello staffer"));
-                }
+                sender.sendMessage(Utils.color("  &d/ControlX Set hacker &8- &eImposta la posizione dell'hacker"));
+                sender.sendMessage(Utils.color("  &d/ControlX Set staffer &8- &eImposta la posizione dello staffer"));
                 sender.sendMessage(Utils.color(""));
                 sender.sendMessage(Utils.color(" &aDeveloped by &cDavideTW "));
                 sender.sendMessage(Utils.color(""));
@@ -103,11 +99,6 @@ public class MainCommand implements CommandExecutor {
                 }
 
                 Player p = (Player)sender;
-
-                if (!Language.ENABLE_LOCATION){
-                    sender.sendMessage(Utils.colorPrefix(Language.DISABLED));
-                    return true;
-                }
 
                 if (!p.hasPermission("ControlX.Set")){
                     sender.sendMessage(Utils.colorPrefix(Language.NO_PERMISSION));

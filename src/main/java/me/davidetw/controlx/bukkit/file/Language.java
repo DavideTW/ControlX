@@ -24,7 +24,6 @@ public class Language {
      * Config
      */
 
-    public static boolean ENABLE_LOCATION = true;
     public static boolean ENABLE_MOVE = false;
     public static boolean ENABLE_DROP = true;
     public static boolean ENABLE_BREAK = true;
@@ -53,7 +52,6 @@ public class Language {
     }
 
     public static void loadConfig(FileConfiguration config){
-        ENABLE_LOCATION = config.getBoolean("enable.location");
         ENABLE_MOVE = config.getBoolean("enable.playerMoveEvent");
         ENABLE_DROP = config.getBoolean("enable.playerDropItemEvent");
         ENABLE_BREAK = config.getBoolean("enable.blockBreakEvent");

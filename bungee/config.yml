@@ -40,7 +40,7 @@ control:
     whitelist: # List of the command whitelisted in ScreenShare
       - /Invsee
 
-language: en # en or it
+language: en # en (default) or it, change it, delete the file messages.yml and restart the proxy.
 
 return:
   staffer: true # true if you want to send back the staffer at the server he was ( on command /Finish or on an eventual slog of the player checked )

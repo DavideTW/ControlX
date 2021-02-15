@@ -48,9 +48,7 @@ public class ControlXBukkit extends JavaPlugin {
         fileManager = new FileManager(this);
         fileManager.createMessagesFileManager();
         fileManager.createConfig();
-        if (Language.ENABLE_LOCATION){
-            fileManager.createLocationFileManager();
-        }
+        fileManager.createLocationFileManager();
         if (Language.GUI_HACKER){
             fileManager.createGuiFileManager();
         }

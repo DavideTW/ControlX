@@ -10,8 +10,6 @@
 # SITE: LINK
 
 enable:
-  # true if you want to set the location of staffer and player checked when there is a /Control command
-  location: true
   # true if you want to block the event at the player checked
   playerMoveEvent: false
   playerDropItemEvent: true

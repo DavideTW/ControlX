@@ -42,24 +42,24 @@ public class MainCommand implements CommandExecutor {
                 p.sendMessage(Utils.color(""));
 
                 TextComponent message = new TextComponent(Utils.color("  &d/ControlX"));
-                message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eMostra questo menu")).create()));
+                message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eShow this menu")).create()));
                 p.spigot().sendMessage(message);
 
                 if (p.hasPermission("ControlX.Reload")){
                     message = new TextComponent(Utils.color("  &d/ControlX reload"));
-                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eRicarica il plugin")).create()));
+                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eReload the plugin")).create()));
                     message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/ControlX reload"));
                     p.spigot().sendMessage(message);
                 }
 
                 if (p.hasPermission("ControlX.Set")){
                     message = new TextComponent(Utils.color("  &d/ControlX set hacker"));
-                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eImposta la posizione dell'hacker")).create()));
+                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eSet the location of the hacker")).create()));
                     message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/ControlX set hacker"));
                     p.spigot().sendMessage(message);
 
                     message = new TextComponent(Utils.color("  &d/ControlX set staffer"));
-                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eImposta la posizione dello staffer")).create()));
+                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eSet the location of the staffer")).create()));
                     message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/ControlX set staffer"));
                     p.spigot().sendMessage(message);
                 }
@@ -71,10 +71,10 @@ public class MainCommand implements CommandExecutor {
                 sender.sendMessage(Utils.color(""));
                 sender.sendMessage(Utils.color("  &eControlX&bBukkit  "));
                 sender.sendMessage(Utils.color(""));
-                sender.sendMessage(Utils.color("  &d/ControlX &8- &eMostra questo menu"));
-                sender.sendMessage(Utils.color("  &d/ControlX Reload &8- &eRicarica il plugin"));
-                sender.sendMessage(Utils.color("  &d/ControlX Set hacker &8- &eImposta la posizione dell'hacker"));
-                sender.sendMessage(Utils.color("  &d/ControlX Set staffer &8- &eImposta la posizione dello staffer"));
+                sender.sendMessage(Utils.color("  &d/ControlX &8- &eShow this menu"));
+                sender.sendMessage(Utils.color("  &d/ControlX Reload &8- &eReload the plugin"));
+                sender.sendMessage(Utils.color("  &d/ControlX Set hacker &8- &eSet the location of the hacker"));
+                sender.sendMessage(Utils.color("  &d/ControlX Set staffer &8- &eSet the location of the staffer"));
                 sender.sendMessage(Utils.color(""));
                 sender.sendMessage(Utils.color(" &aDeveloped by &cDavideTW "));
                 sender.sendMessage(Utils.color(""));

@@ -18,7 +18,7 @@
 
 license: "null" # The license of the plugin, if you dont have it, contact us in our Discord.
 
-database:
+database: # IT DEPENDS FROM THE SECTION "SAVING DATA" BELOW
   type: FILE # FILE or MySQL
   MySQL:
     host: "localhost"

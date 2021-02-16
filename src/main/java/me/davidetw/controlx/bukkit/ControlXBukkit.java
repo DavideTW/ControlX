@@ -7,6 +7,7 @@ import me.davidetw.controlx.bukkit.file.FileManager;
 import me.davidetw.controlx.bukkit.file.Language;
 import me.davidetw.controlx.bukkit.utils.Utils;
 
+import net.md_5.bungee.api.plugin.PluginDescription;
 import org.bukkit.Bukkit;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -37,10 +38,13 @@ public class ControlXBukkit extends JavaPlugin {
     }
 
     private void sendInfo(){
-        Bukkit.getConsoleSender().sendMessage(Utils.color(""));
-        Bukkit.getConsoleSender().sendMessage(Utils.color("&eControlX&bBukkit&8 [&fv" + this.getDescription().getVersion() + "&8]"));
-        Bukkit.getConsoleSender().sendMessage(Utils.color("&3Author &8» &5DavideTW &8[&fv" + this.getDescription().getVersion() + "&8]"));
-        Bukkit.getConsoleSender().sendMessage(Utils.color(""));
+        Bukkit.getConsoleSender().sendMessage((Utils.color("   ____            _             ___  __")));
+        Bukkit.getConsoleSender().sendMessage((Utils.color("  / ___|___  _ __ | |_ _ __ ___ | \\ \\/ /")));
+        Bukkit.getConsoleSender().sendMessage((Utils.color(" | |   / _ \\| '_ \\| __| '__/ _ \\| |\\  / ")));
+        Bukkit.getConsoleSender().sendMessage((Utils.color(" | |__| (_) | | | | |_| | | (_) | |/  \\ ")));
+        Bukkit.getConsoleSender().sendMessage((Utils.color("  \\____\\___/|_| |_|\\__|_|  \\___/|_/_/\\_\\")));
+        Bukkit.getConsoleSender().sendMessage((Utils.color("")));
+        Bukkit.getConsoleSender().sendMessage(Utils.color("&3Authors &8» &5TWProject &8[&fv" + getDescription().getVersion() + "&8]"));
     }
 
     private void createLoad(){

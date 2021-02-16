@@ -2,140 +2,114 @@ package me.davidetw.controlx.bungee;
 
 import me.davidetw.controlx.bungee.file.FileManager;
 import me.davidetw.controlx.bungee.utils.Utils;
-import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.plugin.PluginDescription;
 
-import java.net.InetAddress;
-import java.net.UnknownHostException;
-import java.sql.*;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 
 public class License {
 
     private final ControlXBungee instance;
     private final FileManager fileManager;
 
-    private Connection licenseConnection;
-
     public License(ControlXBungee instance) {
         this.instance = instance;
         this.fileManager = instance.getFileManager();
     }
 
-    public void checkLicense() {
+    public boolean checkLicense() {
         String licenza = fileManager.getConfig().getString("license");
-        if (licenza == null || licenza.equals("null")) {
+        if (licenza == null) {
             invalidLicense();
-            return;
+            return false;
         }
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorPrefix("Check license in our system..."));
-        ProxyServer.getInstance().getScheduler().runAsync(instance, () -> {
-            try {
-                InetAddress macchina = InetAddress.getLocalHost();
-                if (licenseConnection != null && !licenseConnection.isClosed()) {
-                    licenseConnection.close();
+        if (licenza.equals("null")) {
+            invalidLicense();
+            return false;
+        }
+        licenza = licenza.replaceAll(" ", "");
+        instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("Check license in our system...")));
+        try {
+            switch (requestServer(licenza)) {
+                case "LICENSE_VALID": {
+                    validLicense();
+                    return true;
                 }
-                Class.forName("com.mysql.jdbc.Driver");
-                licenseConnection = DriverManager.getConnection("jdbc:mysql://149.202.223.104:3306/TwProject?autoReconnect=true", "root", "rWKuctz3FW2HX8XmWKwR");
-                PreparedStatement statement = licenseConnection.prepareStatement("SELECT * FROM Licenze");
-                ResultSet result = statement.executeQuery();
-                boolean check = false;
-                int contaddress = 0;
-                while (result.next()) {
-                    if (result.getString("licenza").equals(licenza) && result.getString("plugin").equals(instance.getNome())) {
-                        PreparedStatement statement2 = licenseConnection.prepareStatement("SELECT * FROM Indirizzi WHERE licenza_id='" + result.getInt("id") + "'");
-                        ResultSet result2 = statement2.executeQuery();
-                        while (result2.next()) {
-                            contaddress++;
-                            if (result2.getString("ip").equals(macchina.toString()) && result2.getBoolean("autorizzato")) {
-                                check = true;
-                                validLicense();
-                            }
-                            else if (result2.getString("ip").equals(macchina.toString()) && !result2.getBoolean("autorizzato")) {
-                                otherAddress();
-                            }
-                            else {
-                                otherAddress();
-                            }
-                        }
-                        if (contaddress == 0) {
-                            licenseConnection.prepareStatement("INSERT INTO Indirizzi (ip, licenza_id, autorizzato) VALUES ('" + macchina + "', '" + result.getInt("id") + "', 'true')").executeUpdate();
-                            newAddress(macchina.toString());
-                            validLicense();
-                            check = true;
-                        }
-                    }
+                case "ADDRESS_NOT_AUTHORIZED": {
+                    otherAddress();
+                    return false;
                 }
-                if (!check) {
+                case "VERSION_BANNED":
+                case "ADDRESS_BANNED": {
+                    invalidInfo();
+                    return false;
+                }
+                default: {
                     invalidLicense();
+                    return false;
                 }
-            } catch (ClassNotFoundException | SQLException | UnknownHostException e) {
-                e.printStackTrace();
-                invalidLicense();
             }
-        });
+        } catch (IOException e) {
+            invalidLicense();
+            e.printStackTrace();
+            return false;
+        }
     }
 
-    public void checkBan() {
-        ProxyServer.getInstance().getScheduler().runAsync(instance, () -> {
-            try {
-                InetAddress macchina = InetAddress.getLocalHost();
-                if (licenseConnection != null && !licenseConnection.isClosed()) {
-                    licenseConnection.close();
-                }
-                Class.forName("com.mysql.jdbc.Driver");
-                licenseConnection = DriverManager.getConnection("jdbc:mysql://149.202.223.104:3306/TwProject?autoReconnect=true", "root", "rWKuctz3FW2HX8XmWKwR");
-                PreparedStatement statement = licenseConnection.prepareStatement("SELECT * FROM Ban");
-                ResultSet result = statement.executeQuery();
-                while (result.next()) {
-                    if (result.getString("ip").equals(macchina.toString())) {
-                        invalidLicense();
-                    }
-                    else if (result.getString("versione").equals(instance.getVersion())) {
-                        invalidInfo();
-                    }
-                }
-            } catch (ClassNotFoundException | SQLException | UnknownHostException e) {
-                e.printStackTrace();
-                invalidLicense();
-            }
-        });
-    }
-
-    public void checkInfo() {
+    public boolean checkInfo() {
         PluginDescription pdf = instance.getDescription();
         if (!pdf.getVersion().equals(instance.getVersion())) {
             invalidInfo();
+            return false;
         }
         if (!pdf.getName().equals(instance.getNome())) {
             invalidInfo();
+            return false;
+        }
+        return true;
+    }
+
+    private String requestServer(String licenza) throws IOException {
+        URL url = new URL("http://twproject.inveryal.com/license.php");
+        HttpURLConnection con = (HttpURLConnection) url.openConnection();
+        con.setRequestMethod("POST");
+        con.setDoOutput(true);
+        con.setRequestProperty("User-Agent", "Mozilla/5.0");
+        con.getOutputStream()
+                .write(("license="+ licenza + "&plugin=" + instance.getNome() + "&version=" + instance.getVersion())
+                        .getBytes(StandardCharsets.UTF_8));
+        try (BufferedReader in = new BufferedReader(new InputStreamReader(con.getInputStream()))) {
+            String inputLine;
+            StringBuilder response = new StringBuilder();
+            while ((inputLine = in.readLine()) != null) {
+                response.append(inputLine);
+            }
+            return response.toString();
         }
     }
 
     private void invalidInfo() {
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&cFile is not valid or banned on our system"));
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&cPlease contact support on our Discord"));
-        ProxyServer.getInstance().stop();
+        instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&cFile is not valid or banned on our system")));
+        instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&cPlease contact support on our Discord")));
     }
 
-    private void newAddress(String address) {
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&6This is a new address for your license, i'm going to register it"));
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&6Ip address: " + address));
-    }
 
     private void otherAddress() {
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&c6Another address is connected to your license or there is an error with your server's address, please"));
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&ccontact support on our Discord"));
-        ProxyServer.getInstance().stop();
+        instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&cAnother address is connected to your license or there is an error with your server's address")));
+        instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&cPlease contact support on our Discord")));
     }
 
     private void validLicense() {
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&aGreat news, license valid"));
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&aEnjoy!"));
+        instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&aGreat news, license valid")));
+        instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&aEnjoy!")));
     }
 
     private void invalidLicense() {
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&cLicense is not valid, please put your license in config.yml"));
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&cIf you don't have a license, contact support on our Discord"));
-        ProxyServer.getInstance().stop();
+        instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&cLicense is not valid, please put your license in config.yml")));
+        instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&cIf you don't have a license, contact support on our Discord")));
     }
 }

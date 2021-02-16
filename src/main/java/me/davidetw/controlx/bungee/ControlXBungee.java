@@ -29,6 +29,7 @@ public class ControlXBungee extends Plugin {
     private ControlUtils controlUtils;
     private TabComplete tabComplete;
     private MySQL mySQL;
+    private License license;
 
     private boolean isAuthMeEnabled = false;
     private AuthPlayerManager authPlayerManager;
@@ -37,17 +38,22 @@ public class ControlXBungee extends Plugin {
     public void onEnable(){
         fileManager = new FileManager(this);
         createLoadFile();
-        checkLicense();
-        if (Language.DBTYPE.equals("MySQL")){
-            mySQL = new MySQL();
-        }
-        controlUtils = new ControlUtils(this);
-        tabComplete = new TabComplete(this);
-        checkForAuthme();
-        registerCommand();
-        registerListener();
-        sendInfo();
-        runTop();
+        license = new License(this);
+        ProxyServer.getInstance().getScheduler().runAsync(this, () -> {
+            if (license.checkLicense() && license.checkInfo()) {
+                if (Language.DBTYPE.equals("MySQL")){
+                    mySQL = new MySQL();
+                }
+                registerCommand();
+                controlUtils = new ControlUtils(this);
+                tabComplete = new TabComplete(this);
+                checkForAuthme();
+                registerCommand();
+                registerListener();
+                sendInfo();
+                runTop();
+            }
+        });
     }
 
     @Override
@@ -58,13 +64,6 @@ public class ControlXBungee extends Plugin {
         getProxy().unregisterChannel("controlx:command");
     }
 
-    private void checkLicense(){
-        License l = new License(this);
-        l.checkLicense();
-        l.checkBan();
-        l.checkInfo();
-    }
-
     private void sendInfo() {
         getProxy().getConsole().sendMessage((Utils.color("   ____            _             ___  __")));
         getProxy().getConsole().sendMessage((Utils.color("  / ___|___  _ __ | |_ _ __ ___ | \\ \\/ /")));
@@ -72,7 +71,7 @@ public class ControlXBungee extends Plugin {
         getProxy().getConsole().sendMessage((Utils.color(" | |__| (_) | | | | |_| | | (_) | |/  \\ ")));
         getProxy().getConsole().sendMessage((Utils.color("  \\____\\___/|_| |_|\\__|_|  \\___/|_/_/\\_\\")));
         getProxy().getConsole().sendMessage((Utils.color("")));
-        getProxy().getConsole().sendMessage(Utils.color("&3Author &8» &5DavideTW &8[&fv" + getDescription().getVersion() + "&8]"));
+        getProxy().getConsole().sendMessage(Utils.color("&3Authors &8» &5TWProject &8[&fv" + getVersion() + "&8]"));
     }
 
     private void createLoadFile(){

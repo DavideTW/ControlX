@@ -28,7 +28,7 @@ public class Inventory implements Listener {
     @EventHandler
     public void onInventoryClick(InventoryClickEvent e){
         if (e.getView().getTitle().equals(Utils.color(fileManager.getGuiFileManager().getString("hacker.gui_name")))){
-
+            e.setCancelled(true);
             ItemStack item = e.getCurrentItem();
 
             if (item == null || item.getType() == Material.AIR){
@@ -39,11 +39,12 @@ public class Inventory implements Listener {
             Player p = (Player) e.getWhoClicked();
             String name = p.getName();
             instance.getControlledClick().put(name,true);
+
             if (itemConfig != null){
                 String type = fileManager.getGuiFileManager().getString("hacker.items." + itemConfig + ".type");
                 if (type != null && !type.equals("")){
                     String action = fileManager.getGuiFileManager().getString("hacker.items." + itemConfig + ".action");
-                    if (action != null && action.equals("")){
+                    if (action != null && !action.equals("")){
                         e.getWhoClicked().closeInventory();
                         switch (type){
                             case "BROADCAST":
@@ -57,7 +58,7 @@ public class Inventory implements Listener {
                                 if (stafferName != null){
                                     Player q = Bukkit.getPlayerExact(stafferName);
                                     if (q != null && q.isOnline()){
-                                        p.sendMessage(Utils.colorPrefix(action.replaceAll("%hacker%",name)));
+                                        q.sendMessage(Utils.colorPrefix(action.replaceAll("%hacker%",name)));
                                     }
                                 }
                                 break;

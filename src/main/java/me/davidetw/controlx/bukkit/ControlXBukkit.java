@@ -7,7 +7,6 @@ import me.davidetw.controlx.bukkit.file.FileManager;
 import me.davidetw.controlx.bukkit.file.Language;
 import me.davidetw.controlx.bukkit.utils.Utils;
 
-import net.md_5.bungee.api.plugin.PluginDescription;
 import org.bukkit.Bukkit;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;

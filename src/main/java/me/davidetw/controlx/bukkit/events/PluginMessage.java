@@ -43,11 +43,11 @@ public class PluginMessage implements PluginMessageListener {
         if(channel.equalsIgnoreCase("controlx:control")){
 
             if (fileManager.getLocationFileManager().getString("staffer.world") != null){
-                teleportPlayer(staffer,p);
+                teleportPlayer("staffer",p);
             }
 
             if (fileManager.getLocationFileManager().getString("hacker.world") != null) {
-                teleportPlayer(hacker,q);
+                teleportPlayer("hacker",q);
             }
 
             if (Language.GUI_HACKER){

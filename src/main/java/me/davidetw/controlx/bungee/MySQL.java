@@ -20,6 +20,17 @@ public class MySQL {
         createTable();
     }
 
+    public void disconnect() {
+        try {
+            if (hikari != null) {
+                hikari.getConnection().close();
+                hikari.close();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void dataSource() {
         String address = Language.SQLHOST;
         String name = Language.SQLDATABASE;

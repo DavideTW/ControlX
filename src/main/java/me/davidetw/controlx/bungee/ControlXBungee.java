@@ -41,9 +41,7 @@ public class ControlXBungee extends Plugin {
         license = new License(this);
         ProxyServer.getInstance().getScheduler().runAsync(this, () -> {
             if (license.checkLicense() && license.checkInfo()) {
-                if (Language.DBTYPE.equals("MySQL")){
-                    mySQL = new MySQL();
-                }
+                createMySQL();
                 registerCommand();
                 controlUtils = new ControlUtils(this);
                 tabComplete = new TabComplete(this);
@@ -58,6 +56,9 @@ public class ControlXBungee extends Plugin {
 
     @Override
     public void onDisable(){
+        if (mySQL != null){
+            mySQL.disconnect();
+        }
         sendInfo();
         getProxy().unregisterChannel("controlx:control");
         getProxy().unregisterChannel("controlx:finish");
@@ -114,6 +115,12 @@ public class ControlXBungee extends Plugin {
             getProxy().getConsole().sendMessage(Utils.colorConsolePrefix("&ePlugin AuthMeBungee found!"));
             Injector injector = new InjectorBuilder().addDefaultHandlers("").create();
             authPlayerManager = injector.getSingleton(AuthPlayerManager.class);
+        }
+    }
+
+    public void createMySQL(){
+        if (Language.DBTYPE.equals("MySQL")){
+            mySQL = new MySQL();
         }
     }
 

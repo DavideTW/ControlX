@@ -199,8 +199,19 @@ public class MainCommand extends Command implements TabExecutor {
                 }
 
                 try {
+                    if (Language.DBTYPE.equals("MySQL")){
+                        mySQL.disconnect();
+                    }
                     fileManager.loadConfig();
                     fileManager.loadMessage();
+
+                    if (Language.DBTYPE.equals("MySQL")){
+                        if (mySQL == null){
+                            instance.createMySQL();
+                        }
+
+                        mySQL.dataSource();
+                    }
                 } catch (IOException e) {
                     ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading files."));
                     e.printStackTrace();

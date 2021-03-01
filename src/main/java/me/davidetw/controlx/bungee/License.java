@@ -74,7 +74,7 @@ public class License {
     }
 
     private String requestServer(String licenza) throws IOException {
-        URL url = new URL("http://twproject.inveryal.com/license.php");
+        URL url = new URL("http://license.tw-project.it/license.php");
         HttpURLConnection con = (HttpURLConnection) url.openConnection();
         con.setRequestMethod("POST");
         con.setDoOutput(true);

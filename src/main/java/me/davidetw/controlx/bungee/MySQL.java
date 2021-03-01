@@ -2,6 +2,7 @@ package me.davidetw.controlx.bungee;
 
 import com.zaxxer.hikari.HikariDataSource;
 import me.davidetw.controlx.bungee.file.Language;
+import me.davidetw.controlx.bungee.utils.Utils;
 import me.davidetw.controlx.bungee.utils.object.ControlDB;
 import me.davidetw.controlx.bungee.utils.object.ControlTop;
 
@@ -13,9 +14,12 @@ import java.util.List;
 
 public class MySQL {
 
+    private ControlXBungee instance;
+
     private HikariDataSource hikari;
 
-    public MySQL(){
+    public MySQL(ControlXBungee instance){
+        this.instance = instance;
         dataSource();
         createTable();
     }
@@ -25,6 +29,7 @@ public class MySQL {
             if (hikari != null) {
                 hikari.getConnection().close();
                 hikari.close();
+                instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&eMySQL disconnected.")));
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -63,6 +68,9 @@ public class MySQL {
         if(Language.CONTROL_STAFFER_COUNT){
             String query = "CREATE TABLE IF NOT EXISTS ControlX_Top (name VARCHAR(30), value INT);";
             execute(query);
+        }
+        if (hikari != null){
+            instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&eMySQL connected :)")));
         }
     }
 

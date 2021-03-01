@@ -45,7 +45,7 @@ public class ControlXBungee extends Plugin {
                 registerCommand();
                 controlUtils = new ControlUtils(this);
                 tabComplete = new TabComplete(this);
-                checkForAuthme();
+                //checkForAuthme();
                 registerCommand();
                 registerListener();
                 sendInfo();
@@ -120,7 +120,7 @@ public class ControlXBungee extends Plugin {
 
     public void createMySQL(){
         if (Language.DBTYPE.equals("MySQL")){
-            mySQL = new MySQL();
+            mySQL = new MySQL(this);
         }
     }
 

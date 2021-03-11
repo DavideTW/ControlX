@@ -163,19 +163,19 @@ public class TabComplete{
             }
         }else{
             File playerData = new File("plugins/ControlX/users/" + args[1].toUpperCase() + ".yml");
-            Configuration playerConfig = null;
+            Configuration playerConfig;
             if (playerData.exists()){
+
                 try {
                     playerConfig = provider.load(playerData);
                 } catch (IOException e) {
                     ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading file " + args[1].toUpperCase() + ".yml."));
                     e.printStackTrace();
+                    return;
                 }
 
-                if (playerConfig != null){
-                    for (int i = 1; i <= playerConfig.getSection("controls").getKeys().size(); i++){
-                        suggestion.add("" + i);
-                    }
+                for (int i = 1; i <= playerConfig.getSection("controls").getKeys().size(); i++){
+                    suggestion.add("" + i);
                 }
             }
         }

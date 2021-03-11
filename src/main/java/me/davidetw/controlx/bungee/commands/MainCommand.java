@@ -215,7 +215,6 @@ public class MainCommand extends Command implements TabExecutor {
                 } catch (IOException e) {
                     ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading files."));
                     e.printStackTrace();
-                    return;
                 }
 
                 sender.sendMessage(Utils.colorConsolePrefix(Language.RELOAD));
@@ -339,7 +338,6 @@ public class MainCommand extends Command implements TabExecutor {
                         } catch (IOException e) {
                             ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files."));
                             e.printStackTrace();
-                            return;
                         }
                     }
 
@@ -499,7 +497,6 @@ public class MainCommand extends Command implements TabExecutor {
                         } catch (IOException e) {
                             ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files."));
                             e.printStackTrace();
-                            return;
                         }
                     }
 
@@ -696,7 +693,6 @@ public class MainCommand extends Command implements TabExecutor {
                     } catch (IOException e) {
                         ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files."));
                         e.printStackTrace();
-                        return;
                     }
                 }
 

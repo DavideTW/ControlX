@@ -20,6 +20,6 @@ public class ControlTop implements Comparable<ControlTop>{
 
     @Override
     public int compareTo(ControlTop o) {
-        return Integer.compare(nControlli, o.nControlli);
+        return Integer.compare(nControlli, o.getnControlli());
     }
 }

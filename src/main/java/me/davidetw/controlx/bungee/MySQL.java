@@ -47,6 +47,7 @@ public class MySQL {
         jdbc = jdbc.replace("{address}", address);
         jdbc = jdbc.replace("{port}", String.valueOf(port));
         jdbc = jdbc.replace("{db}", name);
+        hikari.setPoolName("ControlX");
         hikari.setJdbcUrl(jdbc);
         hikari.setUsername(username);
         hikari.setPassword(password);

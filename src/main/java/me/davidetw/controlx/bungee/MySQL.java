@@ -25,14 +25,9 @@ public class MySQL {
     }
 
     public void disconnect() {
-        try {
-            if (hikari != null) {
-                hikari.getConnection().close();
-                hikari.close();
-                instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&eMySQL disconnected.")));
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
+        if (hikari != null) {
+            hikari.close();
+            instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&eMySQL disconnected.")));
         }
     }
 

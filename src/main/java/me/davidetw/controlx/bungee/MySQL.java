@@ -90,8 +90,8 @@ public class MySQL {
     public ControlDB getControllo(String name,int id){
         try (Connection connection = hikari.getConnection();
              PreparedStatement statement = connection.prepareStatement("SELECT * FROM ControlX_History WHERE name LIKE '" + name + "' AND id='" + id + "';");
-             PreparedStatement statement2 = connection.prepareStatement("SELECT * FROM ControlX_History WHERE name LIKE '" + name + "' AND id='1';")){
-            ResultSet result = statement.executeQuery();
+             PreparedStatement statement2 = connection.prepareStatement("SELECT * FROM ControlX_History WHERE name LIKE '" + name + "' AND id='1';");
+             ResultSet result = statement.executeQuery()){
             String hacker = "";
             String dateLast = "";
             String dateFirst = "";
@@ -112,8 +112,8 @@ public class MySQL {
 
     public ControlDB getControlloInspect(String name,int id){
         try (Connection connection = hikari.getConnection();
-             PreparedStatement statement = connection.prepareStatement("SELECT * FROM ControlX_History WHERE name LIKE '" + name + "' AND id='" + id + "';")){
-            ResultSet result = statement.executeQuery();
+             PreparedStatement statement = connection.prepareStatement("SELECT * FROM ControlX_History WHERE name LIKE '" + name + "' AND id='" + id + "';");
+             ResultSet result = statement.executeQuery()){
             String hacker = "";
             String dateLast = "";
             String dateFirst = "";
@@ -133,8 +133,8 @@ public class MySQL {
 
     public void getUsers(List<String> list){
         try (Connection connection = hikari.getConnection();
-            PreparedStatement statement = connection.prepareStatement("SELECT DISTINCT name FROM ControlX_History;")){
-            ResultSet result = statement.executeQuery();
+            PreparedStatement statement = connection.prepareStatement("SELECT DISTINCT name FROM ControlX_History;");
+             ResultSet result = statement.executeQuery()){
             while (result.next()) {
                 list.add(result.getString("name"));
             }
@@ -145,8 +145,8 @@ public class MySQL {
 
     public void getTop(List<ControlTop> list) {
         try (Connection connection = hikari.getConnection();
-             PreparedStatement statement = connection.prepareStatement("SELECT * FROM ControlX_Top ORDER BY value DESC LIMIT 10;")){
-            ResultSet result = statement.executeQuery();
+             PreparedStatement statement = connection.prepareStatement("SELECT * FROM ControlX_Top ORDER BY value DESC LIMIT 10;");
+             ResultSet result = statement.executeQuery()){
             while (result.next()) {
                 list.add(new ControlTop(result.getString("name"),result.getInt("value")));
             }
@@ -157,8 +157,8 @@ public class MySQL {
 
     public void getTopTab(List<String> list) {
         try (Connection connection = hikari.getConnection();
-             PreparedStatement statement = connection.prepareStatement("SELECT * FROM ControlX_Top;")){
-            ResultSet result = statement.executeQuery();
+             PreparedStatement statement = connection.prepareStatement("SELECT * FROM ControlX_Top;");
+             ResultSet result = statement.executeQuery()){
             while (result.next()) {
                 list.add(result.getString("name"));
             }
@@ -169,9 +169,9 @@ public class MySQL {
 
     public int getControlliStaffer(String value) {
         try (Connection connection = hikari.getConnection();
-             PreparedStatement statement = connection.prepareStatement("SELECT * FROM ControlX_Top WHERE name='" + value + "';")){
-            ResultSet result = statement.executeQuery();
-            while (result.next()) {
+             PreparedStatement statement = connection.prepareStatement("SELECT * FROM ControlX_Top WHERE name='" + value + "';");
+             ResultSet result = statement.executeQuery()){
+            if (result.next()) {
                 return result.getInt("value");
             }
         } catch (SQLException e) {
@@ -197,9 +197,9 @@ public class MySQL {
 
     public boolean hasNoValue(String name, String table) {
         try (Connection connection = hikari.getConnection();
-             PreparedStatement statement = connection.prepareStatement("SELECT * FROM " + table + " WHERE name='" + name + "';")){
-            ResultSet result = statement.executeQuery();
-            while (result.next()) {
+             PreparedStatement statement = connection.prepareStatement("SELECT * FROM " + table + " WHERE name='" + name + "';");
+             ResultSet result = statement.executeQuery();){
+            if (result.next()) {
                 return result.getInt("value") == 0;
             }
         } catch (SQLException e) {
@@ -210,24 +210,22 @@ public class MySQL {
 
     public boolean isPresent(String table, String value) {
         try (Connection connection = hikari.getConnection();
-             PreparedStatement statement = connection.prepareStatement("SELECT * FROM " + table + " WHERE name LIKE '" + value + "';")){
-            boolean rtn = false;
-            ResultSet result = statement.executeQuery();
-            while (result.next()) {
-                rtn = true;
+             PreparedStatement statement = connection.prepareStatement("SELECT * FROM " + table + " WHERE name LIKE '" + value + "';");
+             ResultSet result = statement.executeQuery();){
+            if (result.next()) {
+                return true;
             }
-            return rtn;
         } catch (SQLException e) {
             e.printStackTrace();
-            return false;
         }
+        return false;
     }
 
     public int getLastIdWithName(String table, String name) {
         int id = 0;
         try (Connection connection = hikari.getConnection();
-             PreparedStatement statement = connection.prepareStatement("SELECT * FROM " + table + " WHERE name LIKE '" + name + "';")){
-            ResultSet result = statement.executeQuery();
+             PreparedStatement statement = connection.prepareStatement("SELECT * FROM " + table + " WHERE name LIKE '" + name + "';");
+             ResultSet result = statement.executeQuery()){
             while (result.next()) {
                 id = result.getInt("id");
             }
@@ -239,12 +237,9 @@ public class MySQL {
 
     public boolean isEmpty(String table){
         try (Connection connection = hikari.getConnection();
-             PreparedStatement statement = connection.prepareStatement("SELECT * FROM " + table + ";")){
-            ResultSet result = statement.executeQuery();
-            while (result.next()) {
-                return false;
-            }
-            return true;
+             PreparedStatement statement = connection.prepareStatement("SELECT * FROM " + table + ";");
+             ResultSet result = statement.executeQuery()){
+            return !result.next();
         } catch (SQLException e) {
             e.printStackTrace();
         }

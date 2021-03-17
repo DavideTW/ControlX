@@ -52,7 +52,8 @@ public class MySQL {
         hikari.addDataSourceProperty("useServerPrepStmts", true);
         hikari.addDataSourceProperty("cacheResultSetMetadata", true);
         hikari.addDataSourceProperty("autoReconnect",true);
-        hikari.setMaximumPoolSize(16);
+        hikari.setMaximumPoolSize(10);
+        hikari.setMaxLifetime(60 * 60 * 1000);
         hikari.setConnectionTimeout(30000);
     }
 

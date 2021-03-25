@@ -19,12 +19,14 @@ import java.util.List;
 
 public class TabComplete{
 
+    private final ControlXBungee instance;
     private final FileManager fileManager;
     private final MySQL mySQL;
 
     private final ConfigurationProvider provider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
     public TabComplete(ControlXBungee instance){
+        this.instance = instance;
         this.fileManager = instance.getFileManager();
         this.mySQL = instance.getMySQL();
     }
@@ -81,7 +83,7 @@ public class TabComplete{
                     if (Language.CONTROL_STAFFER_COUNT && args[0].equalsIgnoreCase("top")){
                         if ((args[1].equalsIgnoreCase("get") && sender.hasPermission("BControlX.Top.Get")) || (args[1].equalsIgnoreCase("set") && sender.hasPermission("BControlX.Top.Set")) || (args[1].equalsIgnoreCase("reset")&& sender.hasPermission("BControlX.Top.Reset"))){
                             if (Language.DBTYPE.equals("MySQL")){
-                                mySQL.getTopTab(suggestion);
+                                ProxyServer.getInstance().getScheduler().runAsync(instance,() -> mySQL.getTopTab(suggestion));
                             }else{
                                 suggestion.addAll(fileManager.getCount().getSection("amount").getKeys());
                             }
@@ -125,7 +127,7 @@ public class TabComplete{
                     if (Language.CONTROL_STAFFER_COUNT && args[0].equalsIgnoreCase("top")){
                         if (args[1].equalsIgnoreCase("get") || args[1].equalsIgnoreCase("set") || args[1].equalsIgnoreCase("reset")){
                             if (Language.DBTYPE.equals("MySQL")){
-                                mySQL.getTopTab(suggestion);
+                                ProxyServer.getInstance().getScheduler().runAsync(instance,() -> mySQL.getTopTab(suggestion));
                             }else{
                                 suggestion.addAll(fileManager.getCount().getSection("amount").getKeys());
                             }
@@ -143,7 +145,7 @@ public class TabComplete{
 
     private void getUsers(List<String> suggestion){
         if (Language.DBTYPE.equals("MySQL")){
-            mySQL.getUsers(suggestion);
+            ProxyServer.getInstance().getScheduler().runAsync(instance,() -> mySQL.getUsers(suggestion));
         }else{
             File playersFolder = new File("plugins/ControlX/users");
             if (playersFolder.listFiles() != null){
@@ -156,11 +158,13 @@ public class TabComplete{
 
     private void getUsersInspect(List<String> suggestion,String[] args){
         if (Language.DBTYPE.equals("MySQL")){
-            if (mySQL.isPresent("ControlX_History",args[1])){
-                for (int i = 1; i <= mySQL.getLastIdWithName("ControlX_History",args[1]); i++){
-                    suggestion.add("" + i);
+            ProxyServer.getInstance().getScheduler().runAsync(instance,() -> {
+                if (mySQL.isPresent("ControlX_History",args[1])){
+                    for (int i = 1; i <= mySQL.getLastIdWithName("ControlX_History",args[1]); i++){
+                        suggestion.add("" + i);
+                    }
                 }
-            }
+            });
         }else{
             File playerData = new File("plugins/ControlX/users/" + args[1].toUpperCase() + ".yml");
             Configuration playerConfig;

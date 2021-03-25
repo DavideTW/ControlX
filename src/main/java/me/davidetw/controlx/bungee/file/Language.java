@@ -1,7 +1,6 @@
 package me.davidetw.controlx.bungee.file;
 
 import me.davidetw.controlx.bungee.utils.Utils;
-import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.config.Configuration;
 
 import java.util.ArrayList;

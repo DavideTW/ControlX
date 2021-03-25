@@ -44,7 +44,10 @@ public class ControlUtils {
         top.clear();
 
         if (Language.DBTYPE.equals("MySQL")){
-            mySQL.getTop(top);
+            ProxyServer.getInstance().getScheduler().runAsync(instance,() -> {
+                mySQL.getTop(top);
+                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&aTop calculated successfully!"));
+            });
         }else{
             List<ControlTop> temp = new ArrayList<>();
 
@@ -60,19 +63,17 @@ public class ControlUtils {
                 top.add(c);
                 temp.remove(c);
             }
+
+            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&aTop calculated successfully!"));
         }
 
-        final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("HH:mm");
-        final LocalDateTime now = LocalDateTime.now();
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("HH:mm");
+        LocalDateTime now = LocalDateTime.now();
         time = dtf.format(now);
-
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&aTop calculated successfully!"));
     }
 
     public void saveControl(Control c){
         if (Language.DBTYPE.equals("MySQL")){
-            int id = mySQL.getLastIdWithName("ControlX_History", c.getHacker());
-            id++;
             DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
             LocalDateTime now = LocalDateTime.now();
             String timeEnd = dtf.format(now);
@@ -82,7 +83,12 @@ public class ControlUtils {
             long hours = tempDateTime.until(now, ChronoUnit.HOURS);
             tempDateTime = tempDateTime.plusHours(hours);
             long minutes = tempDateTime.until(now,ChronoUnit.MINUTES);
-            mySQL.addControllo(id, c.getHacker(), c.getStaffer(), hours + "h " + minutes + "m", timeStart, timeEnd);
+
+            ProxyServer.getInstance().getScheduler().runAsync(instance,() -> {
+                int id = mySQL.getLastIdWithName("ControlX_History", c.getHacker());
+                id++;
+                mySQL.addControllo(id, c.getHacker(), c.getStaffer(), hours + "h " + minutes + "m", timeStart, timeEnd);
+            });
         }else{
             Configuration playerConfig;
             String name = c.getHacker();

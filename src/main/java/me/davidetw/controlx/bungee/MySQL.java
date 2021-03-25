@@ -5,6 +5,7 @@ import me.davidetw.controlx.bungee.file.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
 import me.davidetw.controlx.bungee.utils.object.ControlDB;
 import me.davidetw.controlx.bungee.utils.object.ControlTop;
+import net.md_5.bungee.api.ProxyServer;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -20,7 +21,7 @@ public class MySQL {
     public MySQL(ControlXBungee instance){
         this.instance = instance;
         dataSource();
-        createTable();
+        ProxyServer.getInstance().getScheduler().runAsync(instance, this::createTable);
     }
 
     public void disconnect() {
@@ -56,7 +57,7 @@ public class MySQL {
         hikari.setConnectionTimeout(30000);
     }
 
-    public void createTable() {
+    private void createTable() {
         if (Language.SAVE_CONTROL){
             String query = "CREATE TABLE IF NOT EXISTS ControlX_History (id INT, name VARCHAR(30), staffer VARCHAR (30), duration VARCHAR(10), startDate VARCHAR(20), endDate VARCHAR(20));";
             execute(query);

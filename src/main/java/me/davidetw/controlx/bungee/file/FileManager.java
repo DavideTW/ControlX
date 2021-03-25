@@ -11,20 +11,19 @@ import java.io.*;
 public class FileManager {
 
     private final Plugin plugin;
+    private final ConfigurationProvider configProvider;
 
     private Configuration config;
     private File configFile;
-    public static ConfigurationProvider configProvider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
     private File messagesFile;
-    public static ConfigurationProvider messagesProvider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
     private Configuration count;
     private File countFile;
-    public static ConfigurationProvider countProvider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
     public FileManager(Plugin plugin){
         this.plugin = plugin;
+        this.configProvider = ConfigurationProvider.getProvider(YamlConfiguration.class);
     }
 
     public void createConfig() {
@@ -34,20 +33,7 @@ public class FileManager {
             folder.mkdir();
         }
 
-        configFile = new File(plugin.getDataFolder(), "config.yml");
-
-        if (!configFile.exists()) {
-            try {
-                configFile.createNewFile();
-                try (InputStream is = plugin.getResourceAsStream("bungee/config.yml");
-                     OutputStream os = new FileOutputStream(configFile)) {
-                    ByteStreams.copy(is, os);
-                }
-            } catch (IOException e) {
-                throw new RuntimeException("Unable to create configuration file ", e);
-            }
-        }
-
+        configFile = createFile("config","bungee/config");
     }
 
     public void createCount(){
@@ -59,30 +45,20 @@ public class FileManager {
             }
         }
 
-        countFile = new File(plugin.getDataFolder(), "count.yml");
-
-        if (Language.CONTROL_STAFFER_COUNT){
-            if (!countFile.exists()) {
-                try {
-                    countFile.createNewFile();
-                    try (InputStream is = plugin.getResourceAsStream("bungee/count.yml");
-                         OutputStream os = new FileOutputStream(countFile)) {
-                        ByteStreams.copy(is, os);
-                    }
-                } catch (IOException e) {
-                    throw new RuntimeException("Unable to create configuration file ", e);
-                }
-            }
-        }
+        countFile = createFile("count","bungee/count");
     }
 
     public void createMessages(String lang){
-        messagesFile = new File(plugin.getDataFolder(), "messages.yml");
+        messagesFile = createFile("messages","bungee/messages_" + lang + ".yml");
+    }
 
-        if (!messagesFile.exists()) {
+    private File createFile(String fileName,String fileLocation){
+        File file = new File(plugin.getDataFolder(), fileName + ".yml");
+
+        if (!file.exists()) {
             try {
-                messagesFile.createNewFile();
-                try (InputStream is = plugin.getResourceAsStream("bungee/messages_" + lang + ".yml");
+                file.createNewFile();
+                try (InputStream is = plugin.getResourceAsStream(fileLocation +  ".yml");
                      OutputStream os = new FileOutputStream(messagesFile)) {
                     ByteStreams.copy(is, os);
                 }
@@ -90,14 +66,16 @@ public class FileManager {
                 throw new RuntimeException("Unable to create configuration file ", e);
             }
         }
+
+        return file;
     }
 
     public void saveCount() throws IOException {
-        countProvider.save(count, countFile);
+        configProvider.save(count, countFile);
     }
 
     public void loadCount() throws IOException {
-        count = countProvider.load(countFile);
+        count = configProvider.load(countFile);
     }
 
     public void saveConfig() throws IOException {
@@ -110,7 +88,7 @@ public class FileManager {
     }
 
     public void loadMessage() throws IOException {
-        Configuration messages = messagesProvider.load(messagesFile);
+        Configuration messages = configProvider.load(messagesFile);
         Language.loadMessages(messages);
     }
 

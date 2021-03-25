@@ -14,8 +14,7 @@ import java.util.List;
 
 public class MySQL {
 
-    private ControlXBungee instance;
-
+    private final ControlXBungee instance;
     private HikariDataSource hikari;
 
     public MySQL(ControlXBungee instance){
@@ -212,7 +211,7 @@ public class MySQL {
     public boolean isPresent(String table, String value) {
         try (Connection connection = hikari.getConnection();
              PreparedStatement statement = connection.prepareStatement("SELECT * FROM " + table + " WHERE name LIKE '" + value + "';");
-             ResultSet result = statement.executeQuery();){
+             ResultSet result = statement.executeQuery()){
             if (result.next()) {
                 return true;
             }

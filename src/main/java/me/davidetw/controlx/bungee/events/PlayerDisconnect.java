@@ -17,11 +17,13 @@ import java.io.IOException;
 
 public class PlayerDisconnect implements Listener {
 
+    private final ControlXBungee instance;
     private final ControlUtils controlUtils;
     private final FileManager fileManager;
     private final MySQL mySQL;
 
     public PlayerDisconnect(ControlXBungee instance){
+        this.instance = instance;
         this.controlUtils = instance.getControlUtils();
         this.fileManager = instance.getFileManager();
         this.mySQL = instance.getMySQL();
@@ -38,7 +40,7 @@ public class PlayerDisconnect implements Listener {
                 staff.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_SLOGGED.replaceAll("%hacker%",hacker)));
                 if(Language.CONTROL_STAFFER_COUNT){
                     if (Language.DBTYPE.equals("MySQL")) {
-                        mySQL.addValueTop(staffer);
+                        ProxyServer.getInstance().getScheduler().runAsync(instance,() -> mySQL.addValueTop(staffer));
                     }else{
                         fileManager.getCount().set("amount." + staffer,fileManager.getCount().getInt("amount." + staffer) + 1);
                         try {

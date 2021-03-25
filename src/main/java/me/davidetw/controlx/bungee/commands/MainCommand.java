@@ -317,12 +317,16 @@ public class MainCommand extends Command implements TabExecutor {
                     }
 
                     if (Language.DBTYPE.equals("MySQL")){
-                        if (mySQL.isEmpty("ControlX_Top")){
-                            sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_LIST_EMPTY));
-                            return;
-                        }
 
-                        mySQL.clearTable("ControlX_Top");
+                        ProxyServer.getInstance().getScheduler().runAsync(instance,() -> {
+                            if (mySQL.isEmpty("ControlX_Top")){
+                                sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_LIST_EMPTY));
+                                return;
+                            }
+
+                            mySQL.clearTable("ControlX_Top");
+                            sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_LIST_DELETE));
+                        });
                     }else{
 
                         if (fileManager.getCount().getSection("amount").getKeys().size() == 0){
@@ -339,9 +343,9 @@ public class MainCommand extends Command implements TabExecutor {
                             ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files."));
                             e.printStackTrace();
                         }
-                    }
 
-                    sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_LIST_DELETE));
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_LIST_DELETE));
+                    }
             }else if (args[0].equalsIgnoreCase("info")){
 
                 if(!sender.hasPermission("BControlX.Info")){
@@ -355,28 +359,26 @@ public class MainCommand extends Command implements TabExecutor {
                 }
 
                 String name = args[1];
-                int num;
-                String dateFirst;
-                String dateLast;
-                String nameFile;
 
                 if (Language.DBTYPE.equals("MySQL")){
 
-                    if (!mySQL.isPresent("ControlX_History",name)){
-                        sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
-                        return;
-                    }
+                    ProxyServer.getInstance().getScheduler().runAsync(instance,() -> {
 
-                    num = mySQL.getLastIdWithName("ControlX_History",name);
+                        if (!mySQL.isPresent("ControlX_History",name)){
+                            sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
+                            return;
+                        }
 
-                    ControlDB control = mySQL.getControllo(name,num);
+                        int num = mySQL.getLastIdWithName("ControlX_History",name);
 
-                    dateFirst = control.getDateFirst();
-                    dateLast = control.getDateLast();
-                    nameFile = control.getHacker();
+                        ControlDB control = mySQL.getControllo(name,num);
 
-                    control.cancel();
-                    control = null;
+                        String dateFirst = control.getDateFirst();
+                        String dateLast = control.getDateLast();
+                        String nameFile = control.getHacker();
+
+                        sendInfo(sender,num,nameFile,dateFirst,dateLast);
+                    });
                 }else{
 
                     File playerFile = new File(instance.getDataFolder(), "users/" + name.toUpperCase() + ".yml");
@@ -395,26 +397,18 @@ public class MainCommand extends Command implements TabExecutor {
                         return;
                     }
 
-                    num = playerConfig.getSection("controls").getKeys().size();
-                    dateFirst = "Mai";
-                    dateLast = "Mai";
-                    nameFile = playerConfig.getString("name");
+                    int num = playerConfig.getSection("controls").getKeys().size();
+                    String dateFirst = "Never";
+                    String dateLast = "Never";
+                    String nameFile = playerConfig.getString("name");
 
                     if (num > 0){
                         dateFirst = playerConfig.getString("controls.1.endDate");
                         dateLast = playerConfig.getString("controls." + num + ".endDate");
                     }
 
-                }
+                    sendInfo(sender,num,nameFile,dateFirst,dateLast);
 
-                if (num > 1){
-                    for(String s : Language.INFO_PLAYER){
-                        sender.sendMessage(Utils.colorConsole(s.replaceAll("%num%","" + num).replaceAll("%data-first%",dateFirst).replaceAll("%data-last%",dateLast).replaceAll("%name%",nameFile)));
-                    }
-                }else{
-                    for(String s : Language.INFO_PLAYER_ONLY_1){
-                        sender.sendMessage(Utils.colorConsole(s.replaceAll("%num%","" + num).replaceAll("%data%",dateFirst).replaceAll("%name%",nameFile)));
-                    }
                 }
 
             }else{
@@ -436,25 +430,29 @@ public class MainCommand extends Command implements TabExecutor {
 
                     String name = args[2];
 
-                    Object amount;
-
                     if (Language.DBTYPE.equals("MySQL")){
-                        if (!mySQL.isPresent("ControlX_Top",name)){
-                            sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
-                            return;
-                        }
 
-                        amount = mySQL.getControlliStaffer(name);
+                        ProxyServer.getInstance().getScheduler().runAsync(instance,() ->{
+
+                            if (!mySQL.isPresent("ControlX_Top",name)){
+                                sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
+                                return;
+                            }
+
+                            Object amount = mySQL.getControlliStaffer(name);
+
+                            sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_GET_PLAYER_AMOUNT.replaceAll("%name%",name).replaceAll("%count%","" + amount)));
+                        });
                     }else{
-                        amount = fileManager.getCount().get("amount." + name);
+                        Object amount = fileManager.getCount().get("amount." + name);
 
                         if (!(amount instanceof Number)){
                             sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
                             return;
                         }
-                    }
 
-                    sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_GET_PLAYER_AMOUNT.replaceAll("%name%",name).replaceAll("%count%","" + amount)));
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_GET_PLAYER_AMOUNT.replaceAll("%name%",name).replaceAll("%count%","" + amount)));
+                    }
                 }else if(args[1].equalsIgnoreCase("reset")){
 
                     if(!sender.hasPermission("BControlX.Top.Reset")){
@@ -469,12 +467,15 @@ public class MainCommand extends Command implements TabExecutor {
 
                     String name = args[2];
                     if (Language.DBTYPE.equals("MySQL")) {
-                        if(mySQL.hasNoValue(name,"ControlX_Top")){
-                            sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_SET_PLAYER_AMOUNT_ALREADY.replaceAll("%name%",name).replaceAll("%count%","" + 0)));
-                            return;
-                        }
 
-                        mySQL.resetValue(name,"ControlX_Top");
+                        ProxyServer.getInstance().getScheduler().runAsync(instance,() -> {
+                            if(mySQL.hasNoValue(name,"ControlX_Top")){
+                                sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_SET_PLAYER_AMOUNT_ALREADY.replaceAll("%name%",name).replaceAll("%count%","" + 0)));
+                                return;
+                            }
+
+                            mySQL.resetValue(name,"ControlX_Top");
+                        });
                     } else{
                         Object amount = fileManager.getCount().get("amount." + name);
 
@@ -518,46 +519,47 @@ public class MainCommand extends Command implements TabExecutor {
 
                 String name = args[1];
 
-                String namePlayer;
-                String staffer;
-                String startDate;
-                String endDate;
-                int number;
-
                 if (Language.DBTYPE.equals("MySQL")){
 
-                    if(!mySQL.isPresent("ControlX_History",name)){
-                        sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
-                        return;
-                    }
+                    ProxyServer.getInstance().getScheduler().runAsync(instance,() -> {
 
-                    String numberS = args[2];
+                        if(!mySQL.isPresent("ControlX_History",name)){
+                            sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
+                            return;
+                        }
 
-                    if (!Utils.isNumber(numberS)){
-                        sender.sendMessage(Utils.colorConsolePrefix(Language.NAN.replaceAll("%string%",numberS)));
-                        return;
-                    }
+                        String numberS = args[2];
 
-                    number = Integer.parseInt(numberS);
+                        if (!Utils.isNumber(numberS)){
+                            sender.sendMessage(Utils.colorConsolePrefix(Language.NAN.replaceAll("%string%",numberS)));
+                            return;
+                        }
 
-                    if (number <= 0){
-                        sender.sendMessage(Utils.colorConsolePrefix(Language.NUMBER_INVALID.replaceAll("%number%","" + number)));
-                        return;
-                    }
+                        int number = Integer.parseInt(numberS);
 
-                    int numberDB = mySQL.getLastIdWithName("ControlX_History",name);
+                        if (number <= 0){
+                            sender.sendMessage(Utils.colorConsolePrefix(Language.NUMBER_INVALID.replaceAll("%number%","" + number)));
+                            return;
+                        }
 
-                    if (number > numberDB){
-                        sender.sendMessage(Utils.colorConsolePrefix(Language.INFO_DATA_WRONG.replaceAll("%name%",name).replaceAll("%count%","" + numberDB)));
-                        return;
-                    }
+                        int numberDB = mySQL.getLastIdWithName("ControlX_History",name);
 
-                    ControlDB control = mySQL.getControlloInspect(name,number);
+                        if (number > numberDB){
+                            sender.sendMessage(Utils.colorConsolePrefix(Language.INFO_DATA_WRONG.replaceAll("%name%",name).replaceAll("%count%","" + numberDB)));
+                            return;
+                        }
 
-                    namePlayer = control.getHacker();
-                    staffer = control.getStaffer();
-                    startDate = control.getDateFirst();
-                    endDate = control.getDateLast();
+                        ControlDB control = mySQL.getControlloInspect(name,number);
+
+                        String namePlayer = control.getHacker();
+                        String staffer = control.getStaffer();
+                        String startDate = control.getDateFirst();
+                        String endDate = control.getDateLast();
+
+                        for(String s : Language.INFO_PLAYER_INSPECT){
+                            sender.sendMessage(Utils.colorConsole(s.replaceAll("%name%",namePlayer).replaceAll("%num%","" + number).replaceAll("%staffer%",staffer).replaceAll("%data-start%",startDate).replaceAll("%data-end%",endDate)));
+                        }
+                    });
                 }else{
 
                     File playerFile = new File(instance.getDataFolder(), "users/" + name.toUpperCase() + ".yml");
@@ -584,7 +586,7 @@ public class MainCommand extends Command implements TabExecutor {
                         return;
                     }
 
-                    number = Integer.parseInt(numberS);
+                    int number = Integer.parseInt(numberS);
 
                     if (number <= 0){
                         sender.sendMessage(Utils.colorConsolePrefix(Language.NUMBER_INVALID.replaceAll("%number%","" + number)));
@@ -592,20 +594,20 @@ public class MainCommand extends Command implements TabExecutor {
                     }
 
                     int numberFile = playerConfig.getSection("controls").getKeys().size();
-                    namePlayer = playerConfig.getString("name");
+                    String namePlayer = playerConfig.getString("name");
 
                     if (number > numberFile){
                         sender.sendMessage(Utils.colorConsolePrefix(Language.INFO_DATA_WRONG.replaceAll("%name%",namePlayer).replaceAll("%count%","" + numberFile)));
                         return;
                     }
 
-                    staffer = playerConfig.getString("controls." + number + ".staff");
-                    startDate = playerConfig.getString("controls." + number + ".startDate");
-                    endDate = playerConfig.getString("controls." + number + ".endDate");
-                }
+                    String staffer = playerConfig.getString("controls." + number + ".staff");
+                    String startDate = playerConfig.getString("controls." + number + ".startDate");
+                    String endDate = playerConfig.getString("controls." + number + ".endDate");
 
-                for(String s : Language.INFO_PLAYER_INSPECT){
-                    sender.sendMessage(Utils.colorConsole(s.replaceAll("%name%",namePlayer).replaceAll("%num%","" + number).replaceAll("%staffer%",staffer).replaceAll("%data-start%",startDate).replaceAll("%data-end%",endDate)));
+                    for(String s : Language.INFO_PLAYER_INSPECT){
+                        sender.sendMessage(Utils.colorConsole(s.replaceAll("%name%",namePlayer).replaceAll("%num%","" + number).replaceAll("%staffer%",staffer).replaceAll("%data-start%",startDate).replaceAll("%data-end%",endDate)));
+                    }
                 }
 
             }else{
@@ -627,34 +629,38 @@ public class MainCommand extends Command implements TabExecutor {
                 String name = args[2];
 
                 if (Language.DBTYPE.equals("MySQL")){
-                   if (!mySQL.isPresent("ControlX_Top",name)) {
-                       sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
-                       return;
-                   }
 
-                    String amountS = args[3];
+                    ProxyServer.getInstance().getScheduler().runAsync(instance,() -> {
 
-                    if (!Utils.isNumber(amountS)){
-                        sender.sendMessage(Utils.colorConsolePrefix(Language.NAN.replaceAll("%string%",amountS)));
-                        return;
-                    }
+                        if (!mySQL.isPresent("ControlX_Top",name)) {
+                            sender.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_FOUND.replaceAll("%name%",name)));
+                            return;
+                        }
 
-                    BigInteger maxInt = BigInteger.valueOf(Integer.MAX_VALUE);
-                    BigInteger value = new BigInteger(amountS);
+                        String amountS = args[3];
 
-                    if (value.compareTo(maxInt) > 0 || value.intValue() < 0) {
-                        sender.sendMessage(Utils.colorConsolePrefix(Language.NUMBER_INVALID.replaceAll("%number%","" + value)));
-                        return;
-                    }
+                        if (!Utils.isNumber(amountS)){
+                            sender.sendMessage(Utils.colorConsolePrefix(Language.NAN.replaceAll("%string%",amountS)));
+                            return;
+                        }
 
-                    int amount = value.intValue();
+                        BigInteger maxInt = BigInteger.valueOf(Integer.MAX_VALUE);
+                        BigInteger value = new BigInteger(amountS);
 
-                    if (mySQL.getControlliStaffer(name) == amount){
-                        sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_SET_PLAYER_AMOUNT_ALREADY.replaceAll("%count%","" + amount).replaceAll("%name%","" + name)));
-                        return;
-                    }
+                        if (value.compareTo(maxInt) > 0 || value.intValue() < 0) {
+                            sender.sendMessage(Utils.colorConsolePrefix(Language.NUMBER_INVALID.replaceAll("%number%","" + value)));
+                            return;
+                        }
 
-                    mySQL.updateValue(name,amount,"ControlX_Top");
+                        int amount = value.intValue();
+
+                        if (mySQL.getControlliStaffer(name) == amount){
+                            sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_SET_PLAYER_AMOUNT_ALREADY.replaceAll("%count%","" + amount).replaceAll("%name%","" + name)));
+                            return;
+                        }
+
+                        mySQL.updateValue(name,amount,"ControlX_Top");
+                    });
                 }else{
                     Object amountFileObj = fileManager.getCount().get("amount." + name);
 
@@ -702,6 +708,18 @@ public class MainCommand extends Command implements TabExecutor {
             }
         }else{
             sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));
+        }
+    }
+
+    private void sendInfo(CommandSender sender,int num,String nameFile,String dateFirst,String dateLast){
+        if (num > 1){
+            for(String s : Language.INFO_PLAYER){
+                sender.sendMessage(Utils.colorConsole(s.replaceAll("%num%","" + num).replaceAll("%data-first%",dateFirst).replaceAll("%data-last%",dateLast).replaceAll("%name%",nameFile)));
+            }
+        }else{
+            for(String s : Language.INFO_PLAYER_ONLY_1){
+                sender.sendMessage(Utils.colorConsole(s.replaceAll("%num%","" + num).replaceAll("%data%",dateFirst).replaceAll("%name%",nameFile)));
+            }
         }
     }
 

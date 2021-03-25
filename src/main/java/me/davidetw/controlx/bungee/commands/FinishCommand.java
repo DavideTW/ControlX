@@ -21,12 +21,14 @@ import java.util.List;
 
 public class FinishCommand extends Command implements TabExecutor {
 
+    private final ControlXBungee instance;
     private final ControlUtils controlUtils;
     private final FileManager fileManager;
     private final MySQL mySQL;
 
     public FinishCommand(ControlXBungee instance){
         super("Finish");
+        this.instance = instance;
         this.controlUtils = instance.getControlUtils();
         this.fileManager = instance.getFileManager();
         this.mySQL = instance.getMySQL();
@@ -94,7 +96,7 @@ public class FinishCommand extends Command implements TabExecutor {
         if(Language.CONTROL_STAFFER_COUNT){
 
             if (Language.DBTYPE.equals("MySQL")){
-                mySQL.addValueTop(p.getName());
+                ProxyServer.getInstance().getScheduler().runAsync(instance,() -> mySQL.addValueTop(p.getName()));
             }else{
                 fileManager.getCount().set("amount." + p.getName(),fileManager.getCount().getInt("amount." + p.getName()) + 1);
                 try {

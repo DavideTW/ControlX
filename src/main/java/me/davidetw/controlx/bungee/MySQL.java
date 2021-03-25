@@ -55,6 +55,9 @@ public class MySQL {
         hikari.setMaximumPoolSize(10);
         hikari.setMaxLifetime(60 * 60 * 1000);
         hikari.setConnectionTimeout(30000);
+        if (hikari != null && hikari.isRunning()){
+            instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&eMySQL connected :)")));
+        }
     }
 
     private void createTable() {
@@ -65,9 +68,6 @@ public class MySQL {
         if(Language.CONTROL_STAFFER_COUNT){
             String query = "CREATE TABLE IF NOT EXISTS ControlX_Top (name VARCHAR(30), value INT);";
             execute(query);
-        }
-        if (hikari != null){
-            instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&eMySQL connected :)")));
         }
     }
 

@@ -183,8 +183,8 @@ public class MainCommand extends Command implements TabExecutor {
                     sender.sendMessage(Utils.colorConsole("  &d/BControlX info <playerName> <number> &8- &eShow info about the control number given"));
                 }
 
-                sender.sendMessage(Utils.colorConsole("  &d/Control <playerName> &8- &e7Control a player"));
-                sender.sendMessage(Utils.colorConsole("  &d/Finish <playerName> &7- &e7eEnd to control a player"));
+                sender.sendMessage(Utils.colorConsole("  &d/Control <playerName> &8- &eControl a player"));
+                sender.sendMessage(Utils.colorConsole("  &d/Finish <playerName> &7- &eEnd to control a player"));
                 sender.sendMessage(Utils.colorConsole(""));
                 sender.sendMessage(Utils.colorConsole("  &aDeveloped by &cDavideTW"));
                 sender.sendMessage(Utils.colorConsole(""));

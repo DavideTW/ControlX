@@ -10,6 +10,7 @@ import me.davidetw.controlx.bungee.utils.Utils;
 
 import net.md_5.bungee.api.CommandSender;
 import net.md_5.bungee.api.ProxyServer;
+import net.md_5.bungee.api.ServerPing;
 import net.md_5.bungee.api.Title;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
@@ -160,7 +161,7 @@ public class ControlCommand extends Command implements TabExecutor {
     private boolean isOnline(String ADDRESS, String PORT){
         try {
             Socket s = new Socket();
-            s.connect(new InetSocketAddress(ADDRESS, Integer.parseInt(PORT)), 20);
+            s.connect(new InetSocketAddress(ADDRESS, Integer.parseInt(PORT)), 100);
             s.close();
             return true;
         } catch (IOException e) {

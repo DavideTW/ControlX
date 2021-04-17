@@ -44,7 +44,7 @@ public class ControlXBungee extends Plugin {
                 createMySQL();
                 registerCommand();
                 controlUtils = new ControlUtils(this);
-                tabComplete = new TabComplete(this);
+                tabComplete = new TabComplete();
                 //checkForAuthme();
                 registerCommand();
                 registerListener();

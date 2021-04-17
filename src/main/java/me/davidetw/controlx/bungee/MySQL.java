@@ -132,36 +132,12 @@ public class MySQL {
             return null;
     }
 
-    public void getUsers(List<String> list){
-        try (Connection connection = hikari.getConnection();
-            PreparedStatement statement = connection.prepareStatement("SELECT DISTINCT name FROM ControlX_History;");
-             ResultSet result = statement.executeQuery()){
-            while (result.next()) {
-                list.add(result.getString("name"));
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
-
     public void getTop(List<ControlTop> list) {
         try (Connection connection = hikari.getConnection();
              PreparedStatement statement = connection.prepareStatement("SELECT * FROM ControlX_Top ORDER BY value DESC LIMIT 10;");
              ResultSet result = statement.executeQuery()){
             while (result.next()) {
                 list.add(new ControlTop(result.getString("name"),result.getInt("value")));
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public void getTopTab(List<String> list) {
-        try (Connection connection = hikari.getConnection();
-             PreparedStatement statement = connection.prepareStatement("SELECT * FROM ControlX_Top;");
-             ResultSet result = statement.executeQuery()){
-            while (result.next()) {
-                list.add(result.getString("name"));
             }
         } catch (SQLException e) {
             e.printStackTrace();

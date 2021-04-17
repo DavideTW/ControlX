@@ -476,6 +476,8 @@ public class MainCommand extends Command implements TabExecutor {
 
                             mySQL.resetValue(name,"ControlX_Top");
                         });
+
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_RESET_PLAYER_AMOUNT.replaceAll("%name%",name)));
                     } else{
                         Object amount = fileManager.getCount().get("amount." + name);
 
@@ -499,9 +501,9 @@ public class MainCommand extends Command implements TabExecutor {
                             ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files."));
                             e.printStackTrace();
                         }
-                    }
 
-                    sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_RESET_PLAYER_AMOUNT.replaceAll("%name%",name)));
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_RESET_PLAYER_AMOUNT.replaceAll("%name%",name)));
+                    }
                 }else{
                     sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));
                 }
@@ -660,6 +662,8 @@ public class MainCommand extends Command implements TabExecutor {
                         }
 
                         mySQL.updateValue(name,amount,"ControlX_Top");
+
+                        sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_SET_PLAYER_AMOUNT.replaceAll("%name%",name).replaceAll("%count%","" + args[3])));
                     });
                 }else{
                     Object amountFileObj = fileManager.getCount().get("amount." + name);
@@ -700,9 +704,9 @@ public class MainCommand extends Command implements TabExecutor {
                         ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files."));
                         e.printStackTrace();
                     }
-                }
 
-                sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_SET_PLAYER_AMOUNT.replaceAll("%name%",name).replaceAll("%count%","" + args[3])));
+                    sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_SET_PLAYER_AMOUNT.replaceAll("%name%",name).replaceAll("%count%","" + args[3])));
+                }
             }else{
                 sender.sendMessage(Utils.colorConsolePrefix(Language.COMMAND_NOT_FOUND));
             }

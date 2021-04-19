@@ -32,7 +32,7 @@ public class License {
             return false;
         }
         licenza = licenza.replaceAll(" ", "");
-        instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("Check license in our system...")));
+        instance.getProxy().getConsole().sendMessage((Utils.colorConsoleInternal("Check license in our system...")));
         try {
             switch (requestServer(licenza)) {
                 case "LICENSE_VALID": {
@@ -93,23 +93,23 @@ public class License {
     }
 
     private void invalidInfo() {
-        instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&cFile is not valid or banned on our system")));
-        instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&cPlease contact support on our Discord")));
+        instance.getProxy().getConsole().sendMessage((Utils.colorConsoleInternal("&cFile is not valid or banned on our system")));
+        instance.getProxy().getConsole().sendMessage((Utils.colorConsoleInternal("&cPlease contact support on our Discord")));
     }
 
 
     private void otherAddress() {
-        instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&cAnother address is connected to your license or there is an error with your server's address")));
-        instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&cPlease contact support on our Discord")));
+        instance.getProxy().getConsole().sendMessage((Utils.colorConsoleInternal("&cAnother address is connected to your license or there is an error with your server's address")));
+        instance.getProxy().getConsole().sendMessage((Utils.colorConsoleInternal("&cPlease contact support on our Discord")));
     }
 
     private void validLicense() {
-        instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&aGreat news, license valid")));
-        instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&aEnjoy!")));
+        instance.getProxy().getConsole().sendMessage((Utils.colorConsoleInternal("&aGreat news, license valid")));
+        instance.getProxy().getConsole().sendMessage((Utils.colorConsoleInternal("&aEnjoy!")));
     }
 
     private void invalidLicense() {
-        instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&cLicense is not valid, please put your license in config.yml")));
-        instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&cIf you don't have a license, contact support on our Discord")));
+        instance.getProxy().getConsole().sendMessage((Utils.colorConsoleInternal("&cLicense is not valid, please put your license in config.yml")));
+        instance.getProxy().getConsole().sendMessage((Utils.colorConsoleInternal("&cIf you don't have a license, contact support on our Discord")));
     }
 }

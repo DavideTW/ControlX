@@ -86,7 +86,7 @@ public class ControlXBungee extends Plugin {
                 fileManager.loadCount();
             }
         } catch (IOException e) {
-            getProxy().getConsole().sendMessage(Utils.colorConsolePrefix("Error while creating/loading files."));
+            getProxy().getConsole().sendMessage(Utils.colorConsoleInternal("Error while creating/loading files."));
             e.printStackTrace();
         }
     }
@@ -112,7 +112,7 @@ public class ControlXBungee extends Plugin {
         Plugin p = ProxyServer.getInstance().getPluginManager().getPlugin("AuthMeBungee");
         if (p instanceof AuthMeBungee){
             isAuthMeEnabled = true;
-            getProxy().getConsole().sendMessage(Utils.colorConsolePrefix("&ePlugin AuthMeBungee found!"));
+            getProxy().getConsole().sendMessage(Utils.colorConsoleInternal("&ePlugin AuthMeBungee found!"));
             Injector injector = new InjectorBuilder().addDefaultHandlers("").create();
             authPlayerManager = injector.getSingleton(AuthPlayerManager.class);
         }

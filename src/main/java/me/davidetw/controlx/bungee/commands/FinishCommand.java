@@ -103,7 +103,7 @@ public class FinishCommand extends Command implements TabExecutor {
                     fileManager.saveCount();
                     fileManager.loadCount();
                 } catch (IOException e) {
-                    ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files."));
+                    ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsoleInternal("Error while saving/loading files."));
                     e.printStackTrace();
                 }
             }

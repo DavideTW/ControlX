@@ -13,6 +13,7 @@ public class Language {
      */
 
     public static String PREFIX = "&eControlX&bBungee&8 &7» ";
+    public static String PREFIX_INTERNAL = "&eControlX&bBungee&8 &7» ";
 
     public static String ONLY_PLAYER = "&cSolo i player possono eseguire questo comando.";
     public static String NO_PERMISSION = "&cNon hai il permesso di eseguire questo comando.";

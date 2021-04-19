@@ -27,7 +27,7 @@ public class MySQL {
     public void disconnect() {
         if (hikari != null) {
             hikari.close();
-            instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&eMySQL disconnected.")));
+            instance.getProxy().getConsole().sendMessage((Utils.colorConsoleInternal("&eMySQL disconnected.")));
         }
     }
 
@@ -56,7 +56,7 @@ public class MySQL {
         hikari.setMaxLifetime(60 * 60 * 1000);
         hikari.setConnectionTimeout(30000);
         if (hikari != null && hikari.isRunning()){
-            instance.getProxy().getConsole().sendMessage((Utils.colorConsolePrefix("&eMySQL connected :)")));
+            instance.getProxy().getConsole().sendMessage((Utils.colorConsoleInternal("&eMySQL connected :)")));
         }
     }
 

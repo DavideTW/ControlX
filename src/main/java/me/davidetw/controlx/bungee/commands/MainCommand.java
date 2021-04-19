@@ -213,7 +213,7 @@ public class MainCommand extends Command implements TabExecutor {
                         mySQL.dataSource();
                     }
                 } catch (IOException e) {
-                    ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading files."));
+                    ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsoleInternal("Error while loading files."));
                     e.printStackTrace();
                 }
 
@@ -340,7 +340,7 @@ public class MainCommand extends Command implements TabExecutor {
                             fileManager.loadCount();
                             controlUtils.getTop().clear();
                         } catch (IOException e) {
-                            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files."));
+                            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsoleInternal("Error while saving/loading files."));
                             e.printStackTrace();
                         }
 
@@ -392,7 +392,7 @@ public class MainCommand extends Command implements TabExecutor {
                     try {
                         playerConfig = provider.load(playerFile);
                     } catch (IOException e) {
-                        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading file " + name + "."));
+                        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsoleInternal("Error while loading file " + name + "."));
                         e.printStackTrace();
                         return;
                     }
@@ -498,7 +498,7 @@ public class MainCommand extends Command implements TabExecutor {
                             fileManager.saveCount();
                             fileManager.loadCount();
                         } catch (IOException e) {
-                            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files."));
+                            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsoleInternal("Error while saving/loading files."));
                             e.printStackTrace();
                         }
 
@@ -576,7 +576,7 @@ public class MainCommand extends Command implements TabExecutor {
                     try {
                         playerConfig = provider.load(playerFile);
                     } catch (IOException e) {
-                        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading file " + name + "."));
+                        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsoleInternal("Error while loading file " + name + "."));
                         e.printStackTrace();
                         return;
                     }
@@ -701,7 +701,7 @@ public class MainCommand extends Command implements TabExecutor {
                         fileManager.saveCount();
                         fileManager.loadCount();
                     } catch (IOException e) {
-                        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving/loading files."));
+                        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsoleInternal("Error while saving/loading files."));
                         e.printStackTrace();
                     }
 

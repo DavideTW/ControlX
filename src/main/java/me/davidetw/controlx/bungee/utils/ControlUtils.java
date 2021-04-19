@@ -40,13 +40,13 @@ public class ControlUtils {
     }
 
     public void calcTop(){
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&7Calculating the top..."));
+        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsoleInternal("&7Calculating the top..."));
         top.clear();
 
         if (Language.DBTYPE.equals("MySQL")){
             ProxyServer.getInstance().getScheduler().runAsync(instance,() -> {
                 mySQL.getTop(top);
-                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&aTop calculated successfully!"));
+                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsoleInternal("&aTop calculated successfully!"));
             });
         }else{
             List<ControlTop> temp = new ArrayList<>();
@@ -64,7 +64,7 @@ public class ControlUtils {
                 temp.remove(c);
             }
 
-            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("&aTop calculated successfully!"));
+            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsoleInternal("&aTop calculated successfully!"));
         }
 
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("HH:mm");
@@ -99,7 +99,7 @@ public class ControlUtils {
                     playerFile.createNewFile();
                     first = true;
                 } catch (IOException e) {
-                    ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while creating file " + name + ".yml."));
+                    ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsoleInternal("Error while creating file " + name + ".yml."));
                     e.printStackTrace();
                     return;
                 }
@@ -108,7 +108,7 @@ public class ControlUtils {
             try {
                 playerConfig = provider.load(playerFile);
             } catch (IOException e) {
-                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while loading file " + name + ".yml."));
+                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsoleInternal("Error while loading file " + name + ".yml."));
                 e.printStackTrace();
                 return;
             }
@@ -137,7 +137,7 @@ public class ControlUtils {
             try {
                 provider.save(playerConfig,playerFile);
             } catch (IOException e) {
-                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix("Error while saving file " + name + ".yml."));
+                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsoleInternal("Error while saving file " + name + ".yml."));
                 e.printStackTrace();
             }
         }

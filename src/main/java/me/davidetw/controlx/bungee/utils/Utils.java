@@ -30,6 +30,10 @@ public class Utils {
         return TextComponent.fromLegacyText(ChatColor.translateAlternateColorCodes('&', Language.PREFIX + message));
     }
 
+    public static BaseComponent[] colorConsoleInternal(String message){
+        return TextComponent.fromLegacyText(ChatColor.translateAlternateColorCodes('&', Language.PREFIX_INTERNAL + message));
+    }
+
     public static String colorPrefix(String message){
         return ChatColor.translateAlternateColorCodes('&',Language.PREFIX + message);
     }

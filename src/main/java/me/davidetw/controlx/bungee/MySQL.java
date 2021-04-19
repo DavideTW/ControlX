@@ -55,7 +55,7 @@ public class MySQL {
         hikari.setMaximumPoolSize(10);
         hikari.setMaxLifetime(60 * 60 * 1000);
         hikari.setConnectionTimeout(30000);
-        if (hikari != null && hikari.isRunning()){
+        if (hikari != null){
             instance.getProxy().getConsole().sendMessage((Utils.colorConsoleInternal("&eMySQL connected :)")));
         }
     }

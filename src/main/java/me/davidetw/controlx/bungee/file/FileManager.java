@@ -33,7 +33,7 @@ public class FileManager {
             folder.mkdir();
         }
 
-        configFile = createFile("config","bungee/config");
+        configFile = createFile("config","bungee/config",true);
     }
 
     public void createCount(){
@@ -45,22 +45,24 @@ public class FileManager {
             }
         }
 
-        countFile = createFile("count","bungee/count");
+        countFile = createFile("count","bungee/count",false);
     }
 
     public void createMessages(String lang){
-        messagesFile = createFile("messages","bungee/messages_" + lang);
+        messagesFile = createFile("messages","bungee/messages_" + lang,true);
     }
 
-    private File createFile(String fileName,String fileLocation){
+    private File createFile(String fileName,String fileLocation,boolean loadFromJar){
         File file = new File(plugin.getDataFolder(), fileName + ".yml");
 
         if (!file.exists()) {
             try {
                 file.createNewFile();
-                try (InputStream is = plugin.getResourceAsStream(fileLocation +  ".yml");
-                     OutputStream os = new FileOutputStream(file)) {
-                    ByteStreams.copy(is, os);
+                if (loadFromJar){
+                    try (InputStream is = plugin.getResourceAsStream(fileLocation +  ".yml");
+                         OutputStream os = new FileOutputStream(file)) {
+                        ByteStreams.copy(is, os);
+                    }
                 }
             } catch (IOException e) {
                 throw new RuntimeException("Unable to create configuration file ", e);

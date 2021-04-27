@@ -1,7 +1,5 @@
 package me.davidetw.controlx.bungee.commands;
 
-import fr.xephi.authmebungee.services.AuthPlayerManager;
-
 import me.davidetw.controlx.bungee.utils.object.Control;
 import me.davidetw.controlx.bungee.ControlXBungee;
 import me.davidetw.controlx.bungee.utils.ControlUtils;
@@ -10,7 +8,6 @@ import me.davidetw.controlx.bungee.utils.Utils;
 
 import net.md_5.bungee.api.CommandSender;
 import net.md_5.bungee.api.ProxyServer;
-import net.md_5.bungee.api.ServerPing;
 import net.md_5.bungee.api.Title;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
@@ -30,12 +27,10 @@ import java.util.List;
 public class ControlCommand extends Command implements TabExecutor {
 
     private final ControlUtils controlUtils;
-    private final AuthPlayerManager authPlayerManager;
 
-    public ControlCommand(ControlXBungee instance){
-        super("Control");
+    public ControlCommand(ControlXBungee instance,String... aliases){
+        super("Control","",aliases);
         this.controlUtils = instance.getControlUtils();
-        this.authPlayerManager = instance.getAuthPlayerManager();
     }
 
     @Override

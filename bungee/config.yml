@@ -37,6 +37,8 @@ control:
   server: DEFAULT # Name of the ScreenShare Server
   command:
     deny: true # true if you want to deny command in ScreenShare
+    alias: # Alias of command /Control, without /
+      - ss
     whitelist: # List of the command whitelisted in ScreenShare
       - /Invsee
 

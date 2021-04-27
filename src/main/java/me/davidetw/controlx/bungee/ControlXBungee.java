@@ -1,10 +1,5 @@
 package me.davidetw.controlx.bungee;
 
-import fr.xephi.authmebungee.AuthMeBungee;
-import fr.xephi.authmebungee.libs.jalu.injector.Injector;
-import fr.xephi.authmebungee.libs.jalu.injector.InjectorBuilder;
-import fr.xephi.authmebungee.services.AuthPlayerManager;
-
 import me.davidetw.controlx.bungee.commands.ControlCommand;
 import me.davidetw.controlx.bungee.commands.FinishCommand;
 import me.davidetw.controlx.bungee.commands.MainCommand;
@@ -31,8 +26,8 @@ public class ControlXBungee extends Plugin {
     private MySQL mySQL;
     private License license;
 
-    private boolean isAuthMeEnabled = false;
-    private AuthPlayerManager authPlayerManager;
+    //private boolean isAuthMeEnabled = false;
+    //private AuthPlayerManager authPlayerManager;
 
     @Override
     public void onEnable(){
@@ -42,7 +37,6 @@ public class ControlXBungee extends Plugin {
         ProxyServer.getInstance().getScheduler().runAsync(this, () -> {
             if (license.checkLicense() && license.checkInfo()) {
                 createMySQL();
-                registerCommand();
                 controlUtils = new ControlUtils(this);
                 tabComplete = new TabComplete();
                 //checkForAuthme();
@@ -104,11 +98,11 @@ public class ControlXBungee extends Plugin {
 
     private void registerCommand(){
         getProxy().getPluginManager().registerCommand(this, new MainCommand(this));
-        getProxy().getPluginManager().registerCommand(this, new ControlCommand(this));
+        getProxy().getPluginManager().registerCommand(this, new ControlCommand(this,Language.CONTROL_ALIASES.toArray(new String[0])));
         getProxy().getPluginManager().registerCommand(this, new FinishCommand(this));
     }
 
-    private void checkForAuthme(){
+   /* private void checkForAuthme(){
         Plugin p = ProxyServer.getInstance().getPluginManager().getPlugin("AuthMeBungee");
         if (p instanceof AuthMeBungee){
             isAuthMeEnabled = true;
@@ -116,7 +110,7 @@ public class ControlXBungee extends Plugin {
             Injector injector = new InjectorBuilder().addDefaultHandlers("").create();
             authPlayerManager = injector.getSingleton(AuthPlayerManager.class);
         }
-    }
+    }*/
 
     public void createMySQL(){
         if (Language.DBTYPE.equals("MySQL")){
@@ -142,7 +136,7 @@ public class ControlXBungee extends Plugin {
 
     public String getNome(){ return "ControlX"; }
 
-    public boolean isAuthMeEnabled() { return isAuthMeEnabled; }
+    //public boolean isAuthMeEnabled() { return isAuthMeEnabled; }
 
     public FileManager getFileManager() { return fileManager; }
 
@@ -152,6 +146,6 @@ public class ControlXBungee extends Plugin {
 
     public MySQL getMySQL() { return mySQL; }
 
-    public AuthPlayerManager getAuthPlayerManager() { return authPlayerManager; }
+    //public AuthPlayerManager getAuthPlayerManager() { return authPlayerManager; }
 
 }

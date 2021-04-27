@@ -96,6 +96,7 @@ public class Language {
 
     public static Boolean BLOCK_COMMANDS = true;
     public static List<String> COMMAND_WHITELIST = new ArrayList<>();
+    public static List<String> CONTROL_ALIASES = new ArrayList<>();
 
     public static String LANG = "en";
 
@@ -181,6 +182,7 @@ public class Language {
         SAVE_CONTROL = config.getBoolean("save.control-info");
         BLOCK_COMMANDS = config.getBoolean("control.command.deny");
         COMMAND_WHITELIST = config.getStringList("control.command.whitelist");
+        CONTROL_ALIASES = config.getStringList("control.command.alias");
         LANG = config.getString("language").toLowerCase();
         DBTYPE = config.getString("database.type");
         if (DBTYPE.equals("MySQL")){

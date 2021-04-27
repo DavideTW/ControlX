@@ -62,6 +62,9 @@ public class Inventory implements Listener {
                                     }
                                 }
                                 break;
+                            case "COMMAND":
+                                instance.getServer().dispatchCommand(instance.getServer().getConsoleSender(),action.replaceAll("%hacker%",name));
+                                break;
                         }
                     }
                 }

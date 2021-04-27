@@ -49,7 +49,7 @@ public class FileManager {
     }
 
     public void createMessages(String lang){
-        messagesFile = createFile("messages","bungee/messages_" + lang + ".yml");
+        messagesFile = createFile("messages","bungee/messages_" + lang);
     }
 
     private File createFile(String fileName,String fileLocation){
@@ -59,7 +59,7 @@ public class FileManager {
             try {
                 file.createNewFile();
                 try (InputStream is = plugin.getResourceAsStream(fileLocation +  ".yml");
-                     OutputStream os = new FileOutputStream(messagesFile)) {
+                     OutputStream os = new FileOutputStream(file)) {
                     ByteStreams.copy(is, os);
                 }
             } catch (IOException e) {

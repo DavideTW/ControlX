@@ -106,7 +106,7 @@ public class MainCommand implements CommandExecutor {
                 }
 
                 setLocation(args[1].toLowerCase(),p);
-                sender.sendMessage(Utils.colorPrefix(Language.LOCATION_HACKER_SAVED));
+                sender.sendMessage(Utils.colorPrefix(Language.LOCATION_SAVED.replace("%type%",args[1].toLowerCase())));
             }else {
                 sender.sendMessage(Utils.colorPrefix(Language.COMMAND_NOT_FOUND));
             }

@@ -4,9 +4,7 @@ message:
   reload: '&aPlugin reloaded successfully!'
 
 location:
-  saved:
-    staffer: "&eLocation &aStaffer&e saved."
-    hacker: "&eLocation &aHacker&e saved."
+  saved: "&eLocation &a%type%&e saved."
 
 error:
   only-player: '&cOnly player can execute this command.'

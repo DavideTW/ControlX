@@ -16,8 +16,7 @@ public class Language {
 
     public static String RELOAD = "&aPlugin ricaricato correttamente!";
 
-    public static String LOCATION_STAFFER_SAVED = "&ePosizione &aStaffer&e salvata";
-    public static String LOCATION_HACKER_SAVED = "&ePosizione &aHacker&e salvata.";
+    public static String LOCATION_SAVED = "&ePosizione &a%type%&e salvata";
 
     /**
      * Config
@@ -43,8 +42,7 @@ public class Language {
         NO_PERMISSION = messages.getString("error.no-permission");
         COMMAND_NOT_FOUND = messages.getString("error.command-not-found");
 
-        LOCATION_STAFFER_SAVED = messages.getString("location.saved.staffer");
-        LOCATION_HACKER_SAVED = messages.getString("location.saved.hacker");
+        LOCATION_SAVED = messages.getString("location.saved");
 
         RELOAD = messages.getString("message.reload");
     }

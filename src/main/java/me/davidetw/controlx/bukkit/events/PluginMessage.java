@@ -5,7 +5,9 @@ import com.google.common.io.ByteStreams;
 import me.davidetw.controlx.bukkit.ControlXBukkit;
 import me.davidetw.controlx.bukkit.file.FileManager;
 import me.davidetw.controlx.bukkit.file.Language;
+import me.davidetw.controlx.bukkit.manager.LocationManager;
 import me.davidetw.controlx.bukkit.utils.Utils;
+import me.davidetw.controlx.bukkit.utils.object.ControlLocation;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -20,10 +22,12 @@ public class PluginMessage implements PluginMessageListener {
 
     private final FileManager fileManager;
     private final ControlXBukkit instance;
+    private final LocationManager locationManager;
 
     public PluginMessage(ControlXBukkit instance) {
         this.instance = instance;
         this.fileManager = instance.getFileManager();
+        this.locationManager = instance.getLocationManager();
     }
 
     @Override
@@ -42,42 +46,31 @@ public class PluginMessage implements PluginMessageListener {
 
         if(channel.equalsIgnoreCase("controlx:control")){
 
-            if (fileManager.getLocationFileManager().getString("staffer.world") != null){
-                teleportPlayer("staffer",p);
+            if (p == null || q == null){
+                // TODO MESSAGE
+                return;
             }
 
-            if (fileManager.getLocationFileManager().getString("hacker.world") != null) {
-                teleportPlayer("hacker",q);
-            }
+            ControlLocation firstFree = locationManager.getFirstFree();
+
+            locationManager.teleportPlayers(p,q,firstFree);
 
             if (Language.GUI_HACKER){
-                if (q != null){
-                    Utils.createGui(q,"hacker",fileManager);
-                    instance.getControlledClick().put(hacker,false);
-                }
+                Utils.createGui(q,"hacker",fileManager);
+                instance.getControlledClick().put(hacker,false);
             }
 
-            if (p != null && q != null){
-                instance.getControlled().put(q.getName(),p.getName());
-            }
+            instance.getControlled().put(q.getName(),p.getName());
 
         }else{
+            ControlLocation locationPlayer = locationManager.getLocationPlayer(p);
+
+            if (locationPlayer != null){
+                locationPlayer.setFree(true);
+            }
+
             instance.getControlled().remove(q.getName());
             instance.getControlledClick().remove(q.getName());
-        }
-    }
-
-    private void teleportPlayer(String type,Player p){
-        World w = Bukkit.getWorld(fileManager.getLocationFileManager().getString(type + ".world"));
-        double x = fileManager.getLocationFileManager().getDouble(type + ".x");
-        double y = fileManager.getLocationFileManager().getDouble(type + ".y");
-        double z = fileManager.getLocationFileManager().getDouble(type + ".z");
-        float yaw = (float) fileManager.getLocationFileManager().getDouble(type + "yaw");
-        float pitch = (float) fileManager.getLocationFileManager().getDouble(type + ".pitch");
-
-        Location l = new Location(w, x, y, z, yaw, pitch);
-        if (p != null) {
-            p.teleport(l);
         }
     }
 

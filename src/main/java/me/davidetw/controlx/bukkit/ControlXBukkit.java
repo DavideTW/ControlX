@@ -5,6 +5,7 @@ import me.davidetw.controlx.bukkit.commands.TabComplete;
 import me.davidetw.controlx.bukkit.events.*;
 import me.davidetw.controlx.bukkit.file.FileManager;
 import me.davidetw.controlx.bukkit.file.Language;
+import me.davidetw.controlx.bukkit.manager.LocationManager;
 import me.davidetw.controlx.bukkit.utils.Utils;
 
 import org.bukkit.Bukkit;
@@ -17,6 +18,7 @@ public class ControlXBukkit extends JavaPlugin {
 
     private FileManager fileManager;
     private PluginMessage pluginMessage;
+    private LocationManager locationManager;
 
     private final HashMap<String,String> controlled = new HashMap<>();
     private final HashMap<String,Boolean> controlledClick = new HashMap<>();
@@ -48,6 +50,7 @@ public class ControlXBukkit extends JavaPlugin {
 
     private void createLoad(){
         if (!getDataFolder().exists()) getDataFolder().mkdir();
+
         fileManager = new FileManager(this);
         fileManager.createMessagesFileManager();
         fileManager.createConfig();
@@ -56,6 +59,8 @@ public class ControlXBukkit extends JavaPlugin {
             fileManager.createGuiFileManager();
         }
         fileManager.loadFile();
+
+        locationManager = new LocationManager();
     }
 
     private void registerCommands() {
@@ -103,4 +108,6 @@ public class ControlXBukkit extends JavaPlugin {
     public FileManager getFileManager() { return fileManager; }
 
     public PluginMessage getPluginMessage() { return pluginMessage; }
+
+    public LocationManager getLocationManager() { return locationManager; }
 }

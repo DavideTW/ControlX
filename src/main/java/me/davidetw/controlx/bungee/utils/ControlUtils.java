@@ -88,6 +88,7 @@ public class ControlUtils {
                 int id = mySQL.getLastIdWithName("ControlX_History", c.getHacker());
                 id++;
                 mySQL.addControllo(id, c.getHacker(), c.getStaffer(), hours + "h " + minutes + "m", timeStart, timeEnd);
+                c.setId(id);
             });
         }else{
             Configuration playerConfig;
@@ -140,6 +141,8 @@ public class ControlUtils {
                 ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsoleInternal("Error while saving file " + name + ".yml."));
                 e.printStackTrace();
             }
+
+            c.setId(playerCount);
         }
     }
 

@@ -10,6 +10,8 @@ import me.davidetw.controlx.bungee.utils.Utils;
 import net.md_5.bungee.api.CommandSender;
 import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.chat.ClickEvent;
+import net.md_5.bungee.api.chat.ComponentBuilder;
+import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Command;
@@ -117,7 +119,10 @@ public class FinishCommand extends Command implements TabExecutor {
 
         for(ProxiedPlayer q : ProxyServer.getInstance().getPlayers()){
             if (q.hasPermission("BControlX.Finish.Notify")){
-                q.sendMessage(Utils.colorConsolePrefix(Language.FINISHING.replaceAll("%hacker%",name).replaceAll("%staff%",p.getName())));
+                TextComponent message = new TextComponent(Utils.color(Language.FINISHING.replaceAll("%hacker%",name).replaceAll("%staff%",p.getName())));
+                message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eClick to view information about the control.")).create()));
+                message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/BControlX info " + name + " " + c.getId()));
+                p.sendMessage(message);
             }
         }
 

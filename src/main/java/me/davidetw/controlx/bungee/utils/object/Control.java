@@ -7,8 +7,9 @@ public class Control {
     private final String hacker;
     private final String serverHacker;
     private final String date;
+    private int id;
 
-    public Control(String staffer, String serverStaffer, String hacker, String serverHacker,String date) {
+    public Control(String staffer, String serverStaffer, String hacker, String serverHacker, String date) {
         this.staffer = staffer;
         this.serverStaffer = serverStaffer;
         this.hacker = hacker;
@@ -27,4 +28,8 @@ public class Control {
     }
 
     public String getDate() { return date; }
+
+    public int getId() { return id; }
+
+    public void setId(int id) { this.id = id; }
 }

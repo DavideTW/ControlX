@@ -47,13 +47,17 @@ public class PluginMessage implements PluginMessageListener {
         if(channel.equalsIgnoreCase("controlx:control")){
 
             if (p == null || q == null){
-                // TODO MESSAGE
+                Bukkit.getConsoleSender().sendMessage(Utils.colorPrefixInternal("&cError while finding a player from the control... is the two players allowed to connect to server?"));
                 return;
             }
 
             ControlLocation firstFree = locationManager.getFirstFree();
 
-            locationManager.teleportPlayers(p,q,firstFree);
+            if (firstFree != null && firstFree.getHackerLocation() != null && firstFree.getStafferLocation() != null) {
+                locationManager.teleportPlayers(p,q,firstFree);
+            }else{
+                Bukkit.getConsoleSender().sendMessage(Utils.colorPrefixInternal("&cError while teleporting players... is the location set?"));
+            }
 
             if (Language.GUI_HACKER){
                 Utils.createGui(q,"hacker",fileManager);

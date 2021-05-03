@@ -3,20 +3,24 @@ package me.davidetw.controlx.bukkit.file;
 import org.bukkit.configuration.file.FileConfiguration;
 
 public class Language {
-
     /**
      * Messaggi
      */
 
     public static String PREFIX = "&eControlX &7» ";
+    public static String PREFIX_INTERNAL = "&eControlX&bBukkit&8 &7» ";
 
     public static String ONLY_PLAYER = "&cSolo i player possono eseguire questo comando.";
     public static String NO_PERMISSION = "&cNon hai il permesso per eseguire questo comando.";
     public static String COMMAND_NOT_FOUND = "&cComando non trovato. &aUtilizza &a/ControlX&a per vedere tutti i comandi disponibili.";
+    public static String NOT_NUMBER = "&cLa stringa %string% non risulta un numbero valido.";
+    public static String LOCATION_NOT_FOUND = "&cLa location %num% &a%type% non e' stata trovata!.";
 
     public static String RELOAD = "&aPlugin ricaricato correttamente!";
 
-    public static String LOCATION_SAVED = "&ePosizione &a%type%&e salvata";
+    public static String LOCATION_SAVED = "&ePosizione numero %num% &a%type%&e salvata!";
+    public static String LOCATION_TP = "&eTeletrasportato alla posizione %num% &a%type%!";
+    public static String LOCATION_REMOVE = "&ePosizione numero %num%&c rimossa!";
 
     /**
      * Config
@@ -41,8 +45,12 @@ public class Language {
         ONLY_PLAYER = messages.getString("error.only-player");
         NO_PERMISSION = messages.getString("error.no-permission");
         COMMAND_NOT_FOUND = messages.getString("error.command-not-found");
+        NOT_NUMBER = messages.getString("error.not-a-number");
+        LOCATION_NOT_FOUND = messages.getString("error.location-not-found");
 
         LOCATION_SAVED = messages.getString("location.saved");
+        LOCATION_TP = messages.getString("location.teleport");
+        LOCATION_REMOVE = messages.getString("location.remove");
 
         RELOAD = messages.getString("message.reload");
     }

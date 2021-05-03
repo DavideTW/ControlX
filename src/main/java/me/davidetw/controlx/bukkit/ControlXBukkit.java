@@ -36,6 +36,7 @@ public class ControlXBukkit extends JavaPlugin {
         sendInfo();
         getServer().getMessenger().unregisterIncomingPluginChannel(this,"controlx:control");
         getServer().getMessenger().unregisterIncomingPluginChannel(this,"controlx:finish");
+        locationManager.saveLocations();
     }
 
     private void sendInfo(){
@@ -60,13 +61,13 @@ public class ControlXBukkit extends JavaPlugin {
         }
         fileManager.loadFile();
 
-        locationManager = new LocationManager();
+        locationManager = new LocationManager(this);
     }
 
     private void registerCommands() {
         PluginCommand command = getCommand("controlx");
         command.setExecutor(new MainCommand(this));
-        command.setTabCompleter(new TabComplete());
+        command.setTabCompleter(new TabComplete(this));
     }
 
     private void registerListener(){

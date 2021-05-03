@@ -1,16 +1,32 @@
 package me.davidetw.controlx.bukkit.manager;
 
+import com.google.common.io.ByteStreams;
+import me.davidetw.controlx.bukkit.ControlXBukkit;
+import me.davidetw.controlx.bukkit.file.FileManager;
+import me.davidetw.controlx.bukkit.utils.Utils;
 import me.davidetw.controlx.bukkit.utils.object.ControlLocation;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 
+import java.io.*;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public class LocationManager {
 
-    private final List<ControlLocation> locationList = new ArrayList<>();
+    private final ControlXBukkit instance;
+    private final FileManager fileManager;
+    private final HashMap<Integer,ControlLocation> locationList = new HashMap<>();
+
+    public LocationManager(ControlXBukkit instance) {
+        this.instance = instance;
+        this.fileManager = instance.getFileManager();
+        this.loadLocations();
+    }
 
     public ControlLocation getLocationPlayer(Player player){
         for(ControlLocation location : getLocationBusy()){
@@ -25,7 +41,7 @@ public class LocationManager {
     private List<ControlLocation> getLocationBusy(){
         List<ControlLocation> locationBusy = new ArrayList<>();
 
-        for (ControlLocation location : locationList){
+        for (ControlLocation location : locationList.values()){
             if (!location.isFree()){
                 locationBusy.add(location);
             }
@@ -35,13 +51,13 @@ public class LocationManager {
     }
 
     public ControlLocation getFirstFree(){
-        for(ControlLocation location : locationList){
+        for(ControlLocation location : locationList.values()){
             if (location.isFree()){
                 return location;
             }
         }
 
-        return locationList.get(0);
+        return locationList.get(1);
     }
 
     public void teleportPlayerAtLocation(Player p, int i,boolean staffer){
@@ -50,7 +66,7 @@ public class LocationManager {
         if (location != null){
             p.teleport(location);
         }else{
-            Bukkit.getLogger().info("Errore. Location "); // TODO
+            Bukkit.getConsoleSender().sendMessage(Utils.colorPrefixInternal("&cError while teleporting players to a location... Try to re-set the location or contact support on discord."));
         }
     }
 
@@ -63,11 +79,102 @@ public class LocationManager {
         location.setFree(false);
     }
 
-    public void loadLocation(){
-        // TODO
+    public void loadLocations(){
+        FileConfiguration locationFileManager = fileManager.getLocationFileManager();
+
+        loadLocation(locationFileManager,"hacker");
+        loadLocation(locationFileManager,"staffer");
     }
 
-    public void saveLocation(Location location){
-        // TODO
+    private void loadLocation(FileConfiguration locationFileManager, String loc){
+        for(String s : locationFileManager.getConfigurationSection(loc).getKeys(false)){
+            int i = Integer.parseInt(s);
+
+            World w = Bukkit.getWorld(locationFileManager.getString(loc + "." + s + ".world"));
+            double x = locationFileManager.getDouble(loc + "." + s + ".x");
+            double y = locationFileManager.getDouble(loc + "." + s + ".y");
+            double z = locationFileManager.getDouble(loc + "." + s + ".z");
+            double yaw = locationFileManager.getDouble(loc + "." + s + ".yaw");
+            double pitch = locationFileManager.getDouble(loc + "." + s + ".pitch");
+            Location location = new Location(w,x,y,z,(float)yaw,(float)pitch);
+            loadLocation(location,false,i);
+        }
+    }
+
+    public void saveLocations(){
+        FileConfiguration locationFileManager = fileManager.getLocationFileManager();
+
+        if (locationList.size() == 0){
+            try {
+                try (InputStream is = instance.getResource("bukkit/location.yml");
+                     OutputStream os = new FileOutputStream(new File(instance.getDataFolder(), "location.yml"))) {
+                    ByteStreams.copy(is, os);
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+        for (int i = 1; i <= locationList.size(); i++) {
+            ControlLocation controlLocation = locationList.get(i);
+            Location stafferLocation = controlLocation.getStafferLocation();
+            Location hackerLocation = controlLocation.getHackerLocation();
+
+            if (stafferLocation != null){
+                loadLocation(locationFileManager,stafferLocation,"staffer",i);
+            }
+            if (hackerLocation != null){
+                loadLocation(locationFileManager,hackerLocation,"hacker",i);
+            }
+        }
+
+        fileManager.saveLocation();
+    }
+
+    private void loadLocation(FileConfiguration locationFileManager, Location location, String type, int i){
+        locationFileManager.set(type + "." + i + ".world",location.getWorld().getName());
+        locationFileManager.set(type + "." + i + ".x",location.getX());
+        locationFileManager.set(type + "." + i + ".y",location.getY());
+        locationFileManager.set(type + "." + i + ".z",location.getZ());
+        locationFileManager.set(type + "." + i + ".yaw",location.getYaw());
+        locationFileManager.set(type + "." + i + ".pitch",location.getPitch());
+    }
+
+    public void loadLocation(Location location, boolean staffer, int number){
+        ControlLocation locationStored;
+        ControlLocation controlLocation;
+
+        if (!locationList.containsKey(number)){
+            controlLocation = (staffer) ? new ControlLocation(location,null) : new ControlLocation(null,location);
+        }else{
+            locationStored = locationList.get(number);
+            controlLocation = locationStored.clone();
+
+            if (staffer){
+                controlLocation.setStafferLocation(location);
+            }else{
+                controlLocation.setHackerLocation(location);
+            }
+
+        }
+
+        locationList.put(number,controlLocation);
+    }
+
+    public List<String> getIndexPosition(){
+        List<String> index = new ArrayList<>();
+
+        for(int i = 1; i <= index.size(); i++){
+            index.add("" + i);
+        }
+
+        return index;
+    }
+
+    public boolean containsLocation(int i){
+        return locationList.containsKey(i);
+    }
+
+    public void removeLocation(int i){
+        locationList.remove(i);
     }
 }

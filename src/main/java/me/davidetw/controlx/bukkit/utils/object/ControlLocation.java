@@ -5,8 +5,9 @@ import org.bukkit.entity.Player;
 
 public class ControlLocation {
 
-    private final Location stafferLocation;
-    private final Location hackerLocation;
+    private Location stafferLocation;
+    private Location hackerLocation;
+
     private boolean free;
     private Player staffer;
     private Player hacker;
@@ -15,6 +16,10 @@ public class ControlLocation {
         this.stafferLocation = stafferLocation;
         this.hackerLocation = hackerLocation;
         this.free = true;
+    }
+
+    public ControlLocation clone(){
+        return new ControlLocation(this.stafferLocation,this.hackerLocation);
     }
 
     public Location getStafferLocation() { return stafferLocation; }
@@ -32,4 +37,8 @@ public class ControlLocation {
     public Player getHacker() { return hacker; }
 
     public void setHacker(Player hacker) { this.hacker = hacker; }
+
+    public void setStafferLocation(Location stafferLocation) { this.stafferLocation = stafferLocation; }
+
+    public void setHackerLocation(Location hackerLocation) { this.hackerLocation = hackerLocation; }
 }

@@ -28,6 +28,10 @@ public class Utils {
         return ChatColor.translateAlternateColorCodes('&', Language.PREFIX + s);
     }
 
+    public static String colorPrefixInternal(String s){
+        return ChatColor.translateAlternateColorCodes('&', Language.PREFIX_INTERNAL + s);
+    }
+
     public static void createGui(Player p, String name, FileManager fileManager) {
         if (fileManager.getGuiFileManager().getString(name + ".gui_name") != null) {
             Inventory inv = Bukkit.getServer().createInventory(null, fileManager.getGuiFileManager().getInt(name + ".size"), Utils.color(fileManager.getGuiFileManager().getString(name + ".gui_name")));

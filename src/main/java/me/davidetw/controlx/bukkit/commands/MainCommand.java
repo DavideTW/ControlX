@@ -79,7 +79,7 @@ public class MainCommand implements CommandExecutor {
                 if (p.hasPermission("ControlX.Remove")){
                     message = new TextComponent(Utils.color("  &d/ControlX Remove <number>"));
                     message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eRemove a location of staffer and hackers")).create()));
-                    message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/ControlX remove hacker"));
+                    message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/ControlX remove 1"));
                     p.spigot().sendMessage(message);
                 }
 

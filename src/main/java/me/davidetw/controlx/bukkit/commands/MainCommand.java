@@ -27,10 +27,6 @@ public class MainCommand implements CommandExecutor {
 
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
-        if (!cmd.getName().equalsIgnoreCase("controlx")){
-            return true;
-        }
-
         if (args.length == 0){
             if (sender instanceof Player){
 
@@ -87,9 +83,6 @@ public class MainCommand implements CommandExecutor {
                     p.spigot().sendMessage(message);
                 }
 
-                p.sendMessage(Utils.color(""));
-                p.sendMessage(Utils.color("  &f&kI&r &aDeveloped by &cDavideTW &f&kI&r"));
-                p.sendMessage(Utils.color(""));
             }else{
                 sender.sendMessage(Utils.color(""));
                 sender.sendMessage(Utils.color("  &eControlX&bBukkit  "));
@@ -101,10 +94,11 @@ public class MainCommand implements CommandExecutor {
                 sender.sendMessage(Utils.color("  &d/ControlX Tp hacker <number> &8- &eTp to a location of hackers"));
                 sender.sendMessage(Utils.color("  &d/ControlX Tp staffer <number> &8- &eTp a location of staffers"));
                 sender.sendMessage(Utils.color("  &d/ControlX Remove <number> &8- &eRemove a location of staffers and hackers"));
-                sender.sendMessage(Utils.color(""));
-                sender.sendMessage(Utils.color(" &aDeveloped by &cDavideTW "));
-                sender.sendMessage(Utils.color(""));
             }
+
+            sender.sendMessage(Utils.color(""));
+            sender.sendMessage(Utils.color("  &f&kI&r &aDeveloped by &cDavideTW &f&kI&r"));
+            sender.sendMessage(Utils.color(""));
         }else if (args.length == 1 && args[0].equalsIgnoreCase("reload")){
 
             if (!sender.hasPermission("ControlX.reload")){
@@ -123,21 +117,18 @@ public class MainCommand implements CommandExecutor {
                 if (checkPerm(sender,"Remove")) {
                     Player p = (Player) sender;
 
-                    String num = args[1];
-                    if (!StringUtils.isNumeric(num)){
-                        p.sendMessage(Utils.colorPrefix(Language.NOT_NUMBER.replace("%string%",num)));
-                        return true;
+                    if (checkNumeric(p,arg1)){
+
+                        int i = Integer.parseInt(arg1);
+
+                        if (!locationManager.containsLocation(i)){
+                            p.sendMessage(Utils.colorPrefix(Language.LOCATION_NOT_FOUND.replace("%type%","").replace("%num%",arg1)));
+                            return true;
+                        }
+
+                        locationManager.removeLocation(i);
+                        sender.sendMessage(Utils.colorPrefix(Language.LOCATION_REMOVE.replace("%num%","" + i)));
                     }
-
-                    int i = Integer.parseInt(num);
-
-                    if (!locationManager.containsLocation(i)){
-                        p.sendMessage(Utils.colorPrefix(Language.LOCATION_NOT_FOUND.replace("%type%","").replace("%num%",num)));
-                        return true;
-                    }
-
-                    locationManager.removeLocation(i);
-                    sender.sendMessage(Utils.colorPrefix(Language.LOCATION_REMOVE.replace("%num%","" + i)));
                 }
                 return true;
             }
@@ -160,7 +151,7 @@ public class MainCommand implements CommandExecutor {
 
             }else if (args[0].equalsIgnoreCase("tp")){
 
-                if (checkPerm(sender,"Set")){
+                if (checkPerm(sender,"Tp")){
                     Player p = (Player)sender;
 
                     if (!locationManager.containsLocation(1)){
@@ -168,7 +159,7 @@ public class MainCommand implements CommandExecutor {
                         return true;
                     }
 
-                    locationManager.teleportPlayerAtLocation(p,1,args[1].equalsIgnoreCase("staffer"));
+                    locationManager.teleportPlayerAtLocation(p,1,arg1.equalsIgnoreCase("staffer"));
                     sender.sendMessage(Utils.colorPrefix(Language.LOCATION_TP.replace("%type%",arg1).replace("%num%","" + 1)));
                 }
             } else {
@@ -188,20 +179,18 @@ public class MainCommand implements CommandExecutor {
                     Player p = (Player)sender;
 
                     String num = args[2];
-                    if (!StringUtils.isNumeric(num)){
-                        p.sendMessage(Utils.colorPrefix(Language.NOT_NUMBER.replace("%string%",num)));
-                        return true;
+                    if (checkNumeric(p,num)){
+
+                        int i = Integer.parseInt(num);
+
+                        if (i == 0){
+                            p.sendMessage(Utils.colorPrefix(Language.NOT_NUMBER.replace("%string%",num)));
+                            return true;
+                        }
+
+                        locationManager.loadLocation(p.getLocation(), arg1.equals("staffer"),i);
+                        sender.sendMessage(Utils.colorPrefix(Language.LOCATION_SAVED.replace("%type%",arg1).replace("%num%",num)));
                     }
-
-                    int i = Integer.parseInt(num);
-
-                    if (i == 0){
-                        p.sendMessage(Utils.colorPrefix(Language.NOT_NUMBER.replace("%string%",num)));
-                        return true;
-                    }
-
-                    locationManager.loadLocation(p.getLocation(), arg1.equals("staffer"),i);
-                    sender.sendMessage(Utils.colorPrefix(Language.LOCATION_SAVED.replace("%type%",arg1).replace("%num%",num)));
                 }
 
             }else if (args[0].equalsIgnoreCase("tp")) {
@@ -210,20 +199,18 @@ public class MainCommand implements CommandExecutor {
                     Player p = (Player)sender;
 
                     String num = args[2];
-                    if (!StringUtils.isNumeric(num)){
-                        p.sendMessage(Utils.colorPrefix(Language.NOT_NUMBER.replace("%string%",num)));
-                        return true;
+                    if (checkNumeric(p,num)){
+
+                        int i = Integer.parseInt(num);
+
+                        if (!locationManager.containsLocation(i)){
+                            p.sendMessage(Utils.colorPrefix(Language.LOCATION_NOT_FOUND.replace("%type%",arg1).replace("%num%",num)));
+                            return true;
+                        }
+
+                        locationManager.teleportPlayerAtLocation(p,i,args[1].equalsIgnoreCase("staffer"));
+                        sender.sendMessage(Utils.colorPrefix(Language.LOCATION_TP.replace("%type%",arg1).replace("%num%","" + i)));
                     }
-
-                    int i = Integer.parseInt(num);
-
-                    if (!locationManager.containsLocation(i)){
-                        p.sendMessage(Utils.colorPrefix(Language.LOCATION_NOT_FOUND.replace("%type%",arg1).replace("%num%",num)));
-                        return true;
-                    }
-
-                    locationManager.teleportPlayerAtLocation(p,i,args[1].equalsIgnoreCase("staffer"));
-                    sender.sendMessage(Utils.colorPrefix(Language.LOCATION_TP.replace("%type%",arg1).replace("%num%","" + i)));
                 }
             } else {
                 sender.sendMessage(Utils.colorPrefix(Language.COMMAND_NOT_FOUND));
@@ -250,6 +237,14 @@ public class MainCommand implements CommandExecutor {
             return false;
         }
 
+        return true;
+    }
+
+    private boolean checkNumeric(Player p,String num){
+        if (!StringUtils.isNumeric(num)){
+            p.sendMessage(Utils.colorPrefix(Language.NOT_NUMBER.replace("%string%",num)));
+            return false;
+        }
         return true;
     }
 }

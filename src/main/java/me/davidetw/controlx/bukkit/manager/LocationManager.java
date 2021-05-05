@@ -114,7 +114,8 @@ public class LocationManager {
                 e.printStackTrace();
             }
         }
-        for (int i = 1; i <= locationList.size(); i++) {
+
+        for(int i : locationList.keySet()){
             ControlLocation controlLocation = locationList.get(i);
             Location stafferLocation = controlLocation.getStafferLocation();
             Location hackerLocation = controlLocation.getHackerLocation();
@@ -160,18 +161,52 @@ public class LocationManager {
         locationList.put(number,controlLocation);
     }
 
+
     public List<String> getIndexPosition(){
         List<String> index = new ArrayList<>();
 
-        for(int i = 1; i <= index.size(); i++){
+        for(int i : locationList.keySet()){
             index.add("" + i);
         }
 
         return index;
     }
 
+    public List<String> getIndexPosition(String type){
+        List<String> index = new ArrayList<>();
+
+        for(int i : locationList.keySet()){
+            checkType(index,type,i);
+        }
+
+        return index;
+    }
+
+    private void checkType(List<String> list,String type,int i){
+
+        if (type.equalsIgnoreCase("staffer")){
+            if (locationList.get(i).getStafferLocation() != null){
+                list.add("" + i);
+            }
+        }else{
+            if (locationList.get(i).getHackerLocation() != null) {
+                list.add("" + i);
+            }
+        }
+    }
+
     public boolean containsLocation(int i){
         return locationList.containsKey(i);
+    }
+
+    public boolean containsLocation(int i,String type){
+        if (!locationList.containsKey(i)) return false;
+
+        if (type.equalsIgnoreCase("staffer")){
+            return locationList.get(i).getStafferLocation() != null;
+        }else{
+            return locationList.get(i).getHackerLocation() != null;
+        }
     }
 
     public void removeLocation(int i){

@@ -51,7 +51,10 @@ public class TabComplete implements TabCompleter {
             }else if (args.length == 2 && args[0].equalsIgnoreCase("remove")){
                 if (sender.hasPermission("ControlX.Remove")){
                     suggestion.addAll(locationManager.getIndexPosition());
-                    suggestion.removeIf(s -> !s.toLowerCase().startsWith(args[1].toLowerCase()));
+                }
+            }else if(args.length == 3 && args[0].equalsIgnoreCase("tp") && (args[1].equalsIgnoreCase("staffer") || args[1].equalsIgnoreCase("hacker"))){
+                if (sender.hasPermission("ControlX.Tp")){
+                    suggestion.addAll(locationManager.getIndexPosition(args[1]));
                 }
             }
             return suggestion;

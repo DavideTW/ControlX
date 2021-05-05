@@ -154,7 +154,7 @@ public class MainCommand implements CommandExecutor {
                 if (checkPerm(sender,"Tp")){
                     Player p = (Player)sender;
 
-                    if (!locationManager.containsLocation(1)){
+                    if (!locationManager.containsLocation(1,arg1)){
                         p.sendMessage(Utils.colorPrefix(Language.LOCATION_NOT_FOUND.replace("%type%",arg1).replace("%num%","" + 1)));
                         return true;
                     }
@@ -203,7 +203,7 @@ public class MainCommand implements CommandExecutor {
 
                         int i = Integer.parseInt(num);
 
-                        if (!locationManager.containsLocation(i)){
+                        if (!locationManager.containsLocation(i,arg1)){
                             p.sendMessage(Utils.colorPrefix(Language.LOCATION_NOT_FOUND.replace("%type%",arg1).replace("%num%",num)));
                             return true;
                         }
@@ -241,7 +241,7 @@ public class MainCommand implements CommandExecutor {
     }
 
     private boolean checkNumeric(Player p,String num){
-        if (!StringUtils.isNumeric(num)){
+        if (!StringUtils.isNumeric(num) || !Utils.isValidNumber(num)){
             p.sendMessage(Utils.colorPrefix(Language.NOT_NUMBER.replace("%string%",num)));
             return false;
         }

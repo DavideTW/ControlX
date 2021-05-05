@@ -86,4 +86,13 @@ public class Utils {
         }
         return null;
     }
+
+    public static boolean isValidNumber(String s){
+        try {
+            Integer.parseInt(s);
+        }catch(NumberFormatException e) {
+            return false;
+        }
+        return true;
+    }
 }

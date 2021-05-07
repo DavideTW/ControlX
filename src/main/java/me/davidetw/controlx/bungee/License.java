@@ -32,7 +32,7 @@ public class License {
             return false;
         }
         licenza = licenza.replaceAll(" ", "");
-        instance.getProxy().getConsole().sendMessage((Utils.colorConsoleInternal("Check license in our system...")));
+        instance.getProxy().getConsole().sendMessage((Utils.colorConsoleInternal("Checking license in our system...")));
         try {
             switch (requestServer(licenza)) {
                 case "LICENSE_VALID": {

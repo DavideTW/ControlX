@@ -12,8 +12,10 @@ hacker:
         - ''
         - '&fBy clicking this item &ayou will accept'
         - '&fthe hack control'
-      type: BROADCAST # Type of action on Click, available type: COMMAND, BROADCAST, BUNGEE_COMMAND, MESSAGE ( to staffer )
-      action: "%hacker% has accepted your control!"
+      actions:
+        broadcast: # Name of the action
+          type: BROADCAST # Type of action on Click, available type: COMMAND, BROADCAST, BUNGEE_COMMAND, MESSAGE ( to staffer )
+          action: "%hacker% has accepted your control!"
     '2':
       material: WOOL
       data: 4
@@ -24,8 +26,10 @@ hacker:
         - ''
         - '&fBy clicking this item &eyou will admit'
         - '&fto use hack!'
-      type: BROADCAST
-      action: "%hacker% has admitted to using hack!"
+      actions:
+        broadcast:
+          type: BROADCAST
+          action: "%hacker% has admitted to using hack!"
     '3':
       material: WOOL
       data: 14
@@ -36,8 +40,10 @@ hacker:
         - ''
         - '&fBy clicking this item &cyou will refuse'
         - '&fthe hack control'
-      type: BROADCAST
-      action: "%hacker% has refused the control!"
+      actions:
+        broadcast:
+          type: BROADCAST
+          action: "%hacker% has refused the control!"
     '4':
       material: STAINED_GLASS_PANE
       data: 15

@@ -41,30 +41,32 @@ public class Inventory implements Listener {
             instance.getControlledClick().put(name,true);
 
             if (itemConfig != null){
-                String type = fileManager.getGuiFileManager().getString("hacker.items." + itemConfig + ".type");
-                if (type != null && !type.equals("")){
-                    String action = fileManager.getGuiFileManager().getString("hacker.items." + itemConfig + ".action");
-                    if (action != null && !action.equals("")){
-                        e.getWhoClicked().closeInventory();
-                        switch (type){
-                            case "BROADCAST":
-                                instance.getServer().broadcastMessage(Utils.colorPrefix(action.replaceAll("%hacker%",name)));
-                                break;
-                            case "BUNGEE_COMMAND":
-                                pluginMessage.sendBungeecord(p,"ControlXCommand",action.replaceAll("%hacker%",name));
-                                break;
-                            case "MESSAGE":
-                                String stafferName = instance.getControlled().get(e.getWhoClicked().getName());
-                                if (stafferName != null){
-                                    Player q = Bukkit.getPlayerExact(stafferName);
-                                    if (q != null && q.isOnline()){
-                                        q.sendMessage(Utils.colorPrefix(action.replaceAll("%hacker%",name)));
+                for(String actionType : fileManager.getGuiFileManager().getConfigurationSection("hacker.items." + itemConfig + ".actions").getKeys(false)){
+                    String type = fileManager.getGuiFileManager().getString("hacker.items." + itemConfig + ".actions." + actionType + ".type");
+                    String action = fileManager.getGuiFileManager().getString("hacker.items." + itemConfig + ".actions." + actionType + ".action");
+                    if (type != null && !type.equals("")){
+                        if (action != null && !action.equals("")){
+                            e.getWhoClicked().closeInventory();
+                            switch (type){
+                                case "BROADCAST":
+                                    instance.getServer().broadcastMessage(Utils.colorPrefix(action.replaceAll("%hacker%",name)));
+                                    break;
+                                case "BUNGEE_COMMAND":
+                                    pluginMessage.sendBungeecord(p,"ControlXCommand",action.replaceAll("%hacker%",name));
+                                    break;
+                                case "MESSAGE":
+                                    String stafferName = instance.getControlled().get(e.getWhoClicked().getName());
+                                    if (stafferName != null){
+                                        Player q = Bukkit.getPlayerExact(stafferName);
+                                        if (q != null && q.isOnline()){
+                                            q.sendMessage(Utils.colorPrefix(action.replaceAll("%hacker%",name)));
+                                        }
                                     }
-                                }
-                                break;
-                            case "COMMAND":
-                                instance.getServer().dispatchCommand(instance.getServer().getConsoleSender(),action.replaceAll("%hacker%",name));
-                                break;
+                                    break;
+                                case "COMMAND":
+                                    instance.getServer().dispatchCommand(instance.getServer().getConsoleSender(),action.replaceAll("%hacker%",name));
+                                    break;
+                            }
                         }
                     }
                 }

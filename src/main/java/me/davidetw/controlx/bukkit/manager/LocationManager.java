@@ -97,7 +97,7 @@ public class LocationManager {
             double yaw = locationFileManager.getDouble(loc + "." + s + ".yaw");
             double pitch = locationFileManager.getDouble(loc + "." + s + ".pitch");
             Location location = new Location(w,x,y,z,(float)yaw,(float)pitch);
-            loadLocation(location,false,i);
+            loadLocation(location, loc.equalsIgnoreCase("staffer"),i);
         }
     }
 

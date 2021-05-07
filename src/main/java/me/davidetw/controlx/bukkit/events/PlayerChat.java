@@ -23,24 +23,44 @@ public class PlayerChat implements Listener {
         if (instance.getControlled().containsKey(p.getName())){
 
             String qName = instance.getControlled().get(p.getName());
-            chatMessage(e, p, qName);
+            chatMessage(e, p, qName,false);
         }else if (instance.getControlled().containsValue(p.getName())){
 
             String qName = Utils.getKeyFromValue(instance.getControlled(),p.getName());
-            chatMessage(e, p, qName);
+            chatMessage(e, p, qName,true);
         }
     }
 
-    private void chatMessage(AsyncPlayerChatEvent e, Player p, String qName) {
+    private void chatMessage(AsyncPlayerChatEvent e, Player p, String qName,boolean isStaffer) {
         e.setCancelled(true);
         Player q = Bukkit.getPlayerExact(qName);
 
+        Player hacker = (isStaffer) ? q : p;
+        Player staffer = (isStaffer) ? p : q;
+
         if (q != null && q.isOnline()){
-            if (Language.CHAT_LOGGER){
-                Bukkit.getConsoleSender().sendMessage(Utils.color(Language.CHAT_FORMAT.replaceAll("%name%",p.getName()).replaceAll("%message%",e.getMessage())));
+            String message = Language.CHAT_FORMAT.replaceAll("%message%",e.getMessage());
+
+            if (!Language.CHAT_HIDE_NICK){
+                message = message.replaceAll("%type%","").replaceAll("%name%",p.getName());
+            }else{
+                String prefix = getPrefix(p.getName());
+                message = message.replaceAll("%type%",prefix).replaceAll("%name%","");
             }
-            q.sendMessage(Utils.color(Language.CHAT_FORMAT.replaceAll("%name%",p.getName()).replaceAll("%message%",e.getMessage())));
-            p.sendMessage(Utils.color(Language.CHAT_FORMAT.replaceAll("%name%",p.getName()).replaceAll("%message%",e.getMessage())));
+
+            hacker.sendMessage(Utils.color(message));
+            staffer.sendMessage(Utils.color(message));
+
+            if (Language.CHAT_LOGGER){
+                Bukkit.getConsoleSender().sendMessage(Utils.color(message));
+            }
         }
+    }
+
+    private String getPrefix(String playerName){
+        if (instance.getControlled().containsKey(playerName)){
+            return Language.CHAT_HACKER_PREFIX;
+        }
+        return Language.CHAT_STAFFER_PREFIX;
     }
 }

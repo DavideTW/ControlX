@@ -36,6 +36,9 @@ public class Language {
     public static boolean ENABLE_UNIQUE_CHAT = true;
     public static String CHAT_FORMAT = "%name% &7» %message%";
     public static boolean CHAT_LOGGER = true;
+    public static boolean CHAT_HIDE_NICK = true;
+    public static String CHAT_STAFFER_PREFIX = "&eStaffer";
+    public static String CHAT_HACKER_PREFIX = "&cHacker";
 
     public static boolean GUI_HACKER = true;
 
@@ -66,5 +69,8 @@ public class Language {
         CHAT_FORMAT = config.getString("chat.format");
         GUI_HACKER = config.getBoolean("gui.hacker");
         CHAT_LOGGER = config.getBoolean("chat.logger");
+        CHAT_HIDE_NICK = config.getBoolean("chat.hide-nick.enable");
+        CHAT_STAFFER_PREFIX = config.getString("chat.hide-nick.staffer-prefix");
+        CHAT_HACKER_PREFIX = config.getString("chat.hide-nick.hacker-prefix");
     }
 }

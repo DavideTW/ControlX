@@ -92,7 +92,7 @@ public class MainCommand implements CommandExecutor {
                 sender.sendMessage(Utils.color("  &d/ControlX Set hacker <number> &8- &eSet a location of hackers"));
                 sender.sendMessage(Utils.color("  &d/ControlX Set staffer <number> &8- &eSet a location of staffers"));
                 sender.sendMessage(Utils.color("  &d/ControlX Tp hacker <number> &8- &eTp to a location of hackers"));
-                sender.sendMessage(Utils.color("  &d/ControlX Tp staffer <number> &8- &eTp a location of staffers"));
+                sender.sendMessage(Utils.color("  &d/ControlX Tp staffer <number> &8- &eTp to a location of staffers"));
                 sender.sendMessage(Utils.color("  &d/ControlX Remove <number> &8- &eRemove a location of staffers and hackers"));
             }
 

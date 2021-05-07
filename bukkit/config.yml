@@ -21,7 +21,7 @@ enable:
 chat:
   enable: true # true if you want to enable custom chat between staffer and player checked
   enable-unique: true # true if you want that staffer and player checked has a private chat ( the message between them will not be sent to others )
-  format: "&8[&cCONTROL&8] %name% &7» %message%" # Format of the custom chat
+  format: "&7[&cCONTROL&7] &a%name% &7» %message%" # Format of the custom chat
   logger: true # true if you want to log every message between staffers and hackers in console
 
 gui:

@@ -41,6 +41,8 @@ control:
       - ss
     whitelist: # List of the command whitelisted in ScreenShare
       - /Invsee
+    disconnect: # The commands executed from the console if a "hacker" disconnect while control, set to - "" if you want to disable this
+      - "ban %hacker% Slog from hack control"
 
 language: en # en (default) or it, change it, delete the file messages.yml and restart the proxy.
 

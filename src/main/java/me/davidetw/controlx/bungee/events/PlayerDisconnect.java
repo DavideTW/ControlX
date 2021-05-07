@@ -38,6 +38,11 @@ public class PlayerDisconnect implements Listener {
             ProxiedPlayer staff = ProxyServer.getInstance().getPlayer(staffer);
             if(staff != null && staff.isConnected()){
                 staff.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_SLOGGED.replaceAll("%hacker%",hacker)));
+                if (Language.CONTROL_SLOG_COMMANDS.size() > 0){
+                    for(String s : Language.CONTROL_SLOG_COMMANDS){
+                        ProxyServer.getInstance().getPluginManager().dispatchCommand(ProxyServer.getInstance().getConsole(),s.replace("%hacker%",hacker));
+                    }
+                }
                 if(Language.CONTROL_STAFFER_COUNT){
                     if (Language.DBTYPE.equals("MySQL")) {
                         ProxyServer.getInstance().getScheduler().runAsync(instance,() -> mySQL.addValueTop(staffer));

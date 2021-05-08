@@ -82,7 +82,7 @@ public class MainCommand extends Command implements TabExecutor {
 
                 if(p.hasPermission("BControlX.List")){
                     message = new TextComponent(Utils.color("  &d/BControlX list"));
-                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eShow the current control in progress.")).create()));
+                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eShow the current controls in progress.")).create()));
                     message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/BControlX list"));
                     p.sendMessage(message);
                 }
@@ -91,35 +91,35 @@ public class MainCommand extends Command implements TabExecutor {
 
                     if(p.hasPermission("BControlX.Top")){
                         message = new TextComponent(Utils.color("  &d/BControlX top"));
-                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eShow the top staffers of control.")).create()));
+                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eShow the top staffers of controls.")).create()));
                         message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/BControlX top"));
                         p.sendMessage(message);
                     }
 
                     if(p.hasPermission("BControlX.Top.Get")){
                         message = new TextComponent(Utils.color("  &d/BControlX top get <playerName>"));
-                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eShow the control of a staffer.")).create()));
+                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eShow the number of controls of a staffer.")).create()));
                         message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,"/BControlX top get <playerName>"));
                         p.sendMessage(message);
                     }
 
                     if(p.hasPermission("BControlX.Top.Set")){
                         message = new TextComponent(Utils.color("  &d/BControlX top set <playerName> <amount>"));
-                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eSet the control of a staffer.")).create()));
+                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eSet the number of controls of a staffer.")).create()));
                         message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,"/BControlX top set <playerName> <amount>"));
                         p.sendMessage(message);
                     }
 
                     if(p.hasPermission("BControlX.Top.Reset")){
                         message = new TextComponent(Utils.color("  &d/BControlX top reset <playerName>"));
-                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eReset the control of a staffer.")).create()));
+                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eReset the number of controls of a staffer.")).create()));
                         message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,"/BControlX top reset <playerName>"));
                         p.sendMessage(message);
                     }
 
                     if(p.hasPermission("BControlX.Top.Delete")){
                         message = new TextComponent(Utils.color("  &d/BControlX top delete"));
-                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eDelete the top.")).create()));
+                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eDelete the top of staffer.")).create()));
                         message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/BControlX top delete"));
                         p.sendMessage(message);
                     }
@@ -130,14 +130,14 @@ public class MainCommand extends Command implements TabExecutor {
 
                     if (p.hasPermission("BControlX.Info")){
                         message = new TextComponent(Utils.color("  &d/BControlX info <playerName>"));
-                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eShow general info about control of a player.")).create()));
+                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eShow general info about the controls of a player.")).create()));
                         message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,"/BControlX info <playerName>"));
                         p.sendMessage(message);
                     }
 
                     if (p.hasPermission("BControlX.Info.Inspect")){
                         message = new TextComponent(Utils.color("  &d/BControlX info <playerName> <number>"));
-                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eShow info about the control number given.")).create()));
+                        message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eShow info about a specified control of a player.")).create()));
                         message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND,"/BControlX info <playerName> <number>"));
                         p.sendMessage(message);
                     }
@@ -168,19 +168,19 @@ public class MainCommand extends Command implements TabExecutor {
                 sender.sendMessage(Utils.colorConsole("  &d/BControlX &8- &eShow this menu"));
                 sender.sendMessage(Utils.colorConsole("  &d/BControlX reload &8- &eReload the plugin"));
                 //sender.sendMessage(Utils.colorConsole("  &d/BControlX set &8- &eImposta il server dei controlli"));
-                sender.sendMessage(Utils.colorConsole("  &d/BControlX list &8- &eShow the current control in progress"));
+                sender.sendMessage(Utils.colorConsole("  &d/BControlX list &8- &eShow the current controls in progress"));
 
                 if (Language.CONTROL_STAFFER_COUNT){
-                    sender.sendMessage(Utils.colorConsole("  &d/BControlX top &8- &eShow the top staffers of control"));
-                    sender.sendMessage(Utils.colorConsole("  &d/BControlX top get <playerName> &8- &eShow the control of a staffer"));
-                    sender.sendMessage(Utils.colorConsole("  &d/BControlX top set <playerName> <amount> &8- &eSet the control of a staffer"));
-                    sender.sendMessage(Utils.colorConsole("  &d/BControlX top reset <playerName> &8- &eReset the control of a staffer"));
-                    sender.sendMessage(Utils.colorConsole("  &d/BControlX top delete &8- &eDelete the top"));
+                    sender.sendMessage(Utils.colorConsole("  &d/BControlX top &8- &eShow the top staffers of controls"));
+                    sender.sendMessage(Utils.colorConsole("  &d/BControlX top get <playerName> &8- &eShow the number of controls of a staffer"));
+                    sender.sendMessage(Utils.colorConsole("  &d/BControlX top set <playerName> <amount> &8- &eSet the number of controls of a staffer"));
+                    sender.sendMessage(Utils.colorConsole("  &d/BControlX top reset <playerName> &8- &eReset the number of controls of a staffer"));
+                    sender.sendMessage(Utils.colorConsole("  &d/BControlX top delete &8- &eDelete the top of staffer"));
                 }
 
                 if (Language.SAVE_CONTROL){
-                    sender.sendMessage(Utils.colorConsole("  &d/BControlX info <playerName> &8- &eShow general info about control of a player"));
-                    sender.sendMessage(Utils.colorConsole("  &d/BControlX info <playerName> <number> &8- &eShow info about the control number given"));
+                    sender.sendMessage(Utils.colorConsole("  &d/BControlX info <playerName> &8- &eShow general info about the controls of a player"));
+                    sender.sendMessage(Utils.colorConsole("  &d/BControlX info <playerName> <number> &8- &eShow info about a specified control of a player"));
                 }
 
                 sender.sendMessage(Utils.colorConsole("  &d/Control <playerName> &8- &eControl a player"));

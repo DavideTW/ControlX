@@ -122,7 +122,7 @@ public class FinishCommand extends Command implements TabExecutor {
                 TextComponent message = new TextComponent(Utils.colorPrefix(Language.FINISHING.replaceAll("%hacker%",name).replaceAll("%staff%",p.getName())));
                 message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eClick to view information about the control.")).create()));
                 message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/BControlX info " + name + " " + c.getId()));
-                p.sendMessage(message);
+                q.sendMessage(message);
             }
         }
 

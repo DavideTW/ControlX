@@ -33,7 +33,7 @@ public class MainCommand extends Command implements TabExecutor {
     private final FileManager fileManager;
     private final ControlUtils controlUtils;
     private final TabComplete tabComplete;
-    private final MySQL mySQL;
+    private MySQL mySQL;
 
     private final ConfigurationProvider provider = ConfigurationProvider.getProvider(YamlConfiguration.class);
 
@@ -210,6 +210,7 @@ public class MainCommand extends Command implements TabExecutor {
                             instance.createMySQL();
                         }
 
+                        setMySQL(instance.getMySQL());
                         mySQL.dataSource();
                     }
                 } catch (IOException e) {
@@ -475,9 +476,9 @@ public class MainCommand extends Command implements TabExecutor {
                             }
 
                             mySQL.resetValue(name,"ControlX_Top");
-                        });
 
-                        sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_RESET_PLAYER_AMOUNT.replaceAll("%name%",name)));
+                            sender.sendMessage(Utils.colorConsolePrefix(Language.TOP_RESET_PLAYER_AMOUNT.replaceAll("%name%",name)));
+                        });
                     } else{
                         Object amount = fileManager.getCount().get("amount." + name);
 
@@ -730,5 +731,9 @@ public class MainCommand extends Command implements TabExecutor {
     @Override
     public Iterable<String> onTabComplete(CommandSender commandSender, String[] args) {
         return tabComplete.onTabComplete(commandSender,args);
+    }
+
+    public void setMySQL(MySQL mySQL) {
+        this.mySQL = mySQL;
     }
 }

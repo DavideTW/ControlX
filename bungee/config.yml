@@ -59,14 +59,14 @@ return:
 title:
   enabled: true # true if you want to enable the title in the Screen of the player checked.
   title: '&4Hack Control!' # The message of the title, ChatColor enabled
-  stay: 100
+  stay: 100 # in Ticks
   fadein: 10
   fadeout: 10
 
 subtitle:
   enabled: true # true if you want to enable the subTitle in the Screen of the player checked.
   subtitle: '&cDon''t slog!' # The message of the subTitle, ChatColor enabled
-  stay: 100
+  stay: 100 # in Ticks
   fadein: 10
   fadeout: 10
 

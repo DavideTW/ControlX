@@ -46,7 +46,7 @@ public class TabComplete {
                         suggestion.add("reset");
                     }
                     if (sender.hasPermission("BControlX.Top.Delete")) {
-                        suggestion.add("reset");
+                        suggestion.add("delete");
                     }
                 }
                 if (sender.hasPermission("BControlX.Info") && args[0].equalsIgnoreCase("info")){

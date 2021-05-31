@@ -1,0 +1,233 @@
+package me.davidetw.controlx.velocity;
+
+import com.zaxxer.hikari.HikariDataSource;
+import me.davidetw.controlx.velocity.file.Language;
+import me.davidetw.controlx.velocity.utils.Utils;
+import me.davidetw.controlx.velocity.utils.object.ControlDB;
+import me.davidetw.controlx.velocity.utils.object.ControlTop;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.List;
+
+public class MySQL {
+
+    private final ControlXVelocity instance;
+    private HikariDataSource hikari;
+
+    public MySQL(ControlXVelocity instance){
+        this.instance = instance;
+        dataSource();
+        instance.getServer().getScheduler().buildTask(instance,this::createTable).schedule();
+    }
+
+    public void disconnect() {
+        if (hikari != null) {
+            hikari.close();
+            instance.getLogger().info((Utils.colorPrefixInternal("&eMySQL disconnected.")));
+        }
+    }
+
+    public void dataSource() {
+        String address = Language.SQLHOST;
+        String name = Language.SQLDATABASE;
+        String username = Language.SQLUSERNAME;
+        String password = Language.SQLPASSWORD;
+        int port = Language.SQLPORT;
+        hikari = new HikariDataSource();
+        String jdbc = "jdbc:mysql://{address}:{port}/{db}";
+        jdbc = jdbc.replace("{address}", address);
+        jdbc = jdbc.replace("{port}", String.valueOf(port));
+        jdbc = jdbc.replace("{db}", name);
+        hikari.setPoolName("ControlX");
+        hikari.setJdbcUrl(jdbc);
+        hikari.setUsername(username);
+        hikari.setPassword(password);
+        hikari.addDataSourceProperty("cachePrepStmts", true);
+        hikari.addDataSourceProperty("prepStmtCacheSize", 250);
+        hikari.addDataSourceProperty("prepStmtCacheSqlLimit", 2048);
+        hikari.addDataSourceProperty("useServerPrepStmts", true);
+        hikari.addDataSourceProperty("cacheResultSetMetadata", true);
+        hikari.addDataSourceProperty("autoReconnect",true);
+        hikari.setMaximumPoolSize(10);
+        hikari.setMaxLifetime(60 * 60 * 1000);
+        hikari.setConnectionTimeout(30000);
+        if (hikari != null){
+            instance.getLogger().info((Utils.colorPrefixInternal("&eMySQL connected :)")));
+        }
+    }
+
+    private void createTable() {
+        if (Language.SAVE_CONTROL){
+            String query = "CREATE TABLE IF NOT EXISTS ControlX_History (id INT, name VARCHAR(30), staffer VARCHAR (30), duration VARCHAR(10), startDate VARCHAR(20), endDate VARCHAR(20));";
+            execute(query);
+        }
+        if(Language.CONTROL_STAFFER_COUNT){
+            String query = "CREATE TABLE IF NOT EXISTS ControlX_Top (name VARCHAR(30), value INT);";
+            execute(query);
+        }
+    }
+
+    public void addValueTop(String name) {
+        if (isPresent("ControlX_Top", name)) {
+            int controlli = getControlliStaffer(name);
+            controlli++;
+            String query = "UPDATE ControlX_Top SET value='" + controlli + "' WHERE name='" + name + "';";
+            execute(query);
+        } else {
+            String query = "INSERT INTO ControlX_Top (name, value) VALUES ('" + name + "', '1');";
+            execute(query);
+        }
+    }
+
+    public void addControllo(int id, String name, String staffer, String duration, String startDate, String endDate) {
+        String query = "INSERT INTO ControlX_History (id, name, staffer, duration, startDate, endDate) VALUES ('" + id + "', '" + name + "', '" + staffer + "', '" + duration + "', '" + startDate + "', '" + endDate + "');";
+        execute(query);
+    }
+
+    public ControlDB getControllo(String name, int id){
+        try (Connection connection = hikari.getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT * FROM ControlX_History WHERE name LIKE '" + name + "' AND id='" + id + "';");
+             PreparedStatement statement2 = connection.prepareStatement("SELECT * FROM ControlX_History WHERE name LIKE '" + name + "' AND id='1';");
+             ResultSet result = statement.executeQuery()){
+            String hacker = "";
+            String dateLast = "";
+            String dateFirst = "";
+            while(result.next()){
+                hacker = result.getString("name");
+                dateLast = result.getString("endDate");
+            }
+            ResultSet result2 = statement2.executeQuery();
+            while(result2.next()){
+                dateFirst = result2.getString("endDate");
+            }
+            return new ControlDB(hacker,dateLast,dateFirst,"");
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public ControlDB getControlloInspect(String name, int id){
+        try (Connection connection = hikari.getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT * FROM ControlX_History WHERE name LIKE '" + name + "' AND id='" + id + "';");
+             ResultSet result = statement.executeQuery()){
+            String hacker = "";
+            String dateLast = "";
+            String dateFirst = "";
+            String staffer = "";
+            while(result.next()){
+                hacker = result.getString("name");
+                dateLast = result.getString("endDate");
+                dateFirst = result.getString("startDate");
+                staffer = result.getString("staffer");
+            }
+            return new ControlDB(hacker,dateLast,dateFirst,staffer);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+            return null;
+    }
+
+    public void getTop(List<ControlTop> list) {
+        try (Connection connection = hikari.getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT * FROM ControlX_Top ORDER BY value DESC LIMIT 10;");
+             ResultSet result = statement.executeQuery()){
+            while (result.next()) {
+                list.add(new ControlTop(result.getString("name"),result.getInt("value")));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public int getControlliStaffer(String value) {
+        try (Connection connection = hikari.getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT * FROM ControlX_Top WHERE name='" + value + "';");
+             ResultSet result = statement.executeQuery()){
+            if (result.next()) {
+                return result.getInt("value");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return -1;
+    }
+
+    public void resetValue(String name,String table) {
+        String query = "DELETE FROM " + table + " WHERE name='" + name + "';";
+        execute(query);
+    }
+
+    public void updateValue(String name, int value, String table) {
+        String query = "UPDATE " + table + " SET value='" + value + "' WHERE name='" + name + "';";
+        execute(query);
+    }
+
+    public void clearTable(String table) {
+        String query = "DELETE FROM " + table + ";";
+        execute(query);
+    }
+
+    public boolean hasNoValue(String name, String table) {
+        try (Connection connection = hikari.getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT * FROM " + table + " WHERE name='" + name + "';");
+             ResultSet result = statement.executeQuery();){
+            if (result.next()) {
+                return result.getInt("value") == 0;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    public boolean isPresent(String table, String value) {
+        try (Connection connection = hikari.getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT * FROM " + table + " WHERE name LIKE '" + value + "';");
+             ResultSet result = statement.executeQuery()){
+            if (result.next()) {
+                return true;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    public int getLastIdWithName(String table, String name) {
+        int id = 0;
+        try (Connection connection = hikari.getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT * FROM " + table + " WHERE name LIKE '" + name + "';");
+             ResultSet result = statement.executeQuery()){
+            while (result.next()) {
+                id = result.getInt("id");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return id;
+    }
+
+    public boolean isEmpty(String table){
+        try (Connection connection = hikari.getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT * FROM " + table + ";");
+             ResultSet result = statement.executeQuery()){
+            return !result.next();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return true;
+    }
+
+    private void execute(String sql){
+        try (Connection connection = hikari.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)){
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}

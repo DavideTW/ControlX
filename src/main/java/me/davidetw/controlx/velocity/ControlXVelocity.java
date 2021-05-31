@@ -150,9 +150,9 @@ public class ControlXVelocity {
                     if (!mySQL.isEmpty("ControlX_Top")) {
                         controlUtils.calcTop();
                     }
-                }// else if (fileManager.getCount().getSection("amount").getKeys().size() != 0){
+                } else if (fileManager.getAmount() != null){
                     controlUtils.calcTop();
-                //}
+                }
             }).repeat(Language.CALC_TOP_TIME,TimeUnit.SECONDS).schedule();
         }
     }

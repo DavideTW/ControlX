@@ -63,7 +63,7 @@ public class ControlXVelocity {
     }
 
     @Subscribe
-    public void onInitialize(ProxyShutdownEvent event) {
+    public void onShutdown(ProxyShutdownEvent event) {
         if (mySQL != null){
             mySQL.disconnect();
         }

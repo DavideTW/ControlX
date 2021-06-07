@@ -36,6 +36,7 @@ public class PlayerDisconnect implements Listener {
             String hacker = c.getHacker();
             String staffer = c.getStaffer();
             ProxiedPlayer staff = ProxyServer.getInstance().getPlayer(staffer);
+            controlUtils.getControl().remove(c);
             if(staff != null && staff.isConnected()){
                 staff.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_SLOGGED.replaceAll("%hacker%",hacker)));
                 if (Language.CONTROL_SLOG_COMMANDS.size() > 0){
@@ -68,7 +69,6 @@ public class PlayerDisconnect implements Listener {
                     }
                 }
             }
-            controlUtils.getControl().remove(c);
         }
     }
 }

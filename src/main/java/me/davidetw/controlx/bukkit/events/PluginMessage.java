@@ -36,46 +36,48 @@ public class PluginMessage implements PluginMessageListener {
             return;
         }
 
-        ByteArrayDataInput in = ByteStreams.newDataInput(bytes);
-        String[] message = in.readUTF().split(":");
-        String staffer = message[0];
-        String hacker = message[1];
+        Bukkit.getScheduler().runTaskLater(instance, () -> {
+            ByteArrayDataInput in = ByteStreams.newDataInput(bytes);
+            String[] message = in.readUTF().split(":");
+            String staffer = message[0];
+            String hacker = message[1];
 
-        Player p = Bukkit.getPlayerExact(staffer);
-        Player q = Bukkit.getPlayerExact(hacker);
+            Player p = Bukkit.getPlayerExact(staffer);
+            Player q = Bukkit.getPlayerExact(hacker);
 
-        if(channel.equalsIgnoreCase("controlx:control")){
+            if(channel.equalsIgnoreCase("controlx:control")){
 
-            if (p == null || q == null){
-                Bukkit.getConsoleSender().sendMessage(Utils.colorPrefixInternal("&cError while finding a player from the control... is the two players allowed to connect to server?"));
-                return;
-            }
+                if (p == null || q == null){
+                    Bukkit.getConsoleSender().sendMessage(Utils.colorPrefixInternal("&cError while finding a player from the control... is the two players allowed to connect to server?"));
+                    return;
+                }
 
-            ControlLocation firstFree = locationManager.getFirstFree();
+                ControlLocation firstFree = locationManager.getFirstFree();
 
-            if (firstFree != null && firstFree.getHackerLocation() != null && firstFree.getStafferLocation() != null) {
-                locationManager.teleportPlayers(p,q,firstFree);
+                if (firstFree != null && firstFree.getHackerLocation() != null && firstFree.getStafferLocation() != null) {
+                    locationManager.teleportPlayers(p,q,firstFree);
+                }else{
+                    Bukkit.getConsoleSender().sendMessage(Utils.colorPrefixInternal("&cError while teleporting players... is the location set?"));
+                }
+
+                if (Language.GUI_HACKER){
+                    Utils.createGui(q,"hacker",fileManager);
+                    instance.getControlledClick().put(hacker,false);
+                }
+
+                instance.getControlled().put(q.getName(),p.getName());
+
             }else{
-                Bukkit.getConsoleSender().sendMessage(Utils.colorPrefixInternal("&cError while teleporting players... is the location set?"));
+                ControlLocation locationPlayer = locationManager.getLocationPlayer(p);
+
+                if (locationPlayer != null){
+                    locationPlayer.setFree(true);
+                }
+
+                instance.getControlled().remove(q.getName());
+                instance.getControlledClick().remove(q.getName());
             }
-
-            if (Language.GUI_HACKER){
-                Utils.createGui(q,"hacker",fileManager);
-                instance.getControlledClick().put(hacker,false);
-            }
-
-            instance.getControlled().put(q.getName(),p.getName());
-
-        }else{
-            ControlLocation locationPlayer = locationManager.getLocationPlayer(p);
-
-            if (locationPlayer != null){
-                locationPlayer.setFree(true);
-            }
-
-            instance.getControlled().remove(q.getName());
-            instance.getControlledClick().remove(q.getName());
-        }
+        },5);
     }
 
     public void sendBungeecord(Player p, String subChannel, String message) {

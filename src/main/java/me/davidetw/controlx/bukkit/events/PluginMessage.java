@@ -74,8 +74,8 @@ public class PluginMessage implements PluginMessageListener {
                     locationPlayer.setFree(true);
                 }
 
-                instance.getControlled().remove(q.getName());
-                instance.getControlledClick().remove(q.getName());
+                instance.getControlled().remove(hacker);
+                instance.getControlledClick().remove(hacker);
             }
         },5);
     }

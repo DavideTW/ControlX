@@ -42,6 +42,8 @@ public class Language {
 
     public static boolean GUI_HACKER = true;
 
+    public static int TASK_DELAY = 5;
+
     public static void loadMessages(FileConfiguration messages){
         PREFIX = messages.getString("prefix");
 
@@ -72,5 +74,6 @@ public class Language {
         CHAT_HIDE_NICK = config.getBoolean("chat.hide-nick.enable");
         CHAT_STAFFER_PREFIX = config.getString("chat.hide-nick.staffer-prefix");
         CHAT_HACKER_PREFIX = config.getString("chat.hide-nick.hacker-prefix");
+        TASK_DELAY = config.getInt("task-delay");
     }
 }

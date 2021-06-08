@@ -77,7 +77,7 @@ public class PluginMessage implements PluginMessageListener {
                 instance.getControlled().remove(hacker);
                 instance.getControlledClick().remove(hacker);
             }
-        },5);
+        },Language.TASK_DELAY);
     }
 
     public void sendBungeecord(Player p, String subChannel, String message) {

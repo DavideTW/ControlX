@@ -10,6 +10,9 @@
 # DOCS: https://docs.tw-project.it/
 #
 
+task-delay: 5 # Ticks delay for the task of the plugin Message.
+# Increase it if the plugin can not find the players after the command /ss (in bungeecord the plugin message can reach the bukkit server before the players, so the plugin does not find the players to teleport)
+
 enable:
   # true if you want to block the event at the player checked
   playerMoveEvent: false

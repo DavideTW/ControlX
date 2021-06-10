@@ -35,6 +35,7 @@ message:
 server:
   not-set: '&eIl server dei controlli non risulta settato.'
   offline: '&cIl server dei &econtrolli&c risulta &4offline&e.'
+  null: '&cIl server dei &econtrolli&c risulta &4nullo&e. &cControlla il config'
 
 top:
   header:

@@ -65,7 +65,14 @@ public class ControlCommand implements SimpleCommand {
             return;
         }
 
-        RegisteredServer server = instance.getServer().getServer(Language.SERVER).get();
+        Optional<RegisteredServer> serverInfo = instance.getServer().getServer(Language.SERVER);
+
+        if (!serverInfo.isPresent()) {
+            p.sendMessage(Utils.colorPrefix(Language.SERVER_NULL));
+            return;
+        }
+
+        RegisteredServer server = serverInfo.get();
 
         String ip = server.getServerInfo().getAddress().toString().replaceAll("/", "").split(":")[0];
         String port = server.getServerInfo().getAddress().toString().replaceAll("/", "").split(":")[1];

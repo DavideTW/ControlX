@@ -44,6 +44,7 @@ public class Language {
 
     public static String SERVER_NOT_SET = "&eIl server dei controlli non risulta settato. Settalo nel config.";
     public static String SERVER_OFFLINE = "&cIl server dei &econtrolli&c risulta &4offline&e.";
+    public static String SERVER_NULL = "&cIl server dei &econtrolli&c risulta &4nullo&e. &cControlla il config";
     //public static String SERVER_SET = "&eHai impostato &a&n%server%&r&e come server dei controlli.";
     //public static String SERVER_ALREADY = "&a&n%server%&r&e e' gia' settato come server dei controlli.";
 
@@ -150,6 +151,7 @@ public class Language {
 
         SERVER_NOT_SET = Utils.color((String) server.get("not-set"));
         SERVER_OFFLINE = Utils.color((String) server.get("offline"));
+        SERVER_NULL = Utils.color((String) server.get("null"));
         //SERVER_SET = Utils.color(config.get("server.set"));
         //SERVER_ALREADY = Utils.color(config.get("server.already"));
 

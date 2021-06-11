@@ -151,7 +151,7 @@ public class Language {
 
         SERVER_NOT_SET = Utils.color((String) server.get("not-set"));
         SERVER_OFFLINE = Utils.color((String) server.get("offline"));
-        SERVER_NULL = Utils.color((String) server.get("null"));
+        SERVER_NULL = Utils.color((String) server.get(null));
         //SERVER_SET = Utils.color(config.get("server.set"));
         //SERVER_ALREADY = Utils.color(config.get("server.already"));
 

@@ -62,6 +62,11 @@ public class ControlCommand extends Command implements TabExecutor {
 
         ServerInfo server = ProxyServer.getInstance().getServerInfo(Language.SERVER);
 
+        if (server.getSocketAddress() == null) {
+            p.sendMessage(Utils.colorConsolePrefix(Language.SERVER_NULL));
+            return;
+        }
+
         String ip = server.getSocketAddress().toString().replaceAll("/","").split(":")[0];
         String port = server.getSocketAddress().toString().replaceAll("/","").split(":")[1];
 

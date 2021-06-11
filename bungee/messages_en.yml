@@ -33,7 +33,7 @@ message:
 server:
   not-set: '&eThe server of controls is not set. Configure it via config.yml!'
   offline: '&cThe server of &econtrols&c is &4offline&e.'
-  null: '&cThe server of &econtrols&c is &4null&e. &cChek config.yml'
+  null: '&cThe server of &econtrols&c is &4null&e. &cCheck config.yml'
 
 top:
   header:

@@ -17,8 +17,10 @@ import net.md_5.bungee.api.plugin.Command;
 import net.md_5.bungee.api.plugin.TabExecutor;
 
 import java.io.IOException;
+import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.Socket;
+import java.net.UnknownHostException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -68,6 +70,15 @@ public class ControlCommand extends Command implements TabExecutor {
         }
 
         String ip = server.getSocketAddress().toString().replaceAll("/","").split(":")[0];
+
+        if (ip.equals("localhost") || ip.equals("127.0.0.1") || ip.equals("localhost127.0.0.1")){
+            try {
+                ip = InetAddress.getLocalHost().toString().split("/")[1];
+            } catch (UnknownHostException e) {
+                e.printStackTrace();
+            }
+        }
+
         String port = server.getSocketAddress().toString().replaceAll("/","").split(":")[1];
 
         if (!isOnline(ip,port)){

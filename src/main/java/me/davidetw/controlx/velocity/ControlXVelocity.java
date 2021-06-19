@@ -157,7 +157,7 @@ public class ControlXVelocity {
         }
     }
 
-    public String getVersion(){ return "1.1.2"; }
+    public String getVersion(){ return "1.1.3"; }
 
     public String getNome(){ return "ControlX"; }
 

@@ -145,7 +145,7 @@ public class MainCommand implements CommandExecutor {
                 if (checkPerm(sender,"Set")){
                     Player p = (Player)sender;
 
-                    locationManager.loadLocation(p.getLocation(), arg1.equals("staffer"),1);
+                    locationManager.saveLocation(fileManager.getLocationFileManager(), p.getLocation(), arg1.toLowerCase(),1);
                     sender.sendMessage(Utils.colorPrefix(Language.LOCATION_SAVED.replace("%type%",arg1).replace("%num%","" + 1)));
                 }
 
@@ -188,7 +188,7 @@ public class MainCommand implements CommandExecutor {
                             return true;
                         }
 
-                        locationManager.loadLocation(p.getLocation(), arg1.equals("staffer"),i);
+                        locationManager.saveLocation(fileManager.getLocationFileManager(), p.getLocation(), arg1.toLowerCase(),i);
                         sender.sendMessage(Utils.colorPrefix(Language.LOCATION_SAVED.replace("%type%",arg1).replace("%num%",num)));
                     }
                 }

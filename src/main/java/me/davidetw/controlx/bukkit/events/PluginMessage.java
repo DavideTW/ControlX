@@ -36,16 +36,16 @@ public class PluginMessage implements PluginMessageListener {
             return;
         }
 
-        Bukkit.getScheduler().runTaskLater(instance, () -> {
-            ByteArrayDataInput in = ByteStreams.newDataInput(bytes);
-            String[] message = in.readUTF().split(":");
-            String staffer = message[0];
-            String hacker = message[1];
+        ByteArrayDataInput in = ByteStreams.newDataInput(bytes);
+        String[] message = in.readUTF().split(":");
+        String staffer = message[0];
+        String hacker = message[1];
 
-            Player p = Bukkit.getPlayerExact(staffer);
-            Player q = Bukkit.getPlayerExact(hacker);
+        if (channel.equalsIgnoreCase("controlx:control")){
+            Bukkit.getScheduler().runTaskLater(instance, () -> {
 
-            if(channel.equalsIgnoreCase("controlx:control")){
+                Player p = Bukkit.getPlayerExact(staffer);
+                Player q = Bukkit.getPlayerExact(hacker);
 
                 if (p == null || q == null){
                     Bukkit.getConsoleSender().sendMessage(Utils.colorPrefixInternal("&cError while finding a player from the control... is the two players allowed to connect to server?"));
@@ -66,18 +66,20 @@ public class PluginMessage implements PluginMessageListener {
                 }
 
                 instance.getControlled().put(q.getName(),p.getName());
+            },Language.TASK_DELAY);
+        }else{
+            Player p = Bukkit.getPlayerExact(staffer);
 
-            }else{
-                ControlLocation locationPlayer = locationManager.getLocationPlayer(p);
+            ControlLocation locationPlayer = locationManager.getLocationPlayer(p);
 
-                if (locationPlayer != null){
-                    locationPlayer.setFree(true);
-                }
-
-                instance.getControlled().remove(hacker);
-                instance.getControlledClick().remove(hacker);
+            if (locationPlayer != null){
+                locationPlayer.setFree(true);
             }
-        },Language.TASK_DELAY);
+
+            instance.getControlled().remove(hacker);
+            instance.getControlledClick().remove(hacker);
+        }
+
     }
 
     public void sendBungeecord(Player p, String subChannel, String message) {

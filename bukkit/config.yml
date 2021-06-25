@@ -20,6 +20,7 @@ enable:
   blockBreakEvent: true
   blockPlaceEvent: true
   entityDamageByEntityEvent: true
+  entityDamage: true
 
 chat:
   enable: true # true if you want to enable custom chat between staffer and player checked

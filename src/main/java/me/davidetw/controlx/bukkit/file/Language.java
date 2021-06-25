@@ -30,6 +30,7 @@ public class Language {
     public static boolean ENABLE_DROP = true;
     public static boolean ENABLE_BREAK = true;
     public static boolean ENABLE_PLACE = true;
+    public static boolean ENABLE_DAMAGE_BY_ENTITY = true;
     public static boolean ENABLE_DAMAGE = true;
 
     public static boolean ENABLE_CHAT = true;
@@ -65,7 +66,8 @@ public class Language {
         ENABLE_DROP = config.getBoolean("enable.playerDropItemEvent");
         ENABLE_BREAK = config.getBoolean("enable.blockBreakEvent");
         ENABLE_PLACE = config.getBoolean("enable.blockPlaceEvent");
-        ENABLE_DAMAGE = config.getBoolean("enable.entityDamageByEntityEvent");
+        ENABLE_DAMAGE_BY_ENTITY = config.getBoolean("enable.entityDamageByEntityEvent");
+        ENABLE_DAMAGE = config.getBoolean("enable.entityDamage");
         ENABLE_CHAT = config.getBoolean("chat.enable");
         ENABLE_UNIQUE_CHAT = config.getBoolean("chat.enable-unique");
         CHAT_FORMAT = config.getString("chat.format");

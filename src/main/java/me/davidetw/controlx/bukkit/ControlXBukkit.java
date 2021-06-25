@@ -87,8 +87,11 @@ public class ControlXBukkit extends JavaPlugin {
         if (Language.ENABLE_PLACE){
             getServer().getPluginManager().registerEvents(new BlockPlace(this),this);
         }
-        if (Language.ENABLE_DAMAGE){
+        if (Language.ENABLE_DAMAGE_BY_ENTITY){
             getServer().getPluginManager().registerEvents(new EntityDamageByEntity(this),this);
+        }
+        if (Language.ENABLE_DAMAGE){
+            getServer().getPluginManager().registerEvents(new EntityDamage(this),this);
         }
         if (Language.ENABLE_CHAT){
             getServer().getPluginManager().registerEvents(new PlayerChat(this),this);

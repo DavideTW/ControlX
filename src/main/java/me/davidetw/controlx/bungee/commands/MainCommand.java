@@ -59,7 +59,7 @@ public class MainCommand extends Command implements TabExecutor {
                 }
 
                 p.sendMessage(Utils.colorConsole(""));
-                p.sendMessage(Utils.colorConsole("  &eControlX&bVelocity  "));
+                p.sendMessage(Utils.colorConsole("  &eControlX&bBungee  "));
                 p.sendMessage(Utils.colorConsole(""));
 
                 TextComponent message = new TextComponent(Utils.color("  &d/BControlX"));

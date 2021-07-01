@@ -55,7 +55,7 @@ public class MainCommand implements SimpleCommand {
                 }
 
                 p.sendMessage(Utils.colorConsole(""));
-                p.sendMessage(Utils.colorConsole("  &eControlX&bBungee  "));
+                p.sendMessage(Utils.colorConsole("  &eControlX&bVelocity  "));
                 p.sendMessage(Utils.colorConsole(""));
 
                 Component message = Utils.colorConsole("  &d/BControlX")

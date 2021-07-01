@@ -26,6 +26,8 @@ public class ControlXBungee extends Plugin {
     private MySQL mySQL;
     private License license;
 
+    private static boolean newVersion = false;
+
     //private boolean isAuthMeEnabled = false;
     //private AuthPlayerManager authPlayerManager;
 
@@ -44,8 +46,13 @@ public class ControlXBungee extends Plugin {
                 registerListener();
                 sendInfo();
                 runTop();
+                checkVersion();
             }
         });
+    }
+
+    private void checkVersion() {
+        newVersion = (ProxyServer.getInstance().getVersion().contains("1.16") || ProxyServer.getInstance().getVersion().contains("1.17"));
     }
 
     @Override
@@ -145,6 +152,8 @@ public class ControlXBungee extends Plugin {
     public TabComplete getTabComplete() { return tabComplete; }
 
     public MySQL getMySQL() { return mySQL; }
+
+    public static boolean isNewVersion() { return newVersion; }
 
     //public AuthPlayerManager getAuthPlayerManager() { return authPlayerManager; }
 

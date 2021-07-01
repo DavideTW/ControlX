@@ -23,12 +23,19 @@ public class ControlXBukkit extends JavaPlugin {
     private final HashMap<String,String> controlled = new HashMap<>();
     private final HashMap<String,Boolean> controlledClick = new HashMap<>();
 
+    private static boolean isNewVersion = false;
+
     @Override
     public void onEnable() {
         createLoad();
         registerListener();
         registerCommands();
         sendInfo();
+        checkVersion();
+    }
+
+    private void checkVersion() {
+        isNewVersion = (Bukkit.getVersion().contains("1.16") || Bukkit.getVersion().contains("1.17"));
     }
 
     @Override
@@ -114,4 +121,6 @@ public class ControlXBukkit extends JavaPlugin {
     public PluginMessage getPluginMessage() { return pluginMessage; }
 
     public LocationManager getLocationManager() { return locationManager; }
+
+    public static boolean isNewVersion() { return isNewVersion; }
 }

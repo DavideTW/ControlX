@@ -1,9 +1,10 @@
 package me.davidetw.controlx.bukkit.utils;
 
+import me.davidetw.controlx.bukkit.ControlXBukkit;
 import me.davidetw.controlx.bukkit.file.FileManager;
 import me.davidetw.controlx.bukkit.file.Language;
+import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
@@ -16,20 +17,34 @@ import org.bukkit.util.NumberConversions;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 public class Utils {
 
-    public static String color(String s){ return ChatColor.translateAlternateColorCodes('&',s); }
+    public static final Pattern pattern = Pattern.compile("#[a-fA-F0-9]{6}");
+
+    public static String color(String s){
+        if (ControlXBukkit.isNewVersion()){
+            Matcher match = pattern.matcher(s);
+            while(match.find()){
+                String color = s.substring(match.start(), match.end());
+                s = s.replace(color, ChatColor.of(color) + "");
+                match = pattern.matcher(s);
+            }
+        }
+        return ChatColor.translateAlternateColorCodes('&',s);
+    }
 
     public static List<String> color(List<String> lore){ return lore.stream().map(Utils::color).collect(Collectors.toList()); }
 
     public static String colorPrefix(String s){
-        return ChatColor.translateAlternateColorCodes('&', Language.PREFIX + s);
+        return color(Language.PREFIX + s);
     }
 
     public static String colorPrefixInternal(String s){
-        return ChatColor.translateAlternateColorCodes('&', Language.PREFIX_INTERNAL + s);
+        return color(Language.PREFIX_INTERNAL + s);
     }
 
     public static void createGui(Player p, String name, FileManager fileManager) {

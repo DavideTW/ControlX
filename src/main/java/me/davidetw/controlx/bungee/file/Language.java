@@ -1,10 +1,11 @@
 package me.davidetw.controlx.bungee.file;
 
 import me.davidetw.controlx.bungee.utils.Utils;
+import me.davidetw.controlx.bungee.utils.object.SpecialMessage;
+import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.config.Configuration;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class Language {
 
@@ -37,6 +38,8 @@ public class Language {
     public static String PLAYER_NOT_FOUND = "&cPlayer &4%name%&c non trovato.";
 
     public static String CONTROLLING = "&e%staff%&c sta controllando &4%hacker%.";
+    public static String CONTROLLING_INFO_MESSAGE = "&eYou are checking the player: %hacker%";
+    public static Set<SpecialMessage> CONTROLLING_INFO_SPECIAL_MESSAGES = new HashSet<>();
     public static String FINISHING = "&e%staff%&c ha finito di controllare &4%hacker%.";
     public static String FINISHINGHACKER = "&aControllo terminato. Grazie della pazienza!";
     public static String RELOAD = "&aPlugin ricaricato correttamente!";
@@ -133,7 +136,10 @@ public class Language {
         PLAYER_SLOGGED = Utils.color(config.getString("player.slogged"));
         PLAYER_NOT_FOUND = Utils.color(config.getString("player.not-found"));
 
-        CONTROLLING = Utils.color(config.getString("message.control"));
+        CONTROLLING = Utils.color(config.getString("message.control.broadcast"));
+        CONTROLLING_INFO_MESSAGE = Utils.color(config.getString("message.control.info.message"));
+        Configuration messages = config.getSection("message.control.info.special-messages");
+        loadSpecialMessages(messages);
         FINISHING = Utils.color(config.getString("message.finish"));
         RELOAD = Utils.color(config.getString("message.reload"));
         FINISHINGHACKER = Utils.color(config.getString("message.finish-hacker"));
@@ -195,6 +201,19 @@ public class Language {
             SQLUSERNAME = config.getString("database.MySQL.username");
             SQLPASSWORD = config.getString("database.MySQL.password");
             SQLPORT = config.getInt("database.MySQL.port");
+        }
+    }
+
+    private static void loadSpecialMessages(Configuration messages){
+        for(String special : messages.getKeys()){
+            String text = messages.getString(special + "." + "text");
+            String hover = messages.getString(special + "." + "hover");
+            String clickAction = messages.getString(special + "." +"clickAction");
+            String clickMessage = messages.getString(special + "." +"clickMessage");
+
+            SpecialMessage message = new SpecialMessage(text, hover, ClickEvent.Action.valueOf(clickAction),clickMessage);
+
+            CONTROLLING_INFO_SPECIAL_MESSAGES.add(message);
         }
     }
 

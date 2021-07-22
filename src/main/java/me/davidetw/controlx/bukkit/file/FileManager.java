@@ -74,11 +74,6 @@ public class FileManager {
         }
 
         messagesFileManager = new YamlConfiguration();
-        try {
-            messagesFileManager.load(messagesFile);
-        } catch (IOException | InvalidConfigurationException e) {
-            e.printStackTrace();
-        }
     }
 
     public void createGuiFileManager() {
@@ -100,11 +95,6 @@ public class FileManager {
         }
 
         guiFileManager = new YamlConfiguration();
-        try {
-            guiFileManager.load(guiFile);
-        } catch (IOException | InvalidConfigurationException e) {
-            e.printStackTrace();
-        }
     }
 
     public void createLocationFileManager() {

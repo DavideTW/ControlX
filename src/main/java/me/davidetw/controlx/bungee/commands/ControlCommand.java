@@ -6,10 +6,13 @@ import me.davidetw.controlx.bungee.utils.ControlUtils;
 import me.davidetw.controlx.bungee.file.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
 
+import me.davidetw.controlx.bungee.utils.object.SpecialMessage;
 import net.md_5.bungee.api.CommandSender;
 import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.Title;
 import net.md_5.bungee.api.chat.ClickEvent;
+import net.md_5.bungee.api.chat.ComponentBuilder;
+import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.config.ServerInfo;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
@@ -29,6 +32,7 @@ import java.util.List;
 public class ControlCommand extends Command implements TabExecutor {
 
     private final ControlUtils controlUtils;
+    private final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
 
     public ControlCommand(ControlXBungee instance,String... aliases){
         super("Control","",aliases);
@@ -124,9 +128,7 @@ public class ControlCommand extends Command implements TabExecutor {
             p.sendMessage(Utils.colorConsolePrefix(Language.ONLY_ONE_CONTROL.replaceAll("%hacker%",control.getHacker())));
             return;
         }
-
-        final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
-        final LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now();
         String time = dtf.format(now);
 
         Control c = new Control(p.getName(),p.getServer().getInfo().getName(),hacker.getName(),hacker.getServer().getInfo().getName(),time);
@@ -140,8 +142,10 @@ public class ControlCommand extends Command implements TabExecutor {
             hacker.connect(server);
         }
 
+        sendMessages(p,hacker.getName());
+
         if (Language.TITLE_ENABLED) {
-            final Title title = ProxyServer.getInstance().createTitle();
+            Title title = ProxyServer.getInstance().createTitle();
             title.title(new TextComponent(Language.TITLE));
             title.stay(Language.TITLE_STAY);
             title.fadeIn(Language.TITLE_FADE_IN);
@@ -150,7 +154,7 @@ public class ControlCommand extends Command implements TabExecutor {
         }
 
         if (Language.SUBTITLE_ENABLED) {
-            final Title subtitle = ProxyServer.getInstance().createTitle();
+            Title subtitle = ProxyServer.getInstance().createTitle();
             subtitle.subTitle(new TextComponent(Language.SUBTITLE));
             subtitle.stay(Language.SUBTITLE_STAY);
             subtitle.fadeIn(Language.SUBTITLE_FADE_IN);
@@ -193,5 +197,21 @@ public class ControlCommand extends Command implements TabExecutor {
             return suggestion;
         }
         return new ArrayList<>();
+    }
+
+    public void sendMessages(ProxiedPlayer player,String target){
+        player.sendMessage(Utils.colorConsolePrefix(Language.CONTROLLING_INFO_MESSAGE.replace("%hacker%",target)));
+
+        TextComponent finalText = new TextComponent("");
+        for(SpecialMessage specialMessage : Language.CONTROLLING_INFO_SPECIAL_MESSAGES){
+            TextComponent message = new TextComponent(Utils.color(specialMessage.getText()));
+
+            message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color(specialMessage.getHoverMessage())).create()));
+            message.setClickEvent(new ClickEvent(specialMessage.getClickAction(),specialMessage.getClickMessage().replace("%hacker%",target)));
+
+            finalText.addExtra(message);
+            finalText.addExtra(" ");
+        }
+        player.sendMessage(finalText);
     }
 }

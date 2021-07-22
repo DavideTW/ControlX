@@ -27,7 +27,21 @@ player:
   not-found: "&cPlayer &4%name%&c non trovato."
 
 message:
-  control: '&e%staff%&c sta controllando &4%hacker%.'
+  control:
+    broadcast: '&e%staff%&c sta controllando &4%hacker%.'
+    info:
+      message: '&eStai controllando il player: %hacker%'
+      special-messages:
+        hack:
+          text: '&7[&cHACK&7]'
+          hover: '&aClicca qui per il comando di ban per hack.'
+          clickAction: SUGGEST_COMMAND
+          clickMessage: "/Ban %hacker% Hack"
+        finish:
+          text: '&7[&aFINISH&7]'
+          hover: '&aClicca qui per finire il controllo al player.'
+          clickAction: RUN_COMMAND
+          clickMessage: "/Finish %hacker%"
   finish: '&e%staff%&c ha finito di controllare &4%hacker%.'
   reload: '&aPlugin ricaricato correttamente!'
   finish-hacker: '&aControllo terminato. Grazie della pazienza!'

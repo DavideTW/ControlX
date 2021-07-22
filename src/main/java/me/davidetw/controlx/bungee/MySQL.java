@@ -21,7 +21,7 @@ public class MySQL {
     public MySQL(ControlXBungee instance){
         this.instance = instance;
         dataSource();
-        ProxyServer.getInstance().getScheduler().runAsync(instance, this::createTable);
+        createTable();
     }
 
     public void disconnect() {

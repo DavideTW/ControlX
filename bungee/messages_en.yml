@@ -25,7 +25,21 @@ player:
   not-found: "&cPlayer &4%name%&c not found."
 
 message:
-  control: '&e%staff%&c is checking &4%hacker%.'
+  control:
+    broadcast: '&e%staff%&c is checking &4%hacker%.'
+    info:
+      message: '&eYou are checking the player: %hacker%'
+      special-messages:
+        cheating:
+          text: '&7[&cCHEAT&7]'
+          hover: '&aClick here to suggest the command of ban for cheating.'
+          clickAction: SUGGEST_COMMAND
+          clickMessage: "/Ban %hacker% Cheating"
+        finish:
+          text: '&7[&aFINISH&7]'
+          hover: '&aClick here to finish the control of the player.'
+          clickAction: RUN_COMMAND
+          clickMessage: "/Finish %hacker%"
   finish: '&e%staff%&c has finished checking &4%hacker%.'
   reload: '&aPlugin reloaded successfully!'
   finish-hacker: '&aControl finished. Thank you for the patience!'

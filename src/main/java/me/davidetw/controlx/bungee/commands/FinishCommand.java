@@ -92,7 +92,7 @@ public class FinishCommand extends Command implements TabExecutor {
         Utils.sendToBukkit("controlx:finish",p.getName() + ":" + hacker.getName(), ProxyServer.getInstance().getServerInfo(Language.SERVER));
 
         if(hacker.isConnected()){
-            hacker.sendMessage(Utils.colorConsolePrefix(Language.FINISHINGHACKER));
+            hacker.sendMessage(Utils.colorConsolePrefix(Language.FINISHING_HACKER));
         }
 
         if(Language.CONTROL_STAFFER_COUNT){

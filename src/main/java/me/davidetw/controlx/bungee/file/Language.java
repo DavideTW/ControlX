@@ -39,9 +39,9 @@ public class Language {
 
     public static String CONTROLLING = "&e%staff%&c sta controllando &4%hacker%.";
     public static String CONTROLLING_INFO_MESSAGE = "&eYou are checking the player: %hacker%";
-    public static Set<SpecialMessage> CONTROLLING_INFO_SPECIAL_MESSAGES = new HashSet<>();
+    public static List<SpecialMessage> CONTROLLING_INFO_SPECIAL_MESSAGES = new ArrayList<>();
     public static String FINISHING = "&e%staff%&c ha finito di controllare &4%hacker%.";
-    public static String FINISHINGHACKER = "&aControllo terminato. Grazie della pazienza!";
+    public static String FINISHING_HACKER = "&aControllo terminato. Grazie della pazienza!";
     public static String RELOAD = "&aPlugin ricaricato correttamente!";
 
     public static String SERVER_NOT_SET = "&eIl server dei controlli non risulta settato. Settalo nel config.";
@@ -142,7 +142,7 @@ public class Language {
         loadSpecialMessages(messages);
         FINISHING = Utils.color(config.getString("message.finish"));
         RELOAD = Utils.color(config.getString("message.reload"));
-        FINISHINGHACKER = Utils.color(config.getString("message.finish-hacker"));
+        FINISHING_HACKER = Utils.color(config.getString("message.finish-hacker"));
 
         SERVER_NOT_SET = Utils.color(config.getString("server.not-set"));
         SERVER_OFFLINE = Utils.color(config.getString("server.offline"));
@@ -205,6 +205,7 @@ public class Language {
     }
 
     private static void loadSpecialMessages(Configuration messages){
+        CONTROLLING_INFO_SPECIAL_MESSAGES.clear();
         for(String special : messages.getKeys()){
             String text = messages.getString(special + "." + "text");
             String hover = messages.getString(special + "." + "hover");

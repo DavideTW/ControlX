@@ -80,5 +80,6 @@ save:
   count:
     staffer-control: true # true if you want to count every ScreenShare ( and enable top ScreenShare ) made by staffer
     top-time: 1800 # Second of time to recalculate the top of the ScreenShare
+    console-log: true # true if you want to log the message of the calculation of the top
   control-info: true # true if you want to save information ( like date,duration etc ) of ScreenShare
 

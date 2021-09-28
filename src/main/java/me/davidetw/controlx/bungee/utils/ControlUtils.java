@@ -40,13 +40,17 @@ public class ControlUtils {
     }
 
     public void calcTop(){
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsoleInternal("&7Calculating the top..."));
+        if (Language.CALC_CONSOLE_LOG){
+            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsoleInternal("&7Calculating the top..."));
+        }
         top.clear();
 
         if (Language.DBTYPE.equals("MySQL")){
             ProxyServer.getInstance().getScheduler().runAsync(instance,() -> {
                 mySQL.getTop(top);
-                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsoleInternal("&aTop calculated successfully!"));
+                if (Language.CALC_CONSOLE_LOG) {
+                    ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsoleInternal("&aTop calculated successfully!"));
+                }
             });
         }else{
             List<ControlTop> temp = new ArrayList<>();
@@ -64,7 +68,9 @@ public class ControlUtils {
                 temp.remove(c);
             }
 
-            ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsoleInternal("&aTop calculated successfully!"));
+            if (Language.CALC_CONSOLE_LOG) {
+                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsoleInternal("&aTop calculated successfully!"));
+            }
         }
 
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("HH:mm");

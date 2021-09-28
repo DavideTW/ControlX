@@ -7,9 +7,7 @@ import me.davidetw.controlx.bungee.file.Language;
 import me.davidetw.controlx.bungee.utils.Utils;
 
 import me.davidetw.controlx.bungee.utils.object.SpecialMessage;
-import net.md_5.bungee.api.CommandSender;
-import net.md_5.bungee.api.ProxyServer;
-import net.md_5.bungee.api.Title;
+import net.md_5.bungee.api.*;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.chat.HoverEvent;
@@ -107,16 +105,6 @@ public class ControlCommand extends Command implements TabExecutor {
             p.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_EXEMPT.replaceAll("%hacker%",name)));
             return;
         }
-
-        /*if (instance.isAuthMeEnabled()){
-
-            AuthPlayer toRegister = authPlayerManager.getAuthPlayer(name);
-
-            if (!toRegister.isLogged()){
-                p.sendMessage(Utils.colorConsolePrefix(Language.NOT_LOGGED.replaceAll("%hacker%",name)));
-                return;
-            }
-        }*/
 
         if (controlUtils.getControlFromHacker(name) != null){
             p.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_ALREADY_IN_CONTROL.replaceAll("%hacker%",name)));

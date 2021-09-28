@@ -113,8 +113,8 @@ public class ControlCommand implements SimpleCommand {
             return;
         }
 
-        final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
-        final LocalDateTime now = LocalDateTime.now();
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+        LocalDateTime now = LocalDateTime.now();
         String time = dtf.format(now);
 
         Control c = new Control(p.getUsername(), p.getCurrentServer().get().getServerInfo().getName(), hacker.getUsername(), hacker.getCurrentServer().get().getServerInfo().getName(), time);

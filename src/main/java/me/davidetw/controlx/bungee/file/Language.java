@@ -77,8 +77,8 @@ public class Language {
 
     public static String SERVER = "DEFAULT";
 
-    public static Boolean TITLE_ENABLED = true;
-    public static Boolean SUBTITLE_ENABLED = true;
+    public static boolean TITLE_ENABLED = true;
+    public static boolean SUBTITLE_ENABLED = true;
 
     public static String TITLE = "&4Controllo Hack!";
     public static int TITLE_STAY = 100;
@@ -90,15 +90,16 @@ public class Language {
     public static int SUBTITLE_FADE_IN = 10;
     public static int SUBTITLE_FADE_OUT = 10;
 
-    public static Boolean RETURN_STAFFER = true;
-    public static Boolean RETURN_HACKER = true;
+    public static boolean RETURN_STAFFER = true;
+    public static boolean RETURN_HACKER = true;
 
-    public static Boolean CONTROL_STAFFER_COUNT = true;
+    public static boolean CONTROL_STAFFER_COUNT = true;
     public static int CALC_TOP_TIME = 1800;
+    public static boolean CALC_CONSOLE_LOG = true;
 
-    public static Boolean SAVE_CONTROL = true;
+    public static boolean SAVE_CONTROL = true;
 
-    public static Boolean BLOCK_COMMANDS = true;
+    public static boolean BLOCK_COMMANDS = true;
     public static List<String> COMMAND_WHITELIST = new ArrayList<>();
     public static List<String> CONTROL_ALIASES = new ArrayList<>();
     public static List<String> CONTROL_SLOG_COMMANDS = new ArrayList<>();
@@ -188,6 +189,7 @@ public class Language {
         RETURN_HACKER = config.getBoolean("return.hacker");
         CONTROL_STAFFER_COUNT = config.getBoolean("save.count.staffer-control");
         CALC_TOP_TIME = config.getInt("save.count.top-time");
+        CALC_CONSOLE_LOG = config.getBoolean("save.count.console-log");
         SAVE_CONTROL = config.getBoolean("save.control-info");
         BLOCK_COMMANDS = config.getBoolean("control.command.deny");
         COMMAND_WHITELIST = config.getStringList("control.command.whitelist");

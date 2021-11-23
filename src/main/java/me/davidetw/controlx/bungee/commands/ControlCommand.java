@@ -66,110 +66,88 @@ public class ControlCommand extends Command implements TabExecutor {
 
         ServerInfo server = ProxyServer.getInstance().getServerInfo(Language.SERVER);
 
-        if (server.getSocketAddress() == null) {
+        if (server == null || server.getSocketAddress() == null) {
             p.sendMessage(Utils.colorConsolePrefix(Language.SERVER_NULL));
             return;
         }
 
-        String ip = server.getSocketAddress().toString().replaceAll("/","").split(":")[0];
+        server.ping((result, error) -> {
+            if (error != null){
+                p.sendMessage(Utils.colorConsolePrefix(Language.SERVER_OFFLINE));
+            }else{
+                String name = args[0];
+                ProxiedPlayer hacker = ProxyServer.getInstance().getPlayer(name);
 
-        if (ip.equals("localhost") || ip.equals("127.0.0.1") || ip.equals("localhost127.0.0.1")){
-            try {
-                ip = InetAddress.getLocalHost().toString().split("/")[1];
-            } catch (UnknownHostException e) {
-                e.printStackTrace();
+                if (hacker == null || !hacker.isConnected()){
+                    p.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_EXIST.replaceAll("%hacker%",name)));
+                    return;
+                }
+
+                if (name.equalsIgnoreCase(p.getName())){
+                    p.sendMessage(Utils.colorConsolePrefix(Language.CANNOT_CONTROL_YOURSELF));
+                    return;
+                }
+
+                if (hacker.hasPermission("ControlX.Control.Exempt")){
+                    p.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_EXEMPT.replaceAll("%hacker%",name)));
+                    return;
+                }
+
+                if (controlUtils.getControlFromHacker(name) != null){
+                    p.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_ALREADY_IN_CONTROL.replaceAll("%hacker%",name)));
+                    return;
+                }
+
+                Control control = controlUtils.getControlFromStaffer(p.getName());
+                if (control != null){
+                    p.sendMessage(Utils.colorConsolePrefix(Language.ONLY_ONE_CONTROL.replaceAll("%hacker%",control.getHacker())));
+                    return;
+                }
+                LocalDateTime now = LocalDateTime.now();
+                String time = dtf.format(now);
+
+                Control c = new Control(p.getName(),p.getServer().getInfo().getName(),hacker.getName(),hacker.getServer().getInfo().getName(),time);
+                controlUtils.getControl().add(c);
+
+                if(!p.getServer().getInfo().equals(server)){
+                    p.connect(server);
+                }
+
+                if(!hacker.getServer().getInfo().equals(server)){
+                    hacker.connect(server);
+                }
+
+                sendMessages(p,hacker.getName());
+
+                if (Language.TITLE_ENABLED) {
+                    Title title = ProxyServer.getInstance().createTitle();
+                    title.title(new TextComponent(Language.TITLE));
+                    title.stay(Language.TITLE_STAY);
+                    title.fadeIn(Language.TITLE_FADE_IN);
+                    title.fadeOut(Language.TITLE_FADE_OUT);
+                    hacker.sendTitle(title);
+                }
+
+                if (Language.SUBTITLE_ENABLED) {
+                    Title subtitle = ProxyServer.getInstance().createTitle();
+                    subtitle.subTitle(new TextComponent(Language.SUBTITLE));
+                    subtitle.stay(Language.SUBTITLE_STAY);
+                    subtitle.fadeIn(Language.SUBTITLE_FADE_IN);
+                    subtitle.fadeOut(Language.SUBTITLE_FADE_OUT);
+                    hacker.sendTitle(subtitle);
+                }
+
+                for(ProxiedPlayer q : ProxyServer.getInstance().getPlayers()){
+                    if (q.hasPermission("BControlX.Control.Notify")){
+                        q.sendMessage(Utils.colorConsolePrefix(Language.CONTROLLING.replaceAll("%hacker%",name).replaceAll("%staff%",p.getName())));
+                    }
+                }
+
+                ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix(Language.CONTROLLING.replaceAll("%hacker%",name).replaceAll("%staff%",p.getName())));
+
+                Utils.sendToBukkit("controlx:control",p.getName() + ":" + hacker.getName(),server);
             }
-        }
-
-        String port = server.getSocketAddress().toString().replaceAll("/","").split(":")[1];
-
-        if (!isOnline(ip,port)){
-            p.sendMessage(Utils.colorConsolePrefix(Language.SERVER_OFFLINE));
-            return;
-        }
-
-        String name = args[0];
-        ProxiedPlayer hacker = ProxyServer.getInstance().getPlayer(name);
-
-        if (hacker == null || !hacker.isConnected()){
-            p.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_NOT_EXIST.replaceAll("%hacker%",name)));
-            return;
-        }
-
-        if (name.equalsIgnoreCase(p.getName())){
-            p.sendMessage(Utils.colorConsolePrefix(Language.CANNOT_CONTROL_YOURSELF));
-            return;
-        }
-
-        if (hacker.hasPermission("ControlX.Control.Exempt")){
-            p.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_EXEMPT.replaceAll("%hacker%",name)));
-            return;
-        }
-
-        if (controlUtils.getControlFromHacker(name) != null){
-            p.sendMessage(Utils.colorConsolePrefix(Language.PLAYER_ALREADY_IN_CONTROL.replaceAll("%hacker%",name)));
-            return;
-        }
-
-        Control control = controlUtils.getControlFromStaffer(p.getName());
-        if (control != null){
-            p.sendMessage(Utils.colorConsolePrefix(Language.ONLY_ONE_CONTROL.replaceAll("%hacker%",control.getHacker())));
-            return;
-        }
-        LocalDateTime now = LocalDateTime.now();
-        String time = dtf.format(now);
-
-        Control c = new Control(p.getName(),p.getServer().getInfo().getName(),hacker.getName(),hacker.getServer().getInfo().getName(),time);
-        controlUtils.getControl().add(c);
-
-        if(!p.getServer().getInfo().equals(server)){
-            p.connect(server);
-        }
-
-        if(!hacker.getServer().getInfo().equals(server)){
-            hacker.connect(server);
-        }
-
-        sendMessages(p,hacker.getName());
-
-        if (Language.TITLE_ENABLED) {
-            Title title = ProxyServer.getInstance().createTitle();
-            title.title(new TextComponent(Language.TITLE));
-            title.stay(Language.TITLE_STAY);
-            title.fadeIn(Language.TITLE_FADE_IN);
-            title.fadeOut(Language.TITLE_FADE_OUT);
-            hacker.sendTitle(title);
-        }
-
-        if (Language.SUBTITLE_ENABLED) {
-            Title subtitle = ProxyServer.getInstance().createTitle();
-            subtitle.subTitle(new TextComponent(Language.SUBTITLE));
-            subtitle.stay(Language.SUBTITLE_STAY);
-            subtitle.fadeIn(Language.SUBTITLE_FADE_IN);
-            subtitle.fadeOut(Language.SUBTITLE_FADE_OUT);
-            hacker.sendTitle(subtitle);
-        }
-
-        for(ProxiedPlayer q : ProxyServer.getInstance().getPlayers()){
-            if (q.hasPermission("BControlX.Control.Notify")){
-                q.sendMessage(Utils.colorConsolePrefix(Language.CONTROLLING.replaceAll("%hacker%",name).replaceAll("%staff%",p.getName())));
-            }
-        }
-
-        ProxyServer.getInstance().getConsole().sendMessage(Utils.colorConsolePrefix(Language.CONTROLLING.replaceAll("%hacker%",name).replaceAll("%staff%",p.getName())));
-
-        Utils.sendToBukkit("controlx:control",p.getName() + ":" + hacker.getName(),server);
-    }
-
-    private boolean isOnline(String ADDRESS, String PORT){
-        try {
-            Socket s = new Socket();
-            s.connect(new InetSocketAddress(ADDRESS, Integer.parseInt(PORT)), 100);
-            s.close();
-            return true;
-        } catch (IOException e) {
-            return false;
-        }
+        });
     }
 
     @Override

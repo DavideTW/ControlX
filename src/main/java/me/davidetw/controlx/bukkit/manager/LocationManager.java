@@ -82,6 +82,7 @@ public class LocationManager {
     public void loadLocations(){
         FileConfiguration locationFileManager = fileManager.getLocationFileManager();
 
+        locationList.clear();
         loadLocationType(locationFileManager,"hacker");
         loadLocationType(locationFileManager,"staffer");
     }
@@ -99,6 +100,21 @@ public class LocationManager {
             Location location = new Location(w,x,y,z,(float)yaw,(float)pitch);
             loadLocation(location, loc.equalsIgnoreCase("staffer"),i);
         }
+    }
+
+    public void setLocation(Location location, String type, int i){
+        ControlLocation controlLocation = locationList.get(i);
+
+        if (controlLocation == null){
+            controlLocation = new ControlLocation();
+        }
+
+        if (type.equalsIgnoreCase("hacker")){
+            controlLocation.setHackerLocation(location);
+        }else{
+            controlLocation.setStafferLocation(location);
+        }
+        locationList.put(i,controlLocation);
     }
 
     public void saveLocations(){
@@ -131,7 +147,7 @@ public class LocationManager {
         fileManager.saveLocation();
     }
 
-    public void saveLocation(FileConfiguration locationFileManager, Location location, String type, int i){
+    private void saveLocation(FileConfiguration locationFileManager, Location location, String type, int i){
         locationFileManager.set(type + "." + i + ".world",location.getWorld().getName());
         locationFileManager.set(type + "." + i + ".x",location.getX());
         locationFileManager.set(type + "." + i + ".y",location.getY());

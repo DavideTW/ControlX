@@ -108,6 +108,7 @@ public class MainCommand implements CommandExecutor {
 
             instance.reloadConfig();
             fileManager.loadFile();
+            locationManager.loadLocations();
 
             sender.sendMessage(Utils.colorPrefix(Language.RELOAD));
         }else if (args.length == 2){
@@ -145,7 +146,7 @@ public class MainCommand implements CommandExecutor {
                 if (checkPerm(sender,"Set")){
                     Player p = (Player)sender;
 
-                    locationManager.saveLocation(fileManager.getLocationFileManager(), p.getLocation(), arg1.toLowerCase(),1);
+                    locationManager.setLocation(p.getLocation(), arg1.toLowerCase(), 1);
                     sender.sendMessage(Utils.colorPrefix(Language.LOCATION_SAVED.replace("%type%",arg1).replace("%num%","" + 1)));
                 }
 
@@ -188,7 +189,7 @@ public class MainCommand implements CommandExecutor {
                             return true;
                         }
 
-                        locationManager.saveLocation(fileManager.getLocationFileManager(), p.getLocation(), arg1.toLowerCase(),i);
+                        locationManager.setLocation(p.getLocation(), arg1.toLowerCase(), i);
                         sender.sendMessage(Utils.colorPrefix(Language.LOCATION_SAVED.replace("%type%",arg1).replace("%num%",num)));
                     }
                 }

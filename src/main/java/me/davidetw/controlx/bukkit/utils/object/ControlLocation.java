@@ -12,6 +12,9 @@ public class ControlLocation {
     private Player staffer;
     private Player hacker;
 
+    public ControlLocation() {
+    }
+
     public ControlLocation(Location stafferLocation, Location hackerLocation) {
         this.stafferLocation = stafferLocation;
         this.hackerLocation = hackerLocation;

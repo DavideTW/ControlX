@@ -25,7 +25,7 @@ public class LocationManager {
     public LocationManager(ControlXBukkit instance) {
         this.instance = instance;
         this.fileManager = instance.getFileManager();
-        this.loadLocations();
+        Bukkit.getScheduler().runTask(instance, this::loadLocations);
     }
 
     public ControlLocation getLocationPlayer(Player player){

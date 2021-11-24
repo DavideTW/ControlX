@@ -20,15 +20,15 @@ import me.davidetw.controlx.velocity.file.FileManager;
 import me.davidetw.controlx.velocity.file.Language;
 import me.davidetw.controlx.velocity.utils.ControlUtils;
 import me.davidetw.controlx.velocity.utils.Utils;
-import org.slf4j.Logger;
 
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.concurrent.TimeUnit;
+import java.util.logging.Logger;
 
 @Plugin(id = "controlx",
         name = "ControlX",
-        version = "1.1.2",
+        version = "1.1.4",
         description = "Simple plugin that allow your staff to control a suspicious player in total safety.",
         authors = {"DavideTW,RobyFasa"})
 public class ControlXVelocity {

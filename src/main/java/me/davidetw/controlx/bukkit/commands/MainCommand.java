@@ -12,6 +12,7 @@ import net.md_5.bungee.api.chat.TextComponent;
 import org.apache.commons.lang.StringUtils;
 import org.bukkit.command.*;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.NotNull;
 
 public class MainCommand implements CommandExecutor {
 
@@ -26,7 +27,7 @@ public class MainCommand implements CommandExecutor {
     }
 
     @Override
-    public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
+    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command cmd, @NotNull String label, String[] args) {
         if (args.length == 0){
             if (sender instanceof Player){
 
@@ -108,6 +109,7 @@ public class MainCommand implements CommandExecutor {
 
             instance.reloadConfig();
             fileManager.loadFile();
+            locationManager.saveLocations();
             locationManager.loadLocations();
 
             sender.sendMessage(Utils.colorPrefix(Language.RELOAD));

@@ -163,7 +163,7 @@ public class MainCommand extends Command implements TabExecutor {
                 p.sendMessage(Utils.colorConsole(""));
             }else{
                 sender.sendMessage(Utils.colorConsole(""));
-                sender.sendMessage(Utils.colorConsole("  &eControlX&bVelocity  "));
+                sender.sendMessage(Utils.colorConsole("  &eControlX&bBungee  "));
                 sender.sendMessage(Utils.colorConsole(""));
                 sender.sendMessage(Utils.colorConsole("  &d/BControlX &8- &eShow this menu"));
                 sender.sendMessage(Utils.colorConsole("  &d/BControlX reload &8- &eReload the plugin"));

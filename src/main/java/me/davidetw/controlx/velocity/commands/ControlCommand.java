@@ -23,6 +23,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.TimeUnit;
 
 public class ControlCommand implements SimpleCommand {
 
@@ -141,7 +142,12 @@ public class ControlCommand implements SimpleCommand {
 
         instance.getLogger().info(Utils.colorPrefixConsole(Language.CONTROLLING.replaceAll("%hacker%", name).replaceAll("%staff%", p.getUsername())));
 
-        Utils.sendToBukkit("controlx:control", server,p.getUsername() + ":" + hacker.getUsername());
+        instance.getServer().getScheduler().buildTask(instance, () -> {
+            Utils.sendToBukkit("controlx:control", server,p.getUsername() + ":" + hacker.getUsername());
+        })
+        .delay(500, TimeUnit.MILLISECONDS)
+        .schedule();
+
     }
 
     @Override

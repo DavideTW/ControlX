@@ -73,7 +73,7 @@ public class FinishCommand implements SimpleCommand {
                 Player hacker = hackerP.get();;
                 String serverHacker = hacker.getCurrentServer().get().getServerInfo().getName();
                 if(!serverHackerBefore.equals(serverHacker)){
-                    hacker.createConnectionRequest(instance.getServer().getServer(serverHackerBefore).get());
+                    hacker.createConnectionRequest(instance.getServer().getServer(serverHackerBefore).get()).connect();
                 }
             }
         }
@@ -83,7 +83,7 @@ public class FinishCommand implements SimpleCommand {
             String serverStaffer = p.getCurrentServer().get().getServerInfo().getName();
             if (c.getStaffer().equals(p.getUsername())){
                 if(!serverStafferBefore.equals(serverStaffer)){
-                    p.createConnectionRequest(instance.getServer().getServer(serverStafferBefore).get());
+                    p.createConnectionRequest(instance.getServer().getServer(serverStafferBefore).get()).connect();
                 }
             }
         }

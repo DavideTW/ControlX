@@ -121,11 +121,11 @@ public class ControlCommand implements SimpleCommand {
         controlUtils.getControl().add(c);
 
         if (!p.getCurrentServer().get().getServerInfo().equals(server.getServerInfo())) {
-            p.createConnectionRequest(server);
+            p.createConnectionRequest(server).connect();
         }
 
         if (!hacker.getCurrentServer().get().getServerInfo().equals(server.getServerInfo())) {
-            hacker.createConnectionRequest(server);
+           hacker.createConnectionRequest(server).connect();
         }
 
         if (Language.TITLE_ENABLED && Language.SUBTITLE_ENABLED) {

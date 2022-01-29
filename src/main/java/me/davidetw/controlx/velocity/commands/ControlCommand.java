@@ -9,13 +9,12 @@ import me.davidetw.controlx.velocity.file.Language;
 import me.davidetw.controlx.velocity.utils.ControlUtils;
 import me.davidetw.controlx.velocity.utils.Utils;
 import me.davidetw.controlx.velocity.utils.object.Control;
+import me.davidetw.controlx.velocity.utils.object.SpecialMessage;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.title.Title;
 
-import java.io.IOException;
-import java.net.InetSocketAddress;
-import java.net.Socket;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -23,16 +22,19 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 
 public class ControlCommand implements SimpleCommand {
 
     private final ControlXVelocity instance;
     private final ControlUtils controlUtils;
+    private final DateTimeFormatter dtf;
 
     public ControlCommand(ControlXVelocity instance) {
         this.instance = instance;
         this.controlUtils = instance.getControlUtils();
+        dtf = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
     }
 
     @Override
@@ -75,10 +77,9 @@ public class ControlCommand implements SimpleCommand {
 
         RegisteredServer server = serverInfo.get();
 
-        String ip = server.getServerInfo().getAddress().toString().replaceAll("/", "").split(":")[0];
-        String port = server.getServerInfo().getAddress().toString().replaceAll("/", "").split(":")[1];
-
-        if (!isOnline(ip, port)) {
+        try {
+            server.ping().get();
+        } catch (InterruptedException | ExecutionException e) {
             p.sendMessage(Utils.colorPrefix(Language.SERVER_OFFLINE));
             return;
         }
@@ -114,7 +115,6 @@ public class ControlCommand implements SimpleCommand {
             return;
         }
 
-        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
         LocalDateTime now = LocalDateTime.now();
         String time = dtf.format(now);
 
@@ -128,6 +128,8 @@ public class ControlCommand implements SimpleCommand {
         if (!hacker.getCurrentServer().get().getServerInfo().equals(server.getServerInfo())) {
            hacker.createConnectionRequest(server).connect();
         }
+
+        sendMessages(p, hacker.getUsername());
 
         if (Language.TITLE_ENABLED && Language.SUBTITLE_ENABLED) {
             Title.Times times = Title.Times.of(Duration.of(Language.TITLE_FADE_IN/20, ChronoUnit.SECONDS),Duration.of(Language.TITLE_STAY/20, ChronoUnit.SECONDS),Duration.of(Language.TITLE_FADE_OUT/20, ChronoUnit.SECONDS));
@@ -167,14 +169,22 @@ public class ControlCommand implements SimpleCommand {
         return new ArrayList<>();
     }
 
-    private boolean isOnline(String ADDRESS, String PORT) {
-        try {
-            Socket s = new Socket();
-            s.connect(new InetSocketAddress(ADDRESS, Integer.parseInt(PORT)), 100);
-            s.close();
-            return true;
-        } catch (IOException e) {
-            return false;
+    public void sendMessages(Player player, String target){
+        player.sendMessage(Utils.colorPrefix(Language.CONTROLLING_INFO_MESSAGE
+                .replace("%hacker%",target)));
+
+        Component finalText = Component.text("");
+        for(SpecialMessage specialMessage : Language.CONTROLLING_INFO_SPECIAL_MESSAGES){
+
+            Component message = Component.text(Utils.color(specialMessage.getText()));
+
+            message = message.hoverEvent(HoverEvent.hoverEvent(HoverEvent.Action.SHOW_TEXT, Component.text(Utils.color(specialMessage.getHoverMessage()))));
+            message = message.clickEvent(ClickEvent.clickEvent(specialMessage.getClickAction(), specialMessage.getClickMessage()
+                    .replace("%hacker%",target)));
+
+            finalText = finalText.append(message);
+            finalText = finalText.append(Component.text(" "));
         }
+        player.sendMessage(finalText);
     }
 }

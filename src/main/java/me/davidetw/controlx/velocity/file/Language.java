@@ -1,11 +1,10 @@
 package me.davidetw.controlx.velocity.file;
 
 import me.davidetw.controlx.velocity.utils.Utils;
+import me.davidetw.controlx.velocity.utils.object.SpecialMessage;
+import net.kyori.adventure.text.event.ClickEvent;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class Language {
 
@@ -38,8 +37,10 @@ public class Language {
     public static String PLAYER_NOT_FOUND = "&cPlayer &4%name%&c non trovato.";
 
     public static String CONTROLLING = "&e%staff%&c sta controllando &4%hacker%.";
+    public static String CONTROLLING_INFO_MESSAGE = "&eStai controllando il player %hacker%";
+    public static List<SpecialMessage> CONTROLLING_INFO_SPECIAL_MESSAGES = new ArrayList<>();
     public static String FINISHING = "&e%staff%&c ha finito di controllare &4%hacker%.";
-    public static String FINISHINGHACKER = "&aControllo terminato. Grazie della pazienza!";
+    public static String FINISHING_HACKER = "&aControllo terminato. Grazie della pazienza!";
     public static String RELOAD = "&aPlugin ricaricato correttamente!";
 
     public static String SERVER_NOT_SET = "&eIl server dei controlli non risulta settato. Settalo nel config.";
@@ -75,8 +76,8 @@ public class Language {
 
     public static String SERVER = "DEFAULT";
 
-    public static Boolean TITLE_ENABLED = true;
-    public static Boolean SUBTITLE_ENABLED = true;
+    public static boolean TITLE_ENABLED = true;
+    public static boolean SUBTITLE_ENABLED = true;
 
     public static String TITLE = "&4Controllo Hack!";
     public static int TITLE_STAY = 100;
@@ -88,15 +89,16 @@ public class Language {
     public static int SUBTITLE_FADE_IN = 10;
     public static int SUBTITLE_FADE_OUT = 10;
 
-    public static Boolean RETURN_STAFFER = true;
-    public static Boolean RETURN_HACKER = true;
+    public static boolean RETURN_STAFFER = true;
+    public static boolean RETURN_HACKER = true;
 
-    public static Boolean CONTROL_STAFFER_COUNT = true;
+    public static boolean CONTROL_STAFFER_COUNT = true;
     public static int CALC_TOP_TIME = 1800;
+    public static boolean CALC_CONSOLE_LOG = true;
 
-    public static Boolean SAVE_CONTROL = true;
+    public static boolean SAVE_CONTROL = true;
 
-    public static Boolean BLOCK_COMMANDS = true;
+    public static boolean BLOCK_COMMANDS = true;
     public static List<String> COMMAND_WHITELIST = new ArrayList<>();
     public static List<String> CONTROL_ALIASES = new ArrayList<>();
     public static List<String> CONTROL_SLOG_COMMANDS = new ArrayList<>();
@@ -141,19 +143,21 @@ public class Language {
         PLAYER_NOT_FOUND = Utils.color((String) player.get("not-found"));
 
         LinkedHashMap<String,Object> message = (LinkedHashMap<String, Object>) config.get("message");
+        LinkedHashMap<String,Object> control = (LinkedHashMap<String, Object>) message.get("control");
+        LinkedHashMap<String,Object> controlInfo = (LinkedHashMap<String, Object>) control.get("info");
 
-        CONTROLLING = Utils.color((String) message.get("control"));
+        CONTROLLING = Utils.color((String) control.get("broadcast"));
+        CONTROLLING_INFO_MESSAGE = Utils.color((String) controlInfo.get("message"));
+        loadSpecialMessages((LinkedHashMap<String, Object>) controlInfo.get("special-messages"));
         FINISHING = Utils.color((String) message.get("finish"));
         RELOAD = Utils.color((String) message.get("reload"));
-        FINISHINGHACKER = Utils.color((String) message.get("finish-hacker"));
+        FINISHING_HACKER = Utils.color((String) message.get("finish-hacker"));
 
         LinkedHashMap<String,Object> server = (LinkedHashMap<String, Object>) config.get("server");
 
         SERVER_NOT_SET = Utils.color((String) server.get("not-set"));
         SERVER_OFFLINE = Utils.color((String) server.get("offline"));
         SERVER_NULL = Utils.color((String) server.get(null));
-        //SERVER_SET = Utils.color(config.get("server.set"));
-        //SERVER_ALREADY = Utils.color(config.get("server.already"));
 
         LinkedHashMap<String,Object> top = (LinkedHashMap<String, Object>) config.get("top");
 
@@ -215,6 +219,7 @@ public class Language {
 
         CONTROL_STAFFER_COUNT = (boolean)count.get("staffer-control");
         CALC_TOP_TIME = (int)count.get("top-time");
+        CALC_CONSOLE_LOG = (boolean) count.get("console-log");
         SAVE_CONTROL = (boolean)save.get("control-info");
 
         LinkedHashMap<String,Object> command = (LinkedHashMap<String, Object>) control.get("command");
@@ -238,6 +243,23 @@ public class Language {
             SQLUSERNAME = (String)mysql.get("username");
             SQLPASSWORD = (String)mysql.get("password");
             SQLPORT = (int)mysql.get("port");
+        }
+    }
+
+    private static void loadSpecialMessages(Map<String, Object> messages){
+        CONTROLLING_INFO_SPECIAL_MESSAGES.clear();
+
+        for(String special : messages.keySet()){
+            LinkedHashMap<String,Object> specialOb = (LinkedHashMap<String, Object>) messages.get(special);
+
+            String text = Utils.color((String) specialOb.get("text"));
+            String hover = Utils.color((String) specialOb.get("hover"));
+            String clickAction = (String) specialOb.get("clickAction");
+            String clickMessage = (String) specialOb.get("clickMessage");
+
+            SpecialMessage message = new SpecialMessage(text, hover, ClickEvent.Action.valueOf(clickAction),clickMessage);
+
+            CONTROLLING_INFO_SPECIAL_MESSAGES.add(message);
         }
     }
 

@@ -90,7 +90,7 @@ public class FinishCommand implements SimpleCommand {
 
         Utils.sendToBukkit("controlx:finish",instance.getServer().getServer(Language.SERVER).get(),p.getUsername() + ":" + hackerString);
 
-        hackerP.ifPresent(player -> player.sendMessage(Utils.colorPrefix(Language.FINISHINGHACKER)));
+        hackerP.ifPresent(player -> player.sendMessage(Utils.colorPrefix(Language.FINISHING_HACKER)));
 
         if(Language.CONTROL_STAFFER_COUNT){
 

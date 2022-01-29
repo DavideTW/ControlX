@@ -209,8 +209,8 @@ public class Language {
     private static void loadSpecialMessages(Configuration messages){
         CONTROLLING_INFO_SPECIAL_MESSAGES.clear();
         for(String special : messages.getKeys()){
-            String text = messages.getString(special + "." + "text");
-            String hover = messages.getString(special + "." + "hover");
+            String text = Utils.color(messages.getString(special + "." + "text"));
+            String hover = Utils.color(messages.getString(special + "." + "hover"));
             String clickAction = messages.getString(special + "." +"clickAction");
             String clickMessage = messages.getString(special + "." +"clickMessage");
 

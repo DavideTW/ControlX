@@ -127,16 +127,6 @@ public class ControlXVelocity {
 
     }
 
-   /* private void checkForAuthme(){
-        Plugin p = ProxyServer.getInstance().getPluginManager().getPlugin("AuthMeBungee");
-        if (p instanceof AuthMeBungee){
-            isAuthMeEnabled = true;
-            logger.info(Utils.colorConsoleInternal("&ePlugin AuthMeBungee found!"));
-            Injector injector = new InjectorBuilder().addDefaultHandlers("").create();
-            authPlayerManager = injector.getSingleton(AuthPlayerManager.class);
-        }
-    }*/
-
     public void createMySQL(){
         if (Language.DBTYPE.equals("MySQL")){
             mySQL = new MySQL(this);

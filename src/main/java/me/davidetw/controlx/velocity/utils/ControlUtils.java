@@ -32,13 +32,17 @@ public class ControlUtils {
     }
 
     public void calcTop(){
-        instance.getLogger().info(Utils.colorPrefixInternal("&7Calculating the top..."));
+        if (Language.CALC_CONSOLE_LOG){
+            instance.getLogger().info(Utils.colorPrefixInternal("&7Calculating the top..."));
+        }
         top.clear();
 
         if (Language.DBTYPE.equals("MySQL")){
             instance.getServer().getScheduler().buildTask(instance,() -> {
                 mySQL.getTop(top);
-                instance.getLogger().info(Utils.colorPrefixInternal("&aTop calculated successfully!"));
+                if (Language.CALC_CONSOLE_LOG){
+                    instance.getLogger().info(Utils.colorPrefixInternal("&aTop calculated successfully!"));
+                }
             });
         }else{
             List<ControlTop> temp = new ArrayList<>();
@@ -58,7 +62,9 @@ public class ControlUtils {
                 temp.remove(c);
             }
 
-            instance.getLogger().info(Utils.colorPrefixInternal("&aTop calculated successfully!"));
+            if (Language.CALC_CONSOLE_LOG){
+                instance.getLogger().info(Utils.colorPrefixInternal("&aTop calculated successfully!"));
+            }
         }
 
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("HH:mm");

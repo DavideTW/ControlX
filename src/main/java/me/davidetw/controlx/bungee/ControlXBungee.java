@@ -28,11 +28,10 @@ public class ControlXBungee extends Plugin {
 
     private static boolean newVersion = false;
 
-    //private boolean isAuthMeEnabled = false;
-    //private AuthPlayerManager authPlayerManager;
-
     @Override
     public void onEnable(){
+        loadMetrics();
+
         fileManager = new FileManager(this);
         createLoadFile();
         license = new License(this);
@@ -41,7 +40,6 @@ public class ControlXBungee extends Plugin {
                 createMySQL();
                 controlUtils = new ControlUtils(this);
                 tabComplete = new TabComplete();
-                //checkForAuthme();
                 registerCommand();
                 registerListener();
                 sendInfo();
@@ -49,6 +47,11 @@ public class ControlXBungee extends Plugin {
                 checkVersion();
             }
         });
+    }
+
+    private void loadMetrics() {
+        int pluginId =  	16329;
+        new Metrics(this, pluginId);
     }
 
     private void checkVersion() {
@@ -109,16 +112,6 @@ public class ControlXBungee extends Plugin {
         getProxy().getPluginManager().registerCommand(this, new FinishCommand(this));
     }
 
-   /* private void checkForAuthme(){
-        Plugin p = ProxyServer.getInstance().getPluginManager().getPlugin("AuthMeBungee");
-        if (p instanceof AuthMeBungee){
-            isAuthMeEnabled = true;
-            getProxy().getConsole().sendMessage(Utils.colorConsoleInternal("&ePlugin AuthMeBungee found!"));
-            Injector injector = new InjectorBuilder().addDefaultHandlers("").create();
-            authPlayerManager = injector.getSingleton(AuthPlayerManager.class);
-        }
-    }*/
-
     public void createMySQL(){
         if (Language.DBTYPE.equals("MySQL")){
             mySQL = new MySQL(this);
@@ -143,8 +136,6 @@ public class ControlXBungee extends Plugin {
 
     public String getNome(){ return "ControlX"; }
 
-    //public boolean isAuthMeEnabled() { return isAuthMeEnabled; }
-
     public FileManager getFileManager() { return fileManager; }
 
     public ControlUtils getControlUtils() { return controlUtils; }
@@ -154,7 +145,5 @@ public class ControlXBungee extends Plugin {
     public MySQL getMySQL() { return mySQL; }
 
     public static boolean isNewVersion() { return newVersion; }
-
-    //public AuthPlayerManager getAuthPlayerManager() { return authPlayerManager; }
 
 }

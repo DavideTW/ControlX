@@ -36,6 +36,7 @@ public class ControlXVelocity {
     @Inject private ProxyServer server;
     @Inject private Logger logger;
     @Inject @DataDirectory private Path data;
+    @Inject private Metrics.Factory metricsFactory;
 
     private FileManager fileManager;
     private ControlUtils controlUtils;
@@ -45,6 +46,8 @@ public class ControlXVelocity {
 
     @Subscribe
     public void onInitialize(ProxyInitializeEvent event) {
+        loadMetrics();
+
         fileManager = new FileManager(this);
         createLoadFile();
         license = new License(this);
@@ -53,13 +56,17 @@ public class ControlXVelocity {
                 createMySQL();
                 controlUtils = new ControlUtils(this);
                 tabComplete = new TabComplete(this);
-                //checkForAuthme();
                 registerCommand();
                 registerListener();
                 sendInfo();
                 runTop();
             }
         }).schedule();
+    }
+
+    private void loadMetrics() {
+        int pluginId = 16330;
+        metricsFactory.make(this, pluginId);
     }
 
     @Subscribe

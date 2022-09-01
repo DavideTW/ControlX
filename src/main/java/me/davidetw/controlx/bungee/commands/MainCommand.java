@@ -73,13 +73,6 @@ public class MainCommand extends Command implements TabExecutor {
                     p.sendMessage(message);
                 }
 
-               /*if(p.hasPermission("BControlX.Set")){
-                    message = new TextComponent(Utils.color("  &d/BControlX set"));
-                    message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eImposta il server dei controlli al server corrente.")).create()));
-                    message.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/BControlX set"));
-                    p.sendMessage(message);
-                }*/
-
                 if(p.hasPermission("BControlX.List")){
                     message = new TextComponent(Utils.color("  &d/BControlX list"));
                     message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,new ComponentBuilder(Utils.color("&eShow the current controls in progress.")).create()));
@@ -219,36 +212,6 @@ public class MainCommand extends Command implements TabExecutor {
                 }
 
                 sender.sendMessage(Utils.colorConsolePrefix(Language.RELOAD));
-            /*}else if (args[0].equalsIgnoreCase("Set")){
-
-                if(!sender.hasPermission("BControlX.Set")){
-                    sender.sendMessage(Utils.colorConsolePrefix(Language.NO_PERMISSION));
-                    return;
-                }
-
-                if (!(sender instanceof ProxiedPlayer)){
-                    sender.sendMessage(Utils.colorConsolePrefix(Language.ONLY_PLAYER));
-                    return;
-                }
-
-                ProxiedPlayer p = (ProxiedPlayer)sender;
-                String name = p.getServer().getInfo().getName();
-
-                if(name.equals(Language.SERVER)){
-                    p.sendMessage(Utils.colorConsolePrefix(Language.SERVER_ALREADY.replaceAll("%server%",name)));
-                    return;
-                }
-
-                fileManager.getConfig().set("control.server",name);
-
-                try {
-                    fileManager.saveConfig();
-                    fileManager.loadFile();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-
-                p.sendMessage(Utils.colorConsolePrefix(Language.SERVER_SET.replaceAll("%server%",name)));*/
             }else if (args[0].equalsIgnoreCase("Top")){
 
                 if(!sender.hasPermission("BControlX.Top")){

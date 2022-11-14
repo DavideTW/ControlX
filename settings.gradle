@@ -1,0 +1,3 @@
+rootProject.name = 'ControlX-NEW'
+include 'common'
+

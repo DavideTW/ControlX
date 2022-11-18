@@ -1,4 +1,4 @@
-package me.davidetw.controlx.common.config;
+package me.davidetw.controlx.common.file.config;
 
 public enum Language { // TODO: Differenziare parte bukkit da proxy
 
@@ -21,7 +21,7 @@ public enum Language { // TODO: Differenziare parte bukkit da proxy
         this.path = path;
     }
 
-    public <T> T getValue() {
-        return (T) value;
+    public ConfigValue<?> getValue() {
+        return value;
     }
 }

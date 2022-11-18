@@ -30,12 +30,27 @@ public class ControlXVelocityPlugin extends AbstractControlXPlugin {
     }
 
     @Override
+    public void setupConfigAdapter() {
+
+    }
+
+    @Override
+    public void registerCommands() {
+
+    }
+
+    @Override
+    public void registerListeners() {
+
+    }
+
+    @Override
     public FileManager getFileManager() {
         return null;
     }
 
     @Override
     public File getPluginFolder() {
-        return boostrap.getBaseFolder();
+        return getBoostrap().getBaseFolder();
     }
 }

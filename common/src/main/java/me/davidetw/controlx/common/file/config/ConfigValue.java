@@ -1,4 +1,4 @@
-package me.davidetw.controlx.common.config;
+package me.davidetw.controlx.common.file.config;
 
 public class ConfigValue<T> {
 

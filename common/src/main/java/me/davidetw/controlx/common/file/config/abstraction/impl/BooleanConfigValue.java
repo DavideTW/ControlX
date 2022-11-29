@@ -1,0 +1,14 @@
+package me.davidetw.controlx.common.file.config.abstraction.impl;
+
+import me.davidetw.controlx.common.file.config.abstraction.BaseConfigValue;
+
+public class BooleanConfigValue extends BaseConfigValue<Boolean> {
+
+    public BooleanConfigValue(Boolean defaultValue) {
+        super(defaultValue);
+    }
+
+    public BooleanConfigValue(String path, Boolean defaultValue) {
+        super(path, defaultValue, adapter -> adapter.getBoolean(path));
+    }
+}

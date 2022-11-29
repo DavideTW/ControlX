@@ -13,7 +13,8 @@ import org.bstats.velocity.Metrics;
 
 import java.io.File;
 import java.nio.file.Path;
-import java.util.concurrent.ExecutionException;
+import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
 import java.util.logging.Logger;
 
 @Plugin(id = "controlx",
@@ -71,16 +72,14 @@ public class ControlXVelocityBoostrap implements ControlXBoostrap {
     }
 
     @Override
-    public boolean isServerOnline(String serverName) {
+    public CompletableFuture<Boolean> isServerOnline(String serverName) {
         RegisteredServer server = proxy
                 .getServer(serverName)
                 .orElse(null);
 
-        try {
-            return server != null && server.ping().get();
-        } catch (InterruptedException | ExecutionException e) {
-            return false;
-        }
+        if (server == null) return CompletableFuture.completedFuture(false);
+
+        return server.ping().thenApply(Objects::nonNull);
     }
 
     @Override

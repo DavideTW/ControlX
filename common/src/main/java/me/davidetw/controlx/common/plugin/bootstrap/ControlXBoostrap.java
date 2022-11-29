@@ -4,6 +4,7 @@ import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
 
 import java.io.File;
 import java.io.InputStream;
+import java.util.concurrent.CompletableFuture;
 import java.util.logging.Logger;
 
 public interface ControlXBoostrap {
@@ -32,7 +33,7 @@ public interface ControlXBoostrap {
 
     boolean isPlayerOnline(String playerName);
 
-    boolean isServerOnline(String serverName);
+    CompletableFuture<Boolean> isServerOnline(String serverName);
 
     void sendConsoleMessage(String... messages);
 

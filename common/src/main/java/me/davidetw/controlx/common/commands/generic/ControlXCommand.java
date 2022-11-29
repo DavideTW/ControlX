@@ -5,8 +5,6 @@ import java.util.Optional;
 
 public interface ControlXCommand {
 
-    String getName();
-
     default boolean hasPermission(){
         return getPermission().isPresent();
     }
@@ -14,6 +12,8 @@ public interface ControlXCommand {
     Optional<String> getPermission();
 
     String getDescription();
+
+    void onCommand(ControlXSender sender, String[] args);
 
     // TODO: Cambiare chiave String con Action di adventure
     Map<String, String> getActions();

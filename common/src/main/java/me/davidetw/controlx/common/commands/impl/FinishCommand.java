@@ -5,12 +5,12 @@ import me.davidetw.controlx.common.commands.generic.AbstractControlXCommand;
 public class FinishCommand extends AbstractControlXCommand {
 
     public FinishCommand() {
-        super("finish", "bcontrolx.finish", "", null);
+        super("bcontrolx.finish", "", null);
     }
 
     @Override
-    public void onCommand(ControlXSender sender, String[] args) {
-
-
+    public final void onCommand(ControlXSender sender, String[] args) {
+        String playerName = args[0];
+        
     }
 }

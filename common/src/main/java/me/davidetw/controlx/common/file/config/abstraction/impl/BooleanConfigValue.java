@@ -2,7 +2,7 @@ package me.davidetw.controlx.common.file.config.abstraction.impl;
 
 import me.davidetw.controlx.common.file.config.abstraction.BaseConfigValue;
 
-public class BooleanConfigValue extends BaseConfigValue<Boolean> {
+public final class BooleanConfigValue extends BaseConfigValue<Boolean> {
 
     public BooleanConfigValue(Boolean defaultValue) {
         super(defaultValue);

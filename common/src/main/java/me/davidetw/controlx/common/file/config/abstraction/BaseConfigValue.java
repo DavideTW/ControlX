@@ -4,7 +4,7 @@ import me.davidetw.controlx.common.file.config.adapter.ConfigAdapter;
 
 import java.util.function.Function;
 
-public class BaseConfigValue<T> implements ConfigValue<T> {
+public abstract class BaseConfigValue<T> implements ConfigValue<T> {
 
     private String path;
     private final T defaultValue;
@@ -21,6 +21,7 @@ public class BaseConfigValue<T> implements ConfigValue<T> {
         this.loadFunction = loadFunction;
     }
 
+    @Override
     public void loadValue(ConfigAdapter adapter) {
         currentValue = (path != null) ? loadFunction.apply(adapter) : defaultValue;
     }

@@ -6,11 +6,11 @@ public interface FileManager {
 
     void createFiles();
 
-    void loadFiles();
-
     void createFile(File file);
 
-    void loadFile(File file);
+    void copyFile(String sourceLocation, File destination);
+
+    void load();
 
     File getFileFromName(String name);
 }

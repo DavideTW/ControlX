@@ -2,7 +2,7 @@ package me.davidetw.controlx.common.plugin.description;
 
 import java.util.Objects;
 
-public class ControlXPluginDescription {
+public final class ControlXPluginDescription {
 
     private final String name;
     private final String version;

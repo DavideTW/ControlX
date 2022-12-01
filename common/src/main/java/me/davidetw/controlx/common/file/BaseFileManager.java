@@ -1,0 +1,111 @@
+package me.davidetw.controlx.common.file;
+
+import me.davidetw.controlx.common.file.config.abstraction.ConfigValue;
+import me.davidetw.controlx.common.file.config.adapter.ConfigAdapter;
+import me.davidetw.controlx.common.platform.proxy.config.ProxyLanguage;
+import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
+import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
+
+import java.io.File;
+import java.io.IOException;
+import java.lang.reflect.Modifier;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+
+public final class BaseFileManager implements FileManager {
+
+    private final ControlXBoostrap boostrap;
+    private final AbstractControlXPlugin plugin;
+    private final List<String> filesName = List.of(
+            "config",
+            "messages",
+            "count");
+
+    public BaseFileManager(AbstractControlXPlugin plugin) {
+        this.plugin = plugin;
+        this.boostrap = plugin.getBoostrap();
+
+        createFiles();
+    }
+
+    @Override
+    public void createFiles() {
+        File baseFolder = boostrap.getBaseFolder();
+        if (!baseFolder.exists()) baseFolder.mkdirs();
+
+        for (String file : filesName) {
+            createFile(getFileFromName(file));
+        }
+    }
+
+    @Override
+    public void createFile(File file) {
+        if (file.exists()) return;
+
+        try {
+            file.createNewFile();
+        } catch (IOException e) {
+            boostrap.sendException("&cError while creating file " + file.getPath() + ".", e);
+        }
+    }
+
+    @Override
+    public void copyFile(String sourceLocation, File destination) {
+        // TODO
+    }
+
+    @Override
+    public void load() {
+        // loadConfig(ProxyLanguage.class, plugin.provideConfigAdapter(getFileFromName("config"))); // TODO: Config
+        loadConfig(ProxyLanguage.class, plugin.provideConfigAdapter(getFileFromName("messages")));
+    }
+
+    private void loadConfig(Class<?> configClass, ConfigAdapter adapter) {
+        /*
+         * This file is part of LuckPerms, licensed under the MIT License.
+         *
+         *  Copyright (c) lucko (Luck) <luck@lucko.me>
+         *  Copyright (c) contributors
+         *
+         *  Permission is hereby granted, free of charge, to any person obtaining a copy
+         *  of this software and associated documentation files (the "Software"), to deal
+         *  in the Software without restriction, including without limitation the rights
+         *  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+         *  copies of the Software, and to permit persons to whom the Software is
+         *  furnished to do so, subject to the following conditions:
+         *
+         *  The above copyright notice and this permission notice shall be included in all
+         *  copies or substantial portions of the Software.
+         *
+         *  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+         *  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+         *  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+         *  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+         *  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+         *  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+         *  SOFTWARE.
+         */
+
+        List<ConfigValue<?>> values = Arrays.stream(configClass.getFields())
+                .filter(field -> Modifier.isStatic(field.getModifiers()))
+                .filter(field -> ConfigValue.class.equals(field.getType()))
+                .map(field -> {
+                    try {
+                        return (ConfigValue<?>) field.get(null);
+                    } catch (IllegalAccessException e) {
+                        throw new RuntimeException(e);
+                    }
+                })
+                .collect(Collectors.toList());
+
+        for (ConfigValue<?> value : values) {
+            value.loadValue(adapter);
+        }
+    }
+
+    @Override
+    public File getFileFromName(String name) {
+        return new File(boostrap.getBaseFolder(), name + ".yml");
+    }
+}

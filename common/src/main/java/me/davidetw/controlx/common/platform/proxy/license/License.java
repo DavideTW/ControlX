@@ -1,7 +1,8 @@
-package me.davidetw.controlx.common.license;
+package me.davidetw.controlx.common.platform.proxy.license;
 
-import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
+import me.davidetw.controlx.common.platform.proxy.config.ProxyLanguage;
 import me.davidetw.controlx.common.plugin.ControlXPlugin;
+import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
 import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
 
 import java.io.BufferedReader;
@@ -11,18 +12,16 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
-public class License {
+public final class License {
 
-    private final ControlXPlugin plugin;
     private final ControlXBoostrap boostrap;
 
     public License(ControlXPlugin plugin) {
-        this.plugin = plugin;
         boostrap = plugin.getBoostrap();
     }
 
     public boolean checkLicense() {
-        String licenza = ProxyLanguage.LICENSE; // TODO:
+        String licenza = ProxyLanguage.LICENSE.getValue(); // TODO:
         if (licenza == null) {
             invalidLicense();
             return false;
@@ -55,11 +54,11 @@ public class License {
     }
 
     public boolean checkInfo() {
-        return plugin.getInternalDescription().equals(plugin.getDescription());
+        return boostrap.getInternalDescription().equals(boostrap.getDescription());
     }
 
     private String requestServer(String license) {
-        ControlXPluginDescription description = plugin.getInternalDescription();
+        ControlXPluginDescription description = boostrap.getInternalDescription();
 
         try {
             URL url = new URL("http://license.tw-project.it/license.php");

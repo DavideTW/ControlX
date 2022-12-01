@@ -2,7 +2,7 @@ package me.davidetw.controlx.common.file.config.abstraction.impl;
 
 import me.davidetw.controlx.common.file.config.abstraction.BaseConfigValue;
 
-public class StringConfigValue extends BaseConfigValue<String> {
+public final class StringConfigValue extends BaseConfigValue<String> {
 
     public StringConfigValue(String defaultValue) {
         super(defaultValue);

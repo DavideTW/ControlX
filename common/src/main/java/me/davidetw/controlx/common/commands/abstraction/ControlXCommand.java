@@ -1,22 +1,22 @@
-package me.davidetw.controlx.common.commands.generic;
+package me.davidetw.controlx.common.commands.abstraction;
+
+import me.davidetw.controlx.common.sender.ControlXSender;
 
 import java.util.Map;
 import java.util.Optional;
 
 public interface ControlXCommand {
 
-    default boolean hasPermission(){
-        return getPermission().isPresent();
-    }
-
     Optional<String> getPermission();
 
     String getDescription();
 
-    void onCommand(ControlXSender sender, String[] args);
+    boolean isOnlyPlayer();
 
     // TODO: Cambiare chiave String con Action di adventure
     Map<String, String> getActions();
+
+    void onCommand(ControlXSender sender, String[] args);
 
     //TODO: SubCommands has get
     //TODO: TabComplete get

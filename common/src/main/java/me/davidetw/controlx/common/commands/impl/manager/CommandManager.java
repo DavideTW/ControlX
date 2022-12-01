@@ -1,13 +1,15 @@
 package me.davidetw.controlx.common.commands.impl.manager;
 
-import me.davidetw.controlx.common.commands.generic.ControlXCommand;
-import me.davidetw.controlx.common.commands.impl.FinishCommand;
+import me.davidetw.controlx.common.commands.abstraction.ControlXCommand;
+import me.davidetw.controlx.common.platform.proxy.commands.FinishCommand;
+import me.davidetw.controlx.common.platform.proxy.config.ProxyLanguage;
+import me.davidetw.controlx.common.sender.ControlXSender;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
-public class CommandManager {
+public final class CommandManager {
 
     private final Map<String, ControlXCommand> commands;
 
@@ -17,18 +19,24 @@ public class CommandManager {
     }
 
     public void handleCommand(String commandName, ControlXSender sender, String[] args){
-        ControlXCommand controlXCommand = commands.get(commandName);
+        ControlXCommand command = commands.get(commandName);
+
+        Optional<String> permissionOptional = command.getPermission();
 
         // Check perms
-        if (controlXCommand.hasPermission()){
-            if (!sender.hasPermission(controlXCommand.getPermission().get())){
-                sender.sendMessage(NO_PERMISSION);
-                return;
-            }
+        if (permissionOptional.isPresent() && !sender.hasPermission(permissionOptional.get())){
+            sender.sendMessage(NO_PERMISSION);
+            return;
         }
+
         // Check sender
+        if (command.isOnlyPlayer() && sender.isConsole()){
+            sender.sendMessage(ProxyLanguage.ONLY_PLAYER.getValue());
+            return;
+        }
+
         // Check args
 
-        controlXCommand.onCommand(sender, args);
+        command.onCommand(sender, args);
     }
 }

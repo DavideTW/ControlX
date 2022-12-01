@@ -1,4 +1,4 @@
-package me.davidetw.controlx.common.commands.generic;
+package me.davidetw.controlx.common.commands.abstraction;
 
 import java.util.Map;
 import java.util.Optional;
@@ -8,15 +8,17 @@ public abstract class AbstractControlXCommand implements ControlXCommand {
     private final String permission;
     private final String description;
     private final Map<String, String> actions;
+    private final boolean onlyPlayer;
 
-    public AbstractControlXCommand(String description, Map<String, String> actions) {
-        this(null, description, actions);
+    public AbstractControlXCommand(String description, Map<String, String> actions, boolean onlyPlayer) {
+        this(null, description, actions, onlyPlayer);
     }
 
-    public AbstractControlXCommand(String permission, String description, Map<String, String> actions) {
+    public AbstractControlXCommand(String permission, String description, Map<String, String> actions, boolean onlyPlayer) {
         this.permission = "bcontrolx." + permission; // TODO: Differenziare parte bungee
         this.description = description;
         this.actions = actions;
+        this.onlyPlayer = onlyPlayer;
     }
 
     @Override
@@ -32,5 +34,10 @@ public abstract class AbstractControlXCommand implements ControlXCommand {
     @Override
     public Map<String, String> getActions() {
         return actions;
+    }
+
+    @Override
+    public boolean isOnlyPlayer() {
+        return onlyPlayer;
     }
 }

@@ -2,6 +2,7 @@ package me.davidetw.controlx.velocity;
 
 import com.google.inject.Inject;
 import me.davidetw.controlx.common.file.FileManager;
+import me.davidetw.controlx.common.file.config.adapter.ConfigAdapter;
 import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
 import me.davidetw.controlx.common.scheduler.PluginScheduler;
 import org.bstats.velocity.Metrics;
@@ -30,8 +31,8 @@ public class ControlXVelocityPlugin extends AbstractControlXPlugin {
     }
 
     @Override
-    public void setupConfigAdapter() {
-
+    public ConfigAdapter provideConfigAdapter(File configFile) {
+        return null;
     }
 
     @Override

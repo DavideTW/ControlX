@@ -1,11 +1,17 @@
 package me.davidetw.controlx.common.plugin;
 
+import me.davidetw.controlx.common.file.BaseFileManager;
+import me.davidetw.controlx.common.file.FileManager;
+import me.davidetw.controlx.common.file.config.adapter.ConfigAdapter;
+import me.davidetw.controlx.common.platform.proxy.license.License;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
-import me.davidetw.controlx.common.license.License;
+
+import java.io.File;
 
 public abstract class AbstractControlXPlugin implements ControlXPlugin {
 
     private final ControlXBoostrap boostrap;
+    private FileManager fileManager;
     private License license;
 
     public AbstractControlXPlugin(ControlXBoostrap boostrap) {
@@ -15,7 +21,10 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
     // TODO: Creare interfaccia "Module" per gestire #load, #enable, #disable, #reload ... ?
     public final void load() {
         loadMetrics();
-        setupConfigAdapter();
+
+        fileManager = new BaseFileManager(this);
+        fileManager.load();
+
         license = new License(this);
         // https://github.com/LuckPerms/LuckPerms/blob/master/common/src/main/java/me/lucko/luckperms/common/plugin/AbstractLuckPermsPlugin.java#L116
     }
@@ -26,6 +35,12 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
         sendInfo();
         registerCommands();
         registerListeners();
+    }
+
+    public final void disable(){
+        fileManager.disable(); // TODO: salvataggio informazioni su file, controlli, count ecc
+
+        sendInfo();
     }
 
     private void sendInfo() {
@@ -43,13 +58,10 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
                         "&8]");
     }
 
-    public abstract void loadMetrics();
-
-    public abstract void setupConfigAdapter();
-
-    public abstract void registerCommands();
-
-    public abstract void registerListeners();
+    protected abstract void loadMetrics();
+    public abstract ConfigAdapter provideConfigAdapter(File configFile);
+    protected abstract void registerCommands();
+    protected abstract void registerListeners();
 
     @Override
     public ControlXBoostrap getBoostrap() {

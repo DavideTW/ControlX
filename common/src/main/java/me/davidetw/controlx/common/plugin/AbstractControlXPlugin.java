@@ -1,12 +1,13 @@
 package me.davidetw.controlx.common.plugin;
 
-import me.davidetw.controlx.common.file.BaseFileManager;
-import me.davidetw.controlx.common.file.FileManager;
-import me.davidetw.controlx.common.file.config.adapter.ConfigAdapter;
+import me.davidetw.controlx.common.config.BaseFileManager;
+import me.davidetw.controlx.common.config.FileManager;
+import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
 import me.davidetw.controlx.common.platform.proxy.license.License;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
 
 import java.io.File;
+import java.util.Map;
 
 public abstract class AbstractControlXPlugin implements ControlXPlugin {
 
@@ -30,6 +31,7 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
     }
 
     public final void enable() {
+        // TODO: Spostare in solo ProxyControlX
         if (!license.checkLicense() && !license.checkInfo()) return; // TODO: Spegnere plugin o solo return?
 
         sendInfo();
@@ -59,6 +61,8 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
     }
 
     protected abstract void loadMetrics();
+    public abstract Map<Class<?>, String> getConfigClassFileMap();
+    public abstract String getConfigPrefix();
     public abstract ConfigAdapter provideConfigAdapter(File configFile);
     protected abstract void registerCommands();
     protected abstract void registerListeners();

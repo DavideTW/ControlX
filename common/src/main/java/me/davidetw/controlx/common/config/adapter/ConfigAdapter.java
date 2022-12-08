@@ -1,4 +1,4 @@
-package me.davidetw.controlx.common.file.config.adapter;
+package me.davidetw.controlx.common.config.adapter;
 
 public interface ConfigAdapter {
 

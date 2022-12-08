@@ -1,15 +1,15 @@
 package me.davidetw.controlx.velocity;
 
 import com.google.inject.Inject;
-import me.davidetw.controlx.common.file.FileManager;
-import me.davidetw.controlx.common.file.config.adapter.ConfigAdapter;
-import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
+import me.davidetw.controlx.common.config.FileManager;
+import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
+import me.davidetw.controlx.common.platform.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.scheduler.PluginScheduler;
 import org.bstats.velocity.Metrics;
 
 import java.io.File;
 
-public class ControlXVelocityPlugin extends AbstractControlXPlugin {
+public class ControlXVelocityPlugin extends ProxyControlXPlugin {
 
     private final Metrics.Factory metricsFactory;
 

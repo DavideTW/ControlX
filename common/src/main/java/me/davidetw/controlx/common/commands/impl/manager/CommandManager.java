@@ -21,11 +21,18 @@ public final class CommandManager {
     public void handleCommand(String commandName, ControlXSender sender, String[] args){
         ControlXCommand command = commands.get(commandName);
 
+        if (command == null){
+            // TODO: Aggiungere clickevent su link discord
+            // TODO: Aggiungere informazioni errore? -> Metodo nel boostrap per segnalare sti errori, con codice, link discord  ecc
+            sender.sendMessage("Internal error while finding this command. Contact the support (discord.tw-project.it).");
+            return;
+        }
+
         Optional<String> permissionOptional = command.getPermission();
 
         // Check perms
         if (permissionOptional.isPresent() && !sender.hasPermission(permissionOptional.get())){
-            sender.sendMessage(NO_PERMISSION);
+            sender.sendMessage(ProxyLanguage.NO_PERMISSION.getValue());
             return;
         }
 
@@ -35,7 +42,7 @@ public final class CommandManager {
             return;
         }
 
-        // Check args
+        // Check arguments
 
         command.onCommand(sender, args);
     }

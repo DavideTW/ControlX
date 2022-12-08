@@ -1,6 +1,6 @@
-package me.davidetw.controlx.common.file.config.abstraction.impl;
+package me.davidetw.controlx.common.config.abstraction.impl;
 
-import me.davidetw.controlx.common.file.config.abstraction.BaseConfigValue;
+import me.davidetw.controlx.common.config.abstraction.BaseConfigValue;
 
 public final class IntegerConfigValue extends BaseConfigValue<Integer> {
 

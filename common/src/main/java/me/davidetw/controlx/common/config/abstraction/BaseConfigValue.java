@@ -1,6 +1,6 @@
-package me.davidetw.controlx.common.file.config.abstraction;
+package me.davidetw.controlx.common.config.abstraction;
 
-import me.davidetw.controlx.common.file.config.adapter.ConfigAdapter;
+import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
 
 import java.util.function.Function;
 
@@ -8,7 +8,7 @@ public abstract class BaseConfigValue<T> implements ConfigValue<T> {
 
     private String path;
     private final T defaultValue;
-    private T currentValue;
+    protected T currentValue;
     private Function<ConfigAdapter, T> loadFunction;
 
     public BaseConfigValue(T defaultValue) {

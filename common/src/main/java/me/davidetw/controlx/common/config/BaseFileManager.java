@@ -1,13 +1,13 @@
-package me.davidetw.controlx.common.file;
+package me.davidetw.controlx.common.config;
 
-import me.davidetw.controlx.common.file.config.abstraction.ConfigValue;
-import me.davidetw.controlx.common.file.config.adapter.ConfigAdapter;
-import me.davidetw.controlx.common.platform.proxy.config.ProxyLanguage;
+import com.google.common.io.ByteStreams;
+import me.davidetw.controlx.common.config.abstraction.ConfigValue;
+import me.davidetw.controlx.common.config.abstraction.placeholder.ConfigPlaceholder;
+import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
 import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
 
-import java.io.File;
-import java.io.IOException;
+import java.io.*;
 import java.lang.reflect.Modifier;
 import java.util.Arrays;
 import java.util.List;
@@ -17,10 +17,6 @@ public final class BaseFileManager implements FileManager {
 
     private final ControlXBoostrap boostrap;
     private final AbstractControlXPlugin plugin;
-    private final List<String> filesName = List.of(
-            "config",
-            "messages",
-            "count");
 
     public BaseFileManager(AbstractControlXPlugin plugin) {
         this.plugin = plugin;
@@ -30,11 +26,19 @@ public final class BaseFileManager implements FileManager {
     }
 
     @Override
+    public List<String> getFilesName() {
+        return List.of(
+                "config",
+                "messages",
+                "count");
+    }
+
+    @Override
     public void createFiles() {
         File baseFolder = boostrap.getBaseFolder();
         if (!baseFolder.exists()) baseFolder.mkdirs();
 
-        for (String file : filesName) {
+        for (String file : getFilesName()) {
             createFile(getFileFromName(file));
         }
     }
@@ -52,13 +56,18 @@ public final class BaseFileManager implements FileManager {
 
     @Override
     public void copyFile(String sourceLocation, File destination) {
-        // TODO
+        try (InputStream is = boostrap.getResourceStream(sourceLocation);
+             OutputStream os = new FileOutputStream(destination)) {
+            ByteStreams.copy(is, os);
+        } catch (IOException e) {
+            boostrap.sendException("&cError while copying file from jar to " + destination.getPath() + ".", e);
+        }
     }
 
     @Override
     public void load() {
-        // loadConfig(ProxyLanguage.class, plugin.provideConfigAdapter(getFileFromName("config"))); // TODO: Config
-        loadConfig(ProxyLanguage.class, plugin.provideConfigAdapter(getFileFromName("messages")));
+        plugin.getConfigClassFileMap()
+                .forEach((key, value) -> loadConfig(key, plugin.provideConfigAdapter(getFileFromName(value))));
     }
 
     private void loadConfig(Class<?> configClass, ConfigAdapter adapter) {
@@ -101,6 +110,12 @@ public final class BaseFileManager implements FileManager {
 
         for (ConfigValue<?> value : values) {
             value.loadValue(adapter);
+        }
+
+        for (ConfigValue<?> value : values) {
+            if (!(value instanceof ConfigPlaceholder<?>)) continue;
+
+            ((ConfigPlaceholder<?>) value).replaceInternalPlaceholder("prefix", plugin.getConfigPrefix());
         }
     }
 

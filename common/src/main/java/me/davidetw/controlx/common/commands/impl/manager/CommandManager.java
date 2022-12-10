@@ -1,49 +1,74 @@
 package me.davidetw.controlx.common.commands.impl.manager;
 
 import me.davidetw.controlx.common.commands.abstraction.ControlXCommand;
-import me.davidetw.controlx.common.platform.proxy.commands.FinishCommand;
 import me.davidetw.controlx.common.platform.proxy.config.ProxyLanguage;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
-public final class CommandManager {
+public abstract class CommandManager {
 
-    private final Map<String, ControlXCommand> commands;
+    protected final List<ControlXCommand> commands;
 
     public CommandManager() {
-        commands = new HashMap<>();
-        commands.put("finish", new FinishCommand());
+        commands = new ArrayList<>();
+        loadCommands();
     }
 
-    public void handleCommand(String commandName, ControlXSender sender, String[] args){
-        ControlXCommand command = commands.get(commandName);
+    public abstract void loadCommands();
 
-        if (command == null){
+    private void sendHelpMenu(ControlXSender sender) {
+        // TODO: Sendare help
+    }
+
+    public void handleCommand(String commandName, ControlXSender sender, String[] args) {
+        ControlXCommand command = commands
+                .stream()
+                .filter(cmd -> cmd.getName().equals(commandName))
+                .findFirst()
+                .orElse(null);
+
+        handleCommand(command, sender, args, 0);
+    }
+
+    public void handleCommand(ControlXCommand command, ControlXSender sender, String[] args, int subCommandIndex) {
+        if (command == null) {
             // TODO: Aggiungere clickevent su link discord
             // TODO: Aggiungere informazioni errore? -> Metodo nel boostrap per segnalare sti errori, con codice, link discord  ecc
             sender.sendMessage("Internal error while finding this command. Contact the support (discord.tw-project.it).");
             return;
         }
 
-        Optional<String> permissionOptional = command.getPermission();
+        if (args.length == 0) { // TODO: cambiare if e mettere if (args.length == 0 && manca solo gli arguments, no subcommands)
+            Optional<String> permissionOptional = command.getPermission();
 
-        // Check perms
-        if (permissionOptional.isPresent() && !sender.hasPermission(permissionOptional.get())){
-            sender.sendMessage(ProxyLanguage.NO_PERMISSION.getValue());
+            if (permissionOptional.isPresent() && !sender.hasPermission(permissionOptional.get())) {
+                sender.sendMessage(ProxyLanguage.NO_PERMISSION.getValue());
+                return;
+            }
+
+            if (command.isOnlyPlayer() && sender.isConsole()) {
+                sender.sendMessage(ProxyLanguage.ONLY_PLAYER.getValue());
+                return;
+            }
+
+            // Check arguments
+
+            command.onCommand(sender, args);
             return;
         }
 
-        // Check sender
-        if (command.isOnlyPlayer() && sender.isConsole()){
-            sender.sendMessage(ProxyLanguage.ONLY_PLAYER.getValue());
-            return;
-        }
+        String subCommandName = args[subCommandIndex];
 
-        // Check arguments
-
-        command.onCommand(sender, args);
+        command.getSubCommands()
+                .stream()
+                .filter(cmd -> cmd.getName().equals(subCommandName))
+                .findFirst()
+                .ifPresentOrElse(
+                        cmd -> handleCommand(cmd, sender, args, subCommandIndex + 1),
+                        () -> sendHelpMenu(sender)
+                );
     }
 }

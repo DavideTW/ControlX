@@ -1,7 +1,7 @@
-package me.davidetw.controlx.common.platform.proxy.commands;
+package me.davidetw.controlx.common.platform.proxy.commands.impl;
 
 import me.davidetw.controlx.common.commands.abstraction.AbstractControlXCommand;
-import me.davidetw.controlx.common.commands.abstraction.ControlXSubCommand;
+import me.davidetw.controlx.common.commands.abstraction.ControlXCommand;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
 import java.util.List;
@@ -9,7 +9,7 @@ import java.util.List;
 public final class FinishCommand extends AbstractControlXCommand {
 
     public FinishCommand() {
-        super("bcontrolx.finish", "", null, false); // TODO:
+        super("finish", "bcontrolx.finish", "", null, false); // TODO:
     }
 
     @Override
@@ -20,7 +20,7 @@ public final class FinishCommand extends AbstractControlXCommand {
     }
 
     @Override
-    public List<ControlXSubCommand> getSubCommands() {
+    public List<ControlXCommand> getSubCommands() {
         return List.of();
     }
 }

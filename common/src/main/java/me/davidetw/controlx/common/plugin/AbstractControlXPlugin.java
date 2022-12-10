@@ -1,5 +1,6 @@
 package me.davidetw.controlx.common.plugin;
 
+import me.davidetw.controlx.common.commands.impl.manager.CommandManager;
 import me.davidetw.controlx.common.config.BaseFileManager;
 import me.davidetw.controlx.common.config.FileManager;
 import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
@@ -12,7 +13,9 @@ import java.util.Map;
 public abstract class AbstractControlXPlugin implements ControlXPlugin {
 
     private final ControlXBoostrap boostrap;
+
     private FileManager fileManager;
+    private CommandManager commandManager;
     private License license;
 
     public AbstractControlXPlugin(ControlXBoostrap boostrap) {
@@ -27,7 +30,6 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
         fileManager.load();
 
         license = new License(this);
-        // https://github.com/LuckPerms/LuckPerms/blob/master/common/src/main/java/me/lucko/luckperms/common/plugin/AbstractLuckPermsPlugin.java#L116
     }
 
     public final void enable() {
@@ -35,6 +37,9 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
         if (!license.checkLicense() && !license.checkInfo()) return; // TODO: Spegnere plugin o solo return?
 
         sendInfo();
+
+        commandManager = provideCommandManager();
+
         registerCommands();
         registerListeners();
     }
@@ -61,11 +66,21 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
     }
 
     protected abstract void loadMetrics();
+
+    // Platform abstraction methods
     public abstract Map<Class<?>, String> getConfigClassFileMap();
     public abstract String getConfigPrefix();
+    public abstract CommandManager provideCommandManager();
+
+    // Platform implementation methods
     public abstract ConfigAdapter provideConfigAdapter(File configFile);
     protected abstract void registerCommands();
     protected abstract void registerListeners();
+
+    @Override
+    public CommandManager getCommandManager() {
+        return commandManager;
+    }
 
     @Override
     public ControlXBoostrap getBoostrap() {

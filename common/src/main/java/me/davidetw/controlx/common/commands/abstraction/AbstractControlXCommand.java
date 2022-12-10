@@ -5,20 +5,27 @@ import java.util.Optional;
 
 public abstract class AbstractControlXCommand implements ControlXCommand {
 
+    private final String name;
     private final String permission;
     private final String description;
     private final Map<String, String> actions;
     private final boolean onlyPlayer;
 
-    public AbstractControlXCommand(String description, Map<String, String> actions, boolean onlyPlayer) {
-        this(null, description, actions, onlyPlayer);
+    public AbstractControlXCommand(String name, String description, Map<String, String> actions, boolean onlyPlayer) {
+        this(name, null, description, actions, onlyPlayer);
     }
 
-    public AbstractControlXCommand(String permission, String description, Map<String, String> actions, boolean onlyPlayer) {
+    public AbstractControlXCommand(String name, String permission, String description, Map<String, String> actions, boolean onlyPlayer) {
+        this.name = name;
         this.permission = "bcontrolx." + permission; // TODO: Differenziare parte bungee
         this.description = description;
         this.actions = actions;
         this.onlyPlayer = onlyPlayer;
+    }
+
+    @Override
+    public String getName() {
+        return name;
     }
 
     @Override

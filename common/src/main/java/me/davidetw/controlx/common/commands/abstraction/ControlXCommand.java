@@ -1,5 +1,6 @@
 package me.davidetw.controlx.common.commands.abstraction;
 
+import me.davidetw.controlx.common.commands.abstraction.arguments.CommandArgument;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
 import java.util.List;
@@ -7,6 +8,8 @@ import java.util.Map;
 import java.util.Optional;
 
 public interface ControlXCommand {
+
+    void onCommand(ControlXSender sender, String[] args);
 
     String getName();
 
@@ -19,12 +22,10 @@ public interface ControlXCommand {
     // TODO: Cambiare chiave String con Action di adventure
     Map<String, String> getActions();
 
-    void onCommand(ControlXSender sender, String[] args);
-
     List<ControlXCommand> getSubCommands();
 
-    //TODO: TabComplete get
+    List<CommandArgument> getCommandArguments();
 
-    // TODO: CommandArgument type String e Player? che checka se è on
+    //TODO: TabComplete get
 
 }

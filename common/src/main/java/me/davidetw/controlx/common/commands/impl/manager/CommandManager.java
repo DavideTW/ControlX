@@ -1,6 +1,7 @@
 package me.davidetw.controlx.common.commands.impl.manager;
 
 import me.davidetw.controlx.common.commands.abstraction.ControlXCommand;
+import me.davidetw.controlx.common.commands.abstraction.arguments.CommandArgument;
 import me.davidetw.controlx.common.platform.proxy.config.ProxyLanguage;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
@@ -10,18 +11,18 @@ import java.util.Optional;
 
 public abstract class CommandManager {
 
-    protected final List<ControlXCommand> commands;
+    private final List<ControlXCommand> commands;
 
     public CommandManager() {
         commands = new ArrayList<>();
         loadCommands();
     }
 
-    public abstract void loadCommands();
-
-    private void sendHelpMenu(ControlXSender sender) {
-        // TODO: Sendare help
+    protected void addCommands(ControlXCommand... commandsToAdd) {
+        commands.addAll(List.of(commandsToAdd));
     }
+
+    public abstract void loadCommands(); // TODO: Siamo sicuri di ridefinire il metodo loadCommands? Magari rivedere meglio con metodo addCommands e costruttore
 
     public void handleCommand(String commandName, ControlXSender sender, String[] args) {
         ControlXCommand command = commands
@@ -33,7 +34,7 @@ public abstract class CommandManager {
         handleCommand(command, sender, args, 0);
     }
 
-    public void handleCommand(ControlXCommand command, ControlXSender sender, String[] args, int subCommandIndex) {
+    private void handleCommand(ControlXCommand command, ControlXSender sender, String[] args, int subCommandIndex) {
         if (command == null) {
             // TODO: Aggiungere clickevent su link discord
             // TODO: Aggiungere informazioni errore? -> Metodo nel boostrap per segnalare sti errori, con codice, link discord  ecc
@@ -41,7 +42,10 @@ public abstract class CommandManager {
             return;
         }
 
-        if (args.length == 0) { // TODO: cambiare if e mettere if (args.length == 0 && manca solo gli arguments, no subcommands)
+        List<CommandArgument> arguments = command.getCommandArguments();
+
+        // TODO: Se verranno aggiunti comandi in cui c'è un subCommand dopo un argument questo if andrà rifatto.
+        if (args.length == 0 || !arguments.isEmpty()) {
             Optional<String> permissionOptional = command.getPermission();
 
             if (permissionOptional.isPresent() && !sender.hasPermission(permissionOptional.get())) {
@@ -54,7 +58,14 @@ public abstract class CommandManager {
                 return;
             }
 
-            // Check arguments
+            if (!arguments.isEmpty()){
+                for (CommandArgument arg : arguments) {
+                    if (!arg.isRequired()) continue;
+
+                    sender.sendMessage(arg.getErrorMessage()); // TODO: replace placeholder
+                    return;
+                }
+            }
 
             command.onCommand(sender, args);
             return;
@@ -70,5 +81,9 @@ public abstract class CommandManager {
                         cmd -> handleCommand(cmd, sender, args, subCommandIndex + 1),
                         () -> sendHelpMenu(sender)
                 );
+    }
+
+    private void sendHelpMenu(ControlXSender sender) {
+        // TODO: Sendare help
     }
 }

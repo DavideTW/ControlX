@@ -24,7 +24,7 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
 
     @Override
     public final CommandManager provideCommandManager() {
-        return new ProxyCommandManager();
+        return new ProxyCommandManager(getBoostrap());
     }
 
 }

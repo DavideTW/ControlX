@@ -2,7 +2,7 @@ package me.davidetw.controlx.common.commands.impl.arguments;
 
 import me.davidetw.controlx.common.commands.abstraction.arguments.AbstractCommandArgument;
 
-public class PositiveIntegerCommandArgument extends AbstractCommandArgument {
+public final class PositiveIntegerCommandArgument extends AbstractCommandArgument {
 
     public PositiveIntegerCommandArgument(boolean required, String errorMessage) {
         super(required, errorMessage);

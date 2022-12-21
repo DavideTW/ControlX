@@ -1,7 +1,6 @@
 package me.davidetw.controlx.velocity;
 
 import com.google.inject.Inject;
-import me.davidetw.controlx.common.config.FileManager;
 import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
 import me.davidetw.controlx.common.platform.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.scheduler.PluginScheduler;
@@ -9,7 +8,7 @@ import org.bstats.velocity.Metrics;
 
 import java.io.File;
 
-public class ControlXVelocityPlugin extends ProxyControlXPlugin {
+public final class ControlXVelocityPlugin extends ProxyControlXPlugin {
 
     private final Metrics.Factory metricsFactory;
 
@@ -43,11 +42,6 @@ public class ControlXVelocityPlugin extends ProxyControlXPlugin {
     @Override
     public void registerListeners() {
 
-    }
-
-    @Override
-    public FileManager getFileManager() {
-        return null;
     }
 
     @Override

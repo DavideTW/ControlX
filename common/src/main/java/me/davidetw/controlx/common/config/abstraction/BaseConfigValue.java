@@ -22,12 +22,12 @@ public abstract class BaseConfigValue<T> implements ConfigValue<T> {
     }
 
     @Override
-    public void loadValue(ConfigAdapter adapter) {
+    public final void loadValue(ConfigAdapter adapter) {
         currentValue = (path != null) ? loadFunction.apply(adapter) : defaultValue;
     }
 
     @Override
-    public T getValue() {
+    public final T getValue() {
         return currentValue;
     }
 }

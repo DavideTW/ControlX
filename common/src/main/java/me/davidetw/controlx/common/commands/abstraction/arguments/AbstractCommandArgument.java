@@ -5,18 +5,18 @@ public abstract class AbstractCommandArgument implements CommandArgument {
     private final boolean required;
     private final String errorMessage;
 
-    public AbstractCommandArgument(boolean required, String erorrMessage){
+    public AbstractCommandArgument(boolean required, String errorMessage){
         this.required = required;
-        this.errorMessage = erorrMessage;
+        this.errorMessage = errorMessage;
     }
 
     @Override
-    public boolean isRequired() {
+    public final boolean isRequired() {
         return required;
     }
 
     @Override
-    public String getErrorMessage() {
+    public final String getErrorMessage() {
         return errorMessage;
     }
 }

@@ -78,12 +78,17 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
     protected abstract void registerListeners();
 
     @Override
-    public CommandManager getCommandManager() {
+    public final FileManager getFileManager() {
+        return fileManager;
+    }
+
+    @Override
+    public final CommandManager getCommandManager() {
         return commandManager;
     }
 
     @Override
-    public ControlXBoostrap getBoostrap() {
+    public final ControlXBoostrap getBoostrap() {
         return boostrap;
     }
 }

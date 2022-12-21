@@ -4,7 +4,7 @@ import me.davidetw.controlx.common.commands.impl.manager.CommandManager;
 import me.davidetw.controlx.common.platform.proxy.commands.impl.FinishCommand;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
 
-public class ProxyCommandManager extends CommandManager {
+public final class ProxyCommandManager extends CommandManager {
 
     private final ControlXBoostrap boostrap;
 

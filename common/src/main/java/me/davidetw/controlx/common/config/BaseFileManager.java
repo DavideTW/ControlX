@@ -27,7 +27,7 @@ public final class BaseFileManager implements FileManager {
 
     @Override
     public List<String> getFilesName() {
-        return List.of(
+        return List.of( // TODO: ritorarnare in base al Plugin platform
                 "config",
                 "messages",
                 "count");

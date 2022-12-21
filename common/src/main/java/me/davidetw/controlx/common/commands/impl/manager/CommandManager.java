@@ -24,7 +24,7 @@ public abstract class CommandManager {
 
     public abstract void loadCommands(); // TODO: Siamo sicuri di ridefinire il metodo loadCommands? Magari rivedere meglio con metodo addCommands e costruttore
 
-    public void handleCommand(String commandName, ControlXSender sender, String[] args) {
+    public final void handleCommand(String commandName, ControlXSender sender, String[] args) {
         ControlXCommand command = commands
                 .stream()
                 .filter(cmd -> cmd.getName().equals(commandName))
@@ -43,9 +43,13 @@ public abstract class CommandManager {
         }
 
         List<CommandArgument> arguments = command.getCommandArguments();
+        int requiredArgumentsSize = (int) arguments.stream()
+                .filter(CommandArgument::isRequired)
+                .count();
 
         // TODO: Se verranno aggiunti comandi in cui c'è un subCommand dopo un argument questo if andrà rifatto.
-        if (args.length == 0 || !arguments.isEmpty()) {
+        // TODO: testare if
+        if (args.length <= command.getSubCommands().size() - requiredArgumentsSize) {
             Optional<String> permissionOptional = command.getPermission();
 
             if (permissionOptional.isPresent() && !sender.hasPermission(permissionOptional.get())) {
@@ -59,8 +63,11 @@ public abstract class CommandManager {
             }
 
             if (!arguments.isEmpty()){
-                for (CommandArgument arg : arguments) {
+                for(int i = 0; i < arguments.size(); i++){
+                    CommandArgument arg = arguments.get(i);
                     if (!arg.isRequired()) continue;
+
+                    if (arg.validate(args[subCommandIndex + i])) continue; // TODO: Testare
 
                     sender.sendMessage(arg.getErrorMessage()); // TODO: replace placeholder
                     return;

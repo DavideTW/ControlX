@@ -27,7 +27,7 @@ import java.util.logging.Logger;
                 "RobyFasa"
         }
 )
-public class ControlXVelocityBoostrap implements ControlXBoostrap {
+public final class ControlXVelocityBoostrap implements ControlXBoostrap {
 
     @Inject
     private Logger logger;

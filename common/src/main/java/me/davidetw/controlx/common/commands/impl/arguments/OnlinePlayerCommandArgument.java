@@ -3,7 +3,7 @@ package me.davidetw.controlx.common.commands.impl.arguments;
 import me.davidetw.controlx.common.commands.abstraction.arguments.AbstractCommandArgument;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
 
-public class OnlinePlayerCommandArgument extends AbstractCommandArgument {
+public final class OnlinePlayerCommandArgument extends AbstractCommandArgument {
 
     private final ControlXBoostrap boostrap; // TODO: Sicuri di lasciare l'istanza del boostrap in OGNI senderCommandArgument?
 

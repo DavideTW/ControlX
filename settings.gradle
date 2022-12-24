@@ -1,3 +1,5 @@
-rootProject.name = 'ControlX-NEW'
-include 'common'
+rootProject.name = 'ControlX'
+
+include ':common'
+include ':velocity'
 

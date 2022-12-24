@@ -14,6 +14,7 @@ import org.bstats.velocity.Metrics;
 import java.io.File;
 import java.nio.file.Path;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Logger;
 
@@ -69,6 +70,15 @@ public final class ControlXVelocityBoostrap implements ControlXBoostrap {
     @Override
     public boolean isPlayerOnline(String playerName) {
         return proxy.getPlayer(playerName).isPresent();
+    }
+
+    @Override
+    public Optional<String> getPlayerServerName(String playerName) {
+        if (!isPlayerOnline(playerName)) return Optional.empty();
+
+        // TODO: Riscrivere sto sbocco
+
+        return Optional.of(proxy.getPlayer(playerName).get().getCurrentServer().get().getServerInfo().getName());
     }
 
     @Override

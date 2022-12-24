@@ -36,12 +36,14 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
         // TODO: Spostare in solo ProxyControlX
         if (!license.checkLicense() && !license.checkInfo()) return; // TODO: Spegnere plugin o solo return?
 
-        sendInfo();
-
         commandManager = provideCommandManager();
+
+        loadPlatform();
 
         registerCommands();
         registerListeners();
+
+        sendInfo();
     }
 
     public final void disable(){
@@ -68,6 +70,8 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
     protected abstract void loadMetrics();
 
     // Platform abstraction methods
+    public abstract void loadPlatform();
+
     public abstract Map<Class<?>, String> getConfigClassFileMap();
     public abstract String getConfigPrefix();
     public abstract CommandManager provideCommandManager();

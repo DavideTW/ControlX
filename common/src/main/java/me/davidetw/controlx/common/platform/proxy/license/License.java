@@ -1,6 +1,6 @@
 package me.davidetw.controlx.common.platform.proxy.license;
 
-import me.davidetw.controlx.common.platform.proxy.config.ProxyLanguage;
+import me.davidetw.controlx.common.platform.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.plugin.ControlXPlugin;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
 import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
@@ -21,36 +21,31 @@ public final class License {
     }
 
     public boolean checkLicense() {
-        String licenza = ProxyLanguage.LICENSE.getValue(); // TODO:
-        if (licenza == null) {
+        String license = ProxyConfig.LICENSE.getValue();
+
+        if (license == null || license.equals("your-license")) {
             invalidLicense();
             return false;
         }
-        if (licenza.equals("null")) {
-            invalidLicense();
-            return false;
-        }
-        licenza = licenza.replaceAll(" ", "");
+
+        license = license.replaceAll(" ", "");
         boostrap.sendConsoleMessage("&aChecking license in our system...");
         switch (requestServer(licenza)) {
             case "LICENSE_VALID": {
                 validLicense();
                 return true;
-            }
-            case "ADDRESS_NOT_AUTHORIZED": {
+            case "ADDRESS_NOT_AUTHORIZED":
                 otherAddress();
                 return false;
-            }
             case "VERSION_BANNED":
-            case "ADDRESS_BANNED": {
+            case "ADDRESS_BANNED":
                 invalidInfo();
                 return false;
-            }
-            default: {
+            default:
                 invalidLicense();
                 return false;
-            }
         }
+
     }
 
     public boolean checkInfo() {
@@ -91,6 +86,7 @@ public final class License {
 
                 return response.toString();
             }
+
         } catch (IOException e) {
             return "";
         }

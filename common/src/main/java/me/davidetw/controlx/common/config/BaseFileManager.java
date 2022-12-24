@@ -9,6 +9,7 @@ import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
 
 import java.io.*;
 import java.lang.reflect.Modifier;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -27,10 +28,7 @@ public final class BaseFileManager implements FileManager {
 
     @Override
     public List<String> getFilesName() {
-        return List.of( // TODO: ritorarnare in base al Plugin platform
-                "config",
-                "messages",
-                "count");
+        return new ArrayList<>(plugin.getConfigClassFileMap().values());
     }
 
     @Override
@@ -113,9 +111,9 @@ public final class BaseFileManager implements FileManager {
         }
 
         for (ConfigValue<?> value : values) {
-            if (!(value instanceof ConfigPlaceholder<?>)) continue;
+            if (!(value instanceof ConfigPlaceholder)) continue;
 
-            ((ConfigPlaceholder<?>) value).replaceInternalPlaceholder("prefix", plugin.getConfigPrefix());
+            ((ConfigPlaceholder) value).replacePlaceholder("prefix", plugin.getConfigPrefix());
         }
     }
 

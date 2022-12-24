@@ -2,20 +2,20 @@ package me.davidetw.controlx.common.platform.proxy.commands;
 
 import me.davidetw.controlx.common.commands.impl.manager.CommandManager;
 import me.davidetw.controlx.common.platform.proxy.commands.impl.FinishCommand;
-import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
+import me.davidetw.controlx.common.platform.proxy.plugin.ProxyControlXPlugin;
 
 public final class ProxyCommandManager extends CommandManager {
 
-    private final ControlXBoostrap boostrap;
+    private final ProxyControlXPlugin plugin;
 
-    public ProxyCommandManager(ControlXBoostrap boostrap) {
-        this.boostrap = boostrap;
+    public ProxyCommandManager(ProxyControlXPlugin plugin) {
+        this.plugin = plugin;
     }
 
     @Override
     public void loadCommands() {
         addCommands(
-                new FinishCommand(boostrap)
+                new FinishCommand(plugin)
         );
     }
     

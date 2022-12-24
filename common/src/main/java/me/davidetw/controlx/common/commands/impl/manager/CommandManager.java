@@ -18,7 +18,7 @@ public abstract class CommandManager {
         loadCommands();
     }
 
-    protected void addCommands(ControlXCommand... commandsToAdd) {
+    protected final void addCommands(ControlXCommand... commandsToAdd) {
         commands.addAll(List.of(commandsToAdd));
     }
 
@@ -49,7 +49,7 @@ public abstract class CommandManager {
 
         // TODO: Se verranno aggiunti comandi in cui c'è un subCommand dopo un argument questo if andrà rifatto.
         // TODO: testare if
-        if (args.length <= command.getSubCommands().size() - requiredArgumentsSize) {
+        if (args.length <= command.getSubCommands().size() + requiredArgumentsSize) {
             Optional<String> permissionOptional = command.getPermission();
 
             if (permissionOptional.isPresent() && !sender.hasPermission(permissionOptional.get())) {

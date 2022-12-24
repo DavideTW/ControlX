@@ -93,6 +93,11 @@ public final class ControlXVelocityBoostrap implements ControlXBoostrap {
     }
 
     @Override
+    public void sendPlayerToServer(String playerName, String playerServer) {
+        // TODO: SEND PLAYER TO SERVER
+    }
+
+    @Override
     public void sendConsoleMessage(String... messages) { // TODO: Colors
 
     }

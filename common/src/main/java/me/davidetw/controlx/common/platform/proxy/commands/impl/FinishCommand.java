@@ -4,22 +4,28 @@ import me.davidetw.controlx.common.commands.abstraction.AbstractControlXCommand;
 import me.davidetw.controlx.common.commands.abstraction.ControlXCommand;
 import me.davidetw.controlx.common.commands.abstraction.arguments.CommandArgument;
 import me.davidetw.controlx.common.commands.impl.arguments.OnlinePlayerCommandArgument;
+import me.davidetw.controlx.common.platform.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.platform.proxy.config.ProxyLanguage;
+import me.davidetw.controlx.common.platform.proxy.control.ControlManager;
+import me.davidetw.controlx.common.platform.proxy.control.objects.ControlXPlayerInfo;
+import me.davidetw.controlx.common.platform.proxy.control.objects.CurrentControl;
+import me.davidetw.controlx.common.platform.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public final class FinishCommand extends AbstractControlXCommand {
 
+    private final ProxyControlXPlugin plugin;
     private final ControlXBoostrap boostrap;
+    private final ControlManager controlManager;
 
-    public FinishCommand(ControlXBoostrap boostrap) {
+    public FinishCommand(ProxyControlXPlugin plugin) {
         super("finish", "bcontrolx.finish", "", false); // TODO:
-        this.boostrap = boostrap;
+        this.plugin = plugin;
+        this.boostrap = plugin.getBoostrap();
+        this.controlManager = plugin.getControlManager();
     }
 
     @Override
@@ -27,6 +33,17 @@ public final class FinishCommand extends AbstractControlXCommand {
         String playerName = args[0];
 
 
+    }
+
+    private void send(ControlXPlayerInfo playerInfo) {
+        String playerName = playerInfo.getPlayerName();
+        String playerServer = playerInfo.getPlayerServer();
+
+        Optional<String> currentPlayerServer = boostrap.getPlayerServerName(playerName);
+
+        if (currentPlayerServer.isPresent() && !playerServer.equals(currentPlayerServer.get())) {
+            boostrap.sendPlayerToServer(playerName, playerServer);
+        }
     }
 
     @Override

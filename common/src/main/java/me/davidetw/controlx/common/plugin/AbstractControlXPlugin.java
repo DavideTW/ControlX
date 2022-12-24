@@ -46,7 +46,7 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
         sendInfo();
     }
 
-    public final void disable(){
+    public final void disable() {
         fileManager.disable(); // TODO: salvataggio informazioni su file, controlli, count ecc
 
         sendInfo();
@@ -70,11 +70,11 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
     protected abstract void loadMetrics();
 
     // Platform abstraction methods
-    public abstract void loadPlatform();
+    protected abstract void loadPlatform();
 
     public abstract Map<Class<?>, String> getConfigClassFileMap();
     public abstract String getConfigPrefix();
-    public abstract CommandManager provideCommandManager();
+    protected abstract CommandManager provideCommandManager();
 
     // Platform implementation methods
     public abstract ConfigAdapter provideConfigAdapter(File configFile);

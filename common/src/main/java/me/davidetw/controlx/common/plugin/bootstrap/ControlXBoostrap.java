@@ -38,6 +38,8 @@ public interface ControlXBoostrap {
 
     CompletableFuture<Boolean> isServerOnline(String serverName);
 
+    void sendPlayerToServer(String playerName, String playerServer);
+
     void sendConsoleMessage(String... messages);
 
     void sendException(String message, Exception exception);

@@ -7,6 +7,8 @@ public final class ProxyLanguage {
 
     private ProxyLanguage() { }
 
+    // TODO: Controllare se sono uguali a quelli nel messages.yml
+
     public static ConfigValue<String> PREFIX = new StringConfigValue("prefix", "&eControlX&8 &7» ");
     public static ConfigValue<String> INTERNAL_PREFIX = new StringConfigValue("&eControlX&8 &7» ");
 

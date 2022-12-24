@@ -1,8 +1,7 @@
 package me.davidetw.controlx.common.config.abstraction.placeholder;
 
-public interface ConfigPlaceholder<T> {
+public interface ConfigPlaceholder {
 
-    void replaceInternalPlaceholder(String placeholder, String value);
+    void replacePlaceholder(String placeholder, String value);
 
-    T replacePlaceholder(String placeholder, String value); // TODO: Vedere se cambiare in T extends something
 }

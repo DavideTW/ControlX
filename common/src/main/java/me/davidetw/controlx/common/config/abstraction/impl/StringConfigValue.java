@@ -3,7 +3,7 @@ package me.davidetw.controlx.common.config.abstraction.impl;
 import me.davidetw.controlx.common.config.abstraction.BaseConfigValue;
 import me.davidetw.controlx.common.config.abstraction.placeholder.ConfigPlaceholder;
 
-public final class StringConfigValue extends BaseConfigValue<String> implements ConfigPlaceholder<StringConfigValue> {
+public final class StringConfigValue extends BaseConfigValue<String> implements ConfigPlaceholder {
 
     public StringConfigValue(String defaultValue) {
         super(defaultValue);
@@ -14,13 +14,7 @@ public final class StringConfigValue extends BaseConfigValue<String> implements 
     }
 
     @Override
-    public void replaceInternalPlaceholder(String placeholder, String value) {
+    public void replacePlaceholder(String placeholder, String value) {
         currentValue = currentValue.replace("%" + placeholder + "%", value);
-    }
-
-    @Override
-    public StringConfigValue replacePlaceholder(String placeholder, String value) {
-        //  TODO:
-        return this;
     }
 }

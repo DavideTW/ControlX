@@ -19,4 +19,8 @@ public interface ControlManager {
     Optional<CurrentControl> getControlFromPlayer(String playerName);
 
     void addCurrentControl(String stafferName, String playerName);
+
+    void removeCurrentControl(CurrentControl control);
+
+    int finishCurrentControl(CurrentControl control);
 }

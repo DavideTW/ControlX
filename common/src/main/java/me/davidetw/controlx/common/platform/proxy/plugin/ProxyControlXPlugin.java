@@ -7,7 +7,6 @@ import me.davidetw.controlx.common.platform.proxy.config.ProxyLanguage;
 import me.davidetw.controlx.common.platform.proxy.control.BaseControlManager;
 import me.davidetw.controlx.common.platform.proxy.control.ControlManager;
 import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
-import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -16,13 +15,9 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
 
     private ControlManager controlManager;
 
-    public ProxyControlXPlugin(ControlXBoostrap boostrap) {
-        super(boostrap);
-    }
-
     @Override
-    public final void loadPlatform() {
-        controlManager = new BaseControlManager();
+    public final void setupPlatformType() {
+        controlManager = new BaseControlManager(getBoostrap());
     }
 
     public final Map<Class<?>, String> getConfigClassFileMap() {
@@ -41,7 +36,7 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
         return new ProxyCommandManager(this);
     }
 
-    public ControlManager getControlManager() {
+    public final ControlManager getControlManager() {
         return controlManager;
     }
 }

@@ -10,20 +10,28 @@ import me.davidetw.controlx.common.platform.proxy.control.ControlManager;
 import me.davidetw.controlx.common.platform.proxy.control.objects.ControlXPlayerInfo;
 import me.davidetw.controlx.common.platform.proxy.control.objects.CurrentControl;
 import me.davidetw.controlx.common.platform.proxy.plugin.ProxyControlXPlugin;
+import me.davidetw.controlx.common.plugin.ControlXPlugin;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
 import me.davidetw.controlx.common.sender.ControlXSender;
+import me.davidetw.controlx.common.sender.ControlXSenderFactory;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 public final class FinishCommand extends AbstractControlXCommand {
 
-    private final ProxyControlXPlugin plugin;
+    private final ControlXPlugin plugin;
+    private final ControlXSenderFactory<?> senderFactory;
     private final ControlXBoostrap boostrap;
     private final ControlManager controlManager;
 
     public FinishCommand(ProxyControlXPlugin plugin) {
-        super("finish", "bcontrolx.finish", "", false); // TODO:
+        super("Finish", "bcontrolx.finish", "<playerName>", "End to control a player", true);
         this.plugin = plugin;
+        this.senderFactory = plugin.getSenderFactory();
         this.boostrap = plugin.getBoostrap();
         this.controlManager = plugin.getControlManager();
     }
@@ -33,22 +41,21 @@ public final class FinishCommand extends AbstractControlXCommand {
         String playerName = args[0];
 
 
+        Component finalFinishMessage = finishMessage;
+        plugin.getOnlineSenders().stream()
+                .filter(onlineSender -> onlineSender.hasPermission("bcontrolx.finish.notify"))
+                .forEach(onlineSender -> onlineSender.sendMessage(finalFinishMessage));
     }
 
-    private void send(ControlXPlayerInfo playerInfo) {
+    private void sendPlayerInfo(ControlXPlayerInfo playerInfo) {
         String playerName = playerInfo.getPlayerName();
         String playerServer = playerInfo.getPlayerServer();
 
-        Optional<String> currentPlayerServer = boostrap.getPlayerServerName(playerName);
+        String currentPlayerServer = boostrap.getPlayerServerName(playerName);
 
-        if (currentPlayerServer.isPresent() && !playerServer.equals(currentPlayerServer.get())) {
+        if (!playerServer.equals(currentPlayerServer)) {
             boostrap.sendPlayerToServer(playerName, playerServer);
         }
-    }
-
-    @Override
-    public Map<String, String> getActions() {
-        return new HashMap<>(); // TODO: Actions
     }
 
     @Override

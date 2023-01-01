@@ -4,7 +4,6 @@ import me.davidetw.controlx.common.commands.abstraction.arguments.CommandArgumen
 import me.davidetw.controlx.common.sender.ControlXSender;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 public interface ControlXCommand {
@@ -15,14 +14,17 @@ public interface ControlXCommand {
 
     Optional<String> getPermission();
 
+    String getUsage();
+
     String getDescription();
 
     boolean isOnlyPlayer();
 
-    // TODO: Cambiare chiave String con Action di adventure
-    Map<String, String> getActions();
-
     List<ControlXCommand> getSubCommands();
+
+    default boolean hasArguments() {
+        return !getCommandArguments().isEmpty();
+    }
 
     List<CommandArgument> getCommandArguments();
 

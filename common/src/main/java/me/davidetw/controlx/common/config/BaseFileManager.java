@@ -106,6 +106,8 @@ public final class BaseFileManager implements FileManager {
                 })
                 .collect(Collectors.toList());
 
+        // TODO: Fare che se non è impostata la path va a modificarla e inserire il valore di default?
+
         for (ConfigValue<?> value : values) {
             value.loadValue(adapter);
         }

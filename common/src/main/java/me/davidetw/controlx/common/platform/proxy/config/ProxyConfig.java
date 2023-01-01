@@ -4,14 +4,13 @@ import me.davidetw.controlx.common.config.abstraction.ConfigValue;
 import me.davidetw.controlx.common.config.abstraction.impl.BooleanConfigValue;
 import me.davidetw.controlx.common.config.abstraction.impl.StringConfigValue;
 
-public final class ProxyConfig {
+public interface ProxyConfig {
 
-    private ProxyConfig() { }
+    ConfigValue<String> LICENSE = new StringConfigValue("license", "your-license");
 
+    ConfigValue<Boolean> RETURN_HACKER = new BooleanConfigValue("return.hacker", true);
+    ConfigValue<Boolean> RETURN_STAFFER = new BooleanConfigValue("return.staffer", true);
 
-    public static ConfigValue<String> LICENSE = new StringConfigValue("license", "your-license");
-
-    public static ConfigValue<Boolean> RETURN_HACKER = new BooleanConfigValue("return.hacker", true);
-    public static ConfigValue<Boolean> RETURN_STAFFER = new BooleanConfigValue("return.staffer", true);
+    ConfigValue<Boolean> SAVE_CONTROL_INFO = new BooleanConfigValue("save.control-info", true);
 
 }

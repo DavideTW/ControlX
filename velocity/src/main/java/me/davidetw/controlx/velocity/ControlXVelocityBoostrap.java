@@ -5,6 +5,7 @@ import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
 import com.velocitypowered.api.plugin.Plugin;
 import com.velocitypowered.api.plugin.annotation.DataDirectory;
+import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.ProxyServer;
 import com.velocitypowered.api.proxy.server.RegisteredServer;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
@@ -14,7 +15,6 @@ import org.bstats.velocity.Metrics;
 import java.io.File;
 import java.nio.file.Path;
 import java.util.Objects;
-import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Logger;
 
@@ -73,12 +73,15 @@ public final class ControlXVelocityBoostrap implements ControlXBoostrap {
     }
 
     @Override
-    public Optional<String> getPlayerServerName(String playerName) {
-        if (!isPlayerOnline(playerName)) return Optional.empty();
+    public String getPlayerServerName(String playerName) {
+        if (!isPlayerOnline(playerName))
+            return "Error while finding this player's server."; // TODO: Vedere in base a dove viene usato se va bene
 
         // TODO: Riscrivere sto sbocco
 
-        return Optional.of(proxy.getPlayer(playerName).get().getCurrentServer().get().getServerInfo().getName());
+        Player player = proxy.getPlayer(playerName).get();
+
+        return player.getCurrentServer().get().getServerInfo().getName();
     }
 
     @Override
@@ -111,5 +114,7 @@ public final class ControlXVelocityBoostrap implements ControlXBoostrap {
         return metricsFactory;
     }
 
-
+    public ProxyServer getProxy() {
+        return proxy;
+    }
 }

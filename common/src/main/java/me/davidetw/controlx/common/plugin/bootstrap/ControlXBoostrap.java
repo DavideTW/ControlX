@@ -26,6 +26,7 @@ public interface ControlXBoostrap {
     ControlXPluginDescription getDescription();
 
     File getBaseFolder();
+
     Logger getLogger();
 
     default InputStream getResourceStream(String fileName) {
@@ -34,7 +35,7 @@ public interface ControlXBoostrap {
 
     boolean isPlayerOnline(String playerName);
 
-    Optional<String> getPlayerServerName(String playerName);
+    String getPlayerServerName(String playerName);
 
     CompletableFuture<Boolean> isServerOnline(String serverName);
 

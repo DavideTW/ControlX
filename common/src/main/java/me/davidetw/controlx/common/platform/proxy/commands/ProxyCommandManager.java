@@ -1,8 +1,11 @@
 package me.davidetw.controlx.common.platform.proxy.commands;
 
+import me.davidetw.controlx.common.commands.abstraction.ControlXCommand;
 import me.davidetw.controlx.common.commands.impl.manager.CommandManager;
 import me.davidetw.controlx.common.platform.proxy.commands.impl.FinishCommand;
 import me.davidetw.controlx.common.platform.proxy.plugin.ProxyControlXPlugin;
+
+import java.util.List;
 
 public final class ProxyCommandManager extends CommandManager {
 
@@ -13,10 +16,9 @@ public final class ProxyCommandManager extends CommandManager {
     }
 
     @Override
-    public void loadCommands() {
-        addCommands(
+    public List<ControlXCommand> getCommands() {
+        return List.of(
                 new FinishCommand(plugin)
         );
     }
-    
 }

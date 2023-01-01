@@ -1,16 +1,21 @@
 package me.davidetw.controlx.common.platform.proxy.control;
 
+import me.davidetw.controlx.common.platform.proxy.config.ProxyConfig;
+import me.davidetw.controlx.common.platform.proxy.control.objects.ControlXPlayerInfo;
 import me.davidetw.controlx.common.platform.proxy.control.objects.CurrentControl;
 import me.davidetw.controlx.common.platform.proxy.control.objects.SavedControl;
+import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
 
 import java.util.*;
 
-public class BaseControlManager implements ControlManager {
+public final class BaseControlManager implements ControlManager {
 
+    private final ControlXBoostrap boostrap;
     private final List<CurrentControl> currentControls;
     private final Map<Integer, SavedControl> savedControls; // TODO: Cache e load per 5m. Poi rimuovere
 
-    public BaseControlManager() {
+    public BaseControlManager(ControlXBoostrap boostrap) {
+        this.boostrap = boostrap;
         currentControls = new ArrayList<>();
         savedControls = new HashMap<>();
     }
@@ -35,6 +40,27 @@ public class BaseControlManager implements ControlManager {
 
     @Override
     public void addCurrentControl(String stafferName, String playerName) {
+        currentControls.add(new CurrentControl(
+                new ControlXPlayerInfo(stafferName, boostrap.getPlayerServerName(playerName)),
+                new ControlXPlayerInfo(playerName, boostrap.getPlayerServerName(playerName)),
+                new Date().toString()
+        ));
+    }
 
+    @Override
+    public void removeCurrentControl(CurrentControl control) {
+        currentControls.remove(control);
+    }
+
+    @Override
+    public int finishCurrentControl(CurrentControl control) {
+        removeCurrentControl(control);
+
+        if (ProxyConfig.SAVE_CONTROL_INFO.getValue()){
+            // TODO: Idea. Aggiungere il controllo alla mappa dei savedControl e poi dalla task salvare in base al metodo di saving impostato
+
+        }
+
+        return -1;
     }
 }

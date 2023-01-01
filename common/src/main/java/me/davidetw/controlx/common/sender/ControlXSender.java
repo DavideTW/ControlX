@@ -12,5 +12,7 @@ public interface ControlXSender {
 
     boolean hasPermission(String permission);
 
+    String getName();
+
     boolean isConsole();
 }

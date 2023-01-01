@@ -6,18 +6,29 @@ public abstract class AbstractControlXCommand implements ControlXCommand {
 
     private final String name;
     private final String permission;
+    private final String usage;
     private final String description;
     private final boolean onlyPlayer;
 
-    public AbstractControlXCommand(String name, String description, boolean onlyPlayer) {
-        this(name, null, description, onlyPlayer);
+    public AbstractControlXCommand(String name, String usage, String description, boolean onlyPlayer) {
+        this(name, null, usage, description, onlyPlayer);
     }
 
-    public AbstractControlXCommand(String name, String permission, String description, boolean onlyPlayer) {
+    public AbstractControlXCommand(String name, String description, boolean onlyPlayer) {
+        this(name, null, "", description, onlyPlayer);
+    }
+
+    public AbstractControlXCommand(String name, String permission, String usage, String description, boolean onlyPlayer) {
         this.name = name;
-        this.permission = "bcontrolx." + permission; // TODO: Differenziare parte bungee
-        this.description = description;
+        this.permission = "controlx." + permission; // TODO: Cambiare wiki ecc. I permessi saranno piccoli e solo con controlx.
+        this.usage = "§d/" + name + " " + usage;
+        this.description = "§e" + description;
         this.onlyPlayer = onlyPlayer;
+    }
+
+    @Override
+    public String getUsage() {
+        return usage;
     }
 
     @Override

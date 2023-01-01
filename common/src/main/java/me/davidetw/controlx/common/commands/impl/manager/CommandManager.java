@@ -4,25 +4,25 @@ import me.davidetw.controlx.common.commands.abstraction.ControlXCommand;
 import me.davidetw.controlx.common.commands.abstraction.arguments.CommandArgument;
 import me.davidetw.controlx.common.platform.proxy.config.ProxyLanguage;
 import me.davidetw.controlx.common.sender.ControlXSender;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent.Action;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
+import static net.kyori.adventure.text.Component.text;
+import static net.kyori.adventure.text.event.ClickEvent.clickEvent;
 
 public abstract class CommandManager {
 
     private final List<ControlXCommand> commands;
 
     public CommandManager() {
-        commands = new ArrayList<>();
-        loadCommands();
+        commands = new ArrayList<>(getCommands());
     }
 
-    protected final void addCommands(ControlXCommand... commandsToAdd) {
-        commands.addAll(List.of(commandsToAdd));
-    }
-
-    public abstract void loadCommands(); // TODO: Siamo sicuri di ridefinire il metodo loadCommands? Magari rivedere meglio con metodo addCommands e costruttore
+    public abstract List<ControlXCommand> getCommands();
 
     public final void handleCommand(String commandName, ControlXSender sender, String[] args) {
         ControlXCommand command = commands
@@ -62,8 +62,8 @@ public abstract class CommandManager {
                 return;
             }
 
-            if (!arguments.isEmpty()){
-                for(int i = 0; i < arguments.size(); i++){
+            if (!arguments.isEmpty()) {
+                for (int i = 0; i < arguments.size(); i++) {
                     CommandArgument arg = arguments.get(i);
                     if (!arg.isRequired()) continue;
 
@@ -91,6 +91,38 @@ public abstract class CommandManager {
     }
 
     private void sendHelpMenu(ControlXSender sender) {
-        // TODO: Sendare help
+        sender.sendMessage("");
+        sender.sendMessage("  §eControlX  "); // TODO: Vedere se mettere platform name come nella ver vecchia
+        sender.sendMessage("");
+
+        commands.forEach(command -> sendCommandHelp(sender, command));
+
+        sender.sendMessage("");
+        sender.sendMessage("  §aDeveloped by §cDavideTW");
+        sender.sendMessage("");
+    }
+
+    private void sendCommandHelp(ControlXSender sender, ControlXCommand command) {
+        Optional<String> permission = command.getPermission();
+
+        if (permission.isEmpty() || sender.hasPermission(permission.get())) {
+            Component helpComponent = Component.text(
+                    "  " + command.getUsage() + "§8- " + command.getDescription()
+            );
+
+            if (sender.isConsole())
+                sender.sendMessage(helpComponent);
+            else
+                sender.sendMessage(
+                        helpComponent
+                                .hoverEvent(text(command.getDescription()))
+                                .clickEvent(clickEvent(
+                                        command.hasArguments() ? Action.SUGGEST_COMMAND : Action.RUN_COMMAND,
+                                        command.getUsage()
+                                ))
+                );
+        }
+
+        command.getSubCommands().forEach(subCommand -> sendCommandHelp(sender, subCommand));
     }
 }

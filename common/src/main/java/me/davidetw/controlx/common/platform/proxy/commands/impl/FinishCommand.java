@@ -1,7 +1,6 @@
 package me.davidetw.controlx.common.platform.proxy.commands.impl;
 
 import me.davidetw.controlx.common.commands.abstraction.AbstractControlXCommand;
-import me.davidetw.controlx.common.commands.abstraction.ControlXCommand;
 import me.davidetw.controlx.common.commands.abstraction.arguments.CommandArgument;
 import me.davidetw.controlx.common.commands.impl.arguments.OnlinePlayerCommandArgument;
 import me.davidetw.controlx.common.platform.proxy.config.ProxyConfig;
@@ -17,15 +16,14 @@ import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 public final class FinishCommand extends AbstractControlXCommand {
 
     private final ControlXPlugin plugin;
-    private final ControlXSenderFactory<?> senderFactory;
     private final ControlXBoostrap boostrap;
+    private final ControlXSenderFactory<?> senderFactory;
     private final ControlManager controlManager;
 
     public FinishCommand(ProxyControlXPlugin plugin) {
@@ -47,7 +45,7 @@ public final class FinishCommand extends AbstractControlXCommand {
                 .forEach(onlineSender -> onlineSender.sendMessage(finalFinishMessage));
     }
 
-    private void sendPlayerInfo(ControlXPlayerInfo playerInfo) {
+    private void sendPlayerInfoToServer(ControlXPlayerInfo playerInfo) {
         String playerName = playerInfo.getPlayerName();
         String playerServer = playerInfo.getPlayerServer();
 
@@ -56,11 +54,6 @@ public final class FinishCommand extends AbstractControlXCommand {
         if (!playerServer.equals(currentPlayerServer)) {
             boostrap.sendPlayerToServer(playerName, playerServer);
         }
-    }
-
-    @Override
-    public List<ControlXCommand> getSubCommands() {
-        return new ArrayList<>();
     }
 
     @Override

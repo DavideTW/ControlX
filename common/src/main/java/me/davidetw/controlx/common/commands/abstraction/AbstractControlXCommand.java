@@ -1,5 +1,9 @@
 package me.davidetw.controlx.common.commands.abstraction;
 
+import me.davidetw.controlx.common.commands.abstraction.arguments.CommandArgument;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 public abstract class AbstractControlXCommand implements ControlXCommand {
@@ -27,7 +31,7 @@ public abstract class AbstractControlXCommand implements ControlXCommand {
     }
 
     @Override
-    public String getUsage() {
+    public final String getUsage() {
         return usage;
     }
 
@@ -49,5 +53,15 @@ public abstract class AbstractControlXCommand implements ControlXCommand {
     @Override
     public final boolean isOnlyPlayer() {
         return onlyPlayer;
+    }
+
+    @Override
+    public List<ControlXCommand> getSubCommands() {
+        return new ArrayList<>();
+    }
+
+    @Override
+    public List<CommandArgument> getCommandArguments() {
+        return new ArrayList<>();
     }
 }

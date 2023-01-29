@@ -65,7 +65,7 @@ public abstract class CommandManager {
             if (!arguments.isEmpty()) {
                 for (int i = 0; i < arguments.size(); i++) {
                     CommandArgument arg = arguments.get(i);
-                    if (!arg.isRequired()) continue;
+                    if (!arg.isRequired()) continue; // TODO: E se non è richiesto ma è specificato? fare check
 
                     if (arg.validate(args[subCommandIndex + i])) continue; // TODO: Testare
 

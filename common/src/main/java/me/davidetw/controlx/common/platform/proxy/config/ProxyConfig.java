@@ -8,6 +8,8 @@ public interface ProxyConfig {
 
     ConfigValue<String> LICENSE = new StringConfigValue("license", "your-license");
 
+    ConfigValue<String> CONTROL_SERVER = new StringConfigValue("control.server", "DEFAULT");
+
     ConfigValue<Boolean> RETURN_HACKER = new BooleanConfigValue("return.hacker", true);
     ConfigValue<Boolean> RETURN_STAFFER = new BooleanConfigValue("return.staffer", true);
 

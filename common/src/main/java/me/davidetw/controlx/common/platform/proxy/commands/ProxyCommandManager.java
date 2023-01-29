@@ -2,6 +2,7 @@ package me.davidetw.controlx.common.platform.proxy.commands;
 
 import me.davidetw.controlx.common.commands.abstraction.ControlXCommand;
 import me.davidetw.controlx.common.commands.impl.manager.CommandManager;
+import me.davidetw.controlx.common.platform.proxy.commands.impl.ControlCommand;
 import me.davidetw.controlx.common.platform.proxy.commands.impl.FinishCommand;
 import me.davidetw.controlx.common.platform.proxy.plugin.ProxyControlXPlugin;
 
@@ -18,6 +19,7 @@ public final class ProxyCommandManager extends CommandManager {
     @Override
     public List<ControlXCommand> getCommands() {
         return List.of(
+                new ControlCommand(plugin),
                 new FinishCommand(plugin)
         );
     }

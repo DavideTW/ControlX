@@ -38,6 +38,46 @@ public final class FinishCommand extends AbstractControlXCommand {
     public void onCommand(ControlXSender sender, String[] args) {
         String playerName = args[0];
 
+        Optional<CurrentControl> controlFromPlayer = controlManager.getControlFromPlayer(playerName);
+
+        if (controlFromPlayer.isEmpty()) {
+            sender.sendMessage(ProxyLanguage.PLAYER_NOT_IN_CONTROL.getValue()
+                    .replace("%hacker%", playerName));
+
+            return;
+        }
+
+        CurrentControl control = controlFromPlayer.get();
+        // playerName = control.getPlayerInfo().getPlayerName();
+
+        if (ProxyConfig.RETURN_HACKER.getValue()) {
+            sendPlayerInfoToServer(control.getPlayerInfo());
+        }
+
+        if (ProxyConfig.RETURN_STAFFER.getValue()) {
+            sendPlayerInfoToServer(control.getStafferInfo());
+        }
+
+        // TODO: Send to Bukkit
+        // Utils.sendToBukkit("controlx:finish",instance.getServer().getServer(Language.SERVER).get(),p.getUsername() + ":" + hackerString);
+
+        if (boostrap.isPlayerOnline(playerName)) {
+            senderFactory.wrap(playerName).sendMessage(ProxyLanguage.FINISH_HACKER.getValue());
+        }
+
+        int id = controlManager.finishCurrentControl(control);
+
+        Component finishMessage = Component.text(
+                ProxyLanguage.FINISH_STAFFERS.getValue()
+                        .replace("%hacker%", playerName)
+                        .replace("%staff%", sender.getName())
+        );
+
+        if (id != -1) {
+            finishMessage = finishMessage
+                    .clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, "/BControlX info " + playerName + " " + id))
+                    .hoverEvent(Component.text("§eClick to view information about the control."));
+        }
 
         Component finalFinishMessage = finishMessage;
         plugin.getOnlineSenders().stream()

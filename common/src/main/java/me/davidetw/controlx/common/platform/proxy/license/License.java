@@ -30,8 +30,9 @@ public final class License {
 
         license = license.replaceAll(" ", "");
         boostrap.sendConsoleMessage("&aChecking license in our system...");
-        switch (requestServer(licenza)) {
-            case "LICENSE_VALID": {
+
+        switch (requestServer(license)) {
+            case "LICENSE_VALID":
                 validLicense();
                 return true;
             case "ADDRESS_NOT_AUTHORIZED":
@@ -94,12 +95,12 @@ public final class License {
 
     private void invalidInfo() {
         boostrap.sendConsoleMessage("&cFile is not valid or banned on our system");
-        boostrap.sendConsoleMessage("&cPlease contact support on our Discord");
+        boostrap.sendConsoleMessage("&cPlease contact support on our Discord: discord.tw-project.it");
     }
 
     private void otherAddress() {
         boostrap.sendConsoleMessage("&cAnother address is connected to your license or there is an error with your server's address");
-        boostrap.sendConsoleMessage("&cPlease contact support on our Discord");
+        boostrap.sendConsoleMessage("&cPlease contact support on our Discord: discord.tw-project.it");
     }
 
     private void validLicense() {
@@ -109,7 +110,7 @@ public final class License {
 
     private void invalidLicense() {
         boostrap.sendConsoleMessage("&cLicense is not valid, please put your license in config.yml");
-        boostrap.sendConsoleMessage("&cIf you don't have a license, contact support on our Discord");
+        boostrap.sendConsoleMessage("&cIf you don't have a license, contact support on our Discord: discord.tw-project.it");
     }
 
 }

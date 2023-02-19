@@ -5,7 +5,7 @@ public abstract class AbstractCommandArgument implements CommandArgument {
     private final boolean required;
     private final String errorMessage;
 
-    public AbstractCommandArgument(boolean required, String errorMessage){
+    public AbstractCommandArgument(boolean required, String errorMessage) {
         this.required = required;
         this.errorMessage = errorMessage;
     }

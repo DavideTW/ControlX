@@ -1,10 +1,10 @@
 package me.davidetw.controlx.common.plugin.bootstrap;
 
 import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
+import net.kyori.adventure.text.Component;
 
 import java.io.File;
 import java.io.InputStream;
-import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Logger;
 
@@ -17,7 +17,7 @@ public interface ControlXBoostrap {
     }
 
     default String[] getAuthors() {
-        return new String[] {
+        return new String[]{
                 "DavideTW",
                 "RobyFasa"
         };
@@ -29,9 +29,13 @@ public interface ControlXBoostrap {
 
     Logger getLogger();
 
+    void loadMetrics();
+
     default InputStream getResourceStream(String fileName) {
         return getClass().getClassLoader().getResourceAsStream(fileName + ".yml");
     }
+
+    Component colorize(String message);
 
     boolean isPlayerOnline(String playerName);
 
@@ -41,7 +45,10 @@ public interface ControlXBoostrap {
 
     void sendPlayerToServer(String playerName, String playerServer);
 
+    void sendTitle(String playerName, String title, String subTitle, int stay, int fadeIn, int fadeOut);
+
     void sendConsoleMessage(String... messages);
 
     void sendException(String message, Exception exception);
+
 }

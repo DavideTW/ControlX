@@ -12,7 +12,7 @@ public final class PositiveIntegerCommandArgument extends AbstractCommandArgumen
     public boolean validate(String arg) {
         try {
             return Integer.parseInt(arg) >= 0;
-        } catch (NumberFormatException e){
+        } catch (NumberFormatException e) {
             return false;
         }
     }

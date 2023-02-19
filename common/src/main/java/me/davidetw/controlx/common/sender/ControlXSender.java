@@ -6,7 +6,7 @@ public interface ControlXSender {
 
     void sendMessage(Component message);
 
-    default void sendMessage(String message){
+    default void sendMessage(String message) {
         sendMessage(Component.text(message));
     }
 

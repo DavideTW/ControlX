@@ -1,7 +1,12 @@
 package me.davidetw.controlx.common.platform.proxy.config;
 
 import me.davidetw.controlx.common.config.abstraction.ConfigValue;
+import me.davidetw.controlx.common.config.abstraction.impl.FastCommandListConfigValue;
 import me.davidetw.controlx.common.config.abstraction.impl.StringConfigValue;
+import me.davidetw.controlx.common.config.abstraction.object.FastCommand;
+import net.kyori.adventure.text.event.ClickEvent;
+
+import java.util.List;
 
 public interface ProxyLanguage {
 
@@ -14,13 +19,31 @@ public interface ProxyLanguage {
 
     ConfigValue<String> ONLY_PLAYER = new StringConfigValue("error.only-player", "%prefix%&cSolo i player possono eseguire questo comando.");
     ConfigValue<String> NO_PERMISSION = new StringConfigValue("error.no-permission", "%prefix%&cNon hai il permesso di eseguire questo comando.");
+    ConfigValue<String> CANNOT_CONTROL_YOURSELF = new StringConfigValue("error.cannot-control-yourself", "%prefix%&cNon puoi controllare te stesso!");
+    ConfigValue<String> ONLY_ONE_CONTROL = new StringConfigValue("error.only-one-control", "%prefix%&cSei gia'' in un controllo con &4%hacker%&e! Finisci prima quel controllo!");
 
     ConfigValue<String> PLAYER_NOT_ONLINE = new StringConfigValue("player.not-found", "%prefix%&eIl player &c%hacker%&e non esiste o non e' online!");
     ConfigValue<String> PLAYER_NOT_IN_CONTROL = new StringConfigValue("player.non-in-control", "%prefix%&eIl player &c%hacker%&e non risulta in controllo!");
+    ConfigValue<String> PLAYER_EXEMPT = new StringConfigValue("player.exempt", "%prefix%&eNon puoi controllare il player &c%hacker%.");
+    ConfigValue<String> PLAYER_ALREADY_UNDER_CONTROL = new StringConfigValue("player.already-in-control", "%prefix%&eIl player &c%hacker%&e risulta gia' in controllo.");
 
     ConfigValue<String> FINISH_STAFFERS = new StringConfigValue("message.finish", "%prefix%&e%staff%&c ha finito di controllare &4%hacker%.");
+    ConfigValue<String> CONTROL_BROADCAST = new StringConfigValue("message.control.broadcast", "%prefix%&e%staff%&c sta controllando &4%hacker%.");
+    ConfigValue<String> CONTROL_INFO_MESSAGE = new StringConfigValue("message.control.info.message", "%prefix&eYou are checking the player: %hacker%");
+    ConfigValue<List<FastCommand>> CONTROL_FAST_COMMANDS = new FastCommandListConfigValue(
+            "message.control.info.special-messages",
+            List.of(new FastCommand(
+                            "&7[&cCHEAT&7]",
+                            "&aClick here to suggest the command of ban for cheating.",
+                            ClickEvent.Action.SUGGEST_COMMAND,
+                            "/Ban %hacker% Cheating"
+                    )
+            )
+    );
+
     ConfigValue<String> FINISH_HACKER = new StringConfigValue("message.finish-hacker", "%prefix%&aControllo terminato. Grazie della pazienza!");
 
-    ConfigValue<String> SERVER_NOT_SET = new StringConfigValue("server.not-set", "%prefix%&eThe server of controls is not set. Configure it via config.yml!");
+    ConfigValue<String> SERVER_NOT_SET = new StringConfigValue("server.not-set", "%prefix%&eIl server dei controlli non risulta impostato.");
+    ConfigValue<String> SERVER_OFFLINE = new StringConfigValue("server.offline", "%prefix%&cIl server dei &econtrolli&c risulta &4offline&e.");
 
 }

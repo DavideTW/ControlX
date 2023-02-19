@@ -5,7 +5,7 @@ import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
 
 public final class OnlinePlayerCommandArgument extends AbstractCommandArgument {
 
-    private final ControlXBoostrap boostrap; // TODO: Sicuri di lasciare l'istanza del boostrap in OGNI senderCommandArgument?
+    private final ControlXBoostrap boostrap;
 
     public OnlinePlayerCommandArgument(ControlXBoostrap boostrap, boolean required, String errorMessage) {
         super(required, errorMessage);

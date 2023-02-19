@@ -36,19 +36,19 @@ public final class FinishCommand extends AbstractControlXCommand {
 
     @Override
     public void onCommand(ControlXSender sender, String[] args) {
-        String playerName = args[0];
+        String hackerName = args[0];
 
-        Optional<CurrentControl> controlFromPlayer = controlManager.getControlFromPlayer(playerName);
+        Optional<CurrentControl> controlFromPlayer = controlManager.getControlFromPlayer(hackerName);
 
         if (controlFromPlayer.isEmpty()) {
             sender.sendMessage(ProxyLanguage.PLAYER_NOT_IN_CONTROL.getValue()
-                    .replace("%hacker%", playerName));
+                    .replace("%hacker%", hackerName));
 
             return;
         }
 
         CurrentControl control = controlFromPlayer.get();
-        // playerName = control.getPlayerInfo().getPlayerName();
+        // hackerName = control.getPlayerInfo().getPlayerName();
 
         if (ProxyConfig.RETURN_HACKER.getValue()) {
             sendPlayerInfoToServer(control.getPlayerInfo());
@@ -61,21 +61,21 @@ public final class FinishCommand extends AbstractControlXCommand {
         // TODO: Send to Bukkit
         // Utils.sendToBukkit("controlx:finish",instance.getServer().getServer(Language.SERVER).get(),p.getUsername() + ":" + hackerString);
 
-        if (boostrap.isPlayerOnline(playerName)) {
-            senderFactory.wrap(playerName).sendMessage(ProxyLanguage.FINISH_HACKER.getValue());
+        if (boostrap.isPlayerOnline(hackerName)) {
+            senderFactory.wrap(hackerName).get().sendMessage(ProxyLanguage.FINISH_HACKER.getValue());
         }
 
         int id = controlManager.finishCurrentControl(control);
 
         Component finishMessage = Component.text(
                 ProxyLanguage.FINISH_STAFFERS.getValue()
-                        .replace("%hacker%", playerName)
+                        .replace("%hacker%", hackerName)
                         .replace("%staff%", sender.getName())
         );
 
         if (id != -1) {
             finishMessage = finishMessage
-                    .clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, "/BControlX info " + playerName + " " + id))
+                    .clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, "/BControlX info " + hackerName + " " + id))
                     .hoverEvent(Component.text("§eClick to view information about the control."));
         }
 

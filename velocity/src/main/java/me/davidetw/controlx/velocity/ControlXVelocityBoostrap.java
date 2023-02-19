@@ -3,24 +3,34 @@ package me.davidetw.controlx.velocity;
 import com.google.inject.Inject;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
+import com.velocitypowered.api.event.proxy.ProxyShutdownEvent;
 import com.velocitypowered.api.plugin.Plugin;
+import com.velocitypowered.api.plugin.PluginContainer;
+import com.velocitypowered.api.plugin.PluginDescription;
 import com.velocitypowered.api.plugin.annotation.DataDirectory;
 import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.ProxyServer;
+import com.velocitypowered.api.proxy.ServerConnection;
 import com.velocitypowered.api.proxy.server.RegisteredServer;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
 import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import net.kyori.adventure.title.Title;
 import org.bstats.velocity.Metrics;
 
 import java.io.File;
 import java.nio.file.Path;
+import java.time.Duration;
+import java.time.temporal.ChronoUnit;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Logger;
 
 @Plugin(id = "controlx",
         name = "ControlX-Velocity",
-        version = "1.2.0", // TODO:
+        version = "1.2.0",
         description = "Simple plugin that allow your staff to control a suspicious player in total safety.",
         url = "https://docs.tw-project.it", // TODO:
         authors = {
@@ -40,21 +50,42 @@ public final class ControlXVelocityBoostrap implements ControlXBoostrap {
     @Inject
     private ProxyServer proxy;
 
+    private ControlXVelocityPlugin plugin;
+    private PluginContainer pluginContainer;
+
     private final Metrics.Factory metricsFactory;
 
     @Inject
     public ControlXVelocityBoostrap(Metrics.Factory metricsFactory) {
         this.metricsFactory = metricsFactory;
+        this.plugin = new ControlXVelocityPlugin(this);
     }
 
     @Subscribe
     public void onEnable(ProxyInitializeEvent event) {
-        new ControlXVelocityPlugin(this);
+        plugin.load();
+        plugin.enable();
+
+        Optional<PluginContainer> controlx = getProxy().getPluginManager().getPlugin("controlx");
+        if (controlx.isEmpty()) return;
+
+        pluginContainer = controlx.get();
+    }
+
+    @Subscribe
+    public void onDisable(ProxyShutdownEvent event) {
+        plugin.disable();
     }
 
     @Override
     public ControlXPluginDescription getDescription() {
-        return null; // TODO:
+        if (pluginContainer == null) return null;
+
+        PluginDescription description = pluginContainer.getDescription();
+        String name = description.getName().isEmpty() ? "" : description.getName().get();
+        String version = description.getVersion().isEmpty() ? "" : description.getVersion().get();
+
+        return new ControlXPluginDescription(name, version);
     }
 
     @Override
@@ -68,16 +99,27 @@ public final class ControlXVelocityBoostrap implements ControlXBoostrap {
     }
 
     @Override
+    public void loadMetrics() {
+        int pluginId = 1234;
+        metricsFactory.make(this, pluginId);
+    }
+
+    @Override
+    public Component colorize(String message) {
+        return LegacyComponentSerializer.legacyAmpersand().deserialize(message);
+    }
+
+    @Override
     public boolean isPlayerOnline(String playerName) {
         return proxy.getPlayer(playerName).isPresent();
     }
 
     @Override
     public String getPlayerServerName(String playerName) {
+        // TODO: al posto di questo inserire il server nel ControlXSender? ovviamente nella console non ritorna niente
+
         if (!isPlayerOnline(playerName))
             return "Error while finding this player's server."; // TODO: Vedere in base a dove viene usato se va bene
-
-        // TODO: Riscrivere sto sbocco
 
         Player player = proxy.getPlayer(playerName).get();
 
@@ -97,21 +139,52 @@ public final class ControlXVelocityBoostrap implements ControlXBoostrap {
 
     @Override
     public void sendPlayerToServer(String playerName, String playerServer) {
-        // TODO: SEND PLAYER TO SERVER
+        isServerOnline(playerServer).whenComplete((status, error) -> {
+            if (error != null || !status) return;
+
+            Optional<Player> playerOptional = proxy.getPlayer(playerName);
+            if (playerOptional.isEmpty()) return;
+
+            Player player = playerOptional.get();
+            Optional<ServerConnection> serverOptional = player.getCurrentServer();
+            if (serverOptional.isPresent() && serverOptional.get().getServerInfo().getName().equals(playerServer))
+                return;
+
+            player.createConnectionRequest(proxy.getServer(playerServer).get()).connect();
+        });
     }
 
     @Override
-    public void sendConsoleMessage(String... messages) { // TODO: Colors
+    public void sendTitle(String playerName, String titleText, String subTitleText, int stay, int fadeIn, int fadeOut) {
+        Optional<Player> optionalPlayer = getProxy().getPlayer(playerName);
+        if (optionalPlayer.isEmpty()) return;
 
+        Player player = optionalPlayer.get();
+
+        Title title = Title.title(
+                Component.text(titleText),
+                Component.text(subTitleText),
+                Title.Times.of(
+                        Duration.of(stay, ChronoUnit.SECONDS),
+                        Duration.of(fadeIn, ChronoUnit.SECONDS),
+                        Duration.of(fadeOut, ChronoUnit.SECONDS)
+                )
+        );
+
+        player.showTitle(title);
+    }
+
+    @Override
+    public void sendConsoleMessage(String... messages) {
+        for (String message : messages) {
+            getProxy().sendMessage(colorize(message));
+        }
     }
 
     @Override
     public void sendException(String message, Exception exception) {
-
-    }
-
-    public Metrics.Factory getMetricsFactory() {
-        return metricsFactory;
+        sendConsoleMessage(message);
+        exception.printStackTrace();
     }
 
     public ProxyServer getProxy() {

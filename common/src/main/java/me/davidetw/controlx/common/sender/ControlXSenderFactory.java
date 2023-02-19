@@ -2,9 +2,11 @@ package me.davidetw.controlx.common.sender;
 
 import net.kyori.adventure.text.Component;
 
+import java.util.Optional;
+
 public interface ControlXSenderFactory<T> {
 
-    String getName();
+    String getName(T sender);
 
     void sendMessage(T sender, Component message);
 
@@ -16,10 +18,15 @@ public interface ControlXSenderFactory<T> {
 
     boolean isConsole(T sender);
 
-    T getSenderFromName(String name);
+    Optional<? extends T> getSenderFromName(String name);
 
-    default ControlXSender wrap(String senderName) {
-        return new BaseControlXSender<>(this, getSenderFromName(senderName));
+    default ControlXSender getSender(T sender) {
+        return new BaseControlXSender<>(this, sender);
+    }
+
+    default Optional<ControlXSender> wrap(String senderName) {
+        Optional<? extends T> senderFromName = getSenderFromName(senderName);
+        return senderFromName.map(t -> new BaseControlXSender<>(this, t));
     }
 
 }

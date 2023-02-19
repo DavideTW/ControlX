@@ -1,13 +1,18 @@
 package me.davidetw.controlx.velocity;
 
 import com.google.inject.Inject;
+import com.velocitypowered.api.command.CommandManager;
+import com.velocitypowered.api.command.CommandMeta;
 import com.velocitypowered.api.command.CommandSource;
 import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
+import me.davidetw.controlx.common.platform.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.platform.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.scheduler.PluginScheduler;
 import me.davidetw.controlx.common.sender.ControlXSender;
 import me.davidetw.controlx.common.sender.ControlXSenderFactory;
-import org.bstats.velocity.Metrics;
+import me.davidetw.controlx.velocity.commands.ControlXVelocityCommand;
+import me.davidetw.controlx.velocity.factory.VelocitySenderFactory;
+import me.davidetw.controlx.velocity.scheduler.VelocityPluginScheduler;
 
 import java.io.File;
 import java.util.Collection;
@@ -17,12 +22,14 @@ import java.util.stream.Collectors;
 public final class ControlXVelocityPlugin extends ProxyControlXPlugin {
 
     private final ControlXVelocityBoostrap boostrap;
-    private final Metrics.Factory metricsFactory;
+    private final PluginScheduler velocityPluginScheduler;
+    private final ControlXSenderFactory<CommandSource> senderFactory;
 
     @Inject
     public ControlXVelocityPlugin(ControlXVelocityBoostrap boostrap) {
         this.boostrap = boostrap;
-        this.metricsFactory = boostrap.getMetricsFactory();
+        velocityPluginScheduler = new VelocityPluginScheduler(boostrap);
+        senderFactory = new VelocitySenderFactory(this);
     }
 
     @Override
@@ -32,14 +39,14 @@ public final class ControlXVelocityPlugin extends ProxyControlXPlugin {
 
     @Override
     public PluginScheduler getScheduler() {
-        return null;
+        return velocityPluginScheduler;
     }
 
     @Override
     public Collection<ControlXSender> getOnlineSenders() {
         List<ControlXSender> collect = getBoostrap().getProxy().getAllPlayers()
                 .stream()
-                .map(p -> getSenderFactory().wrap(p.getUsername()))
+                .map(player -> getSenderFactory().getSender(player))
                 .collect(Collectors.toList());
 
         collect.add(getConsoleSender());
@@ -48,10 +55,8 @@ public final class ControlXVelocityPlugin extends ProxyControlXPlugin {
     }
 
     @Override
-    public void loadMetrics() {
-        // TODO: Tutto sto giro di merda per loaddare delle metrics? serius?
-        int pluginId = 1234; // TODO: Cambiare id
-        metricsFactory.make(this, pluginId);
+    public ControlXSender getConsoleSender() {
+        return getSenderFactory().getSender(getBoostrap().getProxy().getConsoleCommandSource());
     }
 
     @Override
@@ -60,17 +65,31 @@ public final class ControlXVelocityPlugin extends ProxyControlXPlugin {
     }
 
     @Override
-    public ControlXSenderFactory<CommandSource> provideSenderFactory() {
-        return null; // TODO:
-    }
-
-    @Override
     public void registerCommands() {
+        CommandManager commandManager = getBoostrap().getProxy().getCommandManager();
 
+        getCommandManager().getCommands().forEach(command -> {
+            String commandName = command.getName();
+            if (commandName.equals("Control")) return;
+
+            CommandMeta meta = commandManager.metaBuilder(commandName).build();
+            commandManager.register(meta, new ControlXVelocityCommand(this, commandName));
+        });
+
+        CommandMeta meta = commandManager.metaBuilder("Control")
+                .aliases(ProxyConfig.CONTROL_ALIASES.getValue().toArray(new String[0]))
+                .build();
+
+        commandManager.register(meta, new ControlXVelocityCommand(this, "Control"));
     }
 
     @Override
     public void registerListeners() {
 
+    }
+
+    @Override
+    public ControlXSenderFactory<CommandSource> getSenderFactory() {
+        return senderFactory;
     }
 }

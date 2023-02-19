@@ -13,7 +13,7 @@ public class BaseControlXSender<T> implements ControlXSender {
     public BaseControlXSender(ControlXSenderFactory<T> factory, T sender) {
         this.factory = factory;
         this.sender = sender;
-        this.senderName = factory.getName();
+        this.senderName = factory.getName(sender);
         this.isConsole = factory.isConsole(sender);
     }
 

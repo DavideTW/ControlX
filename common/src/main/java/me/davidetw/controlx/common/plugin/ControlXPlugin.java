@@ -7,7 +7,6 @@ import me.davidetw.controlx.common.scheduler.PluginScheduler;
 import me.davidetw.controlx.common.sender.ControlXSender;
 import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 
-import java.io.File;
 import java.util.Collection;
 
 public interface ControlXPlugin {
@@ -22,10 +21,8 @@ public interface ControlXPlugin {
 
     ControlXSenderFactory<?> getSenderFactory();
 
-    Collection<ControlXSender> getOnlineSenders();
-
     ControlXSender getConsoleSender();
 
-    File getPluginFolder();
+    Collection<ControlXSender> getOnlineSenders();
 
 }

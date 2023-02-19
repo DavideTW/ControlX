@@ -8,5 +8,6 @@ public interface CommandArgument {
 
     boolean validate(String arg);
 
-    String getErrorMessage(); // TODO: Vedere se mettere component
+    String getErrorMessage();
+
 }

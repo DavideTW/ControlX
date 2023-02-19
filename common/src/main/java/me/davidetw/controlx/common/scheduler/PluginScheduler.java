@@ -8,11 +8,11 @@ public interface PluginScheduler {
 
     Executor async();
 
-    default void execute(Runnable runnable){
+    default void execute(Runnable runnable) {
         sync().execute(runnable);
     }
 
-    default void executeAsync(Runnable runnable){
+    default void executeAsync(Runnable runnable) {
         async().execute(runnable);
     }
 }

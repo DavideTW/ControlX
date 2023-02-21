@@ -28,7 +28,7 @@ import java.util.logging.Logger;
 
 @Plugin(id = "controlx",
         name = "ControlX",
-        version = "1.1.4",
+        version = "1.1.5",
         description = "Simple plugin that allow your staff to control a suspicious player in total safety.",
         authors = {"DavideTW,RobyFasa"})
 public class ControlXVelocity {
@@ -154,7 +154,7 @@ public class ControlXVelocity {
         }
     }
 
-    public String getVersion(){ return "1.1.4"; }
+    public String getVersion(){ return "1.1.5"; }
 
     public String getNome(){ return "ControlX"; }
 

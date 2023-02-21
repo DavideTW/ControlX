@@ -132,7 +132,7 @@ public class ControlXBungee extends Plugin {
         }
     }
 
-    public String getVersion(){ return "1.1.4"; }
+    public String getVersion(){ return "1.1.5"; }
 
     public String getNome(){ return "ControlX"; }
 

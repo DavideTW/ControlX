@@ -36,4 +36,5 @@ public class BaseControlXSender<T> implements ControlXSender {
     public boolean isConsole() {
         return isConsole;
     }
+
 }

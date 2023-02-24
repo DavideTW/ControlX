@@ -19,4 +19,5 @@ public abstract class AbstractCommandArgument implements CommandArgument {
     public final String getErrorMessage() {
         return errorMessage;
     }
+
 }

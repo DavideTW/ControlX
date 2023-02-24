@@ -125,4 +125,5 @@ public abstract class CommandManager {
 
         command.getSubCommands().forEach(subCommand -> sendCommandHelp(sender, subCommand));
     }
+
 }

@@ -23,4 +23,5 @@ public final class ProxyCommandManager extends CommandManager {
                 new FinishCommand(plugin)
         );
     }
+
 }

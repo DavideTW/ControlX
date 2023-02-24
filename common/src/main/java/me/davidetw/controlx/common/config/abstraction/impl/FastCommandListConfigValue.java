@@ -15,5 +15,6 @@ public class FastCommandListConfigValue extends BaseConfigValue<List<FastCommand
     public FastCommandListConfigValue(String path, List<FastCommand> defaultValue) {
         super(path, defaultValue, configAdapter -> configAdapter.getList(path, defaultValue));
     }
+
 }
 

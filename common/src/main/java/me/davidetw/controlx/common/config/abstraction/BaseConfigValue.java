@@ -30,4 +30,5 @@ public abstract class BaseConfigValue<T> implements ConfigValue<T> {
     public final T getValue() {
         return currentValue;
     }
+
 }

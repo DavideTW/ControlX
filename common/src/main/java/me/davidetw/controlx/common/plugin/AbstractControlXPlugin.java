@@ -91,4 +91,5 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
     public final CommandManager getCommandManager() {
         return commandManager;
     }
+
 }

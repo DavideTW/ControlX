@@ -16,6 +16,7 @@ public interface FileManager {
     void load();
 
     File getFileFromName(String name);
+
 }
 
 

@@ -64,4 +64,5 @@ public abstract class AbstractControlXCommand implements ControlXCommand {
     public List<CommandArgument> getCommandArguments() {
         return new ArrayList<>();
     }
+
 }

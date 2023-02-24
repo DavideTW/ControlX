@@ -7,4 +7,5 @@ public interface ConfigValue<T> {
     void loadValue(ConfigAdapter adapter);
 
     T getValue();
+
 }

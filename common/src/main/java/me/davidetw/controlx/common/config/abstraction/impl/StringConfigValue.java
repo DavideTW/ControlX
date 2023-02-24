@@ -18,4 +18,5 @@ public final class StringConfigValue extends BaseConfigValue<String> implements 
         currentValue = currentValue.replace("%" + placeholder + "%", value);
         currentValue = currentValue.replace("&", "§"); // TODO: Vedere se riuscire a chiamare ControlXBoostrap#colorize
     }
+
 }

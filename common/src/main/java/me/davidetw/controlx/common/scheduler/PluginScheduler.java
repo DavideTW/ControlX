@@ -15,4 +15,5 @@ public interface PluginScheduler {
     default void executeAsync(Runnable runnable) {
         async().execute(runnable);
     }
+
 }

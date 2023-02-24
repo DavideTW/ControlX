@@ -16,4 +16,5 @@ public final class OnlinePlayerCommandArgument extends AbstractCommandArgument {
     public boolean validate(String arg) {
         return boostrap.isPlayerOnline(arg);
     }
+
 }

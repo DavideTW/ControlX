@@ -16,4 +16,5 @@ public final class PositiveIntegerCommandArgument extends AbstractCommandArgumen
             return false;
         }
     }
+
 }

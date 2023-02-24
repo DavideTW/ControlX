@@ -15,4 +15,5 @@ public interface ControlXSender {
     String getName();
 
     boolean isConsole();
+
 }

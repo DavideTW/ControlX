@@ -8,7 +8,7 @@ import me.davidetw.controlx.common.platform.proxy.control.BaseControlManager;
 import me.davidetw.controlx.common.platform.proxy.control.ControlManager;
 import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
@@ -21,7 +21,7 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
     }
 
     public final Map<Class<?>, String> getConfigClassFileMap() {
-        return new HashMap<>() {{
+        return new LinkedHashMap<>() {{
             put(ProxyLanguage.class, "messages");
             put(ProxyConfig.class, "config");
         }};
@@ -39,4 +39,5 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
     public final ControlManager getControlManager() {
         return controlManager;
     }
+
 }

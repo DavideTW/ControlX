@@ -23,4 +23,5 @@ public class CurrentControl {
     public String getStartDate() {
         return startDate;
     }
+
 }

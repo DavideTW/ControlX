@@ -10,6 +10,6 @@ public class FastCommandConfigValue extends BaseConfigValue<FastCommand> {
     }
 
     public FastCommandConfigValue(String path, FastCommand defaultValue) {
-        super(path, defaultValue, adapter -> adapter.getFastCommand(path));
+        super(path, defaultValue, adapter -> adapter.getFastCommand(path, defaultValue));
     }
 }

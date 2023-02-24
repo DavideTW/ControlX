@@ -1,4 +1,4 @@
-rootProject.name = 'ControlX'
+rootProject.name = 'controlx'
 
 include ':common'
 include ':velocity'

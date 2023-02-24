@@ -7,7 +7,7 @@ import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
 import me.davidetw.controlx.common.platform.proxy.license.License;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
 
-import java.io.File;
+import java.nio.file.Path;
 import java.util.Map;
 
 public abstract class AbstractControlXPlugin implements ControlXPlugin {
@@ -29,20 +29,20 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
 
     public final void enable() {
         // TODO: Spostare in solo ProxyControlX
+        sendInfo();
         if (!license.checkLicense() && !license.checkInfo()) return;
-
-        commandManager = provideCommandManager();
 
         setupPlatformType();
 
+        commandManager = provideCommandManager();
+        commandManager.load();
+
         registerCommands();
         registerListeners();
-
-        sendInfo();
     }
 
     public final void disable() {
-        fileManager.disable(); // TODO: salvataggio informazioni su file, controlli, count ecc
+        // fileManager.disable(); // TODO: salvataggio informazioni su file, controlli, count ecc
 
         sendInfo();
     }
@@ -76,7 +76,7 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
     protected abstract CommandManager provideCommandManager();
 
     // Platform implementation methods
-    public abstract ConfigAdapter provideConfigAdapter(File configFile);
+    public abstract ConfigAdapter provideConfigAdapter(Path configFile);
 
     protected abstract void registerCommands();
 

@@ -6,16 +6,16 @@ import java.util.List;
 
 public interface ConfigAdapter {
 
-    boolean getBoolean(String path);
+    boolean getBoolean(String path, boolean def);
 
-    String getString(String path);
+    String getString(String path, String def);
 
-    List<String> getStringList(String path);
+    List<String> getStringList(String path, List<String> def);
 
-    int getInt(String path);
+    int getInt(String path, int def);
 
-    FastCommand getFastCommand(String path);
+    FastCommand getFastCommand(String path, FastCommand def);
 
-    List<FastCommand> getList(String path);
+    List<FastCommand> getList(String path, List<FastCommand> def);
 
 }

@@ -9,6 +9,6 @@ public final class BooleanConfigValue extends BaseConfigValue<Boolean> {
     }
 
     public BooleanConfigValue(String path, Boolean defaultValue) {
-        super(path, defaultValue, adapter -> adapter.getBoolean(path));
+        super(path, defaultValue, adapter -> adapter.getBoolean(path, defaultValue));
     }
 }

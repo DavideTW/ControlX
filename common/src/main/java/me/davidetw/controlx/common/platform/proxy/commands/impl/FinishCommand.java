@@ -61,9 +61,10 @@ public final class FinishCommand extends AbstractControlXCommand {
         // TODO: Send to Bukkit
         // Utils.sendToBukkit("controlx:finish",instance.getServer().getServer(Language.SERVER).get(),p.getUsername() + ":" + hackerString);
 
-        if (boostrap.isPlayerOnline(hackerName)) {
-            senderFactory.wrap(hackerName).get().sendMessage(ProxyLanguage.FINISH_HACKER.getValue());
-        }
+        Optional<ControlXSender> optionalHacker = senderFactory.wrap(hackerName);
+        if (optionalHacker.isEmpty()) return; // Required by the argument
+
+        optionalHacker.get().sendMessage(ProxyLanguage.FINISH_HACKER.getValue());
 
         int id = controlManager.finishCurrentControl(control);
 
@@ -102,4 +103,5 @@ public final class FinishCommand extends AbstractControlXCommand {
                 new OnlinePlayerCommandArgument(boostrap, true, ProxyLanguage.PLAYER_NOT_ONLINE.getValue())
         );
     }
+
 }

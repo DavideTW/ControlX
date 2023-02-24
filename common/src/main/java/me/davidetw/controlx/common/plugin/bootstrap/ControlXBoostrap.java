@@ -10,7 +10,7 @@ import java.util.logging.Logger;
 
 public interface ControlXBoostrap {
 
-    ControlXPluginDescription INTERNAL_DESCRIPTION = new ControlXPluginDescription("ControlX", "1.2.0");
+    ControlXPluginDescription INTERNAL_DESCRIPTION = new ControlXPluginDescription("ControlX", "@version@");
 
     default ControlXPluginDescription getInternalDescription() {
         return INTERNAL_DESCRIPTION;
@@ -31,11 +31,11 @@ public interface ControlXBoostrap {
 
     void loadMetrics();
 
-    default InputStream getResourceStream(String fileName) {
-        return getClass().getClassLoader().getResourceAsStream(fileName + ".yml");
+    default InputStream getResourceStream(String filePath) {
+        return getClass().getClassLoader().getResourceAsStream(filePath);
     }
 
-    Component colorize(String message);
+    String colorize(String message);
 
     boolean isPlayerOnline(String playerName);
 

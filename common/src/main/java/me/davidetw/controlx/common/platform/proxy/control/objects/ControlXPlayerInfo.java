@@ -21,4 +21,5 @@ public class ControlXPlayerInfo {
     public boolean equals(String playerName) {
         return this.playerName.equalsIgnoreCase(playerName);
     }
+
 }

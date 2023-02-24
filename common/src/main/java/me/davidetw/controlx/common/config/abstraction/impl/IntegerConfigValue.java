@@ -9,6 +9,6 @@ public final class IntegerConfigValue extends BaseConfigValue<Integer> {
     }
 
     public IntegerConfigValue(String path, Integer defaultValue) {
-        super(path, defaultValue, adapter -> adapter.getInt(path));
+        super(path, defaultValue, adapter -> adapter.getInt(path, defaultValue));
     }
 }

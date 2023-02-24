@@ -50,6 +50,9 @@ public final class BaseFileManager implements FileManager {
         } catch (IOException e) {
             boostrap.sendException("&cError while creating file " + file.getPath() + ".", e);
         }
+
+        // copyFile("proxy/" + file.getName(), file);
+        copyFile(file.getName(), file);
     }
 
     @Override
@@ -65,7 +68,7 @@ public final class BaseFileManager implements FileManager {
     @Override
     public void load() {
         plugin.getConfigClassFileMap()
-                .forEach((key, value) -> loadConfig(key, plugin.provideConfigAdapter(getFileFromName(value))));
+                .forEach((key, value) -> loadConfig(key, plugin.provideConfigAdapter(getFileFromName(value).toPath())));
     }
 
     private void loadConfig(Class<?> configClass, ConfigAdapter adapter) {
@@ -123,4 +126,5 @@ public final class BaseFileManager implements FileManager {
     public File getFileFromName(String name) {
         return new File(boostrap.getBaseFolder(), name + ".yml");
     }
+
 }

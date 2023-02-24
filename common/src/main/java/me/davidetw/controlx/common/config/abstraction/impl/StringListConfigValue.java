@@ -11,6 +11,6 @@ public class StringListConfigValue extends BaseConfigValue<List<String>> {
     }
 
     public StringListConfigValue(String path, List<String> defaultValue) {
-        super(path, defaultValue, adapter -> adapter.getStringList(path));
+        super(path, defaultValue, adapter -> adapter.getStringList(path, defaultValue));
     }
 }

@@ -44,10 +44,6 @@ public class VelocitySenderFactory implements ControlXSenderFactory<CommandSourc
 
     @Override
     public Optional<? extends CommandSource> getSenderFromName(String name) {
-        if (name.equals("CONTROLX_CONSOLE_COMMAND_SENDER")) {
-            return Optional.of(server.getConsoleCommandSource());
-        }
-
         return server.getPlayer(name);
     }
 

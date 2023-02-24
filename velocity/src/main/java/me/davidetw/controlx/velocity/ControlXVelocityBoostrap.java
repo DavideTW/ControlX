@@ -15,7 +15,6 @@ import com.velocitypowered.api.proxy.server.RegisteredServer;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
 import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.kyori.adventure.title.Title;
 import org.bstats.velocity.Metrics;
 
@@ -30,7 +29,7 @@ import java.util.logging.Logger;
 
 @Plugin(id = "controlx",
         name = "ControlX-Velocity",
-        version = "1.2.0",
+        version = "@version@",
         description = "Simple plugin that allow your staff to control a suspicious player in total safety.",
         url = "https://docs.tw-project.it", // TODO:
         authors = {
@@ -47,16 +46,16 @@ public final class ControlXVelocityBoostrap implements ControlXBoostrap {
     @DataDirectory
     private Path data;
 
-    @Inject
-    private ProxyServer proxy;
+    private final ProxyServer proxy;
 
-    private ControlXVelocityPlugin plugin;
+    private final ControlXVelocityPlugin plugin;
     private PluginContainer pluginContainer;
 
     private final Metrics.Factory metricsFactory;
 
     @Inject
-    public ControlXVelocityBoostrap(Metrics.Factory metricsFactory) {
+    public ControlXVelocityBoostrap(ProxyServer proxy, Metrics.Factory metricsFactory) {
+        this.proxy = proxy;
         this.metricsFactory = metricsFactory;
         this.plugin = new ControlXVelocityPlugin(this);
     }
@@ -100,13 +99,13 @@ public final class ControlXVelocityBoostrap implements ControlXBoostrap {
 
     @Override
     public void loadMetrics() {
-        int pluginId = 1234;
+        int pluginId = 16330;
         metricsFactory.make(this, pluginId);
     }
 
     @Override
-    public Component colorize(String message) {
-        return LegacyComponentSerializer.legacyAmpersand().deserialize(message);
+    public String colorize(String message) {
+        return message.replace("&", "§");
     }
 
     @Override
@@ -177,7 +176,9 @@ public final class ControlXVelocityBoostrap implements ControlXBoostrap {
     @Override
     public void sendConsoleMessage(String... messages) {
         for (String message : messages) {
-            getProxy().sendMessage(colorize(message));
+            Component component = Component.text(colorize(message));
+
+            getProxy().sendMessage(component);
         }
     }
 
@@ -190,4 +191,5 @@ public final class ControlXVelocityBoostrap implements ControlXBoostrap {
     public ProxyServer getProxy() {
         return proxy;
     }
+
 }

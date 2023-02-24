@@ -10,11 +10,12 @@ public final class StringConfigValue extends BaseConfigValue<String> implements 
     }
 
     public StringConfigValue(String path, String defaultValue) {
-        super(path, defaultValue, adapter -> adapter.getString(path));
+        super(path, defaultValue, adapter -> adapter.getString(path, defaultValue));
     }
 
     @Override
     public void replacePlaceholder(String placeholder, String value) {
         currentValue = currentValue.replace("%" + placeholder + "%", value);
+        currentValue = currentValue.replace("&", "§"); // TODO: Vedere se riuscire a chiamare ControlXBoostrap#colorize
     }
 }

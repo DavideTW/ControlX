@@ -10,11 +10,12 @@ import me.davidetw.controlx.common.platform.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.scheduler.PluginScheduler;
 import me.davidetw.controlx.common.sender.ControlXSender;
 import me.davidetw.controlx.common.sender.ControlXSenderFactory;
+import me.davidetw.controlx.velocity.adapter.VelocityConfigAdapter;
 import me.davidetw.controlx.velocity.commands.ControlXVelocityCommand;
 import me.davidetw.controlx.velocity.factory.VelocitySenderFactory;
 import me.davidetw.controlx.velocity.scheduler.VelocityPluginScheduler;
 
-import java.io.File;
+import java.nio.file.Path;
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -60,8 +61,8 @@ public final class ControlXVelocityPlugin extends ProxyControlXPlugin {
     }
 
     @Override
-    public ConfigAdapter provideConfigAdapter(File configFile) {
-        return null; // TODO:
+    public ConfigAdapter provideConfigAdapter(Path configFile) {
+        return new VelocityConfigAdapter(configFile);
     }
 
     @Override
@@ -85,11 +86,12 @@ public final class ControlXVelocityPlugin extends ProxyControlXPlugin {
 
     @Override
     public void registerListeners() {
-
+        // TODO:
     }
 
     @Override
     public ControlXSenderFactory<CommandSource> getSenderFactory() {
         return senderFactory;
     }
+
 }

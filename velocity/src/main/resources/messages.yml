@@ -1,0 +1,118 @@
+prefix: '&eControlX&bVelocity&8 &7» '
+
+error:
+  only-player: '%prefix%&cOnly player can execute this command.'
+  no-permission: '%prefix%&cYou don''t have permission to do this command.'
+  cannot-control-yourself: '%prefix%&cYou can''t check yourself!'
+  not-in-control: '%prefix%&cYou cannot execute this command while in control!'
+  only-one-control: '%prefix%&cYou are already under control with &4%hacker%,&efinish that control with &a/Finish %hacker%'
+  command-not-found: '%prefix%&cCommand not found. &aUse &a/BControlX&a to see all available commands.'
+  function-disabled: '%prefix%&cFuncion disabled from config.'
+  nan: "%prefix%&4%string%&c it is not a number."
+  number-invalid: "%prefix%&4%number%&c is not a valid number!"
+
+usage:
+  control: '%prefix%&eUse: &d/Control <playerName>&e.'
+  finish: '%prefix%&eUse &d/Finish <playerName>&e.'
+
+player:
+  isnt-logged: '%prefix%&eThe player &c%hacker%&e is not logged!'
+  not-exist: '%prefix%&eThe player &c%hacker%&e does not exist or is not online!'
+  exempt: '%prefix%&eYou can''t control the player &c%hacker%.'
+  already-in-control: '%prefix%&eThe player &c%hacker%&e is already under control.'
+  non-in-control: '%prefix%&4%hacker%&c is not under control.'
+  slogged: '%prefix%&eControl finished, &c%hacker%&e has quit!'
+  not-found: "%prefix%&cPlayer &4%name%&c not found."
+
+message:
+  control:
+    broadcast: '%prefix%&e%staff%&c is checking &4%hacker%.'
+    info:
+      message: '%prefix%&eYou are checking the player: %hacker%'
+      special-messages:
+        cheating:
+          text: '&7[&cCHEAT&7]'
+          hover: '&aClick here to suggest the command of ban for cheating.'
+          clickAction: SUGGEST_COMMAND
+          clickMessage: "/Ban %hacker% Cheating"
+        finish:
+          text: '&7[&aFINISH&7]'
+          hover: '&aClick here to finish the control of the player.'
+          clickAction: RUN_COMMAND
+          clickMessage: "/Finish %hacker%"
+  finish: '%prefix%&e%staff%&c has finished checking &4%hacker%.'
+  reload: '%prefix%&aPlugin reloaded successfully!'
+  finish-hacker: '%prefix%&aControl finished. Thank you for the patience!'
+
+server:
+  not-set: '%prefix%&eThe server of controls is not set. Configure it via config.yml!'
+  offline: '%prefix%&cThe server of &econtrols&c is &4offline&e.'
+  null: '%prefix%&cThe server of &econtrols&c is &4null&e. &cCheck the config.yml'
+
+top:
+  header:
+    - '&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|'
+    - ''
+  staffer: '     &e%pos%° &7| &b%staffer% &7- &a%amount%&b'
+  footer:
+    - ''
+    - '&bUpdated at: &a%time%'
+    - ''
+    - '&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|'
+  no-data: '&cThere are no staffer to show.'
+  get-player: "%prefix%&aThe player &e%name%&a has done &c%count%&a controls."
+  set-player: "%prefix%&aYou have set the controls of &e%name%&a to &c%count%."
+  set-player-already: "%prefix%&cThe player &4%name%&c has already &4%count%&c controls."
+  reset-player: "%prefix%&cYou have resetted the controls of &e%name%."
+  list-empty: "%prefix%&cThe top list is already empty!"
+  list-delete: "%prefix%&aTop controls &cdeleted."
+
+info:
+  data-wrong: "%prefix%&cThe player &4%name%&c has only &a%count%&c controls."
+  player-control:
+    - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
+    - ''
+    - ' • &dPlayer &7» &9&n%name%'
+    - ''
+    - ' • &5Controls &7» &d%num%'
+    - ' • &5First control &7» &d%data-first%'
+    - ' • &5Last control &7» &d%data-last%'
+    - ''
+    - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
+  player-control-only-1:
+    - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
+    - ''
+    - ' • &dPlayer &7» &9&n%name%'
+    - ''
+    - ' • &5Control &7» &d%num%'
+    - ' • &5Control date &7» &d%data%'
+    - ''
+    - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
+  player-control-inspect:
+    - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
+    - ''
+    - ' • &dPlayer &7» &9%name%'
+    - ' • &dControl number &7» &b%num%'
+    - ''
+    - ' • &5Staffer &7» &d%staffer%'
+    - ' • &5Date start &7» &d%data-start%'
+    - ' • &5Date end &7» &d%data-end%'
+    - ''
+    - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
+
+list:
+  empty:
+    - '&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|'
+    - ''
+    - '&cAt the moment there are no controls in progress.'
+    - ''
+    - '&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|'
+  header:
+    - '&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|'
+    - ''
+    - '&aAt the moment there are &c%num%&a controls in progress.'
+    - ''
+  control: '     &e%staffer% &7--> &c%hacker%'
+  footer:
+    - ''
+    - '&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|'

@@ -23,4 +23,5 @@ public interface ControlManager {
     void removeCurrentControl(CurrentControl control);
 
     int finishCurrentControl(CurrentControl control);
+
 }

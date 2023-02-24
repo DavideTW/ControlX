@@ -21,6 +21,8 @@ public final class License {
     }
 
     public boolean checkLicense() {
+        boostrap.sendConsoleMessage("&aChecking license in our system...");
+
         String license = ProxyConfig.LICENSE.getValue();
 
         if (license == null || license.equals("your-license")) {
@@ -29,7 +31,6 @@ public final class License {
         }
 
         license = license.replaceAll(" ", "");
-        boostrap.sendConsoleMessage("&aChecking license in our system...");
 
         switch (requestServer(license)) {
             case "LICENSE_VALID":
@@ -84,7 +85,6 @@ public final class License {
                     response.append(inputLine);
                     inputLine = in.readLine();
                 }
-
                 return response.toString();
             }
 

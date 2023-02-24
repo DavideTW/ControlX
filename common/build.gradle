@@ -2,17 +2,15 @@ plugins {
     id 'java'
 }
 
-group 'me.davidetw.controlx'
-version '1.0-SNAPSHOT'
-
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    implementation "net.kyori:adventure-api:4.12.0"
+    compileOnly "net.kyori:adventure-api:4.12.0"
 }
 
-test {
-    useJUnitPlatform()
+blossom {
+    replaceTokenIn('src/main/java/me/davidetw/controlx/common/plugin/bootstrap/ControlXBoostrap.java')
+    replaceToken '@version@', project.version
 }

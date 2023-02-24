@@ -94,17 +94,19 @@ public final class ControlCommand extends AbstractControlXCommand {
             boostrap.sendPlayerToServer(stafferName, controlServerName);
             boostrap.sendPlayerToServer(hackerName, controlServerName);
 
-            sendFastCommands(sender, hackerName);
+           // sendFastCommands(sender, hackerName);
 
             if (ProxyConfig.TITLE_ENABLED.getValue()) {
-                boostrap.sendTitle(
-                        hackerName,
-                        ProxyConfig.TITLE_TEXT.getValue(),
-                        ProxyConfig.SUBTITLE_TEXT.getValue(),
-                        ProxyConfig.STAY_SECONDS.getValue(),
-                        ProxyConfig.FADEIN_SECONDS.getValue(),
-                        ProxyConfig.FADEOUT_SECONDS.getValue()
-                );
+                plugin.getScheduler().async().execute(() -> {
+                    boostrap.sendTitle(
+                            hackerName,
+                            ProxyConfig.TITLE_TEXT.getValue(),
+                            ProxyConfig.SUBTITLE_TEXT.getValue(),
+                            ProxyConfig.STAY_SECONDS.getValue(),
+                            ProxyConfig.FADEIN_SECONDS.getValue(),
+                            ProxyConfig.FADEOUT_SECONDS.getValue()
+                    );
+                });
             }
 
             String message = ProxyLanguage.CONTROL_BROADCAST.getValue()

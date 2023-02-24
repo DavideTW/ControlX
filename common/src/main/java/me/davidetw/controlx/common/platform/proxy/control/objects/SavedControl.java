@@ -31,4 +31,5 @@ public class SavedControl {
     public String getEndDate() {
         return endDate;
     }
+
 }

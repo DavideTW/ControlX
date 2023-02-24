@@ -28,4 +28,5 @@ public final class ControlXPluginDescription {
         ControlXPluginDescription that = (ControlXPluginDescription) o;
         return Objects.equals(name, that.name) && Objects.equals(version, that.version);
     }
+
 }

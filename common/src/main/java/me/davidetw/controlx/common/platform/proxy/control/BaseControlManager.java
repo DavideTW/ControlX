@@ -74,4 +74,5 @@ public final class BaseControlManager implements ControlManager {
 
         return -1;
     }
+
 }

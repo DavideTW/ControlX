@@ -16,9 +16,9 @@ import static net.kyori.adventure.text.event.ClickEvent.clickEvent;
 
 public abstract class CommandManager {
 
-    private final List<ControlXCommand> commands;
+    private List<ControlXCommand> commands;
 
-    public CommandManager() {
+    public void load(){
         commands = new ArrayList<>(getCommands());
     }
 
@@ -48,8 +48,8 @@ public abstract class CommandManager {
                 .count();
 
         // TODO: Se verranno aggiunti comandi in cui c'è un subCommand dopo un argument questo if andrà rifatto.
-        // TODO: testare if
-        if (args.length <= command.getSubCommands().size() + requiredArgumentsSize) {
+
+        if (args.length == (command.getSubCommands().size() + requiredArgumentsSize)) {
             Optional<String> permissionOptional = command.getPermission();
 
             if (permissionOptional.isPresent() && !sender.hasPermission(permissionOptional.get())) {
@@ -67,7 +67,7 @@ public abstract class CommandManager {
                     CommandArgument arg = arguments.get(i);
                     if (!arg.isRequired()) continue; // TODO: E se non è richiesto ma è specificato? fare check
 
-                    if (arg.validate(args[subCommandIndex + i])) continue; // TODO: Testare
+                    if (arg.validate(args[subCommandIndex + i])) continue;
 
                     sender.sendMessage(arg.getErrorMessage()); // TODO: replace placeholder
                     return;
@@ -78,7 +78,7 @@ public abstract class CommandManager {
             return;
         }
 
-        String subCommandName = args[subCommandIndex];
+        String subCommandName = (args.length <= subCommandIndex) ? "" : args[subCommandIndex];
 
         command.getSubCommands()
                 .stream()
@@ -107,7 +107,7 @@ public abstract class CommandManager {
 
         if (permission.isEmpty() || sender.hasPermission(permission.get())) {
             Component helpComponent = Component.text(
-                    "  " + command.getUsage() + "§8- " + command.getDescription()
+                    "  " + command.getUsage() + " §8- " + command.getDescription()
             );
 
             if (sender.isConsole())

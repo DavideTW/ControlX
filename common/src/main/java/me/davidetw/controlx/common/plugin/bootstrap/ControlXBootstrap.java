@@ -36,6 +36,8 @@ public interface ControlXBootstrap {
 
     String colorize(String message);
 
+    String strip(String message);
+
     boolean isPlayerOnline(String playerName);
 
     String getPlayerServerName(String playerName);

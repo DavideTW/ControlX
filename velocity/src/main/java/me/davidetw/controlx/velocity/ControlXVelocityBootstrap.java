@@ -109,6 +109,11 @@ public final class ControlXVelocityBootstrap implements ControlXBootstrap {
     }
 
     @Override
+    public String strip(String message) {
+        return message.replaceAll("§.", "");
+    }
+
+    @Override
     public boolean isPlayerOnline(String playerName) {
         return proxy.getPlayer(playerName).isPresent();
     }

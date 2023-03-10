@@ -3,6 +3,7 @@ package me.davidetw.controlx.common.commands.impl.manager;
 import me.davidetw.controlx.common.commands.abstraction.ControlXCommand;
 import me.davidetw.controlx.common.commands.abstraction.arguments.CommandArgument;
 import me.davidetw.controlx.common.platform.proxy.config.ProxyLanguage;
+import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 import me.davidetw.controlx.common.sender.ControlXSender;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent.Action;
@@ -16,7 +17,12 @@ import static net.kyori.adventure.text.event.ClickEvent.clickEvent;
 
 public abstract class CommandManager {
 
+    private final ControlXBootstrap bootstrap;
     private List<ControlXCommand> commands;
+
+    protected CommandManager(ControlXBootstrap bootstrap) {
+        this.bootstrap = bootstrap;
+    }
 
     public void load(){
         commands = new ArrayList<>(getCommands());
@@ -67,9 +73,13 @@ public abstract class CommandManager {
                     CommandArgument arg = arguments.get(i);
                     if (!arg.isRequired()) continue; // TODO: E se non è richiesto ma è specificato? fare check
 
-                    if (arg.validate(args[subCommandIndex + i])) continue;
+                    String currentArg = args[subCommandIndex + i];
 
-                    sender.sendMessage(arg.getErrorMessage()); // TODO: replace placeholder
+                    if (arg.validate(currentArg)) continue;
+
+                    sender.sendMessage(arg.getErrorMessage()
+                            .replace("%name%", currentArg)
+                    );
                     return;
                 }
             }
@@ -118,7 +128,7 @@ public abstract class CommandManager {
                                 .hoverEvent(text(command.getDescription()))
                                 .clickEvent(clickEvent(
                                         command.hasArguments() ? Action.SUGGEST_COMMAND : Action.RUN_COMMAND,
-                                        command.getUsage()
+                                        bootstrap.strip(command.getUsage())
                                 ))
                 );
         }

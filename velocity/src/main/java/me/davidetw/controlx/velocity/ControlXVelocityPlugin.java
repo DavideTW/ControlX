@@ -28,6 +28,8 @@ public final class ControlXVelocityPlugin extends ProxyControlXPlugin {
 
     @Inject
     public ControlXVelocityPlugin(ControlXVelocityBootstrap boostrap) {
+        super(boostrap);
+
         this.boostrap = boostrap;
         velocityPluginScheduler = new VelocityPluginScheduler(boostrap);
         senderFactory = new VelocitySenderFactory(this);

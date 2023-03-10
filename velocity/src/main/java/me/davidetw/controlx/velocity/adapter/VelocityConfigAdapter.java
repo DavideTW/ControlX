@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 
-public class VelocityConfigAdapter implements ConfigAdapter {
+public final class VelocityConfigAdapter implements ConfigAdapter {
 
     private final ConfigurationNode root;
 

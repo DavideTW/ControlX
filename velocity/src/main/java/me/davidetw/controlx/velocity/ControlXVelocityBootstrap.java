@@ -12,7 +12,7 @@ import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.ProxyServer;
 import com.velocitypowered.api.proxy.ServerConnection;
 import com.velocitypowered.api.proxy.server.RegisteredServer;
-import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
+import me.davidetw.controlx.common.platform.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
@@ -37,14 +37,14 @@ import java.util.logging.Logger;
                 "RobyFasa"
         }
 )
-public final class ControlXVelocityBootstrap implements ControlXBootstrap {
+public final class ControlXVelocityBootstrap implements ProxyControlXBootstrap {
 
     @Inject
     private Logger logger;
 
     @Inject
     @DataDirectory
-    private Path data;
+    private Path pluginPath;
 
     private final ProxyServer proxy;
 
@@ -77,7 +77,7 @@ public final class ControlXVelocityBootstrap implements ControlXBootstrap {
     }
 
     @Override
-    public ControlXPluginDescription getDescription() {
+    public ControlXPluginDescription getControlXDescription() {
         if (pluginContainer == null) return null;
 
         PluginDescription description = pluginContainer.getDescription();
@@ -89,7 +89,7 @@ public final class ControlXVelocityBootstrap implements ControlXBootstrap {
 
     @Override
     public File getBaseFolder() {
-        return data.toFile();
+        return pluginPath.toFile();
     }
 
     @Override
@@ -185,12 +185,6 @@ public final class ControlXVelocityBootstrap implements ControlXBootstrap {
 
             getProxy().sendMessage(component);
         }
-    }
-
-    @Override
-    public void sendException(String message, Exception exception) {
-        sendConsoleMessage(message);
-        exception.printStackTrace();
     }
 
     public ProxyServer getProxy() {

@@ -4,7 +4,7 @@ import me.davidetw.controlx.common.config.abstraction.BaseConfigValue;
 
 import java.util.List;
 
-public class StringListConfigValue extends BaseConfigValue<List<String>> {
+public final class StringListConfigValue extends BaseConfigValue<List<String>> {
 
     public StringListConfigValue(List<String> defaultValue) {
         super(defaultValue);

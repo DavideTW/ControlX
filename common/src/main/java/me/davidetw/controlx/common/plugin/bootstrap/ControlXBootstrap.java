@@ -4,7 +4,6 @@ import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
 
 import java.io.File;
 import java.io.InputStream;
-import java.util.concurrent.CompletableFuture;
 import java.util.logging.Logger;
 
 public interface ControlXBootstrap {
@@ -22,13 +21,11 @@ public interface ControlXBootstrap {
         };
     }
 
-    ControlXPluginDescription getDescription();
+    ControlXPluginDescription getControlXDescription();
 
     File getBaseFolder();
 
     Logger getLogger();
-
-    void loadMetrics();
 
     default InputStream getResourceStream(String filePath) {
         return getClass().getClassLoader().getResourceAsStream(filePath);
@@ -40,16 +37,11 @@ public interface ControlXBootstrap {
 
     boolean isPlayerOnline(String playerName);
 
-    String getPlayerServerName(String playerName);
-
-    CompletableFuture<Boolean> isServerOnline(String serverName);
-
-    void sendPlayerToServer(String playerName, String playerServer);
-
-    void sendTitle(String playerName, String title, String subTitle, int stay, int fadeIn, int fadeOut);
-
     void sendConsoleMessage(String... messages);
 
-    void sendException(String message, Exception exception);
+    default void sendException(String message, Exception exception) { // TODO: Testing
+        sendConsoleMessage(message);
+        exception.printStackTrace();
+    }
 
 }

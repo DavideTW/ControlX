@@ -51,7 +51,7 @@ public final class License {
     }
 
     public boolean checkInfo() {
-        return boostrap.getInternalDescription().equals(boostrap.getDescription());
+        return boostrap.getInternalDescription().equals(boostrap.getControlXDescription());
     }
 
     private String requestServer(String license) {

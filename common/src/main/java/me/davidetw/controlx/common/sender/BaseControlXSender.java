@@ -2,7 +2,7 @@ package me.davidetw.controlx.common.sender;
 
 import net.kyori.adventure.text.Component;
 
-public class BaseControlXSender<T> implements ControlXSender {
+public final class BaseControlXSender<T> implements ControlXSender {
 
     private final ControlXSenderFactory<T> factory;
     private final T sender;

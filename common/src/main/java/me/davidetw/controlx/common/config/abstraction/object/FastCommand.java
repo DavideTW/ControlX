@@ -2,7 +2,7 @@ package me.davidetw.controlx.common.config.abstraction.object;
 
 import net.kyori.adventure.text.event.ClickEvent;
 
-public class FastCommand {
+public final class FastCommand {
 
     private final String text;
     private final String hoverMessage;

@@ -1,6 +1,6 @@
 package me.davidetw.controlx.common.platform.proxy.control.objects;
 
-public class CurrentControl {
+public final class CurrentControl {
 
     private final ControlXPlayerInfo stafferInfo;
     private final ControlXPlayerInfo playerInfo;

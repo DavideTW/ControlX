@@ -24,7 +24,7 @@ public abstract class CommandManager {
         this.bootstrap = bootstrap;
     }
 
-    public void load(){
+    public void load() {
         commands = new ArrayList<>(getCommands());
     }
 

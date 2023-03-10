@@ -1,6 +1,6 @@
 package me.davidetw.controlx.common.platform.proxy.control.objects;
 
-public class SavedControl {
+public final class SavedControl {
 
     private final String stafferName;
     private final String playerName;

@@ -1,6 +1,6 @@
 package me.davidetw.controlx.common.platform.proxy.control.objects;
 
-public class ControlXPlayerInfo {
+public final class ControlXPlayerInfo {
 
     private final String playerName;
     private final String playerServer;

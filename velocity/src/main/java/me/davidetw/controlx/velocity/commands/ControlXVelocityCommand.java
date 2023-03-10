@@ -7,7 +7,7 @@ import me.davidetw.controlx.common.sender.ControlXSender;
 import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 import me.davidetw.controlx.velocity.ControlXVelocityPlugin;
 
-public class ControlXVelocityCommand implements SimpleCommand {
+public final class ControlXVelocityCommand implements SimpleCommand {
 
     private final String command;
     private final ControlXSenderFactory<CommandSource> factory;

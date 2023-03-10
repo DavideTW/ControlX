@@ -4,7 +4,6 @@ import me.davidetw.controlx.common.commands.impl.manager.CommandManager;
 import me.davidetw.controlx.common.config.BaseFileManager;
 import me.davidetw.controlx.common.config.FileManager;
 import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
-import me.davidetw.controlx.common.platform.proxy.license.License;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 
 import java.nio.file.Path;
@@ -15,23 +14,15 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
     private FileManager fileManager;
     private CommandManager commandManager;
 
-    private License license;
-
     // TODO: Creare interfaccia "Module" per gestire #load, #enable, #disable, #reload ... ?
-    public final void load() {
-        getBoostrap().loadMetrics();
-
+    public void load() {
         fileManager = new BaseFileManager(this);
         fileManager.load();
 
-        license = new License(this);
+        sendInfo();
     }
 
-    public final void enable() {
-        // TODO: Spostare in solo ProxyControlX
-        sendInfo();
-        if (!license.checkLicense() && !license.checkInfo()) return;
-
+    public void enable() {
         setupPlatformType();
 
         commandManager = provideCommandManager();

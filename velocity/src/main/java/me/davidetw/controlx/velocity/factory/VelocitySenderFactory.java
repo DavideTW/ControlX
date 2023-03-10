@@ -10,7 +10,7 @@ import net.kyori.adventure.text.Component;
 
 import java.util.Optional;
 
-public class VelocitySenderFactory implements ControlXSenderFactory<CommandSource> {
+public final class VelocitySenderFactory implements ControlXSenderFactory<CommandSource> {
 
     private final ProxyServer server;
 

@@ -1,0 +1,7 @@
+name: ControlX
+main: me.davidetw.controlx.bukkit.ControlXBukkitBootstrap
+version: ${version}
+author: DavideTW
+commands:
+  controlx:
+    description: Main command of ControlXBukkit

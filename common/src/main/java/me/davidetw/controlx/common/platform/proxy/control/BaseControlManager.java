@@ -4,7 +4,7 @@ import me.davidetw.controlx.common.platform.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.platform.proxy.control.objects.ControlXPlayerInfo;
 import me.davidetw.controlx.common.platform.proxy.control.objects.CurrentControl;
 import me.davidetw.controlx.common.platform.proxy.control.objects.SavedControl;
-import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
+import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -12,13 +12,13 @@ import java.util.*;
 
 public final class BaseControlManager implements ControlManager {
 
-    private final ControlXBoostrap boostrap;
+    private final ControlXBootstrap boostrap;
     private final List<CurrentControl> currentControls;
     private final Map<Integer, SavedControl> savedControls; // TODO: Cache e load per 5m. Poi rimuovere
 
     private final DateTimeFormatter timeFormatter;
 
-    public BaseControlManager(ControlXBoostrap boostrap) {
+    public BaseControlManager(ControlXBootstrap boostrap) {
         this.boostrap = boostrap;
         currentControls = new ArrayList<>();
         savedControls = new HashMap<>();

@@ -5,7 +5,7 @@ import me.davidetw.controlx.common.config.abstraction.ConfigValue;
 import me.davidetw.controlx.common.config.abstraction.placeholder.ConfigPlaceholder;
 import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
 import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
-import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
+import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 
 import java.io.*;
 import java.lang.reflect.Modifier;
@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 
 public final class BaseFileManager implements FileManager {
 
-    private final ControlXBoostrap boostrap;
+    private final ControlXBootstrap boostrap;
     private final AbstractControlXPlugin plugin;
 
     public BaseFileManager(AbstractControlXPlugin plugin) {

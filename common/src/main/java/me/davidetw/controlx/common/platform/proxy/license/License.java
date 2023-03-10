@@ -2,7 +2,7 @@ package me.davidetw.controlx.common.platform.proxy.license;
 
 import me.davidetw.controlx.common.platform.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.plugin.ControlXPlugin;
-import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
+import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
 
 import java.io.BufferedReader;
@@ -14,7 +14,7 @@ import java.nio.charset.StandardCharsets;
 
 public final class License {
 
-    private final ControlXBoostrap boostrap;
+    private final ControlXBootstrap boostrap;
 
     public License(ControlXPlugin plugin) {
         boostrap = plugin.getBoostrap();

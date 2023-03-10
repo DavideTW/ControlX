@@ -12,7 +12,7 @@ import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.ProxyServer;
 import com.velocitypowered.api.proxy.ServerConnection;
 import com.velocitypowered.api.proxy.server.RegisteredServer;
-import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
+import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
@@ -37,7 +37,7 @@ import java.util.logging.Logger;
                 "RobyFasa"
         }
 )
-public final class ControlXVelocityBoostrap implements ControlXBoostrap {
+public final class ControlXVelocityBootstrap implements ControlXBootstrap {
 
     @Inject
     private Logger logger;
@@ -54,7 +54,7 @@ public final class ControlXVelocityBoostrap implements ControlXBoostrap {
     private final Metrics.Factory metricsFactory;
 
     @Inject
-    public ControlXVelocityBoostrap(ProxyServer proxy, Metrics.Factory metricsFactory) {
+    public ControlXVelocityBootstrap(ProxyServer proxy, Metrics.Factory metricsFactory) {
         this.proxy = proxy;
         this.metricsFactory = metricsFactory;
         this.plugin = new ControlXVelocityPlugin(this);
@@ -164,9 +164,9 @@ public final class ControlXVelocityBoostrap implements ControlXBoostrap {
                 Component.text(titleText),
                 Component.text(subTitleText),
                 Title.Times.of(
-                        Duration.of(stay, ChronoUnit.SECONDS),
-                        Duration.of(fadeIn, ChronoUnit.SECONDS),
-                        Duration.of(fadeOut, ChronoUnit.SECONDS)
+                        Duration.of(stay / 20, ChronoUnit.SECONDS),
+                        Duration.of(fadeIn / 20, ChronoUnit.SECONDS),
+                        Duration.of(fadeOut / 20, ChronoUnit.SECONDS)
                 )
         );
 

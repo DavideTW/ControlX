@@ -10,7 +10,7 @@ import me.davidetw.controlx.common.platform.proxy.control.ControlManager;
 import me.davidetw.controlx.common.platform.proxy.control.objects.CurrentControl;
 import me.davidetw.controlx.common.platform.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.plugin.ControlXPlugin;
-import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
+import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 import me.davidetw.controlx.common.sender.ControlXSender;
 import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 import net.kyori.adventure.text.Component;
@@ -20,11 +20,12 @@ import net.kyori.adventure.text.event.HoverEvent;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.TimeUnit;
 
 public final class ControlCommand extends AbstractControlXCommand {
 
     private final ControlXPlugin plugin;
-    private final ControlXBoostrap boostrap;
+    private final ControlXBootstrap boostrap;
     private final ControlXSenderFactory<?> senderFactory;
     private final ControlManager controlManager;
 
@@ -94,19 +95,22 @@ public final class ControlCommand extends AbstractControlXCommand {
             boostrap.sendPlayerToServer(stafferName, controlServerName);
             boostrap.sendPlayerToServer(hackerName, controlServerName);
 
-           // sendFastCommands(sender, hackerName);
+            // sendFastCommands(sender, hackerName);
 
             if (ProxyConfig.TITLE_ENABLED.getValue()) {
-                plugin.getScheduler().async().execute(() -> {
-                    boostrap.sendTitle(
-                            hackerName,
-                            ProxyConfig.TITLE_TEXT.getValue(),
-                            ProxyConfig.SUBTITLE_TEXT.getValue(),
-                            ProxyConfig.STAY_SECONDS.getValue(),
-                            ProxyConfig.FADEIN_SECONDS.getValue(),
-                            ProxyConfig.FADEOUT_SECONDS.getValue()
-                    );
-                });
+                plugin.getScheduler().laterAsync(
+                        () ->
+                                boostrap.sendTitle(
+                                        hackerName,
+                                        ProxyConfig.TITLE_TEXT.getValue(),
+                                        ProxyConfig.SUBTITLE_TEXT.getValue(),
+                                        ProxyConfig.STAY_SECONDS.getValue(),
+                                        ProxyConfig.FADEIN_SECONDS.getValue(),
+                                        ProxyConfig.FADEOUT_SECONDS.getValue()
+                                ),
+                        1,
+                        TimeUnit.SECONDS
+                );
             }
 
             String message = ProxyLanguage.CONTROL_BROADCAST.getValue()

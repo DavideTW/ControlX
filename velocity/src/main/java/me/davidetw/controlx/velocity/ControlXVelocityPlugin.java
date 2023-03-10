@@ -22,19 +22,19 @@ import java.util.stream.Collectors;
 
 public final class ControlXVelocityPlugin extends ProxyControlXPlugin {
 
-    private final ControlXVelocityBoostrap boostrap;
+    private final ControlXVelocityBootstrap boostrap;
     private final PluginScheduler velocityPluginScheduler;
     private final ControlXSenderFactory<CommandSource> senderFactory;
 
     @Inject
-    public ControlXVelocityPlugin(ControlXVelocityBoostrap boostrap) {
+    public ControlXVelocityPlugin(ControlXVelocityBootstrap boostrap) {
         this.boostrap = boostrap;
         velocityPluginScheduler = new VelocityPluginScheduler(boostrap);
         senderFactory = new VelocitySenderFactory(this);
     }
 
     @Override
-    public ControlXVelocityBoostrap getBoostrap() {
+    public ControlXVelocityBootstrap getBoostrap() {
         return boostrap;
     }
 

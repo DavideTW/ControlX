@@ -1,6 +1,7 @@
 package me.davidetw.controlx.common.scheduler;
 
 import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
 
 public interface PluginScheduler {
 
@@ -15,5 +16,9 @@ public interface PluginScheduler {
     default void executeAsync(Runnable runnable) {
         async().execute(runnable);
     }
+
+    void laterAsync(Runnable runnable, int time, TimeUnit unit);
+
+    void repeatAsync(Runnable runnable, int time, TimeUnit unit);
 
 }

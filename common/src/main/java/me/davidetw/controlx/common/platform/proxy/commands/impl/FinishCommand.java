@@ -10,7 +10,7 @@ import me.davidetw.controlx.common.platform.proxy.control.objects.ControlXPlayer
 import me.davidetw.controlx.common.platform.proxy.control.objects.CurrentControl;
 import me.davidetw.controlx.common.platform.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.plugin.ControlXPlugin;
-import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
+import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 import me.davidetw.controlx.common.sender.ControlXSender;
 import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 import net.kyori.adventure.text.Component;
@@ -22,7 +22,7 @@ import java.util.Optional;
 public final class FinishCommand extends AbstractControlXCommand {
 
     private final ControlXPlugin plugin;
-    private final ControlXBoostrap boostrap;
+    private final ControlXBootstrap boostrap;
     private final ControlXSenderFactory<?> senderFactory;
     private final ControlManager controlManager;
 

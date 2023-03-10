@@ -1,13 +1,13 @@
 package me.davidetw.controlx.common.commands.impl.arguments;
 
 import me.davidetw.controlx.common.commands.abstraction.arguments.AbstractCommandArgument;
-import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
+import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 
 public final class OnlinePlayerCommandArgument extends AbstractCommandArgument {
 
-    private final ControlXBoostrap boostrap;
+    private final ControlXBootstrap boostrap;
 
-    public OnlinePlayerCommandArgument(ControlXBoostrap boostrap, boolean required, String errorMessage) {
+    public OnlinePlayerCommandArgument(ControlXBootstrap boostrap, boolean required, String errorMessage) {
         super(required, errorMessage);
         this.boostrap = boostrap;
     }

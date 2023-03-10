@@ -11,6 +11,6 @@ dependencies {
 }
 
 blossom {
-    replaceTokenIn('src/main/java/me/davidetw/controlx/common/plugin/bootstrap/ControlXBoostrap.java')
+    replaceTokenIn('src/main/java/me/davidetw/controlx/common/plugin/bootstrap/ControlXBootstrap.java')
     replaceToken '@version@', project.version
 }

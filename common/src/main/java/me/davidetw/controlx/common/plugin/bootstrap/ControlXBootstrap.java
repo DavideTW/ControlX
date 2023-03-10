@@ -1,14 +1,13 @@
 package me.davidetw.controlx.common.plugin.bootstrap;
 
 import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
-import net.kyori.adventure.text.Component;
 
 import java.io.File;
 import java.io.InputStream;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Logger;
 
-public interface ControlXBoostrap {
+public interface ControlXBootstrap {
 
     ControlXPluginDescription INTERNAL_DESCRIPTION = new ControlXPluginDescription("ControlX", "@version@");
 

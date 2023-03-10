@@ -22,8 +22,8 @@ public interface ProxyConfig {
     ConfigValue<String> TITLE_TEXT = new StringConfigValue("title.title", "&4Hack control!");
     ConfigValue<String> SUBTITLE_TEXT = new StringConfigValue("title.subtitle", "&cDon't slog!");
     ConfigValue<Integer> STAY_SECONDS = new IntegerConfigValue("title.stay", 5);
-    ConfigValue<Integer> FADEIN_SECONDS = new IntegerConfigValue("title.fadeIn", 1);
-    ConfigValue<Integer> FADEOUT_SECONDS = new IntegerConfigValue("title.fadeOut", 1);
+    ConfigValue<Integer> FADEIN_SECONDS = new IntegerConfigValue("title.fadein", 1);
+    ConfigValue<Integer> FADEOUT_SECONDS = new IntegerConfigValue("title.fadeout", 1);
 
     ConfigValue<Boolean> SAVE_CONTROL_INFO = new BooleanConfigValue("save.control-info", true);
 

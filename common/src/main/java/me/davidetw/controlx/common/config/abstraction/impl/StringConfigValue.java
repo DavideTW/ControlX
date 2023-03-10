@@ -16,7 +16,7 @@ public final class StringConfigValue extends BaseConfigValue<String> implements 
     @Override
     public void replacePlaceholder(String placeholder, String value) {
         currentValue = currentValue.replace("%" + placeholder + "%", value);
-        currentValue = currentValue.replace("&", "§"); // TODO: Vedere se riuscire a chiamare ControlXBoostrap#colorize
+        currentValue = currentValue.replace("&", "§"); // TODO: Vedere se riuscire a chiamare ControlXBootstrap#colorize
     }
 
 }

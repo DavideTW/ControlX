@@ -5,7 +5,7 @@ import me.davidetw.controlx.common.config.BaseFileManager;
 import me.davidetw.controlx.common.config.FileManager;
 import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
 import me.davidetw.controlx.common.platform.proxy.license.License;
-import me.davidetw.controlx.common.plugin.bootstrap.ControlXBoostrap;
+import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 
 import java.nio.file.Path;
 import java.util.Map;
@@ -48,7 +48,7 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
     }
 
     private void sendInfo() {
-        ControlXBoostrap boostrap = getBoostrap();
+        ControlXBootstrap boostrap = getBoostrap();
 
         boostrap.sendConsoleMessage(
                 "   ____            _             ___  __",

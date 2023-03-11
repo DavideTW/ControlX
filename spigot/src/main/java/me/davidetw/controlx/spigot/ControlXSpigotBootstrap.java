@@ -12,19 +12,12 @@ import java.io.File;
 
 public final class ControlXSpigotBootstrap extends JavaPlugin implements ControlXBootstrap {
 
-    private final ControlXSpigotPlugin plugin;
-
-    public ControlXSpigotBootstrap() {
-        plugin = new ControlXSpigotPlugin(this);
-    }
-
-    @Override
-    public void onLoad() {
-        plugin.load();
-    }
-
+    private ControlXSpigotPlugin plugin;
     @Override
     public void onEnable() {
+        plugin = new ControlXSpigotPlugin(this);
+
+        plugin.load();
         plugin.enable();
     }
 

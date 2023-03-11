@@ -2,25 +2,36 @@ package me.davidetw.controlx.spigot;
 
 import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
 import me.davidetw.controlx.common.platform.bukkit.plugin.BukkitControlXPlugin;
-import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 import me.davidetw.controlx.common.scheduler.PluginScheduler;
 import me.davidetw.controlx.common.sender.ControlXSender;
 import me.davidetw.controlx.common.sender.ControlXSenderFactory;
+import me.davidetw.controlx.spigot.adapter.SpigotConfigAdapter;
+import me.davidetw.controlx.spigot.factory.SpigotSenderFactory;
+import me.davidetw.controlx.spigot.scheduler.SpigotPluginScheduler;
+import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
 
 import java.nio.file.Path;
 import java.util.Collection;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
 
     private final ControlXSpigotBootstrap bootstrap;
+    private final SpigotSenderFactory senderFactory;
+    private final SpigotPluginScheduler pluginScheduler;
 
     public ControlXSpigotPlugin(ControlXSpigotBootstrap bootstrap) {
         this.bootstrap = bootstrap;
+
+        this.senderFactory = new SpigotSenderFactory(this);
+        this.pluginScheduler = new SpigotPluginScheduler(this);
     }
 
     @Override
     public ConfigAdapter provideConfigAdapter(Path configFile) {
-        return null;
+        return new SpigotConfigAdapter(configFile);
     }
 
     @Override
@@ -34,28 +45,35 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
     }
 
     @Override
-    public ControlXBootstrap getBoostrap() {
+    public ControlXSpigotBootstrap getBoostrap() {
         return bootstrap;
     }
 
     @Override
     public PluginScheduler getScheduler() {
-        return null;
+        return pluginScheduler;
     }
 
     @Override
-    public ControlXSenderFactory<?> getSenderFactory() {
-        return null;
+    public ControlXSenderFactory<CommandSender> getSenderFactory() {
+        return senderFactory;
     }
 
     @Override
     public ControlXSender getConsoleSender() {
-        return null;
+        return getSenderFactory().getSender(Bukkit.getConsoleSender());
     }
 
     @Override
     public Collection<ControlXSender> getOnlineSenders() {
-        return null;
+        List<ControlXSender> collect = Bukkit.getOnlinePlayers()
+                .stream()
+                .map(player -> getSenderFactory().getSender(player))
+                .collect(Collectors.toList());
+
+        collect.add(getConsoleSender());
+
+        return collect;
     }
 
 }

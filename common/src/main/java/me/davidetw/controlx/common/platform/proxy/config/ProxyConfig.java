@@ -14,6 +14,8 @@ public interface ProxyConfig {
 
     ConfigValue<String> CONTROL_SERVER = new StringConfigValue("control.server", "DEFAULT");
     ConfigValue<List<String>> CONTROL_ALIASES = new StringListConfigValue("control.command.alias", List.of("ss"));
+    ConfigValue<List<String>> CONTROL_WHITELISTED_COMMANDS = new StringListConfigValue("control.command.whitelist", List.of("/Invsee"));
+    ConfigValue<Boolean> CONTROL_COMMANDS_DISABLED = new BooleanConfigValue("control.command.deny", true);
 
     ConfigValue<Boolean> RETURN_HACKER = new BooleanConfigValue("return.hacker", true);
     ConfigValue<Boolean> RETURN_STAFFER = new BooleanConfigValue("return.staffer", true);

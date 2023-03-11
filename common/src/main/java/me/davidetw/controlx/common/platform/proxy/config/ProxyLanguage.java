@@ -21,6 +21,7 @@ public interface ProxyLanguage {
     ConfigValue<String> NO_PERMISSION = new StringConfigValue("error.no-permission", "%prefix%&cNon hai il permesso di eseguire questo comando.");
     ConfigValue<String> CANNOT_CONTROL_YOURSELF = new StringConfigValue("error.cannot-control-yourself", "%prefix%&cNon puoi controllare te stesso!");
     ConfigValue<String> ONLY_ONE_CONTROL = new StringConfigValue("error.only-one-control", "%prefix%&cSei gia'' in un controllo con &4%hacker%&e! Finisci prima quel controllo!");
+    ConfigValue<String> CANT_COMMAND_IN_CONTROL = new StringConfigValue("error.not-in-control", "%prefix%&cNon puoi usare comandi in controllo!");
 
     ConfigValue<String> PLAYER_NOT_ONLINE = new StringConfigValue("player.not-found", "%prefix%&eIl player &c%name%&e non esiste o non e' online!");
     ConfigValue<String> PLAYER_NOT_IN_CONTROL = new StringConfigValue("player.non-in-control", "%prefix%&eIl player &c%hacker%&e non risulta in controllo!");

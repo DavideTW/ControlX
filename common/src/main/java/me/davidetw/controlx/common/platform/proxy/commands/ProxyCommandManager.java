@@ -13,7 +13,7 @@ public final class ProxyCommandManager extends CommandManager {
     private final ProxyControlXPlugin plugin;
 
     public ProxyCommandManager(ProxyControlXPlugin plugin) {
-        super(plugin.getBoostrap());
+        super(plugin);
         this.plugin = plugin;
     }
 

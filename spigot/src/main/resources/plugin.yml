@@ -1,7 +1,7 @@
 name: ControlX
-main: me.davidetw.controlx.bukkit.ControlXSpigotBootstrap
+main: me.davidetw.controlx.spigot.ControlXSpigotBootstrap
 version: ${version}
 author: DavideTW
 commands:
   controlx:
-    description: Main command of ControlXBukkit
+    description: Main command of ControlXSpigot

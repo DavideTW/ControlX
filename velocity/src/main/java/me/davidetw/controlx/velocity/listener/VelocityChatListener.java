@@ -4,10 +4,14 @@ import com.velocitypowered.api.command.CommandSource;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.command.CommandExecuteEvent;
 import com.velocitypowered.api.proxy.Player;
+import me.davidetw.controlx.common.platform.proxy.config.ProxyConfig;
+import me.davidetw.controlx.common.platform.proxy.config.ProxyLanguage;
 import me.davidetw.controlx.common.platform.proxy.control.ControlManager;
 import me.davidetw.controlx.common.platform.proxy.plugin.ProxyControlXPlugin;
 
 import java.util.List;
+
+import static net.kyori.adventure.text.Component.text;
 
 public final class VelocityChatListener {
 
@@ -27,12 +31,11 @@ public final class VelocityChatListener {
 
         if (!controlManager.isUnderControl(playerName)) return;
 
-        // TODO:
-
-        //if (!startWith(ProxyLanguage.COMMAND_WHITELIST, event.getCommand())) return;
+        // TODO: Controllare se anche su velocity c'è lo /
+        if (!startWith(ProxyConfig.CONTROL_WHITELISTED_COMMANDS.getValue(), event.getCommand())) return;
 
         event.setResult(CommandExecuteEvent.CommandResult.denied());
-        // player.sendMessage(ProxyLanguage.NOT_IN_CONTROL);
+        player.sendMessage(text(ProxyLanguage.CANT_COMMAND_IN_CONTROL.getValue()));
     }
 
     private boolean startWith(List<String> list, String s) {

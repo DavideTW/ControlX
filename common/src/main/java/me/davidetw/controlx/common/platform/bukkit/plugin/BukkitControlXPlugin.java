@@ -1,6 +1,7 @@
 package me.davidetw.controlx.common.platform.bukkit.plugin;
 
 import me.davidetw.controlx.common.commands.impl.manager.CommandManager;
+import me.davidetw.controlx.common.platform.bukkit.commands.BukkitCommandManager;
 import me.davidetw.controlx.common.platform.bukkit.config.BukkitConfig;
 import me.davidetw.controlx.common.platform.bukkit.config.BukkitLanguage;
 import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
@@ -35,7 +36,7 @@ public abstract class BukkitControlXPlugin extends AbstractControlXPlugin {
 
     @Override
     protected final CommandManager provideCommandManager() {
-        return null;
+        return new BukkitCommandManager(this);
     }
 
 }

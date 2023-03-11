@@ -1,4 +1,4 @@
-package me.davidetw.controlx.bukkit;
+package me.davidetw.controlx.spigot;
 
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
@@ -10,12 +10,12 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
 
-public final class ControlXBukkitBootstrap extends JavaPlugin implements ControlXBootstrap {
+public final class ControlXSpigotBootstrap extends JavaPlugin implements ControlXBootstrap {
 
-    private final ControlXBukkitPlugin plugin;
+    private final ControlXSpigotPlugin plugin;
 
-    public ControlXBukkitBootstrap() {
-        plugin = new ControlXBukkitPlugin(this);
+    public ControlXSpigotBootstrap() {
+        plugin = new ControlXSpigotPlugin(this);
     }
 
     @Override

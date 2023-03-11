@@ -3,6 +3,7 @@ package me.davidetw.controlx.common.commands.impl.manager;
 import me.davidetw.controlx.common.commands.abstraction.ControlXCommand;
 import me.davidetw.controlx.common.commands.abstraction.arguments.CommandArgument;
 import me.davidetw.controlx.common.platform.proxy.config.ProxyLanguage;
+import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 import me.davidetw.controlx.common.sender.ControlXSender;
 import net.kyori.adventure.text.Component;
@@ -17,11 +18,13 @@ import static net.kyori.adventure.text.event.ClickEvent.clickEvent;
 
 public abstract class CommandManager {
 
+    private final AbstractControlXPlugin plugin;
     private final ControlXBootstrap bootstrap;
     private List<ControlXCommand> commands;
 
-    protected CommandManager(ControlXBootstrap bootstrap) {
-        this.bootstrap = bootstrap;
+    protected CommandManager(AbstractControlXPlugin plugin) {
+        this.plugin = plugin;
+        this.bootstrap = plugin.getBoostrap();
     }
 
     public void load() {
@@ -102,7 +105,8 @@ public abstract class CommandManager {
 
     private void sendHelpMenu(ControlXSender sender) {
         sender.sendMessage("");
-        sender.sendMessage("  §eControlX  "); // TODO: Vedere se mettere platform name come nella ver vecchia
+        sender.sendMessage("  " + plugin.getConfigPrefix() + "  ");
+        // TODO: Vedere se mettere quella del config cambiata da loro oppure quella interna
         sender.sendMessage("");
 
         commands.forEach(command -> sendCommandHelp(sender, command));

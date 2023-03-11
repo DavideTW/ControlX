@@ -35,12 +35,8 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
     public final void enable() {
         if (!license.checkLicense() && license.checkInfo()) return;
 
-        super.enable();
-    }
-
-    @Override
-    public final void setupPlatformType() {
         controlManager = new BaseControlManager(getBoostrap());
+        super.enable();
     }
 
     @Override

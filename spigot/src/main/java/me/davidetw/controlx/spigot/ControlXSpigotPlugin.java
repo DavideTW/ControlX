@@ -1,8 +1,7 @@
-package me.davidetw.controlx.bukkit;
+package me.davidetw.controlx.spigot;
 
-import me.davidetw.controlx.common.commands.impl.manager.CommandManager;
 import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
-import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
+import me.davidetw.controlx.common.platform.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 import me.davidetw.controlx.common.scheduler.PluginScheduler;
 import me.davidetw.controlx.common.sender.ControlXSender;
@@ -10,34 +9,13 @@ import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 
 import java.nio.file.Path;
 import java.util.Collection;
-import java.util.Map;
 
-public final class ControlXBukkitPlugin extends AbstractControlXPlugin {
+public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
 
-    private final ControlXBukkitBootstrap bootstrap;
+    private final ControlXSpigotBootstrap bootstrap;
 
-    public ControlXBukkitPlugin(ControlXBukkitBootstrap bootstrap) {
+    public ControlXSpigotPlugin(ControlXSpigotBootstrap bootstrap) {
         this.bootstrap = bootstrap;
-    }
-
-    @Override
-    protected void setupPlatformType() {
-
-    }
-
-    @Override
-    public Map<Class<?>, String> getConfigClassFileMap() {
-        return null;
-    }
-
-    @Override
-    public String getConfigPrefix() {
-        return null;
-    }
-
-    @Override
-    protected CommandManager provideCommandManager() {
-        return null;
     }
 
     @Override

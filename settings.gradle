@@ -2,4 +2,4 @@ rootProject.name = 'controlx'
 
 include ':common'
 include ':velocity'
-include ':bukkit'
+include ':spigot'

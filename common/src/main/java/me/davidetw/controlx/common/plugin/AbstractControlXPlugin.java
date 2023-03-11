@@ -23,8 +23,6 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
     }
 
     public void enable() {
-        setupPlatformType();
-
         commandManager = provideCommandManager();
         commandManager.load();
 
@@ -58,8 +56,6 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
     }
 
     // Platform type abstraction methods
-    protected abstract void setupPlatformType();
-
     public abstract Map<Class<?>, String> getConfigClassFileMap();
 
     public abstract String getConfigPrefix();

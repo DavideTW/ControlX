@@ -10,7 +10,7 @@ import org.bukkit.command.ConsoleCommandSender;
 
 import java.util.Optional;
 
-public class SpigotSenderFactory implements ControlXSenderFactory<CommandSender> {
+public final class SpigotSenderFactory implements ControlXSenderFactory<CommandSender> {
 
     private final BukkitAudiences audiences;
 

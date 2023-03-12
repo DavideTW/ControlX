@@ -8,7 +8,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import java.nio.file.Path;
 import java.util.List;
 
-public class SpigotConfigAdapter implements ConfigAdapter {
+public final class SpigotConfigAdapter implements ConfigAdapter {
 
     private final FileConfiguration configuration;
 

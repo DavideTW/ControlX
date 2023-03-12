@@ -8,7 +8,7 @@ import org.bukkit.Bukkit;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 
-public class SpigotPluginScheduler implements PluginScheduler {
+public final class SpigotPluginScheduler implements PluginScheduler {
 
     private final ControlXSpigotBootstrap bootstrap;
     private final Executor syncExecutor;

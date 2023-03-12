@@ -31,19 +31,20 @@ public final class VelocityChatListener {
 
         if (!controlManager.isUnderControl(playerName)) return;
 
-        // TODO: Controllare se anche su velocity c'è lo /
-        if (!startWith(ProxyConfig.CONTROL_WHITELISTED_COMMANDS.getValue(), event.getCommand())) return;
+        String command = "/" + event.getCommand();
+        if (startWith(ProxyConfig.CONTROL_WHITELISTED_COMMANDS.getValue(), command)) return;
 
         event.setResult(CommandExecuteEvent.CommandResult.denied());
         player.sendMessage(text(ProxyLanguage.CANT_COMMAND_IN_CONTROL.getValue()));
     }
 
-    private boolean startWith(List<String> list, String s) {
+    private boolean startWith(List<String> list, String input) {
         for (String string : list) {
-            if (s.toLowerCase().startsWith(string.toLowerCase())) {
+            if (input.toLowerCase().startsWith(string.toLowerCase())) {
                 return true;
             }
         }
+
         return false;
     }
 

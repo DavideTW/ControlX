@@ -24,7 +24,7 @@ public abstract class AbstractControlXCommand implements ControlXCommand {
 
     public AbstractControlXCommand(String name, String permission, String usage, String description, boolean onlyPlayer) {
         this.name = name;
-        this.permission = "controlx." + permission; // TODO: Cambiare wiki ecc. I permessi saranno piccoli e solo con controlx.
+        this.permission = (permission != null ? "controlx." + permission : null); // TODO: Cambiare wiki ecc. I permessi saranno piccoli e solo con controlx.
         this.usage = "§d/" + name + " " + usage;
         this.description = "§e" + description;
         this.onlyPlayer = onlyPlayer;

@@ -103,7 +103,7 @@ public abstract class CommandManager {
                 );
     }
 
-    private void sendHelpMenu(ControlXSender sender) {
+    public void sendHelpMenu(ControlXSender sender) {
         sender.sendMessage("");
         sender.sendMessage("  " + plugin.getConfigPrefix() + "  ");
         // TODO: Vedere se mettere quella del config cambiata da loro oppure quella interna

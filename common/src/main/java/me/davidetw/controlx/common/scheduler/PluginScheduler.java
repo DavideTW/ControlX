@@ -17,6 +17,8 @@ public interface PluginScheduler {
         async().execute(runnable);
     }
 
+    void later(Runnable runnable, int time, TimeUnit unit);
+
     void laterAsync(Runnable runnable, int time, TimeUnit unit);
 
     void repeatAsync(Runnable runnable, int time, TimeUnit unit);

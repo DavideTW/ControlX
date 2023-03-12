@@ -31,6 +31,11 @@ public class VelocityPluginScheduler implements PluginScheduler {
     }
 
     @Override
+    public void later(Runnable runnable, int time, TimeUnit unit) {
+        laterAsync(runnable, time, unit);
+    }
+
+    @Override
     public void laterAsync(Runnable runnable, int time, TimeUnit unit) {
         boostrap.getProxy()
                 .getScheduler()

@@ -13,6 +13,7 @@ import java.io.File;
 public final class ControlXSpigotBootstrap extends JavaPlugin implements ControlXBootstrap {
 
     private ControlXSpigotPlugin plugin;
+
     @Override
     public void onEnable() {
         plugin = new ControlXSpigotPlugin(this);

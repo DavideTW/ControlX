@@ -1,0 +1,82 @@
+package me.davidetw.controlx.spigot.manager;
+
+import org.bukkit.Location;
+import org.bukkit.entity.Player;
+
+import java.util.Objects;
+
+public class ControlLocation {
+
+    private Location stafferLocation;
+    private Location hackerLocation;
+
+    private boolean free;
+    private String stafferName;
+    private String hackerName;
+
+    public ControlLocation() {
+    }
+
+    public ControlLocation(Location stafferLocation, Location hackerLocation) {
+        this.stafferLocation = stafferLocation;
+        this.hackerLocation = hackerLocation;
+        this.free = true;
+    }
+
+    public boolean isPlayerLocation(String playerName) {
+        return Objects.equals(playerName, stafferName) || Objects.equals(playerName, hackerName);
+    }
+
+    public boolean isValid(){
+        return stafferLocation != null && hackerLocation != null;
+    }
+
+    public void teleportPlayers(Player staffer, Player hacker){
+        staffer.teleport(stafferLocation);
+        setStaffer(staffer.getName());
+
+        hacker.teleport(hackerLocation);
+        setHacker(hacker.getName());
+    }
+
+    public Location getStafferLocation() {
+        return stafferLocation;
+    }
+
+    public Location getHackerLocation() {
+        return hackerLocation;
+    }
+
+    public boolean isFree() {
+        return free;
+    }
+
+    public void setFree(boolean free) {
+        this.free = free;
+    }
+
+    public String getStafferName() {
+        return stafferName;
+    }
+
+    public void setStaffer(String stafferName) {
+        this.stafferName = stafferName;
+    }
+
+    public String getHackerName() {
+        return hackerName;
+    }
+
+    public void setHacker(String hackerName) {
+        this.hackerName = hackerName;
+    }
+
+    public void setStafferLocation(Location stafferLocation) {
+        this.stafferLocation = stafferLocation;
+    }
+
+    public void setHackerLocation(Location hackerLocation) {
+        this.hackerLocation = hackerLocation;
+    }
+
+}

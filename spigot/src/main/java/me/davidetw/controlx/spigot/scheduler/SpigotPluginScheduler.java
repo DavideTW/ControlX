@@ -31,16 +31,23 @@ public final class SpigotPluginScheduler implements PluginScheduler {
         return asyncExecutor;
     }
 
-    // TODO: Testare e aggiungere sync later
+    @Override
+    public void later(Runnable runnable, int time, TimeUnit unit) {
+        Bukkit.getScheduler().runTaskLater(bootstrap, runnable, convertToTicks(time, unit));
+    }
 
     @Override
     public void laterAsync(Runnable runnable, int time, TimeUnit unit) {
-        Bukkit.getScheduler().runTaskLaterAsynchronously(bootstrap, runnable, unit.toSeconds(time) * 20);
+        Bukkit.getScheduler().runTaskLaterAsynchronously(bootstrap, runnable, convertToTicks(time, unit));
     }
 
     @Override
     public void repeatAsync(Runnable runnable, int time, TimeUnit unit) {
-        Bukkit.getScheduler().runTaskTimerAsynchronously(bootstrap, runnable, 0, unit.toSeconds(time) * 20);
+        Bukkit.getScheduler().runTaskTimerAsynchronously(bootstrap, runnable, 0, convertToTicks(time, unit));
+    }
+
+    private long convertToTicks(int time, TimeUnit unit){
+        return unit.toSeconds(time) * 20;
     }
 
 }

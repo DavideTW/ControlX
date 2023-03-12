@@ -7,6 +7,8 @@ import me.davidetw.controlx.common.sender.ControlXSender;
 import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 import me.davidetw.controlx.spigot.adapter.SpigotConfigAdapter;
 import me.davidetw.controlx.spigot.factory.SpigotSenderFactory;
+import me.davidetw.controlx.spigot.listener.SpigotPluginMessageListener;
+import me.davidetw.controlx.spigot.manager.SpigotLocationManager;
 import me.davidetw.controlx.spigot.scheduler.SpigotPluginScheduler;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
@@ -22,11 +24,14 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
     private final SpigotSenderFactory senderFactory;
     private final SpigotPluginScheduler pluginScheduler;
 
+    private final SpigotLocationManager locationManager;
+
     public ControlXSpigotPlugin(ControlXSpigotBootstrap bootstrap) {
         this.bootstrap = bootstrap;
 
         this.senderFactory = new SpigotSenderFactory(this);
         this.pluginScheduler = new SpigotPluginScheduler(this);
+        this.locationManager = new SpigotLocationManager();
     }
 
     @Override
@@ -41,7 +46,7 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
 
     @Override
     protected void registerListeners() {
-
+        new SpigotPluginMessageListener(this);
     }
 
     @Override
@@ -76,4 +81,7 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
         return collect;
     }
 
+    public SpigotLocationManager getLocationManager() {
+        return locationManager;
+    }
 }

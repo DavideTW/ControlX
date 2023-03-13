@@ -1,6 +1,7 @@
 package me.davidetw.controlx.spigot;
 
 import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
+import me.davidetw.controlx.common.platform.bukkit.location.LocationManager;
 import me.davidetw.controlx.common.platform.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.scheduler.PluginScheduler;
 import me.davidetw.controlx.common.sender.ControlXSender;
@@ -8,7 +9,7 @@ import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 import me.davidetw.controlx.spigot.adapter.SpigotConfigAdapter;
 import me.davidetw.controlx.spigot.factory.SpigotSenderFactory;
 import me.davidetw.controlx.spigot.listener.SpigotPluginMessageListener;
-import me.davidetw.controlx.spigot.manager.SpigotLocationManager;
+import me.davidetw.controlx.spigot.location.SpigotLocationManager;
 import me.davidetw.controlx.spigot.scheduler.SpigotPluginScheduler;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
@@ -24,7 +25,7 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
     private final SpigotSenderFactory senderFactory;
     private final SpigotPluginScheduler pluginScheduler;
 
-    private final SpigotLocationManager locationManager;
+    private final LocationManager locationManager;
 
     public ControlXSpigotPlugin(ControlXSpigotBootstrap bootstrap) {
         this.bootstrap = bootstrap;
@@ -81,7 +82,8 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
         return collect;
     }
 
-    public SpigotLocationManager getLocationManager() {
+    @Override
+    public LocationManager getLocationManager() {
         return locationManager;
     }
 }

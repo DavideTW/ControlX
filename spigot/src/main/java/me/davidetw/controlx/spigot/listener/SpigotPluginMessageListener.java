@@ -2,11 +2,11 @@ package me.davidetw.controlx.spigot.listener;
 
 import com.google.common.io.ByteArrayDataInput;
 import com.google.common.io.ByteStreams;
+import me.davidetw.controlx.common.platform.bukkit.location.LocationManager;
+import me.davidetw.controlx.common.platform.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.plugin.ControlXPlugin;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
-import me.davidetw.controlx.spigot.ControlXSpigotPlugin;
-import me.davidetw.controlx.spigot.manager.ControlLocation;
-import me.davidetw.controlx.spigot.manager.SpigotLocationManager;
+import me.davidetw.controlx.common.platform.bukkit.location.ControlLocation;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.messaging.PluginMessageListener;
@@ -18,9 +18,9 @@ public final class SpigotPluginMessageListener implements PluginMessageListener 
 
     private final ControlXPlugin plugin;
     private final ControlXBootstrap bootstrap;
-    private final SpigotLocationManager locationManager;
+    private final LocationManager locationManager;
 
-    public SpigotPluginMessageListener(ControlXSpigotPlugin plugin) {
+    public SpigotPluginMessageListener(BukkitControlXPlugin plugin) {
         this.plugin = plugin;
         this.bootstrap = plugin.getBoostrap();
         this.locationManager = plugin.getLocationManager();

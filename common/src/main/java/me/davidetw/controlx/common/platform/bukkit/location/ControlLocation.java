@@ -1,4 +1,4 @@
-package me.davidetw.controlx.spigot.manager;
+package me.davidetw.controlx.common.platform.bukkit.location;
 
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -37,6 +37,8 @@ public class ControlLocation {
 
         hacker.teleport(hackerLocation);
         setHacker(hacker.getName());
+
+        setFree(false);
     }
 
     public Location getStafferLocation() {

@@ -1,4 +1,4 @@
-package me.davidetw.controlx.common.platform.bukkit.location;
+package me.davidetw.controlx.common.bukkit.location;
 
 import java.util.Optional;
 

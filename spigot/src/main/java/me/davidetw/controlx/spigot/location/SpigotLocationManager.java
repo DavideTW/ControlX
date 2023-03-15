@@ -1,7 +1,7 @@
 package me.davidetw.controlx.spigot.location;
 
-import me.davidetw.controlx.common.platform.bukkit.location.LocationManager;
-import me.davidetw.controlx.common.platform.bukkit.location.ControlLocation;
+import me.davidetw.controlx.common.bukkit.location.ControlLocation;
+import me.davidetw.controlx.common.bukkit.location.LocationManager;
 
 import java.util.HashMap;
 import java.util.Map;

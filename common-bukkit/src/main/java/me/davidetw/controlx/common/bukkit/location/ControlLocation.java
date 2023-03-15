@@ -1,11 +1,11 @@
-package me.davidetw.controlx.common.platform.bukkit.location;
+package me.davidetw.controlx.common.bukkit.location;
 
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 import java.util.Objects;
 
-public class ControlLocation {
+public final class ControlLocation {
 
     private Location stafferLocation;
     private Location hackerLocation;

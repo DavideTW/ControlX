@@ -1,8 +1,8 @@
 package me.davidetw.controlx.spigot;
 
+import me.davidetw.controlx.common.bukkit.location.LocationManager;
+import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
-import me.davidetw.controlx.common.platform.bukkit.location.LocationManager;
-import me.davidetw.controlx.common.platform.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.scheduler.PluginScheduler;
 import me.davidetw.controlx.common.sender.ControlXSender;
 import me.davidetw.controlx.common.sender.ControlXSenderFactory;

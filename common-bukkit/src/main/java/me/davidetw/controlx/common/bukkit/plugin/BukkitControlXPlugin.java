@@ -1,10 +1,10 @@
-package me.davidetw.controlx.common.platform.bukkit.plugin;
+package me.davidetw.controlx.common.bukkit.plugin;
 
 import me.davidetw.controlx.common.commands.impl.manager.CommandManager;
-import me.davidetw.controlx.common.platform.bukkit.commands.BukkitCommandManager;
-import me.davidetw.controlx.common.platform.bukkit.config.BukkitConfig;
-import me.davidetw.controlx.common.platform.bukkit.config.BukkitLanguage;
-import me.davidetw.controlx.common.platform.bukkit.location.LocationManager;
+import me.davidetw.controlx.common.bukkit.commands.BukkitCommandManager;
+import me.davidetw.controlx.common.bukkit.config.BukkitConfig;
+import me.davidetw.controlx.common.bukkit.config.BukkitLanguage;
+import me.davidetw.controlx.common.bukkit.location.LocationManager;
 import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
 
 import java.util.LinkedHashMap;

@@ -1,10 +1,10 @@
-package me.davidetw.controlx.common.platform.bukkit.commands.impl;
+package me.davidetw.controlx.common.bukkit.commands.impl;
 
+import me.davidetw.controlx.common.bukkit.config.BukkitLanguage;
 import me.davidetw.controlx.common.commands.abstraction.AbstractControlXCommand;
-import me.davidetw.controlx.common.platform.bukkit.config.BukkitLanguage;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
-public class ReloadSubCommand extends AbstractControlXCommand {
+public final class ReloadSubCommand extends AbstractControlXCommand {
 
     public ReloadSubCommand() {
         super("reload", "controlx.reload", "", "Reload the plugin", false);

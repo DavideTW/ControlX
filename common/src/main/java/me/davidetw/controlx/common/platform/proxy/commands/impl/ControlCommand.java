@@ -30,7 +30,14 @@ public final class ControlCommand extends AbstractControlXCommand {
     private final ControlManager controlManager;
 
     public ControlCommand(ProxyControlXPlugin plugin) {
-        super("Control", "bcontrolx.control", "<playerName>", "Control a player", true);
+        super("Control",
+                "bcontrolx.control",
+                "<playerName>",
+                "Control a player",
+                true,
+                ProxyConfig.CONTROL_ALIASES.getValue()
+        );
+
         this.plugin = plugin;
         this.boostrap = plugin.getBoostrap();
         this.senderFactory = plugin.getSenderFactory();

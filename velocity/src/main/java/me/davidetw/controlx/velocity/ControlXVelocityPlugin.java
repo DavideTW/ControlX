@@ -78,17 +78,14 @@ public final class ControlXVelocityPlugin extends ProxyControlXPlugin {
 
         getCommandManager().getCommands().forEach(command -> {
             String commandName = command.getName();
-            if (commandName.equals("Control")) return;
 
-            CommandMeta meta = commandManager.metaBuilder(commandName).build();
+            CommandMeta meta = commandManager
+                    .metaBuilder(commandName)
+                    .aliases(command.getAliases().toArray(new String[0]))
+                    .build();
+
             commandManager.register(meta, new ControlXVelocityCommand(this, commandName));
         });
-
-        CommandMeta meta = commandManager.metaBuilder("Control")
-                .aliases(ProxyConfig.CONTROL_ALIASES.getValue().toArray(new String[0]))
-                .build();
-
-        commandManager.register(meta, new ControlXVelocityCommand(this, "Control"));
     }
 
     @Override

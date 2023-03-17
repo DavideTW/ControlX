@@ -1,18 +1,18 @@
 package me.davidetw.controlx.common.bukkit.commands.impl;
 
-import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.commands.abstraction.AbstractControlXCommand;
 import me.davidetw.controlx.common.commands.abstraction.ControlXCommand;
 import me.davidetw.controlx.common.commands.impl.manager.CommandManager;
+import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
 import java.util.List;
 
 public final class MainCommand extends AbstractControlXCommand {
 
-    private final CommandManager commandManager;
+    private final CommandManager<?> commandManager;
 
-    public MainCommand(BukkitControlXPlugin plugin) {
+    public MainCommand(AbstractControlXPlugin plugin) {
         super("controlx", "controlx.help", "", "Show this menu", false);
 
         this.commandManager = plugin.getCommandManager();

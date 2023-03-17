@@ -17,7 +17,7 @@ public interface ControlXPlugin {
 
     FileManager getFileManager();
 
-    CommandManager getCommandManager();
+    CommandManager<?> getCommandManager();
 
     ControlXSenderFactory<?> getSenderFactory();
 

@@ -13,7 +13,7 @@ import me.davidetw.controlx.common.scheduler.PluginScheduler;
 import me.davidetw.controlx.common.sender.ControlXSender;
 import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 import me.davidetw.controlx.velocity.adapter.VelocityConfigAdapter;
-import me.davidetw.controlx.velocity.commands.ControlXVelocityCommand;
+import me.davidetw.controlx.velocity.command.ControlXVelocityCommand;
 import me.davidetw.controlx.velocity.factory.VelocitySenderFactory;
 import me.davidetw.controlx.velocity.listener.VelocityChatListener;
 import me.davidetw.controlx.velocity.listener.VelocityPluginMessageListener;

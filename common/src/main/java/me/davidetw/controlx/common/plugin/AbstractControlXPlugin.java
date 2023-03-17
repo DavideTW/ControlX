@@ -12,7 +12,7 @@ import java.util.Map;
 public abstract class AbstractControlXPlugin implements ControlXPlugin {
 
     private FileManager fileManager;
-    private CommandManager commandManager;
+    private CommandManager<?> commandManager;
 
     // TODO: Creare interfaccia "Module" per gestire #load, #enable, #disable, #reload ... ?
     public void load() {
@@ -60,7 +60,7 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
 
     public abstract String getConfigPrefix();
 
-    protected abstract CommandManager provideCommandManager();
+    protected abstract CommandManager<?> provideCommandManager();
 
     // Platform implementation methods
     public abstract ConfigAdapter provideConfigAdapter(Path configFile);
@@ -75,7 +75,7 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
     }
 
     @Override
-    public final CommandManager getCommandManager() {
+    public final CommandManager<?> getCommandManager() {
         return commandManager;
     }
 

@@ -7,6 +7,7 @@ import me.davidetw.controlx.common.scheduler.PluginScheduler;
 import me.davidetw.controlx.common.sender.ControlXSender;
 import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 import me.davidetw.controlx.spigot.adapter.SpigotConfigAdapter;
+import me.davidetw.controlx.spigot.command.ControlXSpigotCommand;
 import me.davidetw.controlx.spigot.factory.SpigotSenderFactory;
 import me.davidetw.controlx.spigot.listener.SpigotPluginMessageListener;
 import me.davidetw.controlx.spigot.location.SpigotLocationManager;
@@ -42,7 +43,9 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
 
     @Override
     protected void registerCommands() {
-
+        getCommandManager().getCommands().forEach(command ->
+                bootstrap.getCommand(command.getName()).setExecutor(new ControlXSpigotCommand(this))
+        );
     }
 
     @Override

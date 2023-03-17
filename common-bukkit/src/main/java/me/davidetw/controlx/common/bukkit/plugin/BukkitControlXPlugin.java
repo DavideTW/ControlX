@@ -36,7 +36,7 @@ public abstract class BukkitControlXPlugin extends AbstractControlXPlugin {
     }
 
     @Override
-    protected final CommandManager provideCommandManager() {
+    protected final CommandManager<?> provideCommandManager() {
         return new BukkitCommandManager(this);
     }
 

@@ -16,13 +16,13 @@ import java.util.Optional;
 import static net.kyori.adventure.text.Component.text;
 import static net.kyori.adventure.text.event.ClickEvent.clickEvent;
 
-public abstract class CommandManager {
+public abstract class CommandManager<T extends AbstractControlXPlugin> {
 
-    private final AbstractControlXPlugin plugin;
+    protected final T plugin;
     private final ControlXBootstrap bootstrap;
     private List<ControlXCommand> commands;
 
-    protected CommandManager(AbstractControlXPlugin plugin) {
+    protected CommandManager(T plugin) {
         this.plugin = plugin;
         this.bootstrap = plugin.getBoostrap();
     }
@@ -106,7 +106,6 @@ public abstract class CommandManager {
     public void sendHelpMenu(ControlXSender sender) {
         sender.sendMessage("");
         sender.sendMessage("  " + plugin.getConfigPrefix() + "  ");
-        // TODO: Vedere se mettere quella del config cambiata da loro oppure quella interna
         sender.sendMessage("");
 
         commands.forEach(command -> sendCommandHelp(sender, command));

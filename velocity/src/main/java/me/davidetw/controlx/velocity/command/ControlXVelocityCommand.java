@@ -1,4 +1,4 @@
-package me.davidetw.controlx.velocity.commands;
+package me.davidetw.controlx.velocity.command;
 
 import com.velocitypowered.api.command.CommandSource;
 import com.velocitypowered.api.command.SimpleCommand;
@@ -9,9 +9,9 @@ import me.davidetw.controlx.velocity.ControlXVelocityPlugin;
 
 public final class ControlXVelocityCommand implements SimpleCommand {
 
-    private final String command;
+    private final CommandManager<?> commandManager;
     private final ControlXSenderFactory<CommandSource> factory;
-    private final CommandManager commandManager;
+    private final String command;
 
     public ControlXVelocityCommand(ControlXVelocityPlugin plugin, String command) {
         this.factory = plugin.getSenderFactory();

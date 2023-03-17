@@ -8,13 +8,10 @@ import me.davidetw.controlx.common.platform.proxy.plugin.ProxyControlXPlugin;
 
 import java.util.List;
 
-public final class ProxyCommandManager extends CommandManager {
-
-    private final ProxyControlXPlugin plugin;
+public final class ProxyCommandManager extends CommandManager<ProxyControlXPlugin> {
 
     public ProxyCommandManager(ProxyControlXPlugin plugin) {
         super(plugin);
-        this.plugin = plugin;
     }
 
     @Override

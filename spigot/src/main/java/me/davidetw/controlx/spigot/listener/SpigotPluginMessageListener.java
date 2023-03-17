@@ -66,14 +66,10 @@ public final class SpigotPluginMessageListener implements PluginMessageListener 
 
             }, 5 * 20 * 1000, TimeUnit.MILLISECONDS); // TODO: Config
         } else {
-            Player staffer = Bukkit.getPlayerExact(stafferName);
-
             // instance.getControlled().remove(hackerName);
             // instance.getControlledClick().remove(hackerName);
 
-            if (staffer == null || !staffer.isOnline()) return;
-
-            Optional<ControlLocation> locationPlayer = locationManager.getPlayerLocation(staffer.getName());
+            Optional<ControlLocation> locationPlayer = locationManager.getPlayerLocation(stafferName);
             locationPlayer.ifPresent(controlLocation -> controlLocation.setFree(true));
         }
 

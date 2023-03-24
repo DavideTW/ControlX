@@ -48,7 +48,7 @@ public final class BaseFileManager implements FileManager {
         try {
             file.createNewFile();
         } catch (IOException e) {
-            boostrap.sendException("&cError while creating file " + file.getPath() + ".", e);
+            boostrap.sendException("Error while creating file " + file.getPath() + ".", e);
         }
 
         // copyFile("proxy/" + file.getName(), file);
@@ -61,7 +61,7 @@ public final class BaseFileManager implements FileManager {
              OutputStream os = new FileOutputStream(destination)) {
             ByteStreams.copy(is, os);
         } catch (IOException e) {
-            boostrap.sendException("&cError while copying file from jar to " + destination.getPath() + ".", e);
+            boostrap.sendException("Error while copying file from jar to " + destination.getPath() + ".", e);
         }
     }
 

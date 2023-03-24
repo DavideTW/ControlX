@@ -47,7 +47,7 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
         if (command == null) {
             // TODO: Aggiungere clickevent su link discord
             // TODO: Aggiungere informazioni errore? -> Metodo nel boostrap per segnalare sti errori, con codice, link discord  ecc
-            sender.sendMessage("Internal error while finding this command. Contact the support (discord.tw-project.it).");
+            sender.sendMessage("§cInternal error while finding this command. Contact the support (discord.tw-project.it).");
             return;
         }
 
@@ -58,7 +58,7 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
 
         // TODO: Se verranno aggiunti comandi in cui c'è un subCommand dopo un argument questo if andrà rifatto.
 
-        if (args.length == (command.getSubCommands().size() + requiredArgumentsSize)) {
+        if (!command.hasSubCommands() || args.length >= requiredArgumentsSize) {
             Optional<String> permissionOptional = command.getPermission();
 
             if (permissionOptional.isPresent() && !sender.hasPermission(permissionOptional.get())) {
@@ -116,11 +116,17 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
     }
 
     private void sendCommandHelp(ControlXSender sender, ControlXCommand command) {
+        sendCommandHelp(sender, command, "");
+    }
+
+    private void sendCommandHelp(ControlXSender sender, ControlXCommand command, String previousHelp) {
         Optional<String> permission = command.getPermission();
+
+        String currentUsage = (previousHelp.isEmpty()) ? "/" + command.getUsage() : previousHelp + " " + command.getUsage();
 
         if (permission.isEmpty() || sender.hasPermission(permission.get())) {
             Component helpComponent = Component.text(
-                    "  " + command.getUsage() + " §8- " + command.getDescription()
+                    "  " + currentUsage + " §8- " + command.getDescription()
             );
 
             if (sender.isConsole())
@@ -131,12 +137,12 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
                                 .hoverEvent(text(command.getDescription()))
                                 .clickEvent(clickEvent(
                                         command.hasArguments() ? Action.SUGGEST_COMMAND : Action.RUN_COMMAND,
-                                        bootstrap.strip(command.getUsage())
+                                        bootstrap.strip(currentUsage)
                                 ))
                 );
         }
 
-        command.getSubCommands().forEach(subCommand -> sendCommandHelp(sender, subCommand));
+        command.getSubCommands().forEach(subCommand -> sendCommandHelp(sender, subCommand, currentUsage));
     }
 
 }

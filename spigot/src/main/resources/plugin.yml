@@ -3,5 +3,5 @@ main: me.davidetw.controlx.spigot.ControlXSpigotBootstrap
 version: ${version}
 author: DavideTW
 commands:
-  controlx:
+  Controlx:
     description: Main command of ControlXSpigot

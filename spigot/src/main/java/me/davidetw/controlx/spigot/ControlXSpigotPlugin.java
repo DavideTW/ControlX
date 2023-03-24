@@ -23,22 +23,24 @@ import java.util.stream.Collectors;
 public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
 
     private final ControlXSpigotBootstrap bootstrap;
-    private final SpigotSenderFactory senderFactory;
-    private final SpigotPluginScheduler pluginScheduler;
-
-    private final LocationManager locationManager;
+    private SpigotSenderFactory senderFactory;
+    private SpigotPluginScheduler pluginScheduler;
+    private LocationManager locationManager;
 
     public ControlXSpigotPlugin(ControlXSpigotBootstrap bootstrap) {
         this.bootstrap = bootstrap;
-
-        this.senderFactory = new SpigotSenderFactory(this);
-        this.pluginScheduler = new SpigotPluginScheduler(this);
-        this.locationManager = new SpigotLocationManager();
     }
 
     @Override
     public ConfigAdapter provideConfigAdapter(Path configFile) {
         return new SpigotConfigAdapter(configFile);
+    }
+
+    @Override
+    protected void setupManagers() {
+        this.senderFactory = new SpigotSenderFactory(this);
+        this.pluginScheduler = new SpigotPluginScheduler(this);
+        this.locationManager = new SpigotLocationManager(this);
     }
 
     @Override

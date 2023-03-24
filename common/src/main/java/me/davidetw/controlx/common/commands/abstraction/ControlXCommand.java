@@ -24,11 +24,15 @@ public interface ControlXCommand {
 
     List<ControlXCommand> getSubCommands();
 
-    default boolean hasArguments() {
-        return !getCommandArguments().isEmpty();
+    default boolean hasSubCommands(){
+        return !getSubCommands().isEmpty();
     }
 
     List<CommandArgument> getCommandArguments();
+
+    default boolean hasArguments() {
+        return !getCommandArguments().isEmpty();
+    }
 
     //TODO: TabComplete get
 

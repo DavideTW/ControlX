@@ -15,22 +15,25 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
     private CommandManager<?> commandManager;
 
     // TODO: Creare interfaccia "Module" per gestire #load, #enable, #disable, #reload ... ?
+
     public void load() {
         fileManager = new BaseFileManager(this);
         fileManager.load();
-
-        sendInfo();
     }
 
     public void enable() {
+        sendInfo();
+
         commandManager = provideCommandManager();
         commandManager.load();
+
+        setupManagers();
 
         registerCommands();
         registerListeners();
     }
 
-    public final void disable() {
+    public void disable() {
         // fileManager.disable(); // TODO: salvataggio informazioni su file, controlli, count ecc
 
         sendInfo();
@@ -64,6 +67,8 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
 
     // Platform implementation methods
     public abstract ConfigAdapter provideConfigAdapter(Path configFile);
+
+    protected abstract void setupManagers();
 
     protected abstract void registerCommands();
 

@@ -39,8 +39,8 @@ public interface ControlXBootstrap {
 
     void sendConsoleMessage(String... messages);
 
-    default void sendException(String message, Exception exception) { // TODO: Testing
-        sendConsoleMessage(message);
+    default void sendException(String message, Exception exception) {
+        getLogger().warning(message);
         exception.printStackTrace();
     }
 

@@ -23,6 +23,13 @@ public abstract class BukkitControlXPlugin extends AbstractControlXPlugin {
     }
 
     @Override
+    public final void disable() {
+        super.disable();
+
+        getLocationManager().saveLocations();
+    }
+
+    @Override
     public final Map<Class<?>, String> getConfigClassFileMap() {
         return new LinkedHashMap<>() {{
             put(BukkitLanguage.class, "messages");

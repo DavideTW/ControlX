@@ -40,6 +40,11 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
     }
 
     @Override
+    public final void disable() {
+        super.disable();
+    }
+
+    @Override
     public final Map<Class<?>, String> getConfigClassFileMap() {
         return new LinkedHashMap<>() {{
             put(ProxyLanguage.class, "messages");

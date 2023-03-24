@@ -23,6 +23,7 @@ processResources {
         exclude 'messages.yml'
         exclude 'config.yml'
         exclude 'plugin.yml'
+        exclude 'location.yml'
     }
 
     filesMatching('plugin.yml') {

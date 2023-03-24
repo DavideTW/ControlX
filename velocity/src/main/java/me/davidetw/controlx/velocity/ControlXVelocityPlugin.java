@@ -27,17 +27,13 @@ import java.util.stream.Collectors;
 public final class ControlXVelocityPlugin extends ProxyControlXPlugin {
 
     private final ControlXVelocityBootstrap boostrap;
-    private final PluginScheduler velocityPluginScheduler;
-    private final ControlXSenderFactory<CommandSource> senderFactory;
+    private PluginScheduler pluginScheduler;
+    private ControlXSenderFactory<CommandSource> senderFactory;
 
     @Inject
     public ControlXVelocityPlugin(ControlXVelocityBootstrap boostrap) {
         super(boostrap);
-
         this.boostrap = boostrap;
-
-        this.velocityPluginScheduler = new VelocityPluginScheduler(boostrap);
-        this. senderFactory = new VelocitySenderFactory(this);
     }
 
     @Override
@@ -47,7 +43,7 @@ public final class ControlXVelocityPlugin extends ProxyControlXPlugin {
 
     @Override
     public PluginScheduler getScheduler() {
-        return velocityPluginScheduler;
+        return pluginScheduler;
     }
 
     @Override
@@ -70,6 +66,12 @@ public final class ControlXVelocityPlugin extends ProxyControlXPlugin {
     @Override
     public ConfigAdapter provideConfigAdapter(Path configFile) {
         return new VelocityConfigAdapter(configFile);
+    }
+
+    @Override
+    protected void setupManagers() {
+        pluginScheduler = new VelocityPluginScheduler(boostrap);
+        senderFactory = new VelocitySenderFactory(this);
     }
 
     @Override

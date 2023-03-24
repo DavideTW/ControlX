@@ -56,13 +56,11 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
                 .filter(CommandArgument::isRequired)
                 .count();
 
-        // TODO: Se verranno aggiunti comandi in cui c'è un subCommand dopo un argument questo if andrà rifatto.
-
-        if (!command.hasSubCommands() || args.length >= requiredArgumentsSize) {
+        if (args.length >= requiredArgumentsSize + subCommandIndex && args.length <= arguments.size() + subCommandIndex) {
             Optional<String> permissionOptional = command.getPermission();
 
             if (permissionOptional.isPresent() && !sender.hasPermission(permissionOptional.get())) {
-                sender.sendMessage(ProxyLanguage.NO_PERMISSION.getValue());
+                sender.sendMessage(ProxyLanguage.NO_PERMISSION.getValue()); // TODO: MEEERDAAAA
                 return;
             }
 
@@ -71,20 +69,15 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
                 return;
             }
 
-            if (!arguments.isEmpty()) {
-                for (int i = 0; i < arguments.size(); i++) {
-                    CommandArgument arg = arguments.get(i);
-                    if (!arg.isRequired()) continue; // TODO: E se non è richiesto ma è specificato? fare check
+            for (int i = 0; i < arguments.size(); i++) {
+                CommandArgument arg = arguments.get(i);
+                if (subCommandIndex + i >= args.length) break;
 
-                    String currentArg = args[subCommandIndex + i];
+                String currentArg = args[subCommandIndex + i];
+                if (arg.validate(currentArg)) continue;
 
-                    if (arg.validate(currentArg)) continue;
-
-                    sender.sendMessage(arg.getErrorMessage()
-                            .replace("%name%", currentArg)
-                    );
-                    return;
-                }
+                arg.onFailure().accept(sender, currentArg);
+                return;
             }
 
             command.onCommand(sender, args);

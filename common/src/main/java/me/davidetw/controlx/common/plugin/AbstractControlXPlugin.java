@@ -24,10 +24,10 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
     public void enable() {
         sendInfo();
 
+        setupManagers();
+
         commandManager = provideCommandManager();
         commandManager.load();
-
-        setupManagers();
 
         registerCommands();
         registerListeners();

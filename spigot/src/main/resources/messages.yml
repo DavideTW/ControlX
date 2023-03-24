@@ -1,16 +1,16 @@
 prefix: '&eControlX&bBukkit &7» '
 
-message:
-  reload: '&aPlugin reloaded successfully!'
-
-location:
-  saved: "&eLocation number %num% &a%type%&e saved!"
-  teleport: "&eTeleported to the position %num% &a%type%!"
-  remove: "&eLocation number %num% &c removed!"
+success:
+  reload: '%prefix%&aPlugin reloaded successfully!'
+  location:
+    saved: "%prefix%&eLocation number %num% &a%type%&e saved!"
+    teleported: "%prefix%&eTeleported to the position %num% &a%type%!"
+    removed: "%prefix%&eLocation number %num%&e removed!"
 
 error:
-  only-player: '&cOnly player can execute this command.'
-  no-permission: '&cYou don''t have permission to execute this command.'
-  command-not-found: '&cCommand not found. &aUse &a/ControlX&a to see all avaiable commands.'
-  not-a-number: '&cThe string %string% does not seem a valid number.'
-  location-not-found: "&cThe location &e%num% &a%type%&c was not found!"
+  only-player: '%prefix%&cOnly player can execute this command.'
+  no-permission: '%prefix%&cYou don''t have permission to execute this command.'
+  not-a-number: '%prefix%&cThe string %string% does not seem a valid number.'
+  location:
+    not-found: "%prefix%&cThe location &e%num%&a%type%&c was not found!"
+    not-set: "%prefix%&cLocation number %num% &a%type%&c is not setted!"

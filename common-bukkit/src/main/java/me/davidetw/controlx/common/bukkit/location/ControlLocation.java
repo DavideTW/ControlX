@@ -15,12 +15,13 @@ public final class ControlLocation {
     private String hackerName;
 
     public ControlLocation() {
+        this.free = true;
     }
 
     public ControlLocation(Location stafferLocation, Location hackerLocation) {
+        this();
         this.stafferLocation = stafferLocation;
         this.hackerLocation = hackerLocation;
-        this.free = true;
     }
 
     public boolean isPlayerLocation(String playerName) {

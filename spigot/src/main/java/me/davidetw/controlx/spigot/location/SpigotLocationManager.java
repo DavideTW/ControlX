@@ -4,6 +4,7 @@ import me.davidetw.controlx.common.bukkit.location.ControlLocation;
 import me.davidetw.controlx.common.bukkit.location.LocationManager;
 import me.davidetw.controlx.common.config.FileManager;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
+import me.davidetw.controlx.common.utils.Utils;
 import me.davidetw.controlx.spigot.ControlXSpigotPlugin;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
@@ -58,7 +59,7 @@ public final class SpigotLocationManager implements LocationManager {
             ConfigurationSection section = config.getConfigurationSection(sectionKey);
 
             section.getKeys(false).forEach(key -> {
-                if (!isInteger(key)) {
+                if (!Utils.isInteger(key)) {
                     bootstrap.sendConsoleMessage(String.format("&cThe key %s does not seem to be an integer for location.", key));
                     return;
                 }
@@ -85,21 +86,14 @@ public final class SpigotLocationManager implements LocationManager {
         }
     }
 
-    private boolean isInteger(String input) {
-        try {
-            Integer.parseInt(input);
-
-            return true;
-        } catch (NumberFormatException e) {
-            return false;
-        }
-    }
-
+    @Override
     public void addLocation(int number, Location location, boolean hacker) {
         ControlLocation controlLocation = locationList.getOrDefault(number, new ControlLocation());
 
         if (hacker) controlLocation.setHackerLocation(location);
         else controlLocation.setStafferLocation(location);
+
+        locationList.putIfAbsent(number, controlLocation);
     }
 
     @Override
@@ -125,6 +119,16 @@ public final class SpigotLocationManager implements LocationManager {
         } catch (IOException e) {
             bootstrap.sendException("Error while saving location.yml file: ", e);
         }
+    }
+
+    @Override
+    public void removeLocation(int key) {
+        locationList.remove(key);
+    }
+
+    @Override
+    public Optional<ControlLocation> getLocationFromKey(int key) {
+        return Optional.ofNullable(locationList.get(key));
     }
 
     @Override

@@ -136,7 +136,11 @@ public final class ControlCommand extends AbstractControlXCommand {
     @Override
     public List<CommandArgument> getCommandArguments() {
         return List.of(
-                new OnlinePlayerCommandArgument(plugin.getBoostrap(), true, ProxyLanguage.PLAYER_NOT_ONLINE.getValue())
+                new OnlinePlayerCommandArgument(
+                        plugin.getBoostrap(),
+                        true,
+                        (sender, arg) -> sender.sendMessage(ProxyLanguage.PLAYER_NOT_ONLINE.getValue().replace("%name%", arg))
+                )
         );
     }
 

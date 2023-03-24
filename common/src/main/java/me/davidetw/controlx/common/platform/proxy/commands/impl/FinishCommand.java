@@ -100,7 +100,11 @@ public final class FinishCommand extends AbstractControlXCommand {
     @Override
     public List<CommandArgument> getCommandArguments() {
         return List.of(
-                new OnlinePlayerCommandArgument(boostrap, true, ProxyLanguage.PLAYER_NOT_ONLINE.getValue())
+                new OnlinePlayerCommandArgument(
+                        boostrap,
+                        true,
+                        (sender, arg) -> sender.sendMessage(ProxyLanguage.PLAYER_NOT_ONLINE.getValue().replace("%name%", arg))
+                )
         );
     }
 

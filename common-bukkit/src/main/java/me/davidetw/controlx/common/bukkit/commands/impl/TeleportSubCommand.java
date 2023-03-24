@@ -1,0 +1,80 @@
+package me.davidetw.controlx.common.bukkit.commands.impl;
+
+import me.davidetw.controlx.common.bukkit.config.BukkitLanguage;
+import me.davidetw.controlx.common.bukkit.location.ControlLocation;
+import me.davidetw.controlx.common.bukkit.location.LocationManager;
+import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
+import me.davidetw.controlx.common.commands.abstraction.AbstractControlXCommand;
+import me.davidetw.controlx.common.commands.abstraction.arguments.CommandArgument;
+import me.davidetw.controlx.common.commands.impl.arguments.LiteralCommandArgument;
+import me.davidetw.controlx.common.commands.impl.arguments.PositiveIntegerCommandArgument;
+import me.davidetw.controlx.common.commands.impl.manager.CommandManager;
+import me.davidetw.controlx.common.sender.ControlXSender;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.entity.Player;
+
+import java.util.List;
+import java.util.Optional;
+
+public class TeleportSubCommand extends AbstractControlXCommand {
+
+    private final CommandManager<?> commandManager;
+    private final LocationManager locationManager;
+
+    public TeleportSubCommand(BukkitControlXPlugin plugin) {
+        super("tp", "hacker/staffer <number>", "Tp to a location of hackers/staffers", true);
+
+        this.commandManager = plugin.getCommandManager();
+        this.locationManager = plugin.getLocationManager();
+    }
+
+    @Override
+    public void onCommand(ControlXSender sender, String[] args) {
+        String number = (args.length == 3) ? args[2] : "1";
+        int locationPos = Integer.parseInt(number);
+
+        Optional<ControlLocation> optionalLocation = locationManager.getLocationFromKey(locationPos);
+
+        if (optionalLocation.isEmpty()) {
+            sender.sendMessage(BukkitLanguage.LOCATION_NOT_FOUND.getValue()
+                    .replace("%type%", "")
+                    .replace("%num%", number)
+            );
+            return;
+        }
+
+        boolean hacker = args[1].equalsIgnoreCase("hacker");
+        ControlLocation controlLocation = optionalLocation.get();
+        Location location = (hacker) ? controlLocation.getHackerLocation() : controlLocation.getStafferLocation();
+
+        if (location == null) {
+            sender.sendMessage(BukkitLanguage.LOCATION_NOT_SET.getValue()
+                    .replace("%num%", number)
+                    .replace("%type%", args[1].toLowerCase())
+            );
+            return;
+        }
+
+        Player player = Bukkit.getPlayer(sender.getName());
+        player.teleport(location);
+
+        sender.sendMessage(BukkitLanguage.LOCATION_TELEPORTED.getValue()
+                .replace("%num%", number)
+                .replace("%type%", args[1].toLowerCase())
+        );
+    }
+
+    @Override
+    public List<CommandArgument> getCommandArguments() {
+        return List.of(
+                new LiteralCommandArgument(true, List.of("hacker", "staffer"), (sender, arg) -> commandManager.sendHelpMenu(sender)),
+                new PositiveIntegerCommandArgument(false, (sender, arg) -> {
+                    String message = BukkitLanguage.NOT_A_NUMBER.getValue().replace("%string%", arg);
+
+                    sender.sendMessage(message);
+                })
+        );
+    }
+
+}

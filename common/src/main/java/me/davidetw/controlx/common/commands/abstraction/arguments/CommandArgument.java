@@ -1,13 +1,15 @@
 package me.davidetw.controlx.common.commands.abstraction.arguments;
 
-public interface CommandArgument {
+import me.davidetw.controlx.common.sender.ControlXSender;
 
-    // TODO: Aggiungere argument di default? tipo 1 per i controlli etc.
+import java.util.function.BiConsumer;
+
+public interface CommandArgument {
 
     boolean isRequired();
 
     boolean validate(String arg);
 
-    String getErrorMessage();
+    BiConsumer<ControlXSender, String> onFailure();
 
 }

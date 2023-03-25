@@ -5,7 +5,6 @@ import me.davidetw.controlx.common.bukkit.listener.BukkitControlXListener;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.control.ControlManager;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 
 public final class PlayerDropItemListener extends BukkitControlXListener {
@@ -19,7 +18,7 @@ public final class PlayerDropItemListener extends BukkitControlXListener {
     }
 
     @EventHandler
-    public void onPlayerDropItem(PlayerDropItemEvent event){
+    public void onPlayerDropItem(PlayerDropItemEvent event) {
         String name = event.getPlayer().getName();
         if (!controlManager.isUnderControl(name)) return;
 

@@ -3,6 +3,7 @@ package me.davidetw.controlx.common.bukkit.config;
 import me.davidetw.controlx.common.config.abstraction.ConfigValue;
 import me.davidetw.controlx.common.config.abstraction.impl.BooleanConfigValue;
 import me.davidetw.controlx.common.config.abstraction.impl.IntegerConfigValue;
+import me.davidetw.controlx.common.config.abstraction.impl.StringConfigValue;
 
 public interface BukkitConfig {
 
@@ -14,5 +15,11 @@ public interface BukkitConfig {
     ConfigValue<Boolean> CANCEL_PLACE_EVENT = new BooleanConfigValue("enable.blockPlaceEvent", true);
     ConfigValue<Boolean> CANCEL_DAMAGE_BY_ENTITY_EVENT = new BooleanConfigValue("enable.entityDamageByEntityEvent", true);
     ConfigValue<Boolean> CANCEL_DAMAGE_EVENT = new BooleanConfigValue("enable.entityDamage", true);
+
+    ConfigValue<Boolean> ENABLE_CHAT = new BooleanConfigValue("chat.enable", true);
+    ConfigValue<Boolean> CHAT_CONSOLE_LOG = new BooleanConfigValue("chat.logger", true);
+    ConfigValue<String> CHAT_FORMAT = new StringConfigValue("chat.format","&7[&cCONTROL&7] &a%type%%name% &7» %message%");
+    ConfigValue<String> CHAT_PREFIX_STAFFER = new StringConfigValue("chat.prefix.staffer","&eStaffer");
+    ConfigValue<String> CHAT_PREFIX_HACKER = new StringConfigValue("chat.prefix.hacker","&cHacker");
 
 }

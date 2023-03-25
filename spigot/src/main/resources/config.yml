@@ -27,12 +27,11 @@ chat:
   enable-unique: true # true if you want that staffer and player checked has a private chat ( the message between them will not be sent to others )
   format: "&7[&cCONTROL&7] &a%type%%name% &7» %message%" # Format of the custom chat
   # %message% will return the message of the player
-  # %name% will return the name of the player, if chat.hide-nick.enable is disabled
-  # %type% will return the prefix of the player, if chat.hide-nick.enable is enabled
-  hide-nick:
-    enable: false # true if you want to hide displayname. If true the placeholder %name% will be disabled and the placeholder %type% will return the prefix below.
-    staffer-prefix: "&eStaffer"
-    hacker-prefix: "&cHacker"
+  # %name% will return the name of the player
+  # %type% will return the prefix of the player
+  prefix:
+    staffer: "&eStaffer"
+    hacker: "&cHacker"
   logger: true # true if you want to log every message between staffers and hackers in console
 
 gui:

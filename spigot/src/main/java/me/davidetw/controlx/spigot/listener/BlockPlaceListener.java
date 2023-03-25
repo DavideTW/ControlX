@@ -5,7 +5,6 @@ import me.davidetw.controlx.common.bukkit.listener.BukkitControlXListener;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.control.ControlManager;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 
 public final class BlockPlaceListener extends BukkitControlXListener {
@@ -19,7 +18,7 @@ public final class BlockPlaceListener extends BukkitControlXListener {
     }
 
     @EventHandler
-    public void onBlockPlace(BlockPlaceEvent event){
+    public void onBlockPlace(BlockPlaceEvent event) {
         String name = event.getPlayer().getName();
         if (!controlManager.isUnderControl(name)) return;
 

@@ -9,11 +9,13 @@ import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 import me.davidetw.controlx.spigot.adapter.SpigotConfigAdapter;
 import me.davidetw.controlx.spigot.command.ControlXSpigotCommand;
 import me.davidetw.controlx.spigot.factory.SpigotSenderFactory;
-import me.davidetw.controlx.spigot.listener.SpigotPluginMessageListener;
+import me.davidetw.controlx.spigot.listener.*;
 import me.davidetw.controlx.spigot.location.SpigotLocationManager;
 import me.davidetw.controlx.spigot.scheduler.SpigotPluginScheduler;
 import org.bukkit.Bukkit;
+import org.bukkit.Server;
 import org.bukkit.command.CommandSender;
+import org.bukkit.plugin.messaging.Messenger;
 
 import java.nio.file.Path;
 import java.util.Collection;
@@ -28,6 +30,7 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
     private LocationManager locationManager;
 
     public ControlXSpigotPlugin(ControlXSpigotBootstrap bootstrap) {
+        super(bootstrap);
         this.bootstrap = bootstrap;
     }
 
@@ -52,7 +55,21 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
 
     @Override
     protected void registerListeners() {
-        new SpigotPluginMessageListener(this);
+        Server server = bootstrap.getServer();
+        Messenger messenger = server.getMessenger();
+
+        SpigotPluginMessageListener messageListener = new SpigotPluginMessageListener(this);
+
+        messenger.registerIncomingPluginChannel(bootstrap, "controlx:control", messageListener);
+        messenger.registerIncomingPluginChannel(bootstrap, "controlx:finish", messageListener);
+
+        new BlockBreakListener(this);
+        new BlockPlaceListener(this);
+        new EntityDamageByEntityListener(this);
+        new EntityDamageListener(this);
+        new PlayerDropItemListener(this);
+        new PlayerMoveListener(this);
+        new PlayerQuitListener(this);
     }
 
     @Override

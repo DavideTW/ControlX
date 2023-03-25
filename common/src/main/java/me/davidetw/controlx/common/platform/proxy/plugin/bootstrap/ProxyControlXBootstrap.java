@@ -16,4 +16,6 @@ public interface ProxyControlXBootstrap extends ControlXBootstrap {
 
     void sendTitle(String playerName, String title, String subTitle, int stay, int fadeIn, int fadeOut);
 
+    void sendPluginMessage(String channel, String message, String serverName);
+
 }

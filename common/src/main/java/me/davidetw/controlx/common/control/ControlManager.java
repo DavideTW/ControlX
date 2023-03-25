@@ -1,6 +1,6 @@
-package me.davidetw.controlx.common.platform.proxy.control;
+package me.davidetw.controlx.common.control;
 
-import me.davidetw.controlx.common.platform.proxy.control.objects.CurrentControl;
+import me.davidetw.controlx.common.control.objects.CurrentControl;
 
 import java.util.Optional;
 
@@ -22,6 +22,9 @@ public interface ControlManager {
 
     void removeCurrentControl(CurrentControl control);
 
-    int finishCurrentControl(CurrentControl control);
+    default int finishCurrentControl(CurrentControl control){
+        removeCurrentControl(control);
+        return -1;
+    }
 
 }

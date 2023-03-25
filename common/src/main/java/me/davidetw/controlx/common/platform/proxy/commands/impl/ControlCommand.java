@@ -6,8 +6,8 @@ import me.davidetw.controlx.common.commands.impl.arguments.OnlinePlayerCommandAr
 import me.davidetw.controlx.common.config.abstraction.object.FastCommand;
 import me.davidetw.controlx.common.platform.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.platform.proxy.config.ProxyLanguage;
-import me.davidetw.controlx.common.platform.proxy.control.ControlManager;
-import me.davidetw.controlx.common.platform.proxy.control.objects.CurrentControl;
+import me.davidetw.controlx.common.control.ControlManager;
+import me.davidetw.controlx.common.control.objects.CurrentControl;
 import me.davidetw.controlx.common.platform.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.platform.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 import me.davidetw.controlx.common.plugin.ControlXPlugin;
@@ -128,8 +128,7 @@ public final class ControlCommand extends AbstractControlXCommand {
                     .filter(onlineSender -> onlineSender.hasPermission("bcontrolx.control.notify"))
                     .forEach(onlineSender -> onlineSender.sendMessage(message));
 
-            // TODO: Send to Bukkit
-            // Utils.sendToBukkit("controlx:control",p.getName() + ":" + hacker.getName(),server);
+            boostrap.sendPluginMessage("controlx:control",sender.getName() + ":" + hacker.getName(), controlServerName);
         });
     }
 

@@ -7,7 +7,7 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 
-public class ControlXSpigotCommand implements CommandExecutor {
+public final class ControlXSpigotCommand implements CommandExecutor {
 
     private final CommandManager<?> commandManager;
     private final ControlXSenderFactory<CommandSender> senderFactory;

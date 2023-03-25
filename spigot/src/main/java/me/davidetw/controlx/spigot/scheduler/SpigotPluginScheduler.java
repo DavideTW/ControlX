@@ -47,7 +47,7 @@ public final class SpigotPluginScheduler implements PluginScheduler {
     }
 
     private long convertToTicks(int time, TimeUnit unit){
-        return unit.toSeconds(time) * 20;
+        return unit.toSeconds(time) / 20;
     }
 
 }

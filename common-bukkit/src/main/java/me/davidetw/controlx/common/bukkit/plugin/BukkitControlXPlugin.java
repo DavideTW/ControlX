@@ -1,16 +1,26 @@
 package me.davidetw.controlx.common.bukkit.plugin;
 
-import me.davidetw.controlx.common.commands.impl.manager.CommandManager;
 import me.davidetw.controlx.common.bukkit.commands.BukkitCommandManager;
 import me.davidetw.controlx.common.bukkit.config.BukkitConfig;
 import me.davidetw.controlx.common.bukkit.config.BukkitLanguage;
+import me.davidetw.controlx.common.bukkit.control.BukkitControlManager;
 import me.davidetw.controlx.common.bukkit.location.LocationManager;
+import me.davidetw.controlx.common.commands.impl.manager.CommandManager;
+import me.davidetw.controlx.common.control.ControlManager;
 import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
+import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 public abstract class BukkitControlXPlugin extends AbstractControlXPlugin {
+
+    private final JavaPlugin javaPlugin;
+    private BukkitControlManager controlManager;
+
+    public BukkitControlXPlugin(JavaPlugin javaPlugin) {
+        this.javaPlugin = javaPlugin;
+    }
 
     @Override
     public final void load() {
@@ -19,6 +29,8 @@ public abstract class BukkitControlXPlugin extends AbstractControlXPlugin {
 
     @Override
     public final void enable() {
+        controlManager = new BukkitControlManager();
+
         super.enable();
     }
 
@@ -47,6 +59,14 @@ public abstract class BukkitControlXPlugin extends AbstractControlXPlugin {
         return new BukkitCommandManager(this);
     }
 
-    public abstract LocationManager getLocationManager();
+    @Override
+    public ControlManager getControlManager() {
+        return controlManager;
+    }
 
+    public JavaPlugin getJavaPlugin() {
+        return javaPlugin;
+    }
+
+    public abstract LocationManager getLocationManager();
 }

@@ -6,7 +6,7 @@ import me.davidetw.controlx.common.sender.ControlXSender;
 import java.util.List;
 import java.util.function.BiConsumer;
 
-public class LiteralCommandArgument extends AbstractCommandArgument {
+public final class LiteralCommandArgument extends AbstractCommandArgument {
 
     private final List<String> options;
 

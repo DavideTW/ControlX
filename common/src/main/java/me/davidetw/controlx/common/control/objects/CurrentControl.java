@@ -1,4 +1,4 @@
-package me.davidetw.controlx.common.platform.proxy.control.objects;
+package me.davidetw.controlx.common.control.objects;
 
 public final class CurrentControl {
 

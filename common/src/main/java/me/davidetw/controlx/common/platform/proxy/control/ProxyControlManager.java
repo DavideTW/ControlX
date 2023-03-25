@@ -1,47 +1,24 @@
 package me.davidetw.controlx.common.platform.proxy.control;
 
+import me.davidetw.controlx.common.control.impl.BaseControlManager;
+import me.davidetw.controlx.common.control.objects.ControlXPlayerInfo;
+import me.davidetw.controlx.common.control.objects.CurrentControl;
 import me.davidetw.controlx.common.platform.proxy.config.ProxyConfig;
-import me.davidetw.controlx.common.platform.proxy.control.objects.ControlXPlayerInfo;
-import me.davidetw.controlx.common.platform.proxy.control.objects.CurrentControl;
 import me.davidetw.controlx.common.platform.proxy.control.objects.SavedControl;
 import me.davidetw.controlx.common.platform.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
 
-public final class BaseControlManager implements ControlManager {
+public final class ProxyControlManager extends BaseControlManager {
 
     private final ProxyControlXBootstrap boostrap;
-    private final List<CurrentControl> currentControls;
     private final Map<Integer, SavedControl> savedControls; // TODO: Cache e load per 5m. Poi rimuovere
 
-    private final DateTimeFormatter timeFormatter;
-
-    public BaseControlManager(ProxyControlXBootstrap boostrap) {
+    public ProxyControlManager(ProxyControlXBootstrap boostrap) {
         this.boostrap = boostrap;
-        currentControls = new ArrayList<>();
         savedControls = new HashMap<>();
-
-        timeFormatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
-    }
-
-    @Override
-    public Optional<CurrentControl> getControlFromStaffer(String stafferName) {
-        for (CurrentControl control : currentControls) {
-            if (control.getStafferInfo().equals(stafferName)) return Optional.of(control);
-        }
-
-        return Optional.empty();
-    }
-
-    @Override
-    public Optional<CurrentControl> getControlFromPlayer(String playerName) {
-        for (CurrentControl control : currentControls) {
-            if (control.getPlayerInfo().equals(playerName)) return Optional.of(control);
-        }
-
-        return Optional.empty();
     }
 
     @Override
@@ -56,11 +33,6 @@ public final class BaseControlManager implements ControlManager {
                         time
                 )
         );
-    }
-
-    @Override
-    public void removeCurrentControl(CurrentControl control) {
-        currentControls.remove(control);
     }
 
     @Override

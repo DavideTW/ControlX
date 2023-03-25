@@ -2,9 +2,11 @@ package me.davidetw.controlx.spigot.listener;
 
 import com.google.common.io.ByteArrayDataInput;
 import com.google.common.io.ByteStreams;
+import me.davidetw.controlx.common.bukkit.config.BukkitConfig;
 import me.davidetw.controlx.common.bukkit.location.ControlLocation;
 import me.davidetw.controlx.common.bukkit.location.LocationManager;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
+import me.davidetw.controlx.common.control.ControlManager;
 import me.davidetw.controlx.common.plugin.ControlXPlugin;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 import org.bukkit.Bukkit;
@@ -19,16 +21,18 @@ public final class SpigotPluginMessageListener implements PluginMessageListener 
     private final ControlXPlugin plugin;
     private final ControlXBootstrap bootstrap;
     private final LocationManager locationManager;
+    private final ControlManager controlManager;
 
     public SpigotPluginMessageListener(BukkitControlXPlugin plugin) {
         this.plugin = plugin;
         this.bootstrap = plugin.getBoostrap();
         this.locationManager = plugin.getLocationManager();
+        this.controlManager = plugin.getControlManager();
     }
 
     @Override
     public void onPluginMessageReceived(String channel, Player player, byte[] bytes) {
-        boolean isControl = channel.equalsIgnoreCase("controlx.control");
+        boolean isControl = channel.equalsIgnoreCase("controlx:control");
         if (!isControl && !channel.equalsIgnoreCase("controlx:finish")) return;
 
         ByteArrayDataInput in = ByteStreams.newDataInput(bytes);
@@ -54,23 +58,22 @@ public final class SpigotPluginMessageListener implements PluginMessageListener 
                 if (firstFree.isPresent()) {
                     firstFree.get().teleportPlayers(staffer, hacker);
                 } else {
-                    Bukkit.getConsoleSender().sendMessage("&cError while teleporting players... is the location set?");
+                    Bukkit.getConsoleSender().sendMessage("&cError while teleporting players... are the locations set & valid?");
                 }
+
+                controlManager.addCurrentControl(stafferName, hackerName);
 
                 /*if (Language.GUI_HACKER) {
                     Utils.createGui(hacker, "hackerName", fileManager);
                     instance.getControlledClick().put(hackerName, false);
                 }*/
 
-                // instance.getControlled().put(hacker.getName(), staffer.getName());
-
-            }, 5 * 20 * 1000, TimeUnit.MILLISECONDS); // TODO: Config
+            }, BukkitConfig.TASK_DELAY.getValue() * 20, TimeUnit.SECONDS);
         } else {
-            // instance.getControlled().remove(hackerName);
             // instance.getControlledClick().remove(hackerName);
 
-            Optional<ControlLocation> locationPlayer = locationManager.getPlayerLocation(stafferName);
-            locationPlayer.ifPresent(controlLocation -> controlLocation.setFree(true));
+            controlManager.getControlFromPlayer(hackerName).ifPresent(controlManager::removeCurrentControl);
+            locationManager.getPlayerLocation(stafferName).ifPresent(controlLocation -> controlLocation.setFree(true));
         }
 
     }

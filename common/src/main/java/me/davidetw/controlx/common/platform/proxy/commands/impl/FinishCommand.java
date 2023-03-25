@@ -5,9 +5,9 @@ import me.davidetw.controlx.common.commands.abstraction.arguments.CommandArgumen
 import me.davidetw.controlx.common.commands.impl.arguments.OnlinePlayerCommandArgument;
 import me.davidetw.controlx.common.platform.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.platform.proxy.config.ProxyLanguage;
-import me.davidetw.controlx.common.platform.proxy.control.ControlManager;
-import me.davidetw.controlx.common.platform.proxy.control.objects.ControlXPlayerInfo;
-import me.davidetw.controlx.common.platform.proxy.control.objects.CurrentControl;
+import me.davidetw.controlx.common.control.ControlManager;
+import me.davidetw.controlx.common.control.objects.ControlXPlayerInfo;
+import me.davidetw.controlx.common.control.objects.CurrentControl;
 import me.davidetw.controlx.common.platform.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.platform.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 import me.davidetw.controlx.common.plugin.ControlXPlugin;
@@ -58,8 +58,7 @@ public final class FinishCommand extends AbstractControlXCommand {
             sendPlayerInfoToServer(control.getStafferInfo());
         }
 
-        // TODO: Send to Bukkit
-        // Utils.sendToBukkit("controlx:finish",instance.getServer().getServer(Language.SERVER).get(),p.getUsername() + ":" + hackerString);
+        boostrap.sendPluginMessage("controlx:finish",sender.getName() + ":" + hackerName, ProxyConfig.CONTROL_SERVER.getValue());
 
         Optional<ControlXSender> optionalHacker = senderFactory.wrap(hackerName);
         if (optionalHacker.isEmpty()) return; // Required by the argument

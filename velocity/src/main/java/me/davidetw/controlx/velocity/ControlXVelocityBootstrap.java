@@ -1,5 +1,7 @@
 package me.davidetw.controlx.velocity;
 
+import com.google.common.io.ByteArrayDataOutput;
+import com.google.common.io.ByteStreams;
 import com.google.inject.Inject;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
@@ -11,6 +13,7 @@ import com.velocitypowered.api.plugin.annotation.DataDirectory;
 import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.ProxyServer;
 import com.velocitypowered.api.proxy.ServerConnection;
+import com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier;
 import com.velocitypowered.api.proxy.server.RegisteredServer;
 import me.davidetw.controlx.common.platform.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
@@ -176,6 +179,16 @@ public final class ControlXVelocityBootstrap implements ProxyControlXBootstrap {
         );
 
         player.showTitle(title);
+    }
+
+    @Override
+    public void sendPluginMessage(String channel, String message, String serverName) {
+        ByteArrayDataOutput buf = ByteStreams.newDataOutput();
+        buf.writeUTF(message);
+
+        MinecraftChannelIdentifier channelIdentifier = MinecraftChannelIdentifier.from(channel);
+
+        getProxy().getServer(serverName).ifPresent(server -> server.sendPluginMessage(channelIdentifier, buf.toByteArray()));
     }
 
     @Override

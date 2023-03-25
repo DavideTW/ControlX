@@ -1,4 +1,4 @@
-package me.davidetw.controlx.common.platform.proxy.control.objects;
+package me.davidetw.controlx.common.control.objects;
 
 public final class ControlXPlayerInfo {
 
@@ -8,6 +8,10 @@ public final class ControlXPlayerInfo {
     public ControlXPlayerInfo(String playerName, String playerServer) {
         this.playerName = playerName;
         this.playerServer = playerServer;
+    }
+
+    public ControlXPlayerInfo(String playerName) {
+        this(playerName, "");
     }
 
     public String getPlayerName() {

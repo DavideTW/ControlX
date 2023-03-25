@@ -4,8 +4,8 @@ import me.davidetw.controlx.common.commands.impl.manager.CommandManager;
 import me.davidetw.controlx.common.platform.proxy.commands.ProxyCommandManager;
 import me.davidetw.controlx.common.platform.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.platform.proxy.config.ProxyLanguage;
-import me.davidetw.controlx.common.platform.proxy.control.BaseControlManager;
-import me.davidetw.controlx.common.platform.proxy.control.ControlManager;
+import me.davidetw.controlx.common.platform.proxy.control.ProxyControlManager;
+import me.davidetw.controlx.common.control.ControlManager;
 import me.davidetw.controlx.common.platform.proxy.license.License;
 import me.davidetw.controlx.common.platform.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
@@ -35,7 +35,7 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
     public final void enable() {
         if (!license.checkLicense() && license.checkInfo()) return;
 
-        controlManager = new BaseControlManager(getBoostrap());
+        controlManager = new ProxyControlManager(getBoostrap());
         super.enable();
     }
 
@@ -67,8 +67,8 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
         return bootstrap;
     }
 
-    public final ControlManager getControlManager() {
+    @Override
+    public ControlManager getControlManager() {
         return controlManager;
     }
-
 }

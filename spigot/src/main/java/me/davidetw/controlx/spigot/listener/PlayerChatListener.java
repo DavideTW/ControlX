@@ -63,10 +63,20 @@ public final class PlayerChatListener extends BukkitControlXListener {
                 .replace("%name%", event.getPlayer().getName())
                 .replace("%type%", prefix);
 
-        player.sendMessage(message);
-        staffer.sendMessage(message);
+        if (BukkitConfig.ENABLE_UNIQUE_CHAT.getValue()) {
+            player.sendMessage(message);
+            staffer.sendMessage(message);
 
-        if (!BukkitConfig.CHAT_CONSOLE_LOG.getValue()) return;
+            Bukkit.getOnlinePlayers().stream()
+                    .filter(online -> online.hasPermission("controlx.unique-chat.bypass"))
+                    .filter(online -> !online.getName().equals(player.getName()))
+                    .filter(online -> !online.getName().equals(staffer.getName()))
+                    .forEach(online -> online.sendMessage(message));
+        } else {
+            Bukkit.broadcastMessage(message);
+        }
+
+        if (!BukkitConfig.ENABLE_UNIQUE_CHAT.getValue() || !BukkitConfig.CHAT_CONSOLE_LOG.getValue()) return;
 
         Bukkit.getConsoleSender().sendMessage(message);
     }

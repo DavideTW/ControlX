@@ -17,6 +17,7 @@ public interface BukkitConfig {
     ConfigValue<Boolean> CANCEL_DAMAGE_EVENT = new BooleanConfigValue("enable.entityDamage", true);
 
     ConfigValue<Boolean> ENABLE_CHAT = new BooleanConfigValue("chat.enable", true);
+    ConfigValue<Boolean> ENABLE_UNIQUE_CHAT = new BooleanConfigValue("chat.enable-unique", true);
     ConfigValue<Boolean> CHAT_CONSOLE_LOG = new BooleanConfigValue("chat.logger", true);
     ConfigValue<String> CHAT_FORMAT = new StringConfigValue("chat.format","&7[&cCONTROL&7] &a%type%&7 %name% &7» %message%");
     ConfigValue<String> CHAT_PREFIX_STAFFER = new StringConfigValue("chat.prefix.staffer","&eStaffer");

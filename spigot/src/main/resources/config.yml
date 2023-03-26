@@ -25,7 +25,7 @@ enable:
 chat:
   enable: true # true if you want to enable custom chat between staffer and player checked
   enable-unique: true # true if you want that staffer and player checked has a private chat ( the message between them will not be sent to others )
-  format: "&7[&cCONTROL&7] &a%type%%name% &7» %message%" # Format of the custom chat
+  format: "&7[&cCONTROL&7] &a%type%&7 %name% &7» %message%" # Format of the custom chat
   # %message% will return the message of the player
   # %name% will return the name of the player
   # %type% will return the prefix of the player

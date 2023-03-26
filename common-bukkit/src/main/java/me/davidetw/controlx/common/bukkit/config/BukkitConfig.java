@@ -18,7 +18,7 @@ public interface BukkitConfig {
 
     ConfigValue<Boolean> ENABLE_CHAT = new BooleanConfigValue("chat.enable", true);
     ConfigValue<Boolean> CHAT_CONSOLE_LOG = new BooleanConfigValue("chat.logger", true);
-    ConfigValue<String> CHAT_FORMAT = new StringConfigValue("chat.format","&7[&cCONTROL&7] &a%type%%name% &7» %message%");
+    ConfigValue<String> CHAT_FORMAT = new StringConfigValue("chat.format","&7[&cCONTROL&7] &a%type%&7 %name% &7» %message%");
     ConfigValue<String> CHAT_PREFIX_STAFFER = new StringConfigValue("chat.prefix.staffer","&eStaffer");
     ConfigValue<String> CHAT_PREFIX_HACKER = new StringConfigValue("chat.prefix.hacker","&cHacker");
 

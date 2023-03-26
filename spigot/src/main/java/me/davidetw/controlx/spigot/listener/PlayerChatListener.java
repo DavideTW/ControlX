@@ -61,7 +61,7 @@ public final class PlayerChatListener extends BukkitControlXListener {
         String message = BukkitConfig.CHAT_FORMAT.getValue()
                 .replace("%message%", event.getMessage())
                 .replace("%name%", event.getPlayer().getName())
-                .replace("%prefix%", prefix);
+                .replace("%type%", prefix);
 
         player.sendMessage(message);
         staffer.sendMessage(message);

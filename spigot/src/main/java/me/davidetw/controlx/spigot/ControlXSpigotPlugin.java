@@ -1,5 +1,6 @@
 package me.davidetw.controlx.spigot;
 
+import me.davidetw.controlx.common.bukkit.gui.GuiManager;
 import me.davidetw.controlx.common.bukkit.location.LocationManager;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
@@ -9,6 +10,7 @@ import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 import me.davidetw.controlx.spigot.adapter.SpigotConfigAdapter;
 import me.davidetw.controlx.spigot.command.ControlXSpigotCommand;
 import me.davidetw.controlx.spigot.factory.SpigotSenderFactory;
+import me.davidetw.controlx.spigot.gui.SpigotGuiManager;
 import me.davidetw.controlx.spigot.listener.*;
 import me.davidetw.controlx.spigot.location.SpigotLocationManager;
 import me.davidetw.controlx.spigot.scheduler.SpigotPluginScheduler;
@@ -28,6 +30,7 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
     private SpigotSenderFactory senderFactory;
     private SpigotPluginScheduler pluginScheduler;
     private LocationManager locationManager;
+    private GuiManager guiManager;
 
     public ControlXSpigotPlugin(ControlXSpigotBootstrap bootstrap) {
         super(bootstrap);
@@ -44,6 +47,7 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
         this.senderFactory = new SpigotSenderFactory(this);
         this.pluginScheduler = new SpigotPluginScheduler(this);
         this.locationManager = new SpigotLocationManager(this);
+        this.guiManager = new SpigotGuiManager(this);
     }
 
     @Override
@@ -63,6 +67,7 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
         messenger.registerIncomingPluginChannel(bootstrap, "controlx:control", messageListener);
         messenger.registerIncomingPluginChannel(bootstrap, "controlx:finish", messageListener);
 
+        // TODO: Magari salvarsi i listener e al reload unregistrarli e registrarli di nuovo
         new BlockBreakListener(this);
         new BlockPlaceListener(this);
         new EntityDamageByEntityListener(this);
@@ -71,6 +76,7 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
         new PlayerMoveListener(this);
         new PlayerQuitListener(this);
         new PlayerChatListener(this);
+        new InventoryListener(this);
     }
 
     @Override
@@ -109,4 +115,10 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
     public LocationManager getLocationManager() {
         return locationManager;
     }
+
+    @Override
+    public GuiManager getGuiManager() {
+        return guiManager;
+    }
+
 }

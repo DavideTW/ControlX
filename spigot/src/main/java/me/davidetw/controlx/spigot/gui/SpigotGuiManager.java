@@ -1,0 +1,177 @@
+package me.davidetw.controlx.spigot.gui;
+
+import me.davidetw.controlx.common.bukkit.config.BukkitConfig;
+import me.davidetw.controlx.common.bukkit.gui.Gui;
+import me.davidetw.controlx.common.bukkit.gui.GuiManager;
+import me.davidetw.controlx.common.bukkit.gui.action.Action;
+import me.davidetw.controlx.common.bukkit.gui.action.Actions;
+import me.davidetw.controlx.common.bukkit.gui.impl.BaseGui;
+import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
+import me.davidetw.controlx.common.config.FileManager;
+import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.InvalidConfigurationException;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.HumanEntity;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemFlag;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+
+public class SpigotGuiManager implements GuiManager {
+
+    private final ControlXBootstrap bootstrap;
+    private final FileManager fileManager;
+
+    private final File locationFile;
+    private Gui gui;
+
+    public SpigotGuiManager(BukkitControlXPlugin plugin) {
+        this.bootstrap = plugin.getBoostrap();
+        this.fileManager = plugin.getFileManager();
+
+        this.locationFile = fileManager.getFileFromName("gui");
+        reload();
+    }
+
+    @Override
+    public void reload() {
+        if (!BukkitConfig.ENABLE_GUI.getValue()) return;
+
+        loadGui();
+    }
+
+    private void loadGui() {
+        fileManager.createFile(locationFile);
+
+        FileConfiguration config = new YamlConfiguration();
+        try {
+            config.load(locationFile);
+        } catch (IOException | InvalidConfigurationException e) {
+            bootstrap.sendException("Error while loading gui.yml file: ", e);
+            return;
+        }
+
+        ConfigurationSection guiSection = config.getConfigurationSection("hacker");
+        if (guiSection == null) return;
+
+        String title = bootstrap.colorize(guiSection.getString("gui_name", ""));
+        int size = guiSection.getInt("size");
+
+        Inventory inventory = Bukkit.createInventory(null, size, title);
+        gui = new BaseGui(title, inventory);
+
+        ConfigurationSection itemsSection = guiSection.getConfigurationSection("items");
+        if (itemsSection == null) return;
+
+        for (String key : itemsSection.getKeys(false)) {
+            ConfigurationSection itemSection = itemsSection.getConfigurationSection(key);
+            int slot = itemSection.getInt("slot", 0);
+
+            ItemStack stack = loadItem(itemSection);
+            inventory.setItem(slot, stack);
+
+            ConfigurationSection actionsSection = itemSection.getConfigurationSection("actions");
+            if (actionsSection == null) continue;
+
+            List<Action> actions = new ArrayList<>();
+
+            for (String actionName : actionsSection.getKeys(false)) {
+                ConfigurationSection actionSection = actionsSection.getConfigurationSection(actionName);
+
+                String type = actionSection.getString("type", "");
+                String value = actionSection.getString("action", "");
+
+                Optional<Action> optionalAction = Arrays.stream(Actions.ACTIONS)
+                        .map(Actions::getAction)
+                        .filter(action -> action.getType().equals(type))
+                        .findFirst();
+
+                if (optionalAction.isEmpty()){
+                    String message = String.format("&cError while finding action type '%s'. Path: %s", type, actionSection.getCurrentPath());
+
+                    bootstrap.sendConsoleMessage(message);
+                    continue;
+                }
+
+                Action action = optionalAction.get();
+                action.setValue(value);
+                action.setSlot(slot);
+                actions.add(action);
+            }
+
+            gui = new BaseGui(title, inventory, actions);
+        }
+
+    }
+
+    @Override
+    public void openGui(HumanEntity entity) {
+        gui.open(entity);
+    }
+
+    @Override
+    public Gui getGui() {
+        return gui;
+    }
+
+    @Override
+    public ItemStack loadItem(ConfigurationSection section) {
+        String materialName = section.getString("material");
+        Material material = Material.getMaterial(materialName);
+
+        if (material == null) {
+            bootstrap.sendConsoleMessage(String.format("&cError while finding material %1$s! Path: %2$s", materialName, section.getCurrentPath()));
+            return new ItemStack(Material.AIR);
+        }
+
+        ItemStack item = new ItemStack(material);
+
+        int data = section.getInt("data");
+        if (data != 0) {
+            item = new ItemStack(material, 1, (short) data);
+        }
+
+        ItemMeta meta = item.getItemMeta();
+
+        String displayName = section.getString("display_name");
+        if (displayName != null) {
+            meta.setDisplayName(bootstrap.colorize(displayName));
+        }
+
+        List<String> itemL = section.getStringList("lore");
+        if (itemL != null) {
+            meta.setLore(bootstrap.colorize(itemL));
+        }
+
+        int amount = section.getInt("amount");
+        if (amount != 0) {
+            item.setAmount(amount);
+        }
+
+        boolean enchant = section.getBoolean("enchant");
+        if (enchant) {
+            meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+        }
+
+        meta.addItemFlags(ItemFlag.HIDE_POTION_EFFECTS);
+        item.setItemMeta(meta);
+        if (enchant) {
+            item.addUnsafeEnchantment(Enchantment.DAMAGE_ALL, 1);
+        }
+
+        return item;
+    }
+
+}

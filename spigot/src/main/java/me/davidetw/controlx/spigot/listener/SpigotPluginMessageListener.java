@@ -3,6 +3,7 @@ package me.davidetw.controlx.spigot.listener;
 import com.google.common.io.ByteArrayDataInput;
 import com.google.common.io.ByteStreams;
 import me.davidetw.controlx.common.bukkit.config.BukkitConfig;
+import me.davidetw.controlx.common.bukkit.gui.GuiManager;
 import me.davidetw.controlx.common.bukkit.location.ControlLocation;
 import me.davidetw.controlx.common.bukkit.location.LocationManager;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
@@ -22,12 +23,14 @@ public final class SpigotPluginMessageListener implements PluginMessageListener 
     private final ControlXBootstrap bootstrap;
     private final LocationManager locationManager;
     private final ControlManager controlManager;
+    private final GuiManager guiManager;
 
     public SpigotPluginMessageListener(BukkitControlXPlugin plugin) {
         this.plugin = plugin;
         this.bootstrap = plugin.getBoostrap();
         this.locationManager = plugin.getLocationManager();
         this.controlManager = plugin.getControlManager();
+        this.guiManager = plugin.getGuiManager();
     }
 
     @Override
@@ -63,10 +66,10 @@ public final class SpigotPluginMessageListener implements PluginMessageListener 
 
                 controlManager.addCurrentControl(stafferName, hackerName);
 
-                /*if (Language.GUI_HACKER) {
-                    Utils.createGui(hacker, "hackerName", fileManager);
-                    instance.getControlledClick().put(hackerName, false);
-                }*/
+                if (BukkitConfig.ENABLE_GUI.getValue()) {
+                    guiManager.openGui(hacker);
+                    // instance.getControlledClick().put(hackerName, false);
+                }
 
             }, BukkitConfig.TASK_DELAY.getValue() * 20, TimeUnit.SECONDS);
         } else {

@@ -23,4 +23,6 @@ public interface BukkitConfig {
     ConfigValue<String> CHAT_PREFIX_STAFFER = new StringConfigValue("chat.prefix.staffer","&eStaffer");
     ConfigValue<String> CHAT_PREFIX_HACKER = new StringConfigValue("chat.prefix.hacker","&cHacker");
 
+    ConfigValue<Boolean> ENABLE_GUI = new BooleanConfigValue("gui.hacker", true);
+
 }

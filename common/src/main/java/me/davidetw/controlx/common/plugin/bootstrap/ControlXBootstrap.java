@@ -4,7 +4,9 @@ import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
 
 import java.io.File;
 import java.io.InputStream;
+import java.util.List;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
 
 public interface ControlXBootstrap {
 
@@ -29,6 +31,10 @@ public interface ControlXBootstrap {
 
     default InputStream getResourceStream(String filePath) {
         return getClass().getClassLoader().getResourceAsStream(filePath);
+    }
+
+    default List<String> colorize(List<String> input) {
+        return input.stream().map(this::colorize).collect(Collectors.toList());
     }
 
     String colorize(String message);

@@ -4,6 +4,7 @@ import me.davidetw.controlx.common.bukkit.commands.BukkitCommandManager;
 import me.davidetw.controlx.common.bukkit.config.BukkitConfig;
 import me.davidetw.controlx.common.bukkit.config.BukkitLanguage;
 import me.davidetw.controlx.common.bukkit.control.BukkitControlManager;
+import me.davidetw.controlx.common.bukkit.gui.GuiManager;
 import me.davidetw.controlx.common.bukkit.location.LocationManager;
 import me.davidetw.controlx.common.commands.impl.manager.CommandManager;
 import me.davidetw.controlx.common.control.ControlManager;
@@ -69,4 +70,7 @@ public abstract class BukkitControlXPlugin extends AbstractControlXPlugin {
     }
 
     public abstract LocationManager getLocationManager();
+
+    public abstract GuiManager getGuiManager();
+
 }

@@ -17,6 +17,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.TimeUnit;
 
 public final class SpigotLocationManager implements LocationManager {
 
@@ -32,7 +33,7 @@ public final class SpigotLocationManager implements LocationManager {
         this.locationList = new HashMap<>();
         this.locationFile = fileManager.getFileFromName("location");
 
-        loadLocations();
+        plugin.getScheduler().later(this::loadLocations, 1, TimeUnit.SECONDS);
     }
 
     @Override

@@ -14,7 +14,7 @@ import org.bukkit.entity.Player;
 
 import java.util.List;
 
-public class SetSubCommand extends AbstractControlXCommand {
+public final class SetSubCommand extends AbstractControlXCommand {
 
     private final CommandManager<?> commandManager;
     private final LocationManager locationManager;

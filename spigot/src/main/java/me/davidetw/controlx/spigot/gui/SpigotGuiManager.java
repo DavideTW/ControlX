@@ -75,6 +75,8 @@ public class SpigotGuiManager implements GuiManager {
         ConfigurationSection itemsSection = guiSection.getConfigurationSection("items");
         if (itemsSection == null) return;
 
+        List<Action> actions = new ArrayList<>();
+
         for (String key : itemsSection.getKeys(false)) {
             ConfigurationSection itemSection = itemsSection.getConfigurationSection(key);
             int slot = itemSection.getInt("slot", 0);
@@ -84,8 +86,6 @@ public class SpigotGuiManager implements GuiManager {
 
             ConfigurationSection actionsSection = itemSection.getConfigurationSection("actions");
             if (actionsSection == null) continue;
-
-            List<Action> actions = new ArrayList<>();
 
             for (String actionName : actionsSection.getKeys(false)) {
                 ConfigurationSection actionSection = actionsSection.getConfigurationSection(actionName);
@@ -106,14 +106,14 @@ public class SpigotGuiManager implements GuiManager {
                 }
 
                 Action action = optionalAction.get();
-                action.setValue(value);
+                action.setValue(bootstrap.colorize(value));
                 action.setSlot(slot);
                 actions.add(action);
             }
 
-            gui = new BaseGui(title, inventory, actions);
         }
 
+        gui = new BaseGui(title, inventory, actions);
     }
 
     @Override

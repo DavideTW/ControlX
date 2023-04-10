@@ -10,7 +10,7 @@ import me.davidetw.controlx.common.sender.ControlXSender;
 
 import java.util.List;
 
-public class RemoveSubCommand extends AbstractControlXCommand {
+public final class RemoveSubCommand extends AbstractControlXCommand {
 
     private final LocationManager locationManager;
 

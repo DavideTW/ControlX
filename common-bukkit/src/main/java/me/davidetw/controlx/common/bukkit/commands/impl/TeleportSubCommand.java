@@ -17,7 +17,7 @@ import org.bukkit.entity.Player;
 import java.util.List;
 import java.util.Optional;
 
-public class TeleportSubCommand extends AbstractControlXCommand {
+public final class TeleportSubCommand extends AbstractControlXCommand {
 
     private final CommandManager<?> commandManager;
     private final LocationManager locationManager;

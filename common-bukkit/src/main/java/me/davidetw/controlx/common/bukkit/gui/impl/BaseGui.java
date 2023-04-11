@@ -13,10 +13,6 @@ public final class BaseGui implements Gui {
     private final Inventory inventory;
     private final List<Action> actions;
 
-    public BaseGui(String title, Inventory inventory) {
-        this(title, inventory, List.of());
-    }
-
     public BaseGui(String title, Inventory inventory, List<Action> actions) {
         this.title = title;
         this.inventory = inventory;

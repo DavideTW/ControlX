@@ -29,7 +29,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-public class SpigotGuiManager implements GuiManager {
+public final class SpigotGuiManager implements GuiManager {
 
     private final ControlXBootstrap bootstrap;
     private final FileManager fileManager;
@@ -70,12 +70,12 @@ public class SpigotGuiManager implements GuiManager {
         int size = guiSection.getInt("size");
 
         Inventory inventory = Bukkit.createInventory(null, size, title);
-        gui = new BaseGui(title, inventory);
+        List<Action> actions = new ArrayList<>();
+
+        gui = new BaseGui(title, inventory, actions);
 
         ConfigurationSection itemsSection = guiSection.getConfigurationSection("items");
         if (itemsSection == null) return;
-
-        List<Action> actions = new ArrayList<>();
 
         for (String key : itemsSection.getKeys(false)) {
             ConfigurationSection itemSection = itemsSection.getConfigurationSection(key);

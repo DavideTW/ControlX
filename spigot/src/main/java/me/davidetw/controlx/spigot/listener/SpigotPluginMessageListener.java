@@ -68,13 +68,10 @@ public final class SpigotPluginMessageListener implements PluginMessageListener 
 
                 if (BukkitConfig.ENABLE_GUI.getValue()) {
                     guiManager.openGui(hacker);
-                    // instance.getControlledClick().put(hackerName, false);
                 }
 
             }, BukkitConfig.TASK_DELAY.getValue() * 20, TimeUnit.SECONDS);
         } else {
-            // instance.getControlledClick().remove(hackerName);
-
             controlManager.getControlFromPlayer(hackerName).ifPresent(controlManager::removeCurrentControl);
             locationManager.getPlayerLocation(stafferName).ifPresent(controlLocation -> controlLocation.setFree(true));
         }

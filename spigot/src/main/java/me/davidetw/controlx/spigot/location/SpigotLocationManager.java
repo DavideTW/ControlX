@@ -107,6 +107,9 @@ public final class SpigotLocationManager implements LocationManager {
             return;
         }
 
+        config.set("hacker", null);
+        config.set("staffer", null);
+
         locationList.forEach((key, location) -> {
             Location hackerLocation = location.getHackerLocation();
             Location stafferLocation = location.getStafferLocation();
@@ -138,7 +141,8 @@ public final class SpigotLocationManager implements LocationManager {
                 .stream()
                 .filter(ControlLocation::isFree)
                 .filter(ControlLocation::isValid)
-                .findFirst();
+                .findFirst()
+                .or(() -> Optional.ofNullable(locationList.get(1)));
     }
 
     @Override

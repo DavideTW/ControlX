@@ -72,7 +72,7 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
 
     protected abstract void registerCommands();
 
-    protected abstract void registerListeners();
+    public abstract void registerListeners();
 
     @Override
     public final FileManager getFileManager() {

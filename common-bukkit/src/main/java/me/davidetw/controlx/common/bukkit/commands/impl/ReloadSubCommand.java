@@ -6,10 +6,12 @@ import me.davidetw.controlx.common.bukkit.location.LocationManager;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.commands.abstraction.AbstractControlXCommand;
 import me.davidetw.controlx.common.config.FileManager;
+import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
 public final class ReloadSubCommand extends AbstractControlXCommand {
 
+    private final AbstractControlXPlugin plugin;
     private final FileManager fileManager;
     private final LocationManager locationManager;
     private final GuiManager guiManager;
@@ -17,6 +19,7 @@ public final class ReloadSubCommand extends AbstractControlXCommand {
     public ReloadSubCommand(BukkitControlXPlugin plugin) {
         super("reload", "controlx.reload", "", "Reload the plugin", false);
 
+        this.plugin = plugin;
         this.fileManager = plugin.getFileManager();
         this.locationManager = plugin.getLocationManager();
         this.guiManager = plugin.getGuiManager();
@@ -28,6 +31,7 @@ public final class ReloadSubCommand extends AbstractControlXCommand {
         locationManager.saveLocations();
         locationManager.loadLocations();
         guiManager.reload();
+        plugin.registerListeners();
 
         sender.sendMessage(BukkitLanguage.RELOADED.getValue());
     }

@@ -17,6 +17,7 @@ import me.davidetw.controlx.spigot.scheduler.SpigotPluginScheduler;
 import org.bukkit.Bukkit;
 import org.bukkit.Server;
 import org.bukkit.command.CommandSender;
+import org.bukkit.event.HandlerList;
 import org.bukkit.plugin.messaging.Messenger;
 
 import java.nio.file.Path;
@@ -58,7 +59,10 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
     }
 
     @Override
-    protected void registerListeners() {
+    public void registerListeners() {
+        // TODO: Metodo reload
+        HandlerList.unregisterAll(bootstrap);
+
         Server server = bootstrap.getServer();
         Messenger messenger = server.getMessenger();
 
@@ -67,7 +71,6 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
         messenger.registerIncomingPluginChannel(bootstrap, "controlx:control", messageListener);
         messenger.registerIncomingPluginChannel(bootstrap, "controlx:finish", messageListener);
 
-        // TODO: Magari salvarsi i listener e al reload unregistrarli e registrarli di nuovo
         new BlockBreakListener(this);
         new BlockPlaceListener(this);
         new EntityDamageByEntityListener(this);

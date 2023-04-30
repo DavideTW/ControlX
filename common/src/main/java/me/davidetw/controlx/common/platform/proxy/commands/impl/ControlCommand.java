@@ -31,7 +31,7 @@ public final class ControlCommand extends AbstractControlXCommand {
 
     public ControlCommand(ProxyControlXPlugin plugin) {
         super("Control",
-                "bcontrolx.control",
+                "control",
                 "<playerName>",
                 "Control a player",
                 true,
@@ -92,8 +92,8 @@ public final class ControlCommand extends AbstractControlXCommand {
             return;
         }
 
-        boostrap.isServerOnline(controlServerName).whenComplete((status, error) -> {
-            if (error != null || !status) {
+        boostrap.isServerOnline(controlServerName).thenAccept(status -> {
+            if (!status) {
                 sender.sendMessage(ProxyLanguage.SERVER_OFFLINE.getValue());
                 return;
             }
@@ -138,7 +138,8 @@ public final class ControlCommand extends AbstractControlXCommand {
                 new OnlinePlayerCommandArgument(
                         plugin.getBoostrap(),
                         true,
-                        (sender, arg) -> sender.sendMessage(ProxyLanguage.PLAYER_NOT_ONLINE.getValue().replace("%name%", arg))
+                        (sender, arg) -> sender.sendMessage(ProxyLanguage.PLAYER_NOT_ONLINE.getValue()
+                                .replace("%name%", arg))
                 )
         );
     }

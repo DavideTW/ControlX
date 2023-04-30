@@ -20,7 +20,7 @@ public final class SetSubCommand extends AbstractControlXCommand {
     private final LocationManager locationManager;
 
     public SetSubCommand(BukkitControlXPlugin plugin) {
-        super("set", "hacker/staffer <number>", "Set a location of hackers/staffers", true);
+        super("set", "set", "hacker/staffer <number>", "Set a location of hackers/staffers", true);
 
         this.commandManager = plugin.getCommandManager();
         this.locationManager = plugin.getLocationManager();

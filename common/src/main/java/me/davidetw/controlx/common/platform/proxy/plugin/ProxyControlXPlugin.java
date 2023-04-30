@@ -33,7 +33,7 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
 
     @Override
     public final void enable() {
-        if (!license.checkLicense() && license.checkInfo()) return;
+        if (!license.checkLicense() || !license.checkInfo()) return;
 
         controlManager = new ProxyControlManager(getBoostrap());
         super.enable();

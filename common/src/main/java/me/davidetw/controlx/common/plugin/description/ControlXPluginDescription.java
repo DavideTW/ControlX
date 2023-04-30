@@ -26,7 +26,7 @@ public final class ControlXPluginDescription {
         if (o == null || getClass() != o.getClass()) return false;
 
         ControlXPluginDescription that = (ControlXPluginDescription) o;
-        return Objects.equals(name, that.name) && Objects.equals(version, that.version);
+        return name.equals(that.name) && version.equals(that.version);
     }
 
 }

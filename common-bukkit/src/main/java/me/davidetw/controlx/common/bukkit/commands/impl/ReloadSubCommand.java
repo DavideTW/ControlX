@@ -17,7 +17,7 @@ public final class ReloadSubCommand extends AbstractControlXCommand {
     private final GuiManager guiManager;
 
     public ReloadSubCommand(BukkitControlXPlugin plugin) {
-        super("reload", "controlx.reload", "", "Reload the plugin", false);
+        super("reload", "reload", "", "Reload the plugin", false);
 
         this.plugin = plugin;
         this.fileManager = plugin.getFileManager();

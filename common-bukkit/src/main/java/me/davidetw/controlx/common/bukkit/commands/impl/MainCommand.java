@@ -14,7 +14,7 @@ public final class MainCommand extends AbstractControlXCommand {
     private final CommandManager<?> commandManager;
 
     public MainCommand(BukkitControlXPlugin plugin) {
-        super("Controlx", "controlx.help", "", "Show this menu", false);
+        super("Controlx", "help", "", "Show this menu", false);
 
         this.plugin = plugin;
         this.commandManager = plugin.getCommandManager();

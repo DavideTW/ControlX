@@ -23,7 +23,7 @@ public final class TeleportSubCommand extends AbstractControlXCommand {
     private final LocationManager locationManager;
 
     public TeleportSubCommand(BukkitControlXPlugin plugin) {
-        super("tp", "hacker/staffer <number>", "Tp to a location of hackers/staffers", true);
+        super("tp", "tp", "hacker/staffer <number>", "Tp to a location of hackers/staffers", true);
 
         this.commandManager = plugin.getCommandManager();
         this.locationManager = plugin.getLocationManager();

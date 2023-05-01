@@ -115,7 +115,7 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
     private void sendCommandHelp(ControlXSender sender, ControlXCommand command, String previousHelp) {
         Optional<String> permission = command.getPermission();
 
-        String currentUsage = (previousHelp.isEmpty()) ? "/" + command.getUsage() : previousHelp + " " + command.getUsage();
+        String currentUsage = (previousHelp.isEmpty()) ? "§d/" + command.getUsage() : previousHelp + " " + command.getUsage();
 
         if (permission.isEmpty() || sender.hasPermission(permission.get())) {
             Component helpComponent = Component.text(

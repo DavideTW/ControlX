@@ -55,13 +55,10 @@ public final class ControlCommand extends AbstractControlXCommand {
         }
 
         Optional<ControlXSender> hackerOptional = senderFactory.wrap(hackerName);
-        if (hackerOptional.isEmpty()) {
-            sender.sendMessage(ProxyLanguage.PLAYER_NOT_ONLINE.getValue()
-                    .replace("%player%", hackerName));
-            return;
-        }
+        if (hackerOptional.isEmpty()) return;
 
         ControlXSender hacker = hackerOptional.get();
+        hackerName = hacker.getName();
 
         if (hacker.hasPermission("controlx.control.exempt")) { // TODO: Classe con tutti i permssi?
             sender.sendMessage(ProxyLanguage.PLAYER_EXEMPT.getValue()
@@ -92,15 +89,16 @@ public final class ControlCommand extends AbstractControlXCommand {
             return;
         }
 
+        String finalHackerName = hackerName;
         boostrap.isServerOnline(controlServerName).thenAccept(status -> {
             if (!status) {
                 sender.sendMessage(ProxyLanguage.SERVER_OFFLINE.getValue());
                 return;
             }
 
-            controlManager.addCurrentControl(stafferName, hackerName);
+            controlManager.addCurrentControl(stafferName, finalHackerName);
             boostrap.sendPlayerToServer(stafferName, controlServerName);
-            boostrap.sendPlayerToServer(hackerName, controlServerName);
+            boostrap.sendPlayerToServer(finalHackerName, controlServerName);
 
             // sendFastCommands(sender, hackerName);
 
@@ -108,7 +106,7 @@ public final class ControlCommand extends AbstractControlXCommand {
                 plugin.getScheduler().laterAsync(
                         () ->
                                 boostrap.sendTitle(
-                                        hackerName,
+                                        finalHackerName,
                                         ProxyConfig.TITLE_TEXT.getValue(),
                                         ProxyConfig.SUBTITLE_TEXT.getValue(),
                                         ProxyConfig.STAY_SECONDS.getValue(),
@@ -121,7 +119,7 @@ public final class ControlCommand extends AbstractControlXCommand {
             }
 
             String message = ProxyLanguage.CONTROL_BROADCAST.getValue()
-                    .replace("%hacker%", hackerName)
+                    .replace("%hacker%", finalHackerName)
                     .replace("%staff%", stafferName);
 
             plugin.getOnlineSenders().stream()

@@ -27,7 +27,12 @@ public final class FinishCommand extends AbstractControlXCommand {
     private final ControlManager controlManager;
 
     public FinishCommand(ProxyControlXPlugin plugin) {
-        super("Finish", "finish", "<playerName>", "End to control a player", true);
+        super("Finish",
+                "finish",
+                "<playerName>",
+                "End to control a player",
+                true
+        );
         this.plugin = plugin;
         this.senderFactory = plugin.getSenderFactory();
         this.boostrap = plugin.getBoostrap();

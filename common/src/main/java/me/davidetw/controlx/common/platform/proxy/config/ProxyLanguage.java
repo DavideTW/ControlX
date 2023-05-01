@@ -3,6 +3,7 @@ package me.davidetw.controlx.common.platform.proxy.config;
 import me.davidetw.controlx.common.config.abstraction.ConfigValue;
 import me.davidetw.controlx.common.config.abstraction.impl.FastCommandListConfigValue;
 import me.davidetw.controlx.common.config.abstraction.impl.StringConfigValue;
+import me.davidetw.controlx.common.config.abstraction.impl.StringListConfigValue;
 import me.davidetw.controlx.common.config.abstraction.object.FastCommand;
 import net.kyori.adventure.text.event.ClickEvent;
 
@@ -46,5 +47,31 @@ public interface ProxyLanguage {
 
     ConfigValue<String> SERVER_NOT_SET = new StringConfigValue("server.not-set", "%prefix%&eIl server dei controlli non risulta impostato.");
     ConfigValue<String> SERVER_OFFLINE = new StringConfigValue("server.offline", "%prefix%&cIl server dei &econtrolli&c risulta &4offline&e.");
+
+    ConfigValue<List<String>> LIST_EMPTY = new StringListConfigValue("list.empty",
+            List.of(
+                    "&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|",
+                    "",
+                    "&cAt the moment there are no controls in progress.",
+                    "",
+                    "&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|"
+            )
+    );
+    ConfigValue<List<String>> LIST_HEADER = new StringListConfigValue("list.header",
+            List.of(
+                    "&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|",
+                    "",
+                    "&aAt the moment there are &c%num%&a controls in progress.",
+                    "",
+                    "&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|"
+            )
+    );
+    ConfigValue<String> LIST_CONTROL = new StringConfigValue("list.control", "     &e%staffer% &7--> &c%hacker%");
+    ConfigValue<List<String>> LIST_FOOTER = new StringListConfigValue("list.foooter",
+            List.of(
+                    "",
+                    "&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|"
+            )
+    );
 
 }

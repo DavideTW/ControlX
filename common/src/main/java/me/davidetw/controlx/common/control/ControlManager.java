@@ -2,6 +2,7 @@ package me.davidetw.controlx.common.control;
 
 import me.davidetw.controlx.common.control.objects.CurrentControl;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface ControlManager {
@@ -26,5 +27,7 @@ public interface ControlManager {
         removeCurrentControl(control);
         return -1;
     }
+
+    List<CurrentControl> getCurrentControls();
 
 }

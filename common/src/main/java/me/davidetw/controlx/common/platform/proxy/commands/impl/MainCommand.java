@@ -28,7 +28,8 @@ public final class MainCommand extends AbstractControlXCommand {
     @Override
     public List<ControlXCommand> getSubCommands() {
         return List.of(
-                new ReloadSubCommand()
+                new ReloadSubCommand(),
+                new ListSubCommand(plugin)
         );
     }
 

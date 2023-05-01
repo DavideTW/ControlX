@@ -38,4 +38,8 @@ public abstract class BaseControlManager implements ControlManager {
         currentControls.remove(control);
     }
 
+    @Override
+    public List<CurrentControl> getCurrentControls() {
+        return new ArrayList<>(currentControls);
+    }
 }

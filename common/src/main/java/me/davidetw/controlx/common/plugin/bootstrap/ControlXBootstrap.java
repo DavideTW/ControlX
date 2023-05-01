@@ -23,7 +23,7 @@ public interface ControlXBootstrap {
         };
     }
 
-    ControlXPluginDescription getControlXDescription();
+    ControlXPluginDescription getControlXDescription(); // TODO: SPostare in proxy
 
     File getBaseFolder();
 

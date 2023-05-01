@@ -20,7 +20,7 @@ dependencies {
 }
 
 blossom {
-    replaceTokenIn('src/main/java/me/davidetw/controlx/velocity/ControlXVelocityBoostrap.java')
+    replaceTokenIn('src/main/java/me/davidetw/controlx/velocity/ControlXVelocityBootstrap.java')
     replaceToken '@version@', project.version
 }
 

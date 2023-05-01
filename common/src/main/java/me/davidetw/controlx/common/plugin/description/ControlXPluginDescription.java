@@ -1,7 +1,5 @@
 package me.davidetw.controlx.common.plugin.description;
 
-import java.util.Objects;
-
 public final class ControlXPluginDescription {
 
     private final String name;

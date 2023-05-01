@@ -15,6 +15,7 @@ public final class ProxyControlManager extends BaseControlManager {
 
     private final ProxyControlXBootstrap boostrap;
     private final Map<Integer, SavedControl> savedControls; // TODO: Cache e load per 5m. Poi rimuovere
+    // Due mappe (String, List<Integer>), una per staffer e una per hacker
 
     public ProxyControlManager(ProxyControlXBootstrap boostrap) {
         this.boostrap = boostrap;

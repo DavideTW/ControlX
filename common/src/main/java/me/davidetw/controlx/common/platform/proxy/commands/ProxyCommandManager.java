@@ -18,9 +18,9 @@ public final class ProxyCommandManager extends CommandManager<ProxyControlXPlugi
     @Override
     public List<ControlXCommand> getCommands() {
         return List.of(
+                new MainCommand(plugin),
                 new ControlCommand(plugin),
-                new FinishCommand(plugin),
-                new MainCommand(plugin)
+                new FinishCommand(plugin)
         );
     }
 

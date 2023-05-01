@@ -30,8 +30,9 @@ import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Logger;
 
-@Plugin(id = "controlx",
-        name = "ControlX-Velocity",
+@Plugin(
+        id = "controlx",
+        name = "ControlX",
         version = "@version@",
         description = "Simple plugin that allow your staff to control a suspicious player in total safety.",
         url = "https://docs.tw-project.it", // TODO:
@@ -65,13 +66,11 @@ public final class ControlXVelocityBootstrap implements ProxyControlXBootstrap {
 
     @Subscribe
     public void onEnable(ProxyInitializeEvent event) {
+        Optional<PluginContainer> controlx = getProxy().getPluginManager().getPlugin("controlx");
+        controlx.ifPresent(container -> pluginContainer = container);
+
         plugin.load();
         plugin.enable();
-
-        Optional<PluginContainer> controlx = getProxy().getPluginManager().getPlugin("controlx");
-        if (controlx.isEmpty()) return;
-
-        pluginContainer = controlx.get();
     }
 
     @Subscribe

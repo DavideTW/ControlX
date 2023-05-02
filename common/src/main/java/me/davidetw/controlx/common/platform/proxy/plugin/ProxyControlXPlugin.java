@@ -5,7 +5,6 @@ import me.davidetw.controlx.common.platform.proxy.commands.ProxyCommandManager;
 import me.davidetw.controlx.common.platform.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.platform.proxy.config.ProxyLanguage;
 import me.davidetw.controlx.common.platform.proxy.control.ProxyControlManager;
-import me.davidetw.controlx.common.control.ControlManager;
 import me.davidetw.controlx.common.platform.proxy.license.License;
 import me.davidetw.controlx.common.platform.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
@@ -17,7 +16,7 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
 
     private final ProxyControlXBootstrap bootstrap;
     private License license;
-    private ControlManager controlManager;
+    private ProxyControlManager controlManager;
 
     public ProxyControlXPlugin(ProxyControlXBootstrap bootstrap) {
         this.bootstrap = bootstrap;
@@ -68,7 +67,7 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
     }
 
     @Override
-    public ControlManager getControlManager() {
+    public ProxyControlManager getControlManager() {
         return controlManager;
     }
 }

@@ -1,6 +1,8 @@
 package me.davidetw.controlx.common.utils;
 
-public class Utils {
+public final class Utils {
+
+    private Utils() { }
 
     public static boolean isInteger(String input) {
         try {

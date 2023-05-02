@@ -145,8 +145,8 @@ public final class ControlXVelocityBootstrap implements ProxyControlXBootstrap {
 
     @Override
     public void sendPlayerToServer(String playerName, String playerServer) {
-        isServerOnline(playerServer).whenComplete((status, error) -> {
-            if (error != null || !status) return;
+        isServerOnline(playerServer).thenAccept(status -> {
+            if (!status) return;
 
             Optional<Player> playerOptional = proxy.getPlayer(playerName);
             if (playerOptional.isEmpty()) return;

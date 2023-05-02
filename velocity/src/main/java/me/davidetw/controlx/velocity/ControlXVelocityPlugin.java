@@ -17,6 +17,7 @@ import me.davidetw.controlx.velocity.command.ControlXVelocityCommand;
 import me.davidetw.controlx.velocity.factory.VelocitySenderFactory;
 import me.davidetw.controlx.velocity.listener.VelocityChatListener;
 import me.davidetw.controlx.velocity.listener.VelocityPluginMessageListener;
+import me.davidetw.controlx.velocity.listener.VelocityDisconnectListener;
 import me.davidetw.controlx.velocity.scheduler.VelocityPluginScheduler;
 
 import java.nio.file.Path;
@@ -95,9 +96,10 @@ public final class ControlXVelocityPlugin extends ProxyControlXPlugin {
         EventManager eventManager = getProxy().getEventManager();
 
         if (ProxyConfig.CONTROL_COMMANDS_DISABLED.getValue())
-            eventManager.register(getBoostrap(), new VelocityPluginMessageListener(this));
+            eventManager.register(boostrap, new VelocityPluginMessageListener(this));
 
-        eventManager.register(getBoostrap(), new VelocityChatListener(this));
+        eventManager.register(boostrap, new VelocityChatListener(this));
+        eventManager.register(boostrap, new VelocityDisconnectListener(this));
     }
 
     @Override
@@ -106,7 +108,7 @@ public final class ControlXVelocityPlugin extends ProxyControlXPlugin {
     }
 
     public ProxyServer getProxy(){
-        return getBoostrap().getProxy();
+        return boostrap.getProxy();
     }
 
 }

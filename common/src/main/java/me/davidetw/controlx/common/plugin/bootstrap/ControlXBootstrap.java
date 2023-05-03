@@ -43,6 +43,8 @@ public interface ControlXBootstrap {
 
     boolean isPlayerOnline(String playerName);
 
+    void executeCommand(String command);
+
     void sendConsoleMessage(String... messages);
 
     default void sendException(String message, Exception exception) {

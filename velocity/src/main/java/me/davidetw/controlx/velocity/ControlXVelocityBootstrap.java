@@ -121,6 +121,13 @@ public final class ControlXVelocityBootstrap implements ProxyControlXBootstrap {
     }
 
     @Override
+    public void executeCommand(String command) {
+        ProxyServer proxy = getProxy();
+
+        proxy.getCommandManager().executeImmediatelyAsync(proxy.getConsoleCommandSource(), command);
+    }
+
+    @Override
     public String getPlayerServerName(String playerName) {
         // TODO: al posto di questo inserire il server nel ControlXSender? ovviamente nella console non ritorna niente
 

@@ -107,6 +107,8 @@ public final class License {
     private void validLicense() {
         boostrap.sendConsoleMessage("&aGreat news, license valid");
         boostrap.sendConsoleMessage("&aEnjoy!");
+
+        // TODO: Aggiungere spacing nei messaggi licenze
     }
 
     private void invalidLicense() {

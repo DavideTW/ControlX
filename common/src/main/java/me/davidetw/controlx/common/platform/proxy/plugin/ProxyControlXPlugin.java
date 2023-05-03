@@ -34,7 +34,7 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
     public final void enable() {
         if (!license.checkLicense() || !license.checkInfo()) return;
 
-        controlManager = new ProxyControlManager(getBoostrap());
+        controlManager = new ProxyControlManager(this);
         super.enable();
     }
 
@@ -70,4 +70,5 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
     public ProxyControlManager getControlManager() {
         return controlManager;
     }
+
 }

@@ -6,7 +6,7 @@ import me.davidetw.controlx.velocity.ControlXVelocityBootstrap;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 
-public class VelocityPluginScheduler implements PluginScheduler {
+public final class VelocityPluginScheduler implements PluginScheduler {
 
     private final ControlXVelocityBootstrap boostrap;
     private final Executor executor;

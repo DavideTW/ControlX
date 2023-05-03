@@ -39,8 +39,7 @@ public final class TeleportSubCommand extends AbstractControlXCommand {
         if (optionalLocation.isEmpty()) {
             sender.sendMessage(BukkitLanguage.LOCATION_NOT_FOUND.getValue()
                     .replace("%type%", "")
-                    .replace("%num%", number)
-            );
+                    .replace("%num%", number));
             return;
         }
 
@@ -51,8 +50,7 @@ public final class TeleportSubCommand extends AbstractControlXCommand {
         if (location == null) {
             sender.sendMessage(BukkitLanguage.LOCATION_NOT_SET.getValue()
                     .replace("%num%", number)
-                    .replace("%type%", args[1].toLowerCase())
-            );
+                    .replace("%type%", args[1].toLowerCase()));
             return;
         }
 
@@ -61,8 +59,7 @@ public final class TeleportSubCommand extends AbstractControlXCommand {
 
         sender.sendMessage(BukkitLanguage.LOCATION_TELEPORTED.getValue()
                 .replace("%num%", number)
-                .replace("%type%", args[1].toLowerCase())
-        );
+                .replace("%type%", args[1].toLowerCase()));
     }
 
     @Override
@@ -70,7 +67,8 @@ public final class TeleportSubCommand extends AbstractControlXCommand {
         return List.of(
                 new LiteralCommandArgument(true, List.of("hacker", "staffer"), (sender, arg) -> commandManager.sendHelpMenu(sender)),
                 new PositiveIntegerCommandArgument(false, (sender, arg) -> {
-                    String message = BukkitLanguage.NOT_A_NUMBER.getValue().replace("%string%", arg);
+                    String message = BukkitLanguage.NOT_A_NUMBER.getValue()
+                            .replace("%string%", arg);
 
                     sender.sendMessage(message);
                 })

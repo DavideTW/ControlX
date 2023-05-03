@@ -67,19 +67,24 @@ public final class ProxyControlManager extends BaseControlManager {
     public void handleDisconnect(String hackerName) {
         getControlFromPlayer(hackerName).ifPresent(control -> {
 
-            senderFactory.wrap(control.getStafferInfo().getPlayerName()).ifPresent(sender ->
-                    sender.sendMessage(ProxyLanguage.PLAYER_SLOGGED.getValue()
-                            .replace("%hacker%", hackerName)
-                    )
+            ControlXPlayerInfo staffer = control.getStafferInfo();
+            String stafferName = staffer.getPlayerName();
+
+            senderFactory.wrap(stafferName).ifPresent(sender -> {
+                        boostrap.sendPlayerToServer(stafferName, staffer.getPlayerServer());
+
+                        sender.sendMessage(ProxyLanguage.PLAYER_SLOGGED.getValue()
+                                .replace("%hacker%", hackerName));
+                    }
             );
 
             ProxyConfig.CONTROL_DISCONNECT_COMMANDS.getValue().forEach(command ->
                     boostrap.executeCommand(command
-                            .replace("%hacker%", hackerName)
-                    )
+                            .replace("%hacker%", hackerName))
             );
 
             // TODO: capire come risolvere problema del ban sulla gui e ban allo slog...
+            // TODO: Non bisogna liberare la location su bukkit???
 
             finishCurrentControl(control);
         });

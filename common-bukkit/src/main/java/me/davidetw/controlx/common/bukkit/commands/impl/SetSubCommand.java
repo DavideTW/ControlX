@@ -37,8 +37,7 @@ public final class SetSubCommand extends AbstractControlXCommand {
         locationManager.addLocation(locationPos, player.getLocation(), hacker);
         sender.sendMessage(BukkitLanguage.LOCATION_SAVED.getValue()
                 .replace("%num%", number)
-                .replace("%type%", args[1].toLowerCase())
-        );
+                .replace("%type%", args[1].toLowerCase()));
     }
 
     @Override
@@ -46,7 +45,8 @@ public final class SetSubCommand extends AbstractControlXCommand {
         return List.of(
                 new LiteralCommandArgument(true, List.of("hacker", "staffer"), (sender, arg) -> commandManager.sendHelpMenu(sender)),
                 new PositiveIntegerCommandArgument(false, (sender, arg) -> {
-                    String message = BukkitLanguage.NOT_A_NUMBER.getValue().replace("%string%", arg);
+                    String message = BukkitLanguage.NOT_A_NUMBER.getValue()
+                            .replace("%string%", arg);
 
                     sender.sendMessage(message);
                 })

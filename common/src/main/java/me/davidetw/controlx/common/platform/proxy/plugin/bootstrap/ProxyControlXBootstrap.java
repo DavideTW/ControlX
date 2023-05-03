@@ -12,7 +12,7 @@ public interface ProxyControlXBootstrap extends ControlXBootstrap {
 
     CompletableFuture<Boolean> isServerOnline(String serverName);
 
-    void sendPlayerToServer(String playerName, String playerServer);
+    void sendPlayerToServer(String playerName, String sendServer);
 
     void sendTitle(String playerName, String title, String subTitle, int stay, int fadeIn, int fadeOut);
 

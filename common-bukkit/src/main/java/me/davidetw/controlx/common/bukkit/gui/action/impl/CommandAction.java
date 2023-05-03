@@ -13,7 +13,8 @@ public final class CommandAction extends BaseAction {
 
     @Override
     public void accept(BukkitControlXPlugin plugin, HumanEntity entity) {
-        plugin.getBoostrap().executeCommand(getValue().replace("%hacker%", entity.getName()));
+        plugin.getBoostrap().executeCommand(getValue()
+                .replace("%hacker%", entity.getName()));
     }
 
 }

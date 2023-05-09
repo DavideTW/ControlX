@@ -56,16 +56,10 @@ top:
   staffer: '     &e%pos%° &7| &b%staffer% &7- &a%amount%&b'
   footer:
     - ''
-    - '&bUpdated at: &a%time%'
-    - ''
     - '&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|'
-  no-data: '&cThere are no staffer to show.'
+  no-data: '%prefix%&cThere are no staffer to show.'
   get-player: "%prefix%&aThe player &e%name%&a has done &c%count%&a controls."
-  set-player: "%prefix%&aYou have set the controls of &e%name%&a to &c%count%."
-  set-player-already: "%prefix%&cThe player &4%name%&c has already &4%count%&c controls."
-  reset-player: "%prefix%&cYou have resetted the controls of &e%name%."
   list-empty: "%prefix%&cThe top list is already empty!"
-  list-delete: "%prefix%&aTop controls &cdeleted."
 
 info:
   data-wrong: "%prefix%&cThe player &4%name%&c has only &a%count%&c controls."

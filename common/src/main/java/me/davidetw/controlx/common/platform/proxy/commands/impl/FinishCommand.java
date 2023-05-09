@@ -84,6 +84,8 @@ public final class FinishCommand extends AbstractControlXCommand {
                     .hoverEvent(Component.text("§eClick to view information about the control."));
         }
 
+        // TODO: Testare il click
+
         Component finalFinishMessage = finishMessage;
         plugin.getOnlineSenders().stream()
                 .filter(onlineSender -> onlineSender.hasPermission("bcontrolx.finish.notify"))

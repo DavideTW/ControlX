@@ -49,7 +49,25 @@ public interface ProxyLanguage {
     ConfigValue<String> SERVER_NOT_SET = new StringConfigValue("server.not-set", "%prefix%&eIl server dei controlli non risulta impostato.");
     ConfigValue<String> SERVER_OFFLINE = new StringConfigValue("server.offline", "%prefix%&cIl server dei &econtrolli&c risulta &4offline&e.");
 
-    ConfigValue<List<String>> LIST_EMPTY = new StringListConfigValue("list.empty",
+    ConfigValue<String> TOP_EMPTY = new StringConfigValue("top.no-data", "%prefix%&cThere are no staffer to show.");
+    ConfigValue<List<String>> TOP_HEADER = new StringListConfigValue(
+            "top.header",
+            List.of(
+                    "&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|",
+                    ""
+            )
+    );
+    ConfigValue<String> TOP_STAFFER = new StringConfigValue("top.staffer", "     &e%pos%° &7| &b%staffer% &7- &a%amount%&b");
+    ConfigValue<List<String>> TOP_FOOTER = new StringListConfigValue(
+            "top.footer",
+            List.of(
+                    "",
+                    "&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|"
+            )
+    );
+
+    ConfigValue<List<String>> LIST_EMPTY = new StringListConfigValue(
+            "list.empty",
             List.of(
                     "&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|",
                     "",
@@ -58,7 +76,8 @@ public interface ProxyLanguage {
                     "&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|"
             )
     );
-    ConfigValue<List<String>> LIST_HEADER = new StringListConfigValue("list.header",
+    ConfigValue<List<String>> LIST_HEADER = new StringListConfigValue(
+            "list.header",
             List.of(
                     "&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|",
                     "",
@@ -68,7 +87,8 @@ public interface ProxyLanguage {
             )
     );
     ConfigValue<String> LIST_CONTROL = new StringConfigValue("list.control", "     &e%staffer% &7--> &c%hacker%");
-    ConfigValue<List<String>> LIST_FOOTER = new StringListConfigValue("list.foooter",
+    ConfigValue<List<String>> LIST_FOOTER = new StringListConfigValue(
+            "list.foooter",
             List.of(
                     "",
                     "&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|"

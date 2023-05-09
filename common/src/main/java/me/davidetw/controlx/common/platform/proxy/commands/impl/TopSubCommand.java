@@ -1,22 +1,47 @@
 package me.davidetw.controlx.common.platform.proxy.commands.impl;
 
 import me.davidetw.controlx.common.commands.abstraction.AbstractControlXCommand;
+import me.davidetw.controlx.common.platform.proxy.config.ProxyLanguage;
 import me.davidetw.controlx.common.platform.proxy.control.ProxyControlManager;
 import me.davidetw.controlx.common.platform.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
-public class TopSubCommand extends AbstractControlXCommand {
+import java.util.Map;
 
-    private ProxyControlManager controlManager;
+public final class TopSubCommand extends AbstractControlXCommand {
+
+    private final ProxyControlManager controlManager;
 
     public TopSubCommand(ProxyControlXPlugin plugin) {
-        super("top", "top","", "Show the top staffers of controls", false);
+        super("top", "top", "", "Show the top staffers of controls", false);
         this.controlManager = plugin.getControlManager();
     }
 
     @Override
     public void onCommand(ControlXSender sender, String[] args) {
+        controlManager.getStaffersTop().thenAccept(map -> {
+            if (map.isEmpty()) {
+                sender.sendMessage(ProxyLanguage.TOP_EMPTY.getValue());
+                return;
+            }
 
+            ProxyLanguage.TOP_HEADER.getValue().forEach(sender::sendMessage);
+
+            int pos = 1;
+            for (Map.Entry<String, Integer> entry : map.entrySet()) {
+                String staffer = entry.getKey();
+                int value = entry.getValue();
+
+                sender.sendMessage(ProxyLanguage.TOP_STAFFER.getValue()
+                        .replace("%pos%", String.valueOf(pos))
+                        .replace("%staffer%", staffer)
+                        .replace("%amount%", String.valueOf(value))
+                );
+                pos++;
+            }
+
+            ProxyLanguage.TOP_FOOTER.getValue().forEach(sender::sendMessage);
+        });
     }
 
 }

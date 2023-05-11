@@ -4,16 +4,16 @@ import com.google.common.io.ByteArrayDataInput;
 import com.google.common.io.ByteStreams;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.connection.PluginMessageEvent;
-import com.velocitypowered.api.proxy.ProxyServer;
 import com.velocitypowered.api.proxy.ServerConnection;
+import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 import me.davidetw.controlx.velocity.ControlXVelocityPlugin;
 
 public final class VelocityPluginMessageListener {
 
-    private final ProxyServer proxy;
+    private final ControlXBootstrap bootstrap;
 
     public VelocityPluginMessageListener(ControlXVelocityPlugin plugin) {
-        this.proxy = plugin.getProxy();
+        this.bootstrap = plugin.getBoostrap();
     }
 
     @Subscribe
@@ -27,7 +27,7 @@ public final class VelocityPluginMessageListener {
 
         String message = in.readUTF();
 
-        proxy.getCommandManager().executeAsync(proxy.getConsoleCommandSource(), message);
+        bootstrap.executeCommand(message);
     }
 
 }

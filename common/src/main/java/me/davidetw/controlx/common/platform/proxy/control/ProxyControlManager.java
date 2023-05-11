@@ -12,6 +12,7 @@ import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
@@ -19,7 +20,10 @@ public final class ProxyControlManager extends BaseControlManager {
 
     private final ProxyControlXBootstrap boostrap;
     private final ControlXSenderFactory<?> senderFactory;
+
     private final Map<Integer, SavedControl> savedControls; // TODO: Cache e load per 5m. Poi rimuovere
+    private final Map<String, List<Integer>> stafferControls;
+    private final Map<String, List<Integer>> hackerControls;
 
     // Inserire nello storage del controllo il server dell'hacker originario
 
@@ -28,6 +32,8 @@ public final class ProxyControlManager extends BaseControlManager {
         this.senderFactory = plugin.getSenderFactory();
 
         this.savedControls = new HashMap<>();
+        this.stafferControls = new HashMap<>();
+        this.hackerControls = new HashMap<>();
     }
 
     @Override

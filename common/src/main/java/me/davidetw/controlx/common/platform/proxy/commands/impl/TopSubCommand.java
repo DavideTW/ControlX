@@ -19,6 +19,8 @@ public final class TopSubCommand extends AbstractControlXCommand {
 
     @Override
     public void onCommand(ControlXSender sender, String[] args) {
+        // TODO: Cache for top, sort the stafferControls?
+
         controlManager.getStaffersTop().thenAccept(map -> {
             if (map.isEmpty()) {
                 sender.sendMessage(ProxyLanguage.TOP_EMPTY.getValue());

@@ -30,7 +30,8 @@ public final class MainCommand extends AbstractControlXCommand {
         return List.of(
                 new ReloadSubCommand(),
                 new ListSubCommand(plugin),
-                new TopSubCommand(plugin)
+                new TopSubCommand(plugin),
+                new StaffInfoCommand(plugin)
         );
     }
 

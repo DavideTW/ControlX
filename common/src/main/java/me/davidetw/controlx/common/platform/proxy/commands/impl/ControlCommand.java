@@ -130,18 +130,6 @@ public final class ControlCommand extends AbstractControlXCommand {
         });
     }
 
-    @Override
-    public List<CommandArgument> getCommandArguments() {
-        return List.of(
-                new OnlinePlayerCommandArgument(
-                        plugin.getBoostrap(),
-                        true,
-                        (sender, arg) -> sender.sendMessage(ProxyLanguage.PLAYER_NOT_ONLINE.getValue()
-                                .replace("%name%", arg))
-                )
-        );
-    }
-
     public void sendFastCommands(ControlXSender staffer, String hackerName) {
         staffer.sendMessage(ProxyLanguage.CONTROL_INFO_MESSAGE.getValue()
                 .replace("%hacker%", hackerName));
@@ -159,6 +147,18 @@ public final class ControlCommand extends AbstractControlXCommand {
         }
 
         staffer.sendMessage(finalText);
+    }
+
+    @Override
+    public List<CommandArgument> getCommandArguments() {
+        return List.of(
+                new OnlinePlayerCommandArgument(
+                        plugin.getBoostrap(),
+                        true,
+                        (sender, arg) -> sender.sendMessage(ProxyLanguage.PLAYER_NOT_ONLINE.getValue()
+                                .replace("%name%", arg))
+                )
+        );
     }
 
 }

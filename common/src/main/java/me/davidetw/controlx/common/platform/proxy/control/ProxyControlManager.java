@@ -11,9 +11,7 @@ import me.davidetw.controlx.common.platform.proxy.plugin.bootstrap.ProxyControlX
 import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 
 import java.time.LocalDateTime;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
 public final class ProxyControlManager extends BaseControlManager {
@@ -32,7 +30,7 @@ public final class ProxyControlManager extends BaseControlManager {
         this.senderFactory = plugin.getSenderFactory();
 
         this.savedControls = new HashMap<>();
-        this.stafferControls = new HashMap<>();
+        this.stafferControls = new TreeMap<>();
         this.hackerControls = new HashMap<>();
     }
 
@@ -88,10 +86,24 @@ public final class ProxyControlManager extends BaseControlManager {
         });
     }
 
+    public List<Integer> getStafferControls(String stafferName) { // TODO: Capire lower case ecc ecc
+        return stafferControls.getOrDefault(stafferName, new ArrayList<>());
+    }
+
+    public Set<String> getStaffers() {
+        return stafferControls.keySet();
+    }
+
     public CompletableFuture<Map<String, Integer>> getStaffersTop() {
+        // TODO: Get from db abstract
         return CompletableFuture.supplyAsync(() -> {
-            // TODO: Get from db abstract
-            return null;
+            Map<String, Integer> map = new LinkedHashMap<>();
+
+            map.put("DavideTW", 5);
+            map.put("ABC", 5);
+            map.put("AlessioTW", 3);
+
+            return map;
         });
     }
 

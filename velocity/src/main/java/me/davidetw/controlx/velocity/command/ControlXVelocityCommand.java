@@ -21,8 +21,7 @@ public final class ControlXVelocityCommand implements SimpleCommand {
 
     @Override
     public void execute(Invocation invocation) {
-        ControlXSender sender = factory.getSender(invocation.source());
-        commandManager.handleCommand(command, sender, invocation.arguments());
+        commandManager.handleCommand(command, factory.getSender(invocation.source()), invocation.arguments());
     }
 
 }

@@ -24,7 +24,8 @@ public interface ProxyLanguage {
     ConfigValue<String> ONLY_ONE_CONTROL = new StringConfigValue("error.only-one-control", "%prefix%&cSei gia'' in un controllo con &4%hacker%&e! Finisci prima quel controllo!");
     ConfigValue<String> CANT_COMMAND_IN_CONTROL = new StringConfigValue("error.not-in-control", "%prefix%&cNon puoi usare comandi in controllo!");
 
-    ConfigValue<String> PLAYER_NOT_ONLINE = new StringConfigValue("player.not-found", "%prefix%&eIl player &c%name%&e non esiste o non e' online!");
+    ConfigValue<String> PLAYER_NOT_ONLINE = new StringConfigValue("player.not-exist", "%prefix%&eIl player &c%name%&e non e' online!");
+    ConfigValue<String> PLAYER_NOT_FOUND = new StringConfigValue("player.not-found", "%prefix%&eIl player &c%name%&e non e' stato trovato!");
     ConfigValue<String> PLAYER_NOT_IN_CONTROL = new StringConfigValue("player.non-in-control", "%prefix%&eIl player &c%hacker%&e non risulta in controllo!");
     ConfigValue<String> PLAYER_EXEMPT = new StringConfigValue("player.exempt", "%prefix%&eNon puoi controllare il player &c%hacker%.");
     ConfigValue<String> PLAYER_ALREADY_UNDER_CONTROL = new StringConfigValue("player.already-in-control", "%prefix%&eIl player &c%hacker%&e risulta gia' in controllo.");
@@ -58,6 +59,22 @@ public interface ProxyLanguage {
             )
     );
     ConfigValue<String> TOP_STAFFER = new StringConfigValue("top.staffer", "     &e%pos%° &7| &b%staffer% &7- &a%amount%&b");
+
+    ConfigValue<List<String>> INFO_STAFFER_CONTROL = new StringListConfigValue(
+            "info.staffer-control",
+            List.of(
+                    "&7&m|+--------------|+&r &e&lSTAFFER &b&lINFO &7&m+|--------------+|",
+                            "",
+                            " • &dStaffer &7» &9&n%name%",
+                            "",
+                            " • &5Controls &7» &d%num%",
+                            " • &5First control &7» &d%data-first%",
+                            " • &5Last control &7» &d%data-last%",
+                            "",
+                            "&7&m|+--------------|+&r &e&lSTAFFER &b&lINFO &7&m+|--------------+|"
+            )
+    );
+
     ConfigValue<List<String>> TOP_FOOTER = new StringListConfigValue(
             "top.footer",
             List.of(

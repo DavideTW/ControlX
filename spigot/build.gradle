@@ -12,10 +12,10 @@ repositories {
 
 dependencies {
     implementation project(':common')
-    implementation project(':common-bukkit') // TODO: GIA UNO INCLUDE L'ALTRO ...
+    implementation project(':common-bukkit')
 
-    compileOnly 'org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT' // TODO: GIA STA NEL COMMON BUKKIT
-    implementation 'net.kyori:adventure-platform-bukkit:4.3.0'
+    compileOnly 'org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT'
+    compileOnly 'net.kyori:adventure-platform-bukkit:4.3.0'
 }
 
 processResources {

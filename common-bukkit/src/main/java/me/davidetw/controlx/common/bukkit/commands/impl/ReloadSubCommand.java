@@ -4,7 +4,7 @@ import me.davidetw.controlx.common.bukkit.config.BukkitLanguage;
 import me.davidetw.controlx.common.bukkit.gui.GuiManager;
 import me.davidetw.controlx.common.bukkit.location.LocationManager;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
-import me.davidetw.controlx.common.commands.abstraction.AbstractControlXCommand;
+import me.davidetw.controlx.common.commands.AbstractControlXCommand;
 import me.davidetw.controlx.common.config.FileManager;
 import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
 import me.davidetw.controlx.common.sender.ControlXSender;

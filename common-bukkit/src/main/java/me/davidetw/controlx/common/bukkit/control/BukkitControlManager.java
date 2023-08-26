@@ -1,8 +1,8 @@
 package me.davidetw.controlx.common.bukkit.control;
 
-import me.davidetw.controlx.common.control.impl.BaseControlManager;
-import me.davidetw.controlx.common.control.objects.ControlXPlayerInfo;
-import me.davidetw.controlx.common.control.objects.CurrentControl;
+import me.davidetw.controlx.common.control.BaseControlManager;
+import me.davidetw.controlx.common.control.model.ControlXPlayerInfo;
+import me.davidetw.controlx.common.control.model.CurrentControl;
 
 import java.time.LocalDateTime;
 

@@ -1,7 +1,7 @@
 package me.davidetw.controlx.velocity.adapter;
 
 import com.google.common.base.Splitter;
-import me.davidetw.controlx.common.config.abstraction.object.FastCommand;
+import me.davidetw.controlx.common.config.abstraction.model.FastCommand;
 import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
 import ninja.leaping.configurate.ConfigurationNode;
 import ninja.leaping.configurate.yaml.YAMLConfigurationLoader;

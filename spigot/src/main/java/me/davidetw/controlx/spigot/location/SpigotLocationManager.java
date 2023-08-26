@@ -4,7 +4,6 @@ import me.davidetw.controlx.common.bukkit.location.ControlLocation;
 import me.davidetw.controlx.common.bukkit.location.LocationManager;
 import me.davidetw.controlx.common.config.FileManager;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
-import me.davidetw.controlx.common.utils.Utils;
 import me.davidetw.controlx.spigot.ControlXSpigotPlugin;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
@@ -60,7 +59,7 @@ public final class SpigotLocationManager implements LocationManager {
             ConfigurationSection section = config.getConfigurationSection(sectionKey);
 
             section.getKeys(false).forEach(key -> {
-                if (!Utils.isInteger(key)) {
+                if (!isInteger(key)) {
                     bootstrap.sendConsoleMessage(String.format("&cThe key %s does not seem to be an integer for location.", key));
                     return;
                 }
@@ -152,6 +151,16 @@ public final class SpigotLocationManager implements LocationManager {
                 .filter(location -> !location.isFree())
                 .filter(location -> location.isPlayerLocation(playerName))
                 .findFirst();
+    }
+
+    private boolean isInteger(String input) {
+        try {
+            Integer.parseInt(input);
+
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 
 }

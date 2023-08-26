@@ -1,6 +1,6 @@
 package me.davidetw.controlx.common.control;
 
-import me.davidetw.controlx.common.control.objects.CurrentControl;
+import me.davidetw.controlx.common.control.model.CurrentControl;
 
 import java.util.List;
 import java.util.Optional;

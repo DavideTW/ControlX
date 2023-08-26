@@ -1,6 +1,6 @@
 package me.davidetw.controlx.spigot.command;
 
-import me.davidetw.controlx.common.commands.impl.manager.CommandManager;
+import me.davidetw.controlx.common.commands.manager.CommandManager;
 import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 import me.davidetw.controlx.spigot.ControlXSpigotPlugin;
 import org.bukkit.command.Command;

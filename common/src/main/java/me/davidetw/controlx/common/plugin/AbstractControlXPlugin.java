@@ -1,6 +1,6 @@
 package me.davidetw.controlx.common.plugin;
 
-import me.davidetw.controlx.common.commands.impl.manager.CommandManager;
+import me.davidetw.controlx.common.commands.manager.CommandManager;
 import me.davidetw.controlx.common.config.BaseFileManager;
 import me.davidetw.controlx.common.config.FileManager;
 import me.davidetw.controlx.common.config.adapter.ConfigAdapter;

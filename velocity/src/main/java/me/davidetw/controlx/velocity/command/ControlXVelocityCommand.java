@@ -2,8 +2,7 @@ package me.davidetw.controlx.velocity.command;
 
 import com.velocitypowered.api.command.CommandSource;
 import com.velocitypowered.api.command.SimpleCommand;
-import me.davidetw.controlx.common.commands.impl.manager.CommandManager;
-import me.davidetw.controlx.common.sender.ControlXSender;
+import me.davidetw.controlx.common.commands.manager.CommandManager;
 import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 import me.davidetw.controlx.velocity.ControlXVelocityPlugin;
 

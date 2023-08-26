@@ -4,10 +4,10 @@ import com.velocitypowered.api.command.CommandSource;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.command.CommandExecuteEvent;
 import com.velocitypowered.api.proxy.Player;
-import me.davidetw.controlx.common.platform.proxy.config.ProxyConfig;
-import me.davidetw.controlx.common.platform.proxy.config.ProxyLanguage;
+import me.davidetw.controlx.common.proxy.config.ProxyConfig;
+import me.davidetw.controlx.common.proxy.config.ProxyLanguage;
+import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.control.ControlManager;
-import me.davidetw.controlx.common.platform.proxy.plugin.ProxyControlXPlugin;
 
 import java.util.List;
 

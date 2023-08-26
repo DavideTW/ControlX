@@ -4,7 +4,7 @@ import me.davidetw.controlx.common.bukkit.config.BukkitConfig;
 import me.davidetw.controlx.common.bukkit.listener.BukkitControlXListener;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.control.ControlManager;
-import me.davidetw.controlx.common.control.objects.CurrentControl;
+import me.davidetw.controlx.common.control.model.CurrentControl;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;

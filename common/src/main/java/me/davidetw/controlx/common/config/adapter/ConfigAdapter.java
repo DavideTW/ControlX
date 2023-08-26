@@ -1,6 +1,6 @@
 package me.davidetw.controlx.common.config.adapter;
 
-import me.davidetw.controlx.common.config.abstraction.object.FastCommand;
+import me.davidetw.controlx.common.config.abstraction.model.FastCommand;
 
 import java.util.List;
 

@@ -3,11 +3,7 @@ plugins {
 }
 
 dependencies {
-    compileOnly("net.kyori:adventure-api:4.13.0"){
-        exclude(module: 'adventure-bom')
-        exclude(module: 'checker-qual')
-        exclude(module: 'annotations')
-    }
+    compileOnly("net.kyori:adventure-api:4.13.0")
 }
 
 blossom {

@@ -1,7 +1,7 @@
 package me.davidetw.controlx.common.config.abstraction.impl;
 
 import me.davidetw.controlx.common.config.abstraction.BaseConfigValue;
-import me.davidetw.controlx.common.config.abstraction.object.FastCommand;
+import me.davidetw.controlx.common.config.abstraction.model.FastCommand;
 
 public final class FastCommandConfigValue extends BaseConfigValue<FastCommand> {
 

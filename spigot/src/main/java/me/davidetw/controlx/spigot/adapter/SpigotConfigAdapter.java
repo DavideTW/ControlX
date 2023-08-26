@@ -1,6 +1,6 @@
 package me.davidetw.controlx.spigot.adapter;
 
-import me.davidetw.controlx.common.config.abstraction.object.FastCommand;
+import me.davidetw.controlx.common.config.abstraction.model.FastCommand;
 import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;

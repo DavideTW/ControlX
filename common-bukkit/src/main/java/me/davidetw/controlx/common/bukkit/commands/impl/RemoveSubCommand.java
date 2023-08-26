@@ -3,9 +3,9 @@ package me.davidetw.controlx.common.bukkit.commands.impl;
 import me.davidetw.controlx.common.bukkit.config.BukkitLanguage;
 import me.davidetw.controlx.common.bukkit.location.LocationManager;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
-import me.davidetw.controlx.common.commands.abstraction.AbstractControlXCommand;
-import me.davidetw.controlx.common.commands.abstraction.arguments.CommandArgument;
-import me.davidetw.controlx.common.commands.impl.arguments.PositiveIntegerCommandArgument;
+import me.davidetw.controlx.common.commands.AbstractControlXCommand;
+import me.davidetw.controlx.common.commands.arguments.CommandArgument;
+import me.davidetw.controlx.common.commands.arguments.impl.PositiveIntegerCommandArgument;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
 import java.util.List;

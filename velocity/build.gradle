@@ -12,6 +12,7 @@ repositories {
 
 dependencies {
     implementation project(':common')
+    implementation project(':common-proxy')
 
     implementation 'org.bstats:bstats-velocity:3.0.0'
 

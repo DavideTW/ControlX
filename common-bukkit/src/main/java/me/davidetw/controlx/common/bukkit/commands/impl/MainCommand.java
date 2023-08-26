@@ -1,9 +1,9 @@
 package me.davidetw.controlx.common.bukkit.commands.impl;
 
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
-import me.davidetw.controlx.common.commands.abstraction.AbstractControlXCommand;
-import me.davidetw.controlx.common.commands.abstraction.ControlXCommand;
-import me.davidetw.controlx.common.commands.impl.manager.CommandManager;
+import me.davidetw.controlx.common.commands.AbstractControlXCommand;
+import me.davidetw.controlx.common.commands.ControlXCommand;
+import me.davidetw.controlx.common.commands.manager.CommandManager;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
 import java.util.List;

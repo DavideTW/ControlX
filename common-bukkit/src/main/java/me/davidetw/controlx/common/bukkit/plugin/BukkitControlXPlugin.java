@@ -6,7 +6,7 @@ import me.davidetw.controlx.common.bukkit.config.BukkitLanguage;
 import me.davidetw.controlx.common.bukkit.control.BukkitControlManager;
 import me.davidetw.controlx.common.bukkit.gui.GuiManager;
 import me.davidetw.controlx.common.bukkit.location.LocationManager;
-import me.davidetw.controlx.common.commands.impl.manager.CommandManager;
+import me.davidetw.controlx.common.commands.manager.CommandManager;
 import me.davidetw.controlx.common.control.ControlManager;
 import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
 import org.bukkit.plugin.java.JavaPlugin;

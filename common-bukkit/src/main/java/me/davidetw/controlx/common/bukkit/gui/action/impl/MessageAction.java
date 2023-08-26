@@ -2,7 +2,7 @@ package me.davidetw.controlx.common.bukkit.gui.action.impl;
 
 import me.davidetw.controlx.common.bukkit.gui.action.BaseAction;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
-import me.davidetw.controlx.common.control.objects.CurrentControl;
+import me.davidetw.controlx.common.control.model.CurrentControl;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;

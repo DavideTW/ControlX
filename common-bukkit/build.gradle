@@ -19,8 +19,7 @@ repositories {
 dependencies {
     implementation project(':common')
 
-    implementation "net.kyori:adventure-api:4.13.0" // TODO: GIA STA NEL COMMON CAZZO
-
+    compileOnly "net.kyori:adventure-api:4.13.0"
     compileOnly 'org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT'
     compileOnly 'net.md-5:bungeecord-api:1.16-R0.1'
 }

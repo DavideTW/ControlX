@@ -107,7 +107,7 @@ public final class ControlXVelocityBootstrap implements ProxyControlXBootstrap {
 
     @Override
     public String colorize(String message) {
-        return message.replace("&", "§");
+        return message.replace("&", "§"); // TODO: AHAHAHHA
     }
 
     @Override

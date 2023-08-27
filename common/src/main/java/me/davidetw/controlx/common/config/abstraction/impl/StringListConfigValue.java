@@ -2,6 +2,7 @@ package me.davidetw.controlx.common.config.abstraction.impl;
 
 import me.davidetw.controlx.common.config.abstraction.BaseConfigValue;
 import me.davidetw.controlx.common.config.abstraction.placeholder.ConfigPlaceholder;
+import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,15 +18,16 @@ public final class StringListConfigValue extends BaseConfigValue<List<String>> i
     }
 
     @Override
-    public void replacePlaceholder(String placeholder, String value) {
+    public void replacePlaceholder(ControlXBootstrap bootstrap, String placeholder, String value) {
         List<String> newValue = new ArrayList<>(currentValue.size());
 
         currentValue.forEach(line -> newValue.add(line
-                .replace("%" + placeholder + "%", value)
-                .replace("&", "§")));
+                .replace("%" + placeholder + "%", value))
+        );
 
-        currentValue = newValue;
+        currentValue = bootstrap.colorize(newValue);
 
         // TODO: Vedere se riuscire a chiamare ControlXBootstrap#colorize
     }
+
 }

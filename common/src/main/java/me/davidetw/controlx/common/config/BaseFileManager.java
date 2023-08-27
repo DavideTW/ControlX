@@ -118,7 +118,7 @@ public final class BaseFileManager implements FileManager {
         for (ConfigValue<?> value : values) {
             if (!(value instanceof ConfigPlaceholder)) continue;
 
-            ((ConfigPlaceholder) value).replacePlaceholder("prefix", plugin.getConfigPrefix());
+            ((ConfigPlaceholder) value).replacePlaceholder(boostrap, "prefix", plugin.getConfigPrefix());
         }
     }
 

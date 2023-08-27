@@ -4,13 +4,13 @@ import me.davidetw.controlx.common.commands.AbstractControlXCommand;
 import me.davidetw.controlx.common.commands.arguments.CommandArgument;
 import me.davidetw.controlx.common.commands.arguments.impl.OnlinePlayerCommandArgument;
 import me.davidetw.controlx.common.config.abstraction.model.FastCommand;
-import me.davidetw.controlx.common.proxy.config.ProxyConfig;
-import me.davidetw.controlx.common.proxy.config.ProxyLanguage;
 import me.davidetw.controlx.common.control.ControlManager;
 import me.davidetw.controlx.common.control.model.CurrentControl;
+import me.davidetw.controlx.common.plugin.ControlXPlugin;
+import me.davidetw.controlx.common.proxy.config.ProxyConfig;
+import me.davidetw.controlx.common.proxy.config.ProxyLanguage;
 import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.proxy.plugin.bootstrap.ProxyControlXBootstrap;
-import me.davidetw.controlx.common.plugin.ControlXPlugin;
 import me.davidetw.controlx.common.sender.ControlXSender;
 import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 import net.kyori.adventure.text.Component;
@@ -103,7 +103,7 @@ public final class ControlCommand extends AbstractControlXCommand {
             // sendFastCommands(sender, hackerName);
 
             if (ProxyConfig.TITLE_ENABLED.getValue()) {
-                plugin.getScheduler().laterAsync(
+                plugin.getScheduler().later(
                         () ->
                                 boostrap.sendTitle(
                                         finalHackerName,
@@ -126,7 +126,7 @@ public final class ControlCommand extends AbstractControlXCommand {
                     .filter(onlineSender -> onlineSender.hasPermission("bcontrolx.control.notify"))
                     .forEach(onlineSender -> onlineSender.sendMessage(message));
 
-            boostrap.sendPluginMessage("controlx:control",sender.getName() + ":" + hacker.getName(), controlServerName);
+            boostrap.sendPluginMessage("controlx:control", sender.getName() + ":" + hacker.getName(), controlServerName);
         });
     }
 

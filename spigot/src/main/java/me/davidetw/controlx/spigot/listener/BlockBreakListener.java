@@ -18,7 +18,7 @@ public final class BlockBreakListener extends BukkitControlXListener {
     }
 
     @EventHandler
-    public void onBlockBreak(BlockBreakEvent event){
+    public void onBlockBreak(BlockBreakEvent event) {
         String name = event.getPlayer().getName();
         if (!controlManager.isUnderControl(name)) return;
 

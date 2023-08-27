@@ -1,9 +1,9 @@
 package me.davidetw.controlx.common.proxy.license;
 
-import me.davidetw.controlx.common.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.plugin.ControlXPlugin;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
+import me.davidetw.controlx.common.proxy.config.ProxyConfig;
 
 import java.io.BufferedReader;
 import java.io.IOException;

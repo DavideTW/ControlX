@@ -24,7 +24,7 @@ public interface ControlXCommand {
 
     List<ControlXCommand> getSubCommands();
 
-    default boolean hasSubCommands(){
+    default boolean hasSubCommands() {
         return !getSubCommands().isEmpty();
     }
 

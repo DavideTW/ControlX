@@ -1,9 +1,9 @@
 package me.davidetw.controlx.common.proxy.commands.impl;
 
-import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.commands.AbstractControlXCommand;
 import me.davidetw.controlx.common.commands.ControlXCommand;
 import me.davidetw.controlx.common.commands.manager.CommandManager;
+import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
 import java.util.List;

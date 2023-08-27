@@ -28,11 +28,11 @@ public final class ControlLocation {
         return Objects.equals(playerName, stafferName) || Objects.equals(playerName, hackerName);
     }
 
-    public boolean isValid(){
+    public boolean isValid() {
         return stafferLocation != null && hackerLocation != null;
     }
 
-    public void teleportPlayers(Player staffer, Player hacker){
+    public void teleportPlayers(Player staffer, Player hacker) {
         staffer.teleport(stafferLocation);
         setStaffer(staffer.getName());
 

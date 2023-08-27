@@ -23,7 +23,7 @@ public interface ControlManager {
 
     void removeCurrentControl(CurrentControl control);
 
-    default int finishCurrentControl(CurrentControl control){
+    default int finishCurrentControl(CurrentControl control) {
         removeCurrentControl(control);
         return -1;
     }

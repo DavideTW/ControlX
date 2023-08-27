@@ -26,6 +26,6 @@ public final class StringListConfigValue extends BaseConfigValue<List<String>> i
 
         currentValue = newValue;
 
-         // TODO: Vedere se riuscire a chiamare ControlXBootstrap#colorize
+        // TODO: Vedere se riuscire a chiamare ControlXBootstrap#colorize
     }
 }

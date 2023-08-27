@@ -46,7 +46,7 @@ public final class SpigotPluginScheduler implements PluginScheduler {
         Bukkit.getScheduler().runTaskTimerAsynchronously(bootstrap, runnable, 0, convertToTicks(time, unit));
     }
 
-    private long convertToTicks(int time, TimeUnit unit){
+    private long convertToTicks(int time, TimeUnit unit) {
         return unit.toSeconds(time) / 20;
     }
 

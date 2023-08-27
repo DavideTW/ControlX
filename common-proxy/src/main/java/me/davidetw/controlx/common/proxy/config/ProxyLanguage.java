@@ -64,14 +64,14 @@ public interface ProxyLanguage {
             "info.staffer-control",
             List.of(
                     "&7&m|+--------------|+&r &e&lSTAFFER &b&lINFO &7&m+|--------------+|",
-                            "",
-                            " • &dStaffer &7» &9&n%name%",
-                            "",
-                            " • &5Controls &7» &d%num%",
-                            " • &5First control &7» &d%data-first%",
-                            " • &5Last control &7» &d%data-last%",
-                            "",
-                            "&7&m|+--------------|+&r &e&lSTAFFER &b&lINFO &7&m+|--------------+|"
+                    "",
+                    " • &dStaffer &7» &9&n%name%",
+                    "",
+                    " • &5Controls &7» &d%num%",
+                    " • &5First control &7» &d%data-first%",
+                    " • &5Last control &7» &d%data-last%",
+                    "",
+                    "&7&m|+--------------|+&r &e&lSTAFFER &b&lINFO &7&m+|--------------+|"
             )
     );
 
@@ -79,14 +79,14 @@ public interface ProxyLanguage {
             "info.player-control",
             List.of(
                     "&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|",
-                            "",
-                            " • &dPlayer &7» &9&n%name%",
-                            "",
-                            " • &5Controls &7» &d%num%",
-                            " • &5First control &7» &d%data-first%",
-                            " • &5Last control &7» &d%data-last%",
-                            "",
-                            "&7&m|+--------------|+&r &e&lSTAFFER &b&lINFO &7&m+|--------------+|"
+                    "",
+                    " • &dPlayer &7» &9&n%name%",
+                    "",
+                    " • &5Controls &7» &d%num%",
+                    " • &5First control &7» &d%data-first%",
+                    " • &5Last control &7» &d%data-last%",
+                    "",
+                    "&7&m|+--------------|+&r &e&lSTAFFER &b&lINFO &7&m+|--------------+|"
             )
     );
 

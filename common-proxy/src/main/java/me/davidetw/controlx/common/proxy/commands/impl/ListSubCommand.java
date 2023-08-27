@@ -1,10 +1,10 @@
 package me.davidetw.controlx.common.proxy.commands.impl;
 
-import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.commands.AbstractControlXCommand;
 import me.davidetw.controlx.common.control.ControlManager;
 import me.davidetw.controlx.common.control.model.CurrentControl;
 import me.davidetw.controlx.common.proxy.config.ProxyLanguage;
+import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
 import java.util.List;
@@ -14,7 +14,7 @@ public final class ListSubCommand extends AbstractControlXCommand {
     private final ControlManager controlManager;
 
     public ListSubCommand(ProxyControlXPlugin plugin) {
-        super("list", "list","", "Show the current controls in progress", false);
+        super("list", "list", "", "Show the current controls in progress", false);
         this.controlManager = plugin.getControlManager();
     }
 
@@ -22,7 +22,7 @@ public final class ListSubCommand extends AbstractControlXCommand {
     public void onCommand(ControlXSender sender, String[] args) {
         List<CurrentControl> currentControls = controlManager.getCurrentControls();
 
-        if (currentControls.isEmpty()){
+        if (currentControls.isEmpty()) {
             ProxyLanguage.LIST_EMPTY.getValue().forEach(sender::sendMessage);
             return;
         }

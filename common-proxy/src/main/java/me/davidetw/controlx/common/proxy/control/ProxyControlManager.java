@@ -1,11 +1,11 @@
 package me.davidetw.controlx.common.proxy.control;
 
-import me.davidetw.controlx.common.proxy.control.model.SavedControl;
 import me.davidetw.controlx.common.control.BaseControlManager;
 import me.davidetw.controlx.common.control.model.ControlXPlayerInfo;
 import me.davidetw.controlx.common.control.model.CurrentControl;
 import me.davidetw.controlx.common.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.proxy.config.ProxyLanguage;
+import me.davidetw.controlx.common.proxy.control.model.SavedControl;
 import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 import me.davidetw.controlx.common.sender.ControlXSenderFactory;

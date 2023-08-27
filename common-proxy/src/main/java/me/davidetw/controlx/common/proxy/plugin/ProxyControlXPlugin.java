@@ -1,13 +1,13 @@
 package me.davidetw.controlx.common.proxy.plugin;
 
-import me.davidetw.controlx.common.proxy.commands.ProxyCommandManager;
-import me.davidetw.controlx.common.proxy.control.ProxyControlManager;
-import me.davidetw.controlx.common.proxy.license.License;
 import me.davidetw.controlx.common.commands.manager.CommandManager;
+import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
+import me.davidetw.controlx.common.proxy.commands.ProxyCommandManager;
 import me.davidetw.controlx.common.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.proxy.config.ProxyLanguage;
+import me.davidetw.controlx.common.proxy.control.ProxyControlManager;
+import me.davidetw.controlx.common.proxy.license.License;
 import me.davidetw.controlx.common.proxy.plugin.bootstrap.ProxyControlXBootstrap;
-import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
 
 import java.util.LinkedHashMap;
 import java.util.Map;

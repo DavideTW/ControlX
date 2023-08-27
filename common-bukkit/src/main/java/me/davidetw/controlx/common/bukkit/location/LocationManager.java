@@ -40,7 +40,7 @@ public interface LocationManager {
 
     void removeLocation(int key);
 
-    default boolean isLocationKey(int key){
+    default boolean isLocationKey(int key) {
         return getLocationFromKey(key).isPresent();
     }
 

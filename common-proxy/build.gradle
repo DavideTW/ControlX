@@ -1,0 +1,17 @@
+plugins {
+    id 'com.github.johnrengelman.shadow' version '7.1.2'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation project(':common')
+
+    compileOnly "net.kyori:adventure-api:4.13.0"
+}
+
+artifacts {
+    archives shadowJar
+}

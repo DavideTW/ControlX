@@ -1,16 +1,16 @@
 package me.davidetw.controlx.common.proxy.commands.impl;
 
-import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
-import me.davidetw.controlx.common.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 import me.davidetw.controlx.common.commands.AbstractControlXCommand;
 import me.davidetw.controlx.common.commands.arguments.CommandArgument;
 import me.davidetw.controlx.common.commands.arguments.impl.OnlinePlayerCommandArgument;
-import me.davidetw.controlx.common.proxy.config.ProxyConfig;
-import me.davidetw.controlx.common.proxy.config.ProxyLanguage;
 import me.davidetw.controlx.common.control.ControlManager;
 import me.davidetw.controlx.common.control.model.ControlXPlayerInfo;
 import me.davidetw.controlx.common.control.model.CurrentControl;
 import me.davidetw.controlx.common.plugin.ControlXPlugin;
+import me.davidetw.controlx.common.proxy.config.ProxyConfig;
+import me.davidetw.controlx.common.proxy.config.ProxyLanguage;
+import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
+import me.davidetw.controlx.common.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 import me.davidetw.controlx.common.sender.ControlXSender;
 import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 import net.kyori.adventure.text.Component;
@@ -63,7 +63,7 @@ public final class FinishCommand extends AbstractControlXCommand {
             sendPlayerInfoToServer(control.getStafferInfo());
         }
 
-        boostrap.sendPluginMessage("controlx:finish",sender.getName() + ":" + hackerName, ProxyConfig.CONTROL_SERVER.getValue());
+        boostrap.sendPluginMessage("controlx:finish", sender.getName() + ":" + hackerName, ProxyConfig.CONTROL_SERVER.getValue());
 
         Optional<ControlXSender> optionalHacker = senderFactory.wrap(hackerName);
         if (optionalHacker.isEmpty()) return; // Required by the argument

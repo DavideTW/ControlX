@@ -6,9 +6,9 @@ import com.velocitypowered.api.command.CommandMeta;
 import com.velocitypowered.api.command.CommandSource;
 import com.velocitypowered.api.event.EventManager;
 import com.velocitypowered.api.proxy.ProxyServer;
+import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
 import me.davidetw.controlx.common.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
-import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
 import me.davidetw.controlx.common.scheduler.PluginScheduler;
 import me.davidetw.controlx.common.sender.ControlXSender;
 import me.davidetw.controlx.common.sender.ControlXSenderFactory;
@@ -16,8 +16,8 @@ import me.davidetw.controlx.velocity.adapter.VelocityConfigAdapter;
 import me.davidetw.controlx.velocity.command.ControlXVelocityCommand;
 import me.davidetw.controlx.velocity.factory.VelocitySenderFactory;
 import me.davidetw.controlx.velocity.listener.VelocityChatListener;
-import me.davidetw.controlx.velocity.listener.VelocityPluginMessageListener;
 import me.davidetw.controlx.velocity.listener.VelocityDisconnectListener;
+import me.davidetw.controlx.velocity.listener.VelocityPluginMessageListener;
 import me.davidetw.controlx.velocity.scheduler.VelocityPluginScheduler;
 
 import java.nio.file.Path;
@@ -107,7 +107,7 @@ public final class ControlXVelocityPlugin extends ProxyControlXPlugin {
         return senderFactory;
     }
 
-    public ProxyServer getProxy(){
+    public ProxyServer getProxy() {
         return boostrap.getProxy();
     }
 

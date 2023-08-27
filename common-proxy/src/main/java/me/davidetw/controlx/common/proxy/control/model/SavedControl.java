@@ -1,17 +1,19 @@
 package me.davidetw.controlx.common.proxy.control.model;
 
+import me.davidetw.controlx.common.control.model.ControlXPlayerInfo;
+
 public final class SavedControl {
 
+    private final ControlXPlayerInfo playerInfo; // Cosi sappiamo in che server stava il player e possiamo mostrarlo
     private final String stafferName;
-    private final String playerName;
     private final String startDate;
     private final String endDate;
 
-    // TODO: Aggiungere durata, da db?? o calcolata da java?
+    // TODO: Aggiungere durata calcolata da java
 
-    public SavedControl(String stafferName, String playerName, String startDate, String endDate) {
+    public SavedControl(String stafferName, ControlXPlayerInfo playerName, String startDate, String endDate) {
         this.stafferName = stafferName;
-        this.playerName = playerName;
+        this.playerInfo = playerName;
         this.startDate = startDate;
         this.endDate = endDate;
     }
@@ -20,8 +22,8 @@ public final class SavedControl {
         return stafferName;
     }
 
-    public String getPlayerName() {
-        return playerName;
+    public ControlXPlayerInfo getPlayerInfo() {
+        return playerInfo;
     }
 
     public String getStartDate() {

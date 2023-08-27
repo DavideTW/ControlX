@@ -23,8 +23,6 @@ public final class ProxyControlManager extends BaseControlManager {
     private final Map<String, List<Integer>> stafferControls;
     private final Map<String, List<Integer>> hackerControls;
 
-    // Inserire nello storage del controllo il server dell'hacker originario
-
     public ProxyControlManager(ProxyControlXPlugin plugin) {
         this.boostrap = plugin.getBoostrap();
         this.senderFactory = plugin.getSenderFactory();

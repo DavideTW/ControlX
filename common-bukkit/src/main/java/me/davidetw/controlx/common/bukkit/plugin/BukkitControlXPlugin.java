@@ -56,6 +56,16 @@ public abstract class BukkitControlXPlugin extends AbstractControlXPlugin {
     }
 
     @Override
+    public final String getNoPermissionMessage() {
+        return BukkitLanguage.NO_PERMISSION.getValue();
+    }
+
+    @Override
+    public final String getOnlyPlayerMessage() {
+        return BukkitLanguage.ONLY_PLAYER.getValue();
+    }
+
+    @Override
     protected final CommandManager<?> provideCommandManager() {
         return new BukkitCommandManager(this);
     }

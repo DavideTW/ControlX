@@ -57,6 +57,16 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
     }
 
     @Override
+    public final String getNoPermissionMessage() {
+        return ProxyLanguage.NO_PERMISSION.getValue();
+    }
+
+    @Override
+    public final String getOnlyPlayerMessage() {
+        return ProxyLanguage.ONLY_PLAYER.getValue();
+    }
+
+    @Override
     public final CommandManager<?> provideCommandManager() {
         return new ProxyCommandManager(this);
     }

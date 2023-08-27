@@ -63,6 +63,10 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
 
     public abstract String getConfigPrefix();
 
+    public abstract String getNoPermissionMessage();
+
+    public abstract String getOnlyPlayerMessage();
+
     protected abstract CommandManager<?> provideCommandManager();
 
     // Platform implementation methods

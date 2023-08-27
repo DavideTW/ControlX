@@ -58,15 +58,15 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
         if (args.length >= requiredArgumentsSize + subCommandIndex && args.length <= arguments.size() + subCommandIndex) {
             Optional<String> permissionOptional = command.getPermission();
 
-            /*if (permissionOptional.isPresent() && !sender.hasPermission(permissionOptional.get())) {
-                sender.sendMessage(ProxyLanguage.NO_PERMISSION.getValue());
+            if (permissionOptional.isPresent() && !sender.hasPermission(permissionOptional.get())) {
+                sender.sendMessage(plugin.getNoPermissionMessage());
                 return;
             }
 
             if (command.isOnlyPlayer() && sender.isConsole()) {
-                sender.sendMessage(ProxyLanguage.ONLY_PLAYER.getValue());
+                sender.sendMessage(plugin.getOnlyPlayerMessage());
                 return;
-            }*/
+            }
 
             for (int i = 0; i < arguments.size(); i++) {
                 CommandArgument arg = arguments.get(i);

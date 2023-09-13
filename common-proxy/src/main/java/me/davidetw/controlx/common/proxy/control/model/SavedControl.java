@@ -1,6 +1,7 @@
 package me.davidetw.controlx.common.proxy.control.model;
 
 import me.davidetw.controlx.common.control.model.ControlXPlayerInfo;
+import me.davidetw.controlx.common.control.model.CurrentControl;
 
 public final class SavedControl {
 
@@ -16,6 +17,10 @@ public final class SavedControl {
         this.playerInfo = playerName;
         this.startDate = startDate;
         this.endDate = endDate;
+    }
+
+    public static SavedControl createFromCurrentControl(CurrentControl control, String endDate) {
+        return new SavedControl(control.getStafferInfo().getPlayerName(), control.getPlayerInfo(), control.getStartDate(), endDate);
     }
 
     public String getStafferName() {

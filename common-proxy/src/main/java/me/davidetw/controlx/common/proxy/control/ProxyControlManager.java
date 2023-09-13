@@ -3,6 +3,7 @@ package me.davidetw.controlx.common.proxy.control;
 import me.davidetw.controlx.common.control.BaseControlManager;
 import me.davidetw.controlx.common.control.model.ControlXPlayerInfo;
 import me.davidetw.controlx.common.control.model.CurrentControl;
+import me.davidetw.controlx.common.plugin.ControlXPlugin;
 import me.davidetw.controlx.common.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.proxy.config.ProxyLanguage;
 import me.davidetw.controlx.common.proxy.control.model.SavedControl;
@@ -13,17 +14,22 @@ import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 
 public final class ProxyControlManager extends BaseControlManager {
 
+    private final ControlXPlugin plugin;
     private final ProxyControlXBootstrap boostrap;
     private final ControlXSenderFactory<?> senderFactory;
 
-    private final Map<Integer, SavedControl> savedControls; // TODO: Cache e load per 5m. Poi rimuovere
+    private final Map<Integer, SavedControl> savedControls;
     private final Map<String, List<Integer>> stafferControls;
     private final Map<String, List<Integer>> hackerControls;
 
+    private int currentControlId;
+
     public ProxyControlManager(ProxyControlXPlugin plugin) {
+        this.plugin = plugin;
         this.boostrap = plugin.getBoostrap();
         this.senderFactory = plugin.getSenderFactory();
 
@@ -51,11 +57,31 @@ public final class ProxyControlManager extends BaseControlManager {
         removeCurrentControl(control);
 
         if (ProxyConfig.SAVE_CONTROL_INFO.getValue()) {
-            // TODO: Idea. Aggiungere il controllo alla mappa dei savedControl e poi dalla task salvare in base al metodo di saving impostato
+            LocalDateTime now = LocalDateTime.now();
 
+            String stafferName = control.getStafferInfo().getPlayerName();
+            int controlId = getNextControlId();
+
+            addSavedControl(controlId, SavedControl.createFromCurrentControl(control, timeFormatter.format(now)));
+
+            List<Integer> ids = getStafferControls(stafferName);
+            ids.add(controlId);
+
+            stafferControls.putIfAbsent(stafferName, ids);
+            // TODO: Save to db
         }
 
         return -1;
+    }
+
+    private void addSavedControl(int key, SavedControl control) {
+        savedControls.put(key, control);
+
+        plugin.getScheduler().laterAsync(() -> savedControls.remove(key), 5, TimeUnit.MINUTES);
+    }
+
+    private int getNextControlId() {
+        return ++currentControlId;
     }
 
     public void handleDisconnect(String hackerName) {
@@ -82,6 +108,14 @@ public final class ProxyControlManager extends BaseControlManager {
 
             finishCurrentControl(control);
         });
+    }
+
+    public CompletableFuture<Optional<SavedControl>> getSavedControl(int id) {
+        if (savedControls.containsKey(id)) {
+            return CompletableFuture.completedFuture(Optional.of(savedControls.get(id)));
+        }
+
+        // TODO: DB GET
     }
 
     public List<Integer> getStafferControls(String stafferName) { // TODO: Capire lower case ecc ecc

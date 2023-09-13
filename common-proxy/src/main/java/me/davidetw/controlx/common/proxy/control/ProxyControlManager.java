@@ -7,6 +7,7 @@ import me.davidetw.controlx.common.plugin.ControlXPlugin;
 import me.davidetw.controlx.common.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.proxy.config.ProxyLanguage;
 import me.davidetw.controlx.common.proxy.control.model.SavedControl;
+import me.davidetw.controlx.common.proxy.database.SQLDatabase;
 import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 import me.davidetw.controlx.common.sender.ControlXSenderFactory;
@@ -20,6 +21,7 @@ public final class ProxyControlManager extends BaseControlManager {
 
     private final ControlXPlugin plugin;
     private final ProxyControlXBootstrap boostrap;
+    private final SQLDatabase database;
     private final ControlXSenderFactory<?> senderFactory;
 
     private final Map<Integer, SavedControl> savedControls;
@@ -31,6 +33,7 @@ public final class ProxyControlManager extends BaseControlManager {
     public ProxyControlManager(ProxyControlXPlugin plugin) {
         this.plugin = plugin;
         this.boostrap = plugin.getBoostrap();
+        this.database = plugin.getDatabase();
         this.senderFactory = plugin.getSenderFactory();
 
         this.savedControls = new HashMap<>();
@@ -62,13 +65,15 @@ public final class ProxyControlManager extends BaseControlManager {
             String stafferName = control.getStafferInfo().getPlayerName();
             int controlId = getNextControlId();
 
-            addSavedControl(controlId, SavedControl.createFromCurrentControl(control, timeFormatter.format(now)));
+            SavedControl savedControl = SavedControl.createFromCurrentControl(control, timeFormatter.format(now));
+
+            addSavedControl(controlId, savedControl);
 
             List<Integer> ids = getStafferControls(stafferName);
             ids.add(controlId);
 
             stafferControls.putIfAbsent(stafferName, ids);
-            // TODO: Save to db
+            database.saveControl(savedControl);
         }
 
         return -1;
@@ -115,7 +120,7 @@ public final class ProxyControlManager extends BaseControlManager {
             return CompletableFuture.completedFuture(Optional.of(savedControls.get(id)));
         }
 
-        // TODO: DB GET
+        return database.getControlFromId(id);
     }
 
     public List<Integer> getStafferControls(String stafferName) { // TODO: Capire lower case ecc ecc
@@ -134,17 +139,8 @@ public final class ProxyControlManager extends BaseControlManager {
         return hackerControls.keySet();
     }
 
-    public CompletableFuture<Map<String, Integer>> getStaffersTop() {
-        // TODO: Get from db abstract
-        return CompletableFuture.supplyAsync(() -> {
-            Map<String, Integer> map = new LinkedHashMap<>();
-
-            map.put("DavideTW", 5);
-            map.put("ABC", 5);
-            map.put("AlessioTW", 3);
-
-            return map;
-        });
+    public CompletableFuture<Map<String, Integer>> getStaffersTop() { // TODO: Get dal db sempre???
+        return database.getStaffersTop();
     }
 
 }

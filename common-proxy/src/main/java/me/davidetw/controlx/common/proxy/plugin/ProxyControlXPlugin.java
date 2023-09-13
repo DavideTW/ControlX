@@ -6,6 +6,8 @@ import me.davidetw.controlx.common.proxy.commands.ProxyCommandManager;
 import me.davidetw.controlx.common.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.proxy.config.ProxyLanguage;
 import me.davidetw.controlx.common.proxy.control.ProxyControlManager;
+import me.davidetw.controlx.common.proxy.database.MySQLDatabase;
+import me.davidetw.controlx.common.proxy.database.SQLDatabase;
 import me.davidetw.controlx.common.proxy.license.License;
 import me.davidetw.controlx.common.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 
@@ -17,6 +19,7 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
     private final ProxyControlXBootstrap bootstrap;
     private License license;
     private ProxyControlManager controlManager;
+    private SQLDatabase database; // TODO: Controllare dove andrebbe il db
 
     public ProxyControlXPlugin(ProxyControlXBootstrap bootstrap) {
         this.bootstrap = bootstrap;
@@ -36,6 +39,8 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
 
         controlManager = new ProxyControlManager(this);
         super.enable();
+
+        database = new MySQLDatabase();
     }
 
     @Override
@@ -79,6 +84,10 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
     @Override
     public ProxyControlManager getControlManager() {
         return controlManager;
+    }
+
+    public SQLDatabase getDatabase() {
+        return database;
     }
 
 }

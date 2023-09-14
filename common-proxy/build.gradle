@@ -9,6 +9,8 @@ repositories {
 dependencies {
     implementation project(':common')
 
+    implementation "com.zaxxer:HikariCP:5.0.1"
+
     compileOnly "net.kyori:adventure-api:4.13.0"
 }
 

@@ -40,7 +40,7 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
         controlManager = new ProxyControlManager(this);
         super.enable();
 
-        database = new MySQLDatabase();
+        database = new MySQLDatabase(bootstrap);
     }
 
     @Override

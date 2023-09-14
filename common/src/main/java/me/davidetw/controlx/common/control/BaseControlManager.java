@@ -41,4 +41,5 @@ public abstract class BaseControlManager implements ControlManager {
     public List<CurrentControl> getCurrentControls() {
         return new ArrayList<>(currentControls);
     }
+
 }

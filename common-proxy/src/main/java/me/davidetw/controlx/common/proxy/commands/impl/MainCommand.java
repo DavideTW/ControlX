@@ -31,7 +31,8 @@ public final class MainCommand extends AbstractControlXCommand {
                 new ReloadSubCommand(),
                 new ListSubCommand(plugin),
                 new TopSubCommand(plugin),
-                new StaffInfoCommand(plugin)
+                new StaffInfoCommand(plugin),
+                new PlayerInfoCommand(plugin)
         );
     }
 

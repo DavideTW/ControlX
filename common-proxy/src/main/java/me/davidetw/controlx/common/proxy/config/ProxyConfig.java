@@ -12,6 +12,12 @@ public interface ProxyConfig {
 
     ConfigValue<String> LICENSE = new StringConfigValue("license", "your-license");
 
+    ConfigValue<String> MYSQL_HOST = new StringConfigValue("database.MySQL.host", "localhost");
+    ConfigValue<String> MYSQL_DATABASE = new StringConfigValue("database.MySQL.database", "controlx");
+    ConfigValue<String> MYSQL_USERNAME = new StringConfigValue("database.MySQL.username", "username");
+    ConfigValue<String> MYSQL_PASSWORD = new StringConfigValue("database.MySQL.password", "password");
+    ConfigValue<Integer> MYSQL_PORT = new IntegerConfigValue("database.MySQL.port", 3306);
+
     ConfigValue<String> CONTROL_SERVER = new StringConfigValue("control.server", "DEFAULT");
     ConfigValue<Boolean> CONTROL_COMMANDS_DISABLED = new BooleanConfigValue("control.command.deny", true);
     ConfigValue<List<String>> CONTROL_ALIASES = new StringListConfigValue("control.command.alias", List.of("ss"));

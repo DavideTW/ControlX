@@ -96,16 +96,12 @@ public final class ProxyControlManager extends BaseControlManager {
             String stafferName = staffer.getPlayerName();
 
             senderFactory.wrap(stafferName).ifPresent(sender -> {
-                        boostrap.sendPlayerToServer(stafferName, staffer.getPlayerServer());
-
-                        sender.sendMessage(ProxyLanguage.PLAYER_SLOGGED.getValue()
-                                .replace("%hacker%", hackerName));
-                    }
-            );
+                boostrap.sendPlayerToServer(stafferName, staffer.getPlayerServer());
+                sender.sendMessage(ProxyLanguage.PLAYER_SLOGGED.getValue().replace("%hacker%", hackerName));
+            });
 
             ProxyConfig.CONTROL_DISCONNECT_COMMANDS.getValue().forEach(command ->
-                    boostrap.executeCommand(command
-                            .replace("%hacker%", hackerName))
+                    boostrap.executeCommand(command.replace("%hacker%", hackerName))
             );
 
             // TODO: capire come risolvere problema del ban sulla gui e ban allo slog...

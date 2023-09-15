@@ -9,15 +9,14 @@ import org.intellij.lang.annotations.Language;
 
 import javax.sql.DataSource;
 import java.sql.*;
-import java.util.Map;
-import java.util.Optional;
-import java.util.Properties;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Logger;
 
 public final class MySQLDatabase extends SQLDatabase {
 
-    private final ControlXBootstrap bootstrap;
+    private final DateTimeFormatter timeFormatter;
     private DataSource dataSource; // TODO: Dividre con provider?
 
     private final @Language("SQL")
@@ -25,7 +24,9 @@ public final class MySQLDatabase extends SQLDatabase {
             "CREATE TABLE IF NOT EXISTS controlx_player" +
             "(" +
             "    id                  INT                                     AUTO_INCREMENT," +
-            "    name                VARCHAR(30)                                   NOT NULL" +
+            "    name                VARCHAR(30)                        UNIQUE KEY NOT NULL," +
+            "" +
+            "    PRIMARY KEY (id)" +
             ");";
 
     private final @Language("SQL")
@@ -52,23 +53,60 @@ public final class MySQLDatabase extends SQLDatabase {
             ");";
 
     private final @Language("SQL")
-    String GET_CONTROL =
-            "SELECT *, " +
-            "staffer.name AS staffer, " +
-            "hacker.name AS hacker" +
-            "FROM controlx_control " +
-            "JOIN controlx_player AS staffer"  +
-            "   ON controlx_control.staffer = controlx_player.id " +
+    String GET_STAFFERS =
+            "SELECT name, control.id " +
+            "FROM controlx_control AS control " +
+            "JOIN controlx_player AS staffer " +
+            "   ON control.staffer = staffer.id;";
+
+    private final @Language("SQL")
+    String GET_HACKERS =
+            "SELECT name, control.id " +
+            "FROM controlx_control AS control " +
             "JOIN controlx_player AS hacker " +
-            "   ON controlx_control.hacker = controlx_player.id " +
-            "WHERE id = ?;";
+            "   ON control.hacker = hacker.id;";
+
+    private final @Language("SQL")
+    String GET_CONTROL =
+            "SELECT control.startdate, " +
+            "control.enddate, " +
+            "staffer.name AS staffer, " +
+            "hacker.name AS hacker " +
+            "FROM controlx_control as control " +
+            "JOIN controlx_player AS staffer"  +
+            "   ON control.staffer = staffer.id " +
+            "JOIN controlx_player AS hacker " +
+            "   ON control.hacker = hacker.id " +
+            "WHERE control.id = ? ";
 
     private final @Language("SQL")
     String GET_STAFFERS_TOP =
-            "";
+            "SELECT staffer.name as staffer, " +
+            "COUNT(*) AS count " +
+            "FROM controlx_control " +
+            "JOIN controlx_player AS staffer " +
+            "   ON controlx_control.staffer = staffer.id " +
+            "GROUP BY staffer.id " +
+            "ORDER BY count DESC " +
+            "LIMIT 10;";
+
+    private final @Language("SQL")
+    String INSERT_CONTROL =
+            "INSERT INTO controlx_player (name) VALUES (?)" +
+            "    ON DUPLICATE KEY UPDATE name = name;" +
+            "" +
+            "INSERT INTO controlx_player (name) VALUES (?)" +
+            "    ON DUPLICATE KEY UPDATE name = name;" +
+            "" +
+            "INSERT INTO controlx_control (staffer, hacker, startdate, enddate)" +
+            "VALUES(" +
+            "       (SELECT id FROM controlx_player WHERE name = ?)," +
+            "       (SELECT id FROM controlx_player WHERE name = ?)," +
+            "       ?, ?)";
 
     public MySQLDatabase(ControlXBootstrap bootstrap) {
-        this.bootstrap = bootstrap;
+        super(bootstrap);
+        this.timeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:m:ss");
     }
 
     @Override
@@ -131,9 +169,73 @@ public final class MySQLDatabase extends SQLDatabase {
     }
 
     @Override
+    public CompletableFuture<Map<String, List<Integer>>> getStaffers() {
+        return CompletableFuture.supplyAsync(() -> {
+            Map<String, List<Integer>> staffers = new HashMap<>();
+
+            try (Connection connection = getConnection(); PreparedStatement statement = connection.prepareStatement(GET_STAFFERS)) {
+
+                ResultSet resultSet = statement.executeQuery();
+                while (resultSet.next()) {
+                    String stafferName = resultSet.getString("name");
+                    int controlId = resultSet.getInt("id");
+
+                    List<Integer> ids = staffers.getOrDefault(stafferName, new ArrayList<>());
+                    ids.add(controlId);
+
+                    staffers.putIfAbsent(stafferName, ids);
+                }
+
+            } catch (SQLException e) {
+                bootstrap.sendException("Error while getting staffers from database: ", e);
+            }
+
+            return staffers;
+        });
+    } 
+    
+    @Override
+    public CompletableFuture<Map<String, List<Integer>>> getHackers() {
+        return CompletableFuture.supplyAsync(() -> {
+            Map<String, List<Integer>> hackers = new HashMap<>();
+
+            try (Connection connection = getConnection(); PreparedStatement statement = connection.prepareStatement(GET_HACKERS)) {
+
+                ResultSet resultSet = statement.executeQuery();
+                while (resultSet.next()) {
+                    String hackerName = resultSet.getString("name");
+                    int controlId = resultSet.getInt("id");
+
+                    List<Integer> ids = hackers.getOrDefault(hackerName, new ArrayList<>());
+                    ids.add(controlId);
+
+                    hackers.putIfAbsent(hackerName, ids);
+                }
+
+            } catch (SQLException e) {
+                bootstrap.sendException("Error while getting hackers from database: ", e);
+            }
+
+            return hackers;
+        });
+    }
+
+    @Override
     public void saveControl(SavedControl control) {
         CompletableFuture.runAsync(() -> {
+            try (Connection connection = getConnection(); PreparedStatement statement = connection.prepareStatement(INSERT_CONTROL)) {
 
+                statement.setString(1, control.getStafferName());
+                statement.setString(2, control.getPlayerName());
+                statement.setString(3, control.getStafferName());
+                statement.setString(4, control.getPlayerName());
+                statement.setString(5, control.getStartDate());
+                statement.setString(6, control.getEndDate());
+
+                statement.execute();
+            } catch (SQLException e) {
+                bootstrap.sendException("Error while inserting control: ", e);
+            }
         });
     }
 
@@ -153,7 +255,7 @@ public final class MySQLDatabase extends SQLDatabase {
                 }
 
             } catch (SQLException e) {
-                bootstrap.sendException("Error while getting control from database: ", e);
+                bootstrap.sendException(String.format("Error while getting control #%s from database: ", id), e);
             }
 
             return Optional.empty();
@@ -162,7 +264,26 @@ public final class MySQLDatabase extends SQLDatabase {
 
     @Override
     public CompletableFuture<Map<String, Integer>> getStaffersTop() {
-        return null;
+        return CompletableFuture.supplyAsync(() -> {
+
+            Map<String, Integer> top = new LinkedHashMap<>();
+
+            try (Connection connection = getConnection(); PreparedStatement statement = connection.prepareStatement(GET_STAFFERS_TOP)) {
+
+                ResultSet resultSet = statement.executeQuery();
+                while (resultSet.next()) {
+                    String stafferName = resultSet.getString("staffer");
+                    int count =  resultSet.getInt("count");
+
+                    top.put(stafferName, count);
+                }
+
+            } catch (SQLException e) {
+                bootstrap.sendException("Error while getting staffers top from database: ", e);
+            }
+
+            return top;
+        });
     }
 
     @Override

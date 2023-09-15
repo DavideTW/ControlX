@@ -37,8 +37,11 @@ public final class ProxyControlManager extends BaseControlManager {
         this.senderFactory = plugin.getSenderFactory();
 
         this.savedControls = new HashMap<>();
-        this.stafferControls = new TreeMap<>();
+        this.stafferControls = new HashMap<>();
         this.hackerControls = new HashMap<>();
+
+        database.getStaffers().thenAccept(stafferControls::putAll);
+        database.getHackers().thenAccept(hackerControls::putAll);
     }
 
     @Override
@@ -119,7 +122,7 @@ public final class ProxyControlManager extends BaseControlManager {
         return database.getControlFromId(id);
     }
 
-    public List<Integer> getStafferControls(String stafferName) { // TODO: Capire lower case ecc ecc
+    public List<Integer> getStafferControls(String stafferName) {
         return stafferControls.getOrDefault(stafferName, new ArrayList<>());
     }
 

@@ -27,7 +27,7 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
 
     @Override
     public final void load() {
-        getBoostrap().loadMetrics();
+        bootstrap.loadMetrics();
         license = new License(this);
 
         super.load();
@@ -37,15 +37,20 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
     public final void enable() {
         if (!license.checkLicense() || !license.checkInfo()) return;
 
+        database = new MySQLDatabase(bootstrap);
+
         controlManager = new ProxyControlManager(this);
         super.enable();
-
-        database = new MySQLDatabase(bootstrap);
     }
 
     @Override
     public final void disable() {
         super.disable();
+    }
+
+    @Override
+    public ProxyControlXBootstrap getBoostrap() {
+        return bootstrap;
     }
 
     @Override
@@ -77,16 +82,11 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
     }
 
     @Override
-    public ProxyControlXBootstrap getBoostrap() {
-        return bootstrap;
-    }
-
-    @Override
-    public ProxyControlManager getControlManager() {
+    public final ProxyControlManager getControlManager() {
         return controlManager;
     }
 
-    public SQLDatabase getDatabase() {
+    public final SQLDatabase getDatabase() {
         return database;
     }
 

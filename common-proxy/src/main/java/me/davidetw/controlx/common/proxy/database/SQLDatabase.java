@@ -1,20 +1,29 @@
 package me.davidetw.controlx.common.proxy.database;
 
+import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 import me.davidetw.controlx.common.proxy.control.model.SavedControl;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 public abstract class SQLDatabase {
 
-    public SQLDatabase() {
+    protected final ControlXBootstrap bootstrap;
+
+    public SQLDatabase(ControlXBootstrap bootstrap) {
+        this.bootstrap = bootstrap;
         init();
     }
 
     public abstract void init();
+
+    public abstract CompletableFuture<Map<String, List<Integer>>> getStaffers();
+
+    public abstract CompletableFuture<Map<String, List<Integer>>> getHackers();
 
     public abstract void saveControl(SavedControl control);
 

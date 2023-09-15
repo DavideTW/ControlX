@@ -11,10 +11,6 @@ blossom {
     replaceToken '@version@', project.version
 }
 
-shadowJar {
-    relocate 'net.kyori', 'me.davidetw.controlx.common.lib.kyori'
-}
-
 artifacts {
     archives shadowJar
 }

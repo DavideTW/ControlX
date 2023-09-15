@@ -2,12 +2,12 @@ package me.davidetw.controlx.common.proxy.database;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
+import me.davidetw.controlx.common.control.BaseControlManager;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 import me.davidetw.controlx.common.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.proxy.control.model.SavedControl;
 import org.intellij.lang.annotations.Language;
 
-import javax.sql.DataSource;
 import java.sql.*;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -17,7 +17,7 @@ import java.util.logging.Logger;
 public final class MySQLDatabase extends SQLDatabase {
 
     private final DateTimeFormatter timeFormatter;
-    private DataSource dataSource; // TODO: Dividre con provider?
+    private HikariDataSource dataSource; // TODO: Dividre con provider?
 
     private final @Language("SQL")
     String PLAYER_TABLE =
@@ -91,13 +91,11 @@ public final class MySQLDatabase extends SQLDatabase {
             "LIMIT 10;";
 
     private final @Language("SQL")
+    String INSERT_PLAYER =
+            "INSERT IGNORE INTO controlx_player (name) VALUES (?)";
+
+    private final @Language("SQL")
     String INSERT_CONTROL =
-            "INSERT INTO controlx_player (name) VALUES (?)" +
-            "    ON DUPLICATE KEY UPDATE name = name;" +
-            "" +
-            "INSERT INTO controlx_player (name) VALUES (?)" +
-            "    ON DUPLICATE KEY UPDATE name = name;" +
-            "" +
             "INSERT INTO controlx_control (staffer, hacker, startdate, enddate)" +
             "VALUES(" +
             "       (SELECT id FROM controlx_player WHERE name = ?)," +
@@ -221,21 +219,44 @@ public final class MySQLDatabase extends SQLDatabase {
     }
 
     @Override
-    public void saveControl(SavedControl control) {
-        CompletableFuture.runAsync(() -> {
-            try (Connection connection = getConnection(); PreparedStatement statement = connection.prepareStatement(INSERT_CONTROL)) {
+    public CompletableFuture<Integer> saveControl(SavedControl control, boolean saveStaffer, boolean saveHacker) {
+        String stafferName = control.getStafferName();
+        String playerName = control.getPlayerName();
 
-                statement.setString(1, control.getStafferName());
-                statement.setString(2, control.getPlayerName());
-                statement.setString(3, control.getStafferName());
-                statement.setString(4, control.getPlayerName());
-                statement.setString(5, control.getStartDate());
-                statement.setString(6, control.getEndDate());
+        String startDate = timeFormatter.format(BaseControlManager.FORMATTER.parse(control.getStartDate()));
+        String endDate = timeFormatter.format(BaseControlManager.FORMATTER.parse(control.getEndDate()));
 
-                statement.execute();
+        return CompletableFuture.supplyAsync(() -> {
+            try (Connection connection = getConnection();
+                 PreparedStatement playerStatement = connection.prepareStatement(INSERT_PLAYER);
+                 PreparedStatement controlStatement = connection.prepareStatement(INSERT_CONTROL, Statement.RETURN_GENERATED_KEYS)) {
+
+                if (saveStaffer) {
+                    playerStatement.setString(1, stafferName);
+                    playerStatement.addBatch();
+                }
+
+                if (saveHacker) {
+                    playerStatement.setString(1, playerName);
+                    playerStatement.addBatch();
+                }
+
+                if (saveHacker || saveStaffer) playerStatement.executeBatch();
+
+                controlStatement.setString(1, stafferName);
+                controlStatement.setString(2, playerName);
+                controlStatement.setString(3, startDate);
+                controlStatement.setString(4, endDate);
+                controlStatement.execute();
+
+                ResultSet resultSet = controlStatement.getGeneratedKeys();
+
+                if (resultSet.next()) return resultSet.getInt("insert_id");
             } catch (SQLException e) {
                 bootstrap.sendException("Error while inserting control: ", e);
             }
+
+            return -1;
         });
     }
 
@@ -289,6 +310,11 @@ public final class MySQLDatabase extends SQLDatabase {
     @Override
     protected Connection getConnection() throws SQLException {
         return dataSource.getConnection();
+    }
+
+    @Override
+    public void disable() {
+        dataSource.close();
     }
 
 }

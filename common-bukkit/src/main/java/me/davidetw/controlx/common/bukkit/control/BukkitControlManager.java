@@ -11,7 +11,7 @@ public final class BukkitControlManager extends BaseControlManager {
     @Override
     public void addCurrentControl(String stafferName, String playerName) {
         LocalDateTime now = LocalDateTime.now();
-        String time = timeFormatter.format(now);
+        String time = BaseControlManager.FORMATTER.format(now);
 
         currentControls.add(
                 new CurrentControl(

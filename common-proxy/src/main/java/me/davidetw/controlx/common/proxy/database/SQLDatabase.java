@@ -25,7 +25,7 @@ public abstract class SQLDatabase {
 
     public abstract CompletableFuture<Map<String, List<Integer>>> getHackers();
 
-    public abstract void saveControl(SavedControl control);
+    public abstract CompletableFuture<Integer> saveControl(SavedControl control, boolean saveStaffer, boolean saveHacker);
 
     public abstract CompletableFuture<Optional<SavedControl>> getControlFromId(int id);
 
@@ -33,4 +33,5 @@ public abstract class SQLDatabase {
 
     protected abstract Connection getConnection() throws SQLException;
 
+    public abstract void disable();
 }

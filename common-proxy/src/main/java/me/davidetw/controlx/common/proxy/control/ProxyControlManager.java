@@ -28,8 +28,6 @@ public final class ProxyControlManager extends BaseControlManager {
     private final Map<String, List<Integer>> stafferControls;
     private final Map<String, List<Integer>> hackerControls;
 
-    private int currentControlId;
-
     public ProxyControlManager(ProxyControlXPlugin plugin) {
         this.plugin = plugin;
         this.boostrap = plugin.getBoostrap();
@@ -47,7 +45,7 @@ public final class ProxyControlManager extends BaseControlManager {
     @Override
     public void addCurrentControl(String stafferName, String playerName) {
         LocalDateTime now = LocalDateTime.now();
-        String time = timeFormatter.format(now);
+        String time = BaseControlManager.FORMATTER.format(now);
 
         currentControls.add(
                 new CurrentControl(
@@ -66,30 +64,44 @@ public final class ProxyControlManager extends BaseControlManager {
             LocalDateTime now = LocalDateTime.now();
 
             String stafferName = control.getStafferInfo().getPlayerName();
-            int controlId = getNextControlId();
+            String hackerName = control.getPlayerInfo().getPlayerName();
 
-            SavedControl savedControl = SavedControl.createFromCurrentControl(control, timeFormatter.format(now));
+            SavedControl savedControl = SavedControl.createFromCurrentControl(control, BaseControlManager.FORMATTER.format(now));
 
-            addSavedControl(controlId, savedControl);
+            boolean saveStaffer = getStafferControls(stafferName).isEmpty();
+            boolean saveHacker = getPlayerControls(hackerName).isEmpty();
 
-            List<Integer> ids = getStafferControls(stafferName);
-            ids.add(controlId);
+            database.saveControl(savedControl, saveStaffer, saveHacker).thenAccept(id -> {
+                if (id == -1) return;
 
-            stafferControls.putIfAbsent(stafferName, ids);
-            database.saveControl(savedControl);
+                cacheSavedControl(id, savedControl);
+
+                addStafferControl(stafferName, id);
+                addHackerControl(hackerName, id);
+            });
         }
 
         return -1;
     }
 
-    private void addSavedControl(int key, SavedControl control) {
+    private void cacheSavedControl(int key, SavedControl control) {
         savedControls.put(key, control);
 
         plugin.getScheduler().laterAsync(() -> savedControls.remove(key), 5, TimeUnit.MINUTES);
     }
 
-    private int getNextControlId() {
-        return ++currentControlId;
+    private void addStafferControl(String stafferName, int id) {
+        List<Integer> controls = getStafferControls(stafferName);
+
+        controls.add(id);
+        stafferControls.putIfAbsent(stafferName, controls);
+    }
+
+    private void addHackerControl(String hackerName, int id) {
+        List<Integer> controls = getPlayerControls(hackerName);
+
+        controls.add(id);
+        hackerControls.putIfAbsent(hackerName, controls);
     }
 
     public void handleDisconnect(String hackerName) {

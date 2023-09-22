@@ -26,13 +26,13 @@ public final class MainCommand extends AbstractControlXCommand {
     }
 
     @Override
-    public List<ControlXCommand> getSubCommands() {
+    public List<ControlXCommand> getCommands() {
         return List.of(
                 new ReloadSubCommand(),
                 new ListSubCommand(plugin),
                 new TopSubCommand(plugin),
-                new StaffInfoCommand(plugin),
-                new PlayerInfoCommand(plugin)
+                new InfoCommand(plugin, "staffinfo"),
+                new InfoCommand(plugin, "playerinfo")
         );
     }
 

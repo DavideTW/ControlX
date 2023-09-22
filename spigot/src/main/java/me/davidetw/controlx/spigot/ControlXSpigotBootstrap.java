@@ -63,7 +63,7 @@ public final class ControlXSpigotBootstrap extends JavaPlugin implements Control
     }
 
     @Override
-    public void executeCommand(String command) {
+    public void executeConsoleCommand(String command) {
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
     }
 

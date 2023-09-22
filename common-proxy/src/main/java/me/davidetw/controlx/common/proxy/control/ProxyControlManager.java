@@ -3,6 +3,7 @@ package me.davidetw.controlx.common.proxy.control;
 import me.davidetw.controlx.common.control.BaseControlManager;
 import me.davidetw.controlx.common.control.model.ControlXPlayerInfo;
 import me.davidetw.controlx.common.control.model.CurrentControl;
+import me.davidetw.controlx.common.formatter.ControlXDateFormatter;
 import me.davidetw.controlx.common.plugin.ControlXPlugin;
 import me.davidetw.controlx.common.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.proxy.config.ProxyLanguage;
@@ -10,7 +11,6 @@ import me.davidetw.controlx.common.proxy.control.model.SavedControl;
 import me.davidetw.controlx.common.proxy.database.SQLDatabase;
 import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.proxy.plugin.bootstrap.ProxyControlXBootstrap;
-import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 
 import java.time.LocalDateTime;
 import java.util.*;
@@ -22,7 +22,6 @@ public final class ProxyControlManager extends BaseControlManager {
     private final ControlXPlugin plugin;
     private final ProxyControlXBootstrap boostrap;
     private final SQLDatabase database;
-    private final ControlXSenderFactory<?> senderFactory;
 
     private final Map<Integer, SavedControl> savedControls;
     private final Map<String, List<Integer>> stafferControls;
@@ -32,7 +31,6 @@ public final class ProxyControlManager extends BaseControlManager {
         this.plugin = plugin;
         this.boostrap = plugin.getBoostrap();
         this.database = plugin.getDatabase();
-        this.senderFactory = plugin.getSenderFactory();
 
         this.savedControls = new HashMap<>();
         this.stafferControls = new HashMap<>();
@@ -44,8 +42,7 @@ public final class ProxyControlManager extends BaseControlManager {
 
     @Override
     public void addCurrentControl(String stafferName, String playerName) {
-        LocalDateTime now = LocalDateTime.now();
-        String time = BaseControlManager.FORMATTER.format(now);
+        String time = ControlXDateFormatter.getNowDate();
 
         currentControls.add(
                 new CurrentControl(
@@ -61,12 +58,10 @@ public final class ProxyControlManager extends BaseControlManager {
         removeCurrentControl(control);
 
         if (ProxyConfig.SAVE_CONTROL_INFO.getValue()) {
-            LocalDateTime now = LocalDateTime.now();
-
             String stafferName = control.getStafferInfo().getPlayerName();
             String hackerName = control.getPlayerInfo().getPlayerName();
 
-            SavedControl savedControl = SavedControl.createFromCurrentControl(control, BaseControlManager.FORMATTER.format(now));
+            SavedControl savedControl = SavedControl.createFromCurrentControl(control, ControlXDateFormatter.getNowDate());
 
             boolean saveStaffer = getStafferControls(stafferName).isEmpty();
             boolean saveHacker = getPlayerControls(hackerName).isEmpty();
@@ -110,13 +105,13 @@ public final class ProxyControlManager extends BaseControlManager {
             ControlXPlayerInfo staffer = control.getStafferInfo();
             String stafferName = staffer.getPlayerName();
 
-            senderFactory.wrap(stafferName).ifPresent(sender -> {
+            plugin.getSenderFactory().wrap(stafferName).ifPresent(sender -> {
                 boostrap.sendPlayerToServer(stafferName, staffer.getPlayerServer());
                 sender.sendMessage(ProxyLanguage.PLAYER_SLOGGED.getValue().replace("%hacker%", hackerName));
             });
 
             ProxyConfig.CONTROL_DISCONNECT_COMMANDS.getValue().forEach(command ->
-                    boostrap.executeCommand(command.replace("%hacker%", hackerName))
+                    boostrap.executeConsoleCommand(command.replace("%hacker%", hackerName))
             );
 
             // TODO: capire come risolvere problema del ban sulla gui e ban allo slog...
@@ -131,7 +126,10 @@ public final class ProxyControlManager extends BaseControlManager {
             return CompletableFuture.completedFuture(Optional.of(savedControls.get(id)));
         }
 
-        return database.getControlFromId(id);
+        CompletableFuture<Optional<SavedControl>> controlFuture = database.getControlFromId(id);
+        controlFuture.thenAccept(savedControl -> savedControl.ifPresent(control -> cacheSavedControl(id, control)));
+
+        return controlFuture;
     }
 
     public List<Integer> getStafferControls(String stafferName) {

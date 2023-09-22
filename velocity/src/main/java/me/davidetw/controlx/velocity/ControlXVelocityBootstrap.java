@@ -121,7 +121,7 @@ public final class ControlXVelocityBootstrap implements ProxyControlXBootstrap {
     }
 
     @Override
-    public void executeCommand(String command) {
+    public void executeConsoleCommand(String command) {
         ProxyServer proxy = getProxy();
 
         proxy.getCommandManager().executeImmediatelyAsync(proxy.getConsoleCommandSource(), command);

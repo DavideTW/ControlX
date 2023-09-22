@@ -5,15 +5,15 @@ import com.google.common.io.ByteStreams;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.connection.PluginMessageEvent;
 import com.velocitypowered.api.proxy.ServerConnection;
-import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
+import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.velocity.ControlXVelocityPlugin;
 
 public final class VelocityPluginMessageListener {
 
-    private final ControlXBootstrap bootstrap;
+    private final ProxyControlXPlugin plugin;
 
     public VelocityPluginMessageListener(ControlXVelocityPlugin plugin) {
-        this.bootstrap = plugin.getBoostrap();
+        this.plugin = plugin;
     }
 
     @Subscribe
@@ -27,7 +27,9 @@ public final class VelocityPluginMessageListener {
 
         String message = in.readUTF();
 
-        bootstrap.executeCommand(message);
+        plugin.getControlManager();
+
+        plugin.getBoostrap().executeConsoleCommand(message);
     }
 
 }

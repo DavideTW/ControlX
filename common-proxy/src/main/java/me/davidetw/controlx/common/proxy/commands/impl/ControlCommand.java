@@ -150,7 +150,7 @@ public final class ControlCommand extends AbstractControlXCommand {
     }
 
     @Override
-    public List<CommandArgument> getCommandArguments() {
+    public List<CommandArgument> getArguments() {
         return List.of(
                 new OnlinePlayerCommandArgument(
                         plugin.getBoostrap(),

@@ -47,6 +47,7 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
     protected void setupManagers() {
         this.senderFactory = new SpigotSenderFactory(this);
         this.pluginScheduler = new SpigotPluginScheduler(this);
+
         this.locationManager = new SpigotLocationManager(this);
         this.guiManager = new SpigotGuiManager(this);
     }

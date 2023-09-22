@@ -9,8 +9,6 @@ import java.util.Optional;
 
 public abstract class BaseControlManager implements ControlManager {
 
-    public static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
-
     protected final List<CurrentControl> currentControls;
 
     public BaseControlManager() {

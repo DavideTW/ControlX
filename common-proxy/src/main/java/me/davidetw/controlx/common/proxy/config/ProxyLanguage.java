@@ -23,6 +23,7 @@ public interface ProxyLanguage {
     ConfigValue<String> CANNOT_CONTROL_YOURSELF = new StringConfigValue("error.cannot-control-yourself", "%prefix%&cNon puoi controllare te stesso!");
     ConfigValue<String> ONLY_ONE_CONTROL = new StringConfigValue("error.only-one-control", "%prefix%&cSei gia'' in un controllo con &4%hacker%&e! Finisci prima quel controllo!");
     ConfigValue<String> CANT_COMMAND_IN_CONTROL = new StringConfigValue("error.not-in-control", "%prefix%&cNon puoi usare comandi in controllo!");
+    ConfigValue<String> WRONG_INDEX_NUMBER = new StringConfigValue("error.wrong-index-number", "%prefix%&cIl numero %num% non risulta un indice valido!");
 
     ConfigValue<String> PLAYER_NOT_ONLINE = new StringConfigValue("player.not-exist", "%prefix%&eIl player &c%name%&e non e' online!");
     ConfigValue<String> PLAYER_NOT_FOUND = new StringConfigValue("player.not-found", "%prefix%&eIl player &c%name%&e non e' stato trovato!");
@@ -60,7 +61,7 @@ public interface ProxyLanguage {
     );
     ConfigValue<String> TOP_STAFFER = new StringConfigValue("top.staffer", "     &e%pos%° &7| &b%staffer% &7- &a%amount%&b");
 
-    ConfigValue<List<String>> INFO_STAFFER_CONTROL = new StringListConfigValue(
+    ConfigValue<List<String>> INFO_STAFFER_CONTROLS = new StringListConfigValue(
             "info.staffer-control",
             List.of(
                     "&7&m|+--------------|+&r &e&lSTAFFER &b&lINFO &7&m+|--------------+|",
@@ -68,14 +69,30 @@ public interface ProxyLanguage {
                     " • &dStaffer &7» &9&n%name%",
                     "",
                     " • &5Controls &7» &d%num%",
-                    " • &5First control &7» &d%data-first%",
-                    " • &5Last control &7» &d%data-last%",
+                    " • &5First control &7» &d%data-first% (%diff-date-first%)",
+                    " • &5Last control &7» &d%data-last% (%diff-date-last%)",
                     "",
                     "&7&m|+--------------|+&r &e&lSTAFFER &b&lINFO &7&m+|--------------+|"
             )
     );
 
-    ConfigValue<List<String>> INFO_PLAYER_CONTROL = new StringListConfigValue(
+    ConfigValue<List<String>> INFO_CONTROL = new StringListConfigValue(
+            "info.control",
+            List.of(
+                    "&7&m|+--------------|+&r &e&lCONTROL &b&lINFO &7&m+|--------------+|",
+                    "",
+                    " • &dPlayer &7» &9%name%",
+                    " • &dControl number &7» &b%num%",
+                    "",
+                    " • &5Staffer &7» &d%staffer%",
+                    " • &5Date start &7» &d%data-start% (%diff-date-last%)",
+                    " • &5Date end &7» &d%data-end% (%diff-date-last%)",
+                    "",
+                    "&7&m|+--------------|+&r &e&lCONTROL &b&lINFO &7&m+|--------------+|"
+            )
+    );
+
+    ConfigValue<List<String>> INFO_PLAYER_CONTROLS = new StringListConfigValue(
             "info.player-control",
             List.of(
                     "&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|",
@@ -83,8 +100,8 @@ public interface ProxyLanguage {
                     " • &dPlayer &7» &9&n%name%",
                     "",
                     " • &5Controls &7» &d%num%",
-                    " • &5First control &7» &d%data-first%",
-                    " • &5Last control &7» &d%data-last%",
+                    " • &5First control &7» &d%data-first% (%diff-date-first%)",
+                    " • &5Last control &7» &d%data-last% (%diff-date-last%)",
                     "",
                     "&7&m|+--------------|+&r &e&lSTAFFER &b&lINFO &7&m+|--------------+|"
             )

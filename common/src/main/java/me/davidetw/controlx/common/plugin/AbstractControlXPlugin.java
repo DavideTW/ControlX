@@ -34,8 +34,6 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
     }
 
     public void disable() {
-        // fileManager.disable(); // TODO: salvataggio informazioni su file, controlli, count ecc
-
         sendInfo();
     }
 

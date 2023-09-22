@@ -38,7 +38,7 @@ public final class RemoveSubCommand extends AbstractControlXCommand {
     }
 
     @Override
-    public List<CommandArgument> getCommandArguments() {
+    public List<CommandArgument> getArguments() {
         return List.of(new PositiveIntegerCommandArgument(true, (sender, arg) -> {
             String message = BukkitLanguage.NOT_A_NUMBER.getValue()
                     .replace("%string%", arg);

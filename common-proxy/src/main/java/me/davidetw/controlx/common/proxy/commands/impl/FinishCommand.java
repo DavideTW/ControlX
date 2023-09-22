@@ -108,7 +108,7 @@ public final class FinishCommand extends AbstractControlXCommand {
     }
 
     @Override
-    public List<CommandArgument> getCommandArguments() {
+    public List<CommandArgument> getArguments() {
         return List.of(
                 new OnlinePlayerCommandArgument(
                         boostrap,

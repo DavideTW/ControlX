@@ -2,21 +2,19 @@ package me.davidetw.controlx.common.proxy.database;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
-import me.davidetw.controlx.common.control.BaseControlManager;
+import me.davidetw.controlx.common.formatter.ControlXDateFormatter;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 import me.davidetw.controlx.common.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.proxy.control.model.SavedControl;
 import org.intellij.lang.annotations.Language;
 
 import java.sql.*;
-import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Logger;
 
 public final class MySQLDatabase extends SQLDatabase {
 
-    private final DateTimeFormatter timeFormatter;
     private HikariDataSource dataSource; // TODO: Dividre con provider?
 
     private final @Language("SQL")
@@ -73,7 +71,7 @@ public final class MySQLDatabase extends SQLDatabase {
             "staffer.name AS staffer, " +
             "hacker.name AS hacker " +
             "FROM controlx_control as control " +
-            "JOIN controlx_player AS staffer"  +
+            "JOIN controlx_player AS staffer" +
             "   ON control.staffer = staffer.id " +
             "JOIN controlx_player AS hacker " +
             "   ON control.hacker = hacker.id " +
@@ -104,7 +102,6 @@ public final class MySQLDatabase extends SQLDatabase {
 
     public MySQLDatabase(ControlXBootstrap bootstrap) {
         super(bootstrap);
-        this.timeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:m:ss");
     }
 
     @Override
@@ -190,8 +187,8 @@ public final class MySQLDatabase extends SQLDatabase {
 
             return staffers;
         });
-    } 
-    
+    }
+
     @Override
     public CompletableFuture<Map<String, List<Integer>>> getHackers() {
         return CompletableFuture.supplyAsync(() -> {
@@ -223,8 +220,8 @@ public final class MySQLDatabase extends SQLDatabase {
         String stafferName = control.getStafferName();
         String playerName = control.getPlayerName();
 
-        String startDate = timeFormatter.format(BaseControlManager.FORMATTER.parse(control.getStartDate()));
-        String endDate = timeFormatter.format(BaseControlManager.FORMATTER.parse(control.getEndDate()));
+        String startDate = ControlXDateFormatter.convertToDBDate(control.getStartDate());
+        String endDate =  ControlXDateFormatter.convertToDBDate(control.getEndDate());
 
         return CompletableFuture.supplyAsync(() -> {
             try (Connection connection = getConnection();
@@ -265,12 +262,17 @@ public final class MySQLDatabase extends SQLDatabase {
         return CompletableFuture.supplyAsync(() -> {
             try (Connection connection = getConnection(); PreparedStatement statement = connection.prepareStatement(GET_CONTROL)) {
 
+                statement.setInt(1, id);
+
                 ResultSet resultSet = statement.executeQuery();
                 if (resultSet.next()) {
                     String stafferName = resultSet.getString("staffer");
                     String hackerName = resultSet.getString("hacker");
-                    String startDate = resultSet.getTimestamp("startdate").toString();
-                    String endDate = resultSet.getTimestamp("enddate").toString();
+                    String startDate = resultSet.getString("startdate").replace(".0", "");
+                    String endDate = resultSet.getString("enddate").replace(".0", "");
+
+                    startDate = ControlXDateFormatter.convertToControlsDate(startDate);
+                    endDate = ControlXDateFormatter.convertToControlsDate(endDate);
 
                     return Optional.of(new SavedControl(stafferName, hackerName, startDate, endDate));
                 }
@@ -294,7 +296,7 @@ public final class MySQLDatabase extends SQLDatabase {
                 ResultSet resultSet = statement.executeQuery();
                 while (resultSet.next()) {
                     String stafferName = resultSet.getString("staffer");
-                    int count =  resultSet.getInt("count");
+                    int count = resultSet.getInt("count");
 
                     top.put(stafferName, count);
                 }

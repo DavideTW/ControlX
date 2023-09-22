@@ -50,7 +50,7 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
             return;
         }
 
-        List<CommandArgument> arguments = command.getCommandArguments();
+        List<CommandArgument> arguments = command.getArguments(args);
         int requiredArgumentsSize = (int) arguments.stream()
                 .filter(CommandArgument::isRequired)
                 .count();
@@ -85,7 +85,7 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
 
         String subCommandName = (args.length <= subCommandIndex) ? "" : args[subCommandIndex];
 
-        command.getSubCommands()
+        command.getCommands()
                 .stream()
                 .filter(cmd -> cmd.getName().equals(subCommandName))
                 .findFirst()
@@ -114,7 +114,7 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
     private void sendCommandHelp(ControlXSender sender, ControlXCommand command, String previousHelp) {
         Optional<String> permission = command.getPermission();
 
-        String currentUsage = (previousHelp.isEmpty()) ? "§d/" + command.getUsage() : previousHelp + " " + command.getUsage();
+        String currentUsage = (previousHelp.isEmpty()) ? "§d/" + command.getUsage() : previousHelp + command.getUsage();
 
         if (permission.isEmpty() || sender.hasPermission(permission.get())) {
             Component helpComponent = Component.text(
@@ -134,7 +134,7 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
                 );
         }
 
-        command.getSubCommands().forEach(subCommand -> sendCommandHelp(sender, subCommand, currentUsage));
+        command.getCommands().forEach(subCommand -> sendCommandHelp(sender, subCommand, currentUsage));
     }
 
 }

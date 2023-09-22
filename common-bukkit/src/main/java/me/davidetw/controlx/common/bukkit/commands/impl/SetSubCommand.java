@@ -41,7 +41,7 @@ public final class SetSubCommand extends AbstractControlXCommand {
     }
 
     @Override
-    public List<CommandArgument> getCommandArguments() {
+    public List<CommandArgument> getArguments() {
         return List.of(
                 new LiteralCommandArgument(true, List.of("hacker", "staffer"), (sender, arg) -> commandManager.sendHelpMenu(sender)),
                 new PositiveIntegerCommandArgument(false, (sender, arg) -> {

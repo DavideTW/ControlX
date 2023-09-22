@@ -22,16 +22,20 @@ public interface ControlXCommand {
 
     boolean isOnlyPlayer();
 
-    List<ControlXCommand> getSubCommands();
+    List<ControlXCommand> getCommands();
 
     default boolean hasSubCommands() {
-        return !getSubCommands().isEmpty();
+        return !getCommands().isEmpty();
     }
 
-    List<CommandArgument> getCommandArguments();
+    List<CommandArgument> getArguments();
+
+    default List<CommandArgument> getArguments(String[] args){
+        return getArguments();
+    }
 
     default boolean hasArguments() {
-        return !getCommandArguments().isEmpty();
+        return !getArguments(new String[0]).isEmpty();
     }
 
     //TODO: TabComplete get

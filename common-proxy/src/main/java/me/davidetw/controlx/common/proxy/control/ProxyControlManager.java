@@ -33,9 +33,13 @@ public final class ProxyControlManager extends BaseControlManager {
         this.savedControls = new HashMap<>();
         this.stafferControls = new HashMap<>();
         this.hackerControls = new HashMap<>();
+    }
 
-        database.getStaffers().thenAccept(stafferControls::putAll);
-        database.getHackers().thenAccept(hackerControls::putAll);
+    public void load() {
+        plugin.getScheduler().later(() -> {
+            database.getStaffers().thenAccept(stafferControls::putAll);
+            database.getHackers().thenAccept(hackerControls::putAll);
+        }, 1, TimeUnit.SECONDS);
     }
 
     @Override

@@ -15,10 +15,6 @@ public abstract class AbstractControlXCommand implements ControlXCommand {
     private final String description;
     private final boolean onlyPlayer;
 
-    public AbstractControlXCommand(String name, String description, boolean onlyPlayer) {
-        this(name, null, "", description, onlyPlayer, new ArrayList<>());
-    }
-
     public AbstractControlXCommand(String name, String usage, String description, boolean onlyPlayer) {
         this(name, null, usage, description, onlyPlayer, new ArrayList<>());
     }

@@ -38,9 +38,11 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
         if (!license.checkLicense() || !license.checkInfo()) return; //TODO: RIVEDERE PER OFFUSCATORE
 
         database = new MySQLDatabase(bootstrap);
-
         controlManager = new ProxyControlManager(this);
+
         super.enable();
+
+        controlManager.load();
     }
 
     @Override

@@ -14,6 +14,10 @@ public interface ControlXCommand {
 
     Optional<String> getPermission();
 
+    default boolean hasPermission(ControlXSender sender) {
+        return getPermission().isEmpty() || sender.hasPermission(getPermission().get());
+    }
+
     List<String> getAliases();
 
     String getUsage();
@@ -23,6 +27,13 @@ public interface ControlXCommand {
     boolean isOnlyPlayer();
 
     List<ControlXCommand> getCommands();
+
+    default Optional<ControlXCommand> getCommandByName(String commandName) {
+        return getCommands()
+                .stream()
+                .filter(cmd -> cmd.getName().equals(commandName))
+                .findFirst();
+    }
 
     default boolean hasSubCommands() {
         return !getCommands().isEmpty();

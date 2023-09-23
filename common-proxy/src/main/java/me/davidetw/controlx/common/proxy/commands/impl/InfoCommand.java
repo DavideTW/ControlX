@@ -119,7 +119,7 @@ public final class InfoCommand extends AbstractControlXCommand {
 
     @Override
     public List<CommandArgument> getArguments(String[] currentArgs) {
-        String playerName = currentArgs[1];
+        String playerName = currentArgs.length > 1 ? currentArgs[1] : "";
 
         List<Integer> controls = isStaffer ?
                 controlManager.getStafferControls(playerName) :

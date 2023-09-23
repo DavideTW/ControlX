@@ -8,9 +8,8 @@ import me.davidetw.controlx.common.sender.ControlXSender;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent.Action;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
+import java.util.stream.Collectors;
 
 import static net.kyori.adventure.text.Component.text;
 import static net.kyori.adventure.text.event.ClickEvent.clickEvent;
@@ -32,17 +31,33 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
 
     public abstract List<ControlXCommand> getCommands();
 
-    public final void handleCommand(String commandName, ControlXSender sender, String[] args) {
-        ControlXCommand command = commands
-                .stream()
-                .filter(cmd -> cmd.getName().equals(commandName))
-                .findFirst()
-                .orElse(null);
-
-        handleCommand(command, sender, args, 0);
+    public final List<String> handleTabComplete(String commandName, ControlXSender sender, String[] args) {
+        return handleTabComplete(getCommandByName(commandName), sender, args, 0);
     }
 
-    private void handleCommand(ControlXCommand command, ControlXSender sender, String[] args, int subCommandIndex) {
+    public final List<String> handleTabComplete(ControlXCommand command, ControlXSender sender, String[] args, int depth) {
+        if (command == null) {
+            // TODO: Aggiungere clickevent su link discord
+            // TODO: Aggiungere informazioni errore? -> Metodo nel boostrap per segnalare sti errori, con codice, link discord  ecc
+            sender.sendMessage("§cInternal error while finding this command. Contact the support (discord.tw-project.it).");
+            return new ArrayList<>();
+        }
+
+        String subCommandName = (args.length <= depth) ? "" : args[depth];
+
+        return command.getCommands()
+                .stream()
+                .filter(subCommand -> subCommand.hasPermission(sender))
+                .map(ControlXCommand::getName)
+                .filter(name -> name.startsWith(subCommandName))
+                .collect(Collectors.toList());
+    }
+
+    public final void handleCommand(String commandName, ControlXSender sender, String[] args) {
+        handleCommand(getCommandByName(commandName), sender, args, 0);
+    }
+
+    private void handleCommand(ControlXCommand command, ControlXSender sender, String[] args, int depth) {
         if (command == null) {
             // TODO: Aggiungere clickevent su link discord
             // TODO: Aggiungere informazioni errore? -> Metodo nel boostrap per segnalare sti errori, con codice, link discord  ecc
@@ -55,10 +70,8 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
                 .filter(CommandArgument::isRequired)
                 .count();
 
-        if (args.length >= requiredArgumentsSize + subCommandIndex && args.length <= arguments.size() + subCommandIndex) {
-            Optional<String> permissionOptional = command.getPermission();
-
-            if (permissionOptional.isPresent() && !sender.hasPermission(permissionOptional.get())) {
+        if (args.length >= requiredArgumentsSize + depth && args.length <= arguments.size() + depth) {
+            if (!command.hasPermission(sender)) {
                 sender.sendMessage(plugin.getNoPermissionMessage());
                 return;
             }
@@ -70,9 +83,9 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
 
             for (int i = 0; i < arguments.size(); i++) {
                 CommandArgument arg = arguments.get(i);
-                if (subCommandIndex + i >= args.length) break;
+                if (depth + i >= args.length) break;
 
-                String currentArg = args[subCommandIndex + i];
+                String currentArg = args[depth + i];
                 if (arg.validate(currentArg)) continue;
 
                 arg.onFailure().accept(sender, currentArg);
@@ -83,14 +96,11 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
             return;
         }
 
-        String subCommandName = (args.length <= subCommandIndex) ? "" : args[subCommandIndex];
+        String subCommandName = (args.length <= depth) ? "" : args[depth];
 
-        command.getCommands()
-                .stream()
-                .filter(cmd -> cmd.getName().equals(subCommandName))
-                .findFirst()
+        command.getCommandByName(subCommandName)
                 .ifPresentOrElse(
-                        cmd -> handleCommand(cmd, sender, args, subCommandIndex + 1),
+                        cmd -> handleCommand(cmd, sender, args, depth + 1),
                         () -> sendHelpMenu(sender)
                 );
     }
@@ -112,11 +122,9 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
     }
 
     private void sendCommandHelp(ControlXSender sender, ControlXCommand command, String previousHelp) {
-        Optional<String> permission = command.getPermission();
-
         String currentUsage = (previousHelp.isEmpty()) ? "§d/" + command.getUsage() : previousHelp + command.getUsage();
 
-        if (permission.isEmpty() || sender.hasPermission(permission.get())) {
+        if (command.hasPermission(sender)) {
             Component helpComponent = Component.text(
                     "  " + currentUsage + " §8- " + command.getDescription()
             );
@@ -135,6 +143,14 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
         }
 
         command.getCommands().forEach(subCommand -> sendCommandHelp(sender, subCommand, currentUsage));
+    }
+
+    private ControlXCommand getCommandByName(String commandName) {
+        return commands
+                .stream()
+                .filter(cmd -> cmd.getName().equals(commandName))
+                .findFirst()
+                .orElse(null);
     }
 
 }

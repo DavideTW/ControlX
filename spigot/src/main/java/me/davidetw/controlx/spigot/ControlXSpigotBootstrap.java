@@ -1,11 +1,9 @@
 package me.davidetw.controlx.spigot;
 
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
-import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.PluginDescriptionFile;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
@@ -31,13 +29,6 @@ public final class ControlXSpigotBootstrap extends JavaPlugin implements Control
     @Override
     public void onDisable() {
         plugin.disable();
-    }
-
-    @Override
-    public ControlXPluginDescription getControlXDescription() {
-        PluginDescriptionFile description = getDescription();
-
-        return new ControlXPluginDescription(description.getName(), description.getVersion());
     }
 
     @Override

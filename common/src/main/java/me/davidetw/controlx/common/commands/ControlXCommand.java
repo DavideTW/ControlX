@@ -14,7 +14,7 @@ public interface ControlXCommand {
 
     Optional<String> getPermission();
 
-    List<String> getAliases(); // TODO: Spostare solo nell'interface command e saparare i subcommand?
+    List<String> getAliases();
 
     String getUsage();
 

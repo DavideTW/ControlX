@@ -64,8 +64,8 @@ public final class InfoCommand extends AbstractControlXCommand {
 
                 SavedControl lastControl = optionalLastControl.get();
 
-                String firstDate = firstControl.getEndDate();
-                String lastDate = lastControl.getEndDate();
+                long firstDate = firstControl.getEndDate();
+                long lastDate = lastControl.getEndDate();
 
                 String diffFirstDate = ControlXDateFormatter.getDiffDate(firstDate);
                 String diffLastDate = ControlXDateFormatter.getDiffDate(lastDate);
@@ -78,8 +78,8 @@ public final class InfoCommand extends AbstractControlXCommand {
                         .forEach(message -> sender.sendMessage(message
                                 .replace("%name%", playerName)
                                 .replace("%num%", String.valueOf(controls.size()))
-                                .replace("%data-first%", firstDate)
-                                .replace("%data-last%", lastDate)
+                                .replace("%data-first%", ControlXDateFormatter.formatDate(firstDate))
+                                .replace("%data-last%", ControlXDateFormatter.formatDate(lastDate))
                                 .replace("%diff-date-first%", diffFirstDate)
                                 .replace("%diff-date-last%", diffLastDate)));
             });
@@ -102,21 +102,18 @@ public final class InfoCommand extends AbstractControlXCommand {
 
             SavedControl control = optionalControl.get();
 
-            String startDate = control.getEndDate();
-            String endDate = control.getEndDate();
-
-            String diffStartDate = ControlXDateFormatter.getDiffDate(startDate);
-            String diffEndDate = ControlXDateFormatter.getDiffDate(endDate);
+            long startDate = control.getStartDate();
+            long endDate = control.getEndDate();
 
             ProxyLanguage.INFO_CONTROL.getValue()
                     .forEach(message -> sender.sendMessage(message
                             .replace("%name%", control.getPlayerName())
                             .replace("%num%", String.valueOf(controlId))
                             .replace("%staffer%", control.getStafferName())
-                            .replace("%data-start%", startDate)
-                            .replace("%data-end%", endDate)
-                            .replace("%diff-date-first%", diffStartDate)
-                            .replace("%diff-date-last%", diffEndDate)));
+                            .replace("%data-start%", ControlXDateFormatter.formatDate(startDate))
+                            .replace("%data-end%", ControlXDateFormatter.formatDate(endDate))
+                            .replace("%diff-date-first%", ControlXDateFormatter.getDiffDate(startDate))
+                            .replace("%diff-date-last%", ControlXDateFormatter.getDiffDate(endDate))));
         });
     }
 

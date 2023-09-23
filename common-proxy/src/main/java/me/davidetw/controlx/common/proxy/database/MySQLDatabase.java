@@ -2,7 +2,6 @@ package me.davidetw.controlx.common.proxy.database;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
-import me.davidetw.controlx.common.formatter.ControlXDateFormatter;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 import me.davidetw.controlx.common.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.proxy.control.model.SavedControl;
@@ -34,8 +33,8 @@ public final class MySQLDatabase extends SQLDatabase {
             "    id                  INT                                     AUTO_INCREMENT," +
             "    staffer             INT                                           NOT NULL," +
             "    hacker              INT                                           NOT NULL," +
-            "    startdate           DATETIME                                      NOT NULL," +
-            "    enddate             DATETIME                                      NOT NULL," +
+            "    start_date           BIGINT                                        NOT NULL," +
+            "    end_date             BIGINT                                        NOT NULL," +
             "" +
             "    PRIMARY KEY (id)," +
             "" +
@@ -220,9 +219,6 @@ public final class MySQLDatabase extends SQLDatabase {
         String stafferName = control.getStafferName();
         String playerName = control.getPlayerName();
 
-        String startDate = ControlXDateFormatter.convertToDBDate(control.getStartDate());
-        String endDate =  ControlXDateFormatter.convertToDBDate(control.getEndDate());
-
         return CompletableFuture.supplyAsync(() -> {
             try (Connection connection = getConnection();
                  PreparedStatement playerStatement = connection.prepareStatement(INSERT_PLAYER);
@@ -242,8 +238,8 @@ public final class MySQLDatabase extends SQLDatabase {
 
                 controlStatement.setString(1, stafferName);
                 controlStatement.setString(2, playerName);
-                controlStatement.setString(3, startDate);
-                controlStatement.setString(4, endDate);
+                controlStatement.setLong(3, control.getStartDate());
+                controlStatement.setLong(4, control.getStartDate());
                 controlStatement.execute();
 
                 ResultSet resultSet = controlStatement.getGeneratedKeys();
@@ -268,13 +264,15 @@ public final class MySQLDatabase extends SQLDatabase {
                 if (resultSet.next()) {
                     String stafferName = resultSet.getString("staffer");
                     String hackerName = resultSet.getString("hacker");
-                    String startDate = resultSet.getString("startdate").replace(".0", "");
-                    String endDate = resultSet.getString("enddate").replace(".0", "");
+                    long startDate = resultSet.getLong("start_date");
+                    long endDate = resultSet.getLong("end_date");
 
-                    startDate = ControlXDateFormatter.convertToControlsDate(startDate);
-                    endDate = ControlXDateFormatter.convertToControlsDate(endDate);
-
-                    return Optional.of(new SavedControl(stafferName, hackerName, startDate, endDate));
+                    return Optional.of(new SavedControl(
+                            stafferName,
+                            hackerName,
+                            startDate,
+                            endDate
+                    ));
                 }
 
             } catch (SQLException e) {

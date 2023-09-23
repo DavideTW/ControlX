@@ -4,9 +4,9 @@ public final class CurrentControl {
 
     private final ControlXPlayerInfo stafferInfo;
     private final ControlXPlayerInfo playerInfo;
-    private final String startDate;
+    private final long startDate;
 
-    public CurrentControl(ControlXPlayerInfo stafferInfo, ControlXPlayerInfo playerInfo, String startDate) {
+    public CurrentControl(ControlXPlayerInfo stafferInfo, ControlXPlayerInfo playerInfo, long startDate) {
         this.stafferInfo = stafferInfo;
         this.playerInfo = playerInfo;
         this.startDate = startDate;
@@ -20,7 +20,7 @@ public final class CurrentControl {
         return playerInfo;
     }
 
-    public String getStartDate() {
+    public long getStartDate() {
         return startDate;
     }
 

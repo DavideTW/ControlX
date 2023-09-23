@@ -9,13 +9,11 @@ public final class BukkitControlManager extends BaseControlManager {
 
     @Override
     public void addCurrentControl(String stafferName, String playerName) {
-        String time = ControlXDateFormatter.getNowDate();
-
         currentControls.add(
                 new CurrentControl(
                         new ControlXPlayerInfo(stafferName),
                         new ControlXPlayerInfo(playerName),
-                        time
+                        System.currentTimeMillis()
                 )
         );
     }

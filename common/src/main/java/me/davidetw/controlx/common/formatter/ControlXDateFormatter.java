@@ -1,36 +1,23 @@
 package me.davidetw.controlx.common.formatter;
 
+import java.text.SimpleDateFormat;
 import java.time.*;
-import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
+import java.util.Date;
 
 public class ControlXDateFormatter {
 
     public ControlXDateFormatter() {}
 
-    private static final DateTimeFormatter DB_FORMATTER = DateTimeFormatter
-            .ofPattern("yyyy-MM-dd HH:m:ss")
-            .withZone(ZoneId.systemDefault());
-    private static final DateTimeFormatter CONTROLS_FORMATTER = DateTimeFormatter
-            .ofPattern("dd-MM-yyyy HH:mm:ss")
-            .withZone(ZoneId.systemDefault());
+    private static final SimpleDateFormat CONTROLS_FORMATTER = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss");
 
-    public static String convertToDBDate(String date) {
-        return DB_FORMATTER.format(CONTROLS_FORMATTER.parse(date));
+    public static String formatDate(long millis) {
+        return CONTROLS_FORMATTER.format(new Date(millis));
     }
 
-    public static String convertToControlsDate(String date) {
-        return CONTROLS_FORMATTER.format(DB_FORMATTER.parse(date));
-    }
-
-    public static String getNowDate() {
-        return CONTROLS_FORMATTER.format(LocalDateTime.now());
-    }
-
-    public static String getDiffDate(String date) {
+    public static String getDiffDate(long millis) {
         Instant now = Instant.now();
-
-        Instant instant = Instant.from(CONTROLS_FORMATTER.parse(date));
+        Instant instant = Instant.ofEpochMilli(millis);
 
         Period period = Period.between(
                 LocalDate.ofInstant(instant, ZoneId.systemDefault()),

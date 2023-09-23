@@ -3,7 +3,6 @@ package me.davidetw.controlx.common.proxy.control;
 import me.davidetw.controlx.common.control.BaseControlManager;
 import me.davidetw.controlx.common.control.model.ControlXPlayerInfo;
 import me.davidetw.controlx.common.control.model.CurrentControl;
-import me.davidetw.controlx.common.formatter.ControlXDateFormatter;
 import me.davidetw.controlx.common.plugin.ControlXPlugin;
 import me.davidetw.controlx.common.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.proxy.config.ProxyLanguage;
@@ -12,7 +11,6 @@ import me.davidetw.controlx.common.proxy.database.SQLDatabase;
 import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 
-import java.time.LocalDateTime;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
@@ -42,13 +40,11 @@ public final class ProxyControlManager extends BaseControlManager {
 
     @Override
     public void addCurrentControl(String stafferName, String playerName) {
-        String time = ControlXDateFormatter.getNowDate();
-
         currentControls.add(
                 new CurrentControl(
                         new ControlXPlayerInfo(stafferName, boostrap.getPlayerServerName(playerName)),
                         new ControlXPlayerInfo(playerName, boostrap.getPlayerServerName(playerName)),
-                        time
+                        System.currentTimeMillis()
                 )
         );
     }
@@ -61,7 +57,7 @@ public final class ProxyControlManager extends BaseControlManager {
             String stafferName = control.getStafferInfo().getPlayerName();
             String hackerName = control.getPlayerInfo().getPlayerName();
 
-            SavedControl savedControl = SavedControl.createFromCurrentControl(control, ControlXDateFormatter.getNowDate());
+            SavedControl savedControl = SavedControl.createFromCurrentControl(control, System.currentTimeMillis());
 
             boolean saveStaffer = getStafferControls(stafferName).isEmpty();
             boolean saveHacker = getPlayerControls(hackerName).isEmpty();

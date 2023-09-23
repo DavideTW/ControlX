@@ -1,9 +1,9 @@
 package me.davidetw.controlx.common.proxy.license;
 
-import me.davidetw.controlx.common.plugin.ControlXPlugin;
-import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
 import me.davidetw.controlx.common.proxy.config.ProxyConfig;
+import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
+import me.davidetw.controlx.common.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -14,9 +14,9 @@ import java.nio.charset.StandardCharsets;
 
 public final class License {
 
-    private final ControlXBootstrap boostrap;
+    private final ProxyControlXBootstrap boostrap;
 
-    public License(ControlXPlugin plugin) {
+    public License(ProxyControlXPlugin plugin) {
         boostrap = plugin.getBoostrap();
     }
 

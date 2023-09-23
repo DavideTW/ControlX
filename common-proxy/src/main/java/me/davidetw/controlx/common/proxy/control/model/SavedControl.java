@@ -6,19 +6,19 @@ public final class SavedControl {
 
     private final String playerName;
     private final String stafferName;
-    private final String startDate;
-    private final String endDate;
+    private final long startDate;
+    private final long endDate;
 
     // TODO: Aggiungere durata calcolata da java
 
-    public SavedControl(String stafferName, String playerName, String startDate, String endDate) {
+    public SavedControl(String stafferName, String playerName, long startDate, long endDate) {
         this.stafferName = stafferName;
         this.playerName = playerName;
         this.startDate = startDate;
         this.endDate = endDate;
     }
 
-    public static SavedControl createFromCurrentControl(CurrentControl control, String endDate) {
+    public static SavedControl createFromCurrentControl(CurrentControl control, long endDate) {
         return new SavedControl(control.getStafferInfo().getPlayerName(), control.getPlayerInfo().getPlayerName(), control.getStartDate(), endDate);
     }
 
@@ -30,11 +30,11 @@ public final class SavedControl {
         return playerName;
     }
 
-    public String getStartDate() {
+    public long getStartDate() {
         return startDate;
     }
 
-    public String getEndDate() {
+    public long getEndDate() {
         return endDate;
     }
 

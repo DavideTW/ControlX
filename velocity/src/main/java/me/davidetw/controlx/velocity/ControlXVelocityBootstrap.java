@@ -35,7 +35,7 @@ import java.util.logging.Logger;
         name = "ControlX",
         version = "@version@",
         description = "Simple plugin that allow your staff to control a suspicious player in total safety.",
-        url = "https://docs.tw-project.it", // TODO:
+        url = "https://docs.tw-project.it/plugins/controlx",
         authors = {
                 "DavideTW",
                 "RobyFasa"
@@ -107,7 +107,7 @@ public final class ControlXVelocityBootstrap implements ProxyControlXBootstrap {
 
     @Override
     public String colorize(String message) {
-        return message.replace("&", "§"); // TODO: AHAHAHHA
+        return message.replace("&", "§");
     }
 
     @Override

@@ -1,12 +1,15 @@
 package me.davidetw.controlx.common.proxy.plugin.bootstrap;
 
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
+import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
 
 import java.util.concurrent.CompletableFuture;
 
 public interface ProxyControlXBootstrap extends ControlXBootstrap {
 
     void loadMetrics();
+
+    ControlXPluginDescription getControlXDescription();
 
     String getPlayerServerName(String playerName);
 

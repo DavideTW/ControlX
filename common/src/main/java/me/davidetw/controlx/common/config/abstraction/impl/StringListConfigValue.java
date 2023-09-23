@@ -26,8 +26,6 @@ public final class StringListConfigValue extends BaseConfigValue<List<String>> i
         );
 
         currentValue = bootstrap.colorize(newValue);
-
-        // TODO: Vedere se riuscire a chiamare ControlXBootstrap#colorize
     }
 
 }

@@ -5,10 +5,11 @@ import me.davidetw.controlx.common.bukkit.location.LocationManager;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.commands.AbstractControlXCommand;
 import me.davidetw.controlx.common.commands.arguments.CommandArgument;
-import me.davidetw.controlx.common.commands.arguments.impl.PositiveIntegerCommandArgument;
+import me.davidetw.controlx.common.commands.arguments.impl.LiteralCommandArgument;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public final class RemoveSubCommand extends AbstractControlXCommand {
 
@@ -24,27 +25,43 @@ public final class RemoveSubCommand extends AbstractControlXCommand {
     public void onCommand(ControlXSender sender, String[] args) {
         String number = args[1];
 
-        int locationPos = Integer.parseInt(number);
-        if (!locationManager.isLocationKey(locationPos)) {
-            sender.sendMessage(BukkitLanguage.LOCATION_NOT_FOUND.getValue()
-                    .replace("%type%", "")
-                    .replace("%num%", number));
-            return;
-        }
-
-        locationManager.removeLocation(locationPos);
+        locationManager.removeLocation(Integer.parseInt(number));
         sender.sendMessage(BukkitLanguage.LOCATION_REMOVED.getValue()
                 .replace("%num%", number));
     }
 
     @Override
-    public List<CommandArgument> getArguments() {
-        return List.of(new PositiveIntegerCommandArgument(true, (sender, arg) -> {
-            String message = BukkitLanguage.NOT_A_NUMBER.getValue()
-                    .replace("%string%", arg);
+    public List<CommandArgument> getArguments(String[] currentArgs) {
+        String number = currentArgs.length >= 2 ? currentArgs[1] : "0";
 
-            sender.sendMessage(message);
-        }));
+        return List.of(
+                new LiteralCommandArgument(
+                        true,
+                        locationManager.getLocationKeys()
+                                .stream()
+                                .map(String::valueOf)
+                                .collect(Collectors.toList()),
+                        (sender, arg) -> {
+                            String message = BukkitLanguage.LOCATION_NOT_FOUND.getValue()
+                                    .replace("%type%", "")
+                                    .replace("%num%", number);
+
+                            sender.sendMessage(message);
+                        }));
     }
 
+    @Override
+    public List<String> handleTabComplete(ControlXSender sender, String[] args) {
+        if (args.length == 2) {
+            List<Integer> suggestions = locationManager.getLocationKeys();
+
+            return suggestions
+                    .stream()
+                    .map(String::valueOf)
+                    .filter(suggestion -> suggestion.toLowerCase().startsWith(args[1].toLowerCase()))
+                    .collect(Collectors.toList());
+        }
+
+        return super.handleTabComplete(sender, args);
+    }
 }

@@ -29,9 +29,9 @@ public final class MainCommand extends AbstractControlXCommand {
     public List<ControlXCommand> getCommands() {
         return List.of(
                 new ReloadSubCommand(plugin),
-                new RemoveSubCommand(plugin),
+                new SetSubCommand(plugin),
                 new TeleportSubCommand(plugin),
-                new SetSubCommand(plugin)
+                new RemoveSubCommand(plugin)
         );
     }
 

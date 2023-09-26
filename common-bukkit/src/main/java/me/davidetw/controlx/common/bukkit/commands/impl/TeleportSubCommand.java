@@ -16,6 +16,8 @@ import org.bukkit.entity.Player;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public final class TeleportSubCommand extends AbstractControlXCommand {
 
@@ -73,6 +75,27 @@ public final class TeleportSubCommand extends AbstractControlXCommand {
                     sender.sendMessage(message);
                 })
         );
+    }
+
+    @Override
+    public List<String> handleTabComplete(ControlXSender sender, String[] args) {
+        if (args.length == 2) {
+            return Stream.of("hacker", "staffer")
+                    .filter(suggestion -> suggestion.toLowerCase().startsWith(args[1].toLowerCase()))
+                    .collect(Collectors.toList());
+        }
+
+        if (args.length == 3) {
+            List<Integer> suggestions = locationManager.getLocationKeys();
+
+            return suggestions
+                    .stream()
+                    .map(String::valueOf)
+                    .filter(suggestion -> suggestion.toLowerCase().startsWith(args[2].toLowerCase()))
+                    .collect(Collectors.toList());
+        }
+
+        return super.handleTabComplete(sender, args);
     }
 
 }

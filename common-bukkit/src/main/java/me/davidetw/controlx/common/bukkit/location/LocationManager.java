@@ -4,6 +4,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface LocationManager {
@@ -54,4 +55,5 @@ public interface LocationManager {
 
     Optional<ControlLocation> getPlayerLocation(String playerName);
 
+    List<Integer> getLocationKeys();
 }

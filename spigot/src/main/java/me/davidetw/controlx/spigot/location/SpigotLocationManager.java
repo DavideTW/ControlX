@@ -13,9 +13,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 public final class SpigotLocationManager implements LocationManager {
@@ -151,6 +149,11 @@ public final class SpigotLocationManager implements LocationManager {
                 .filter(location -> !location.isFree())
                 .filter(location -> location.isPlayerLocation(playerName))
                 .findFirst();
+    }
+
+    @Override
+    public List<Integer> getLocationKeys() {
+        return new ArrayList<>(locationList.keySet());
     }
 
     private boolean isInteger(String input) {

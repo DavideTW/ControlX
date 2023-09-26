@@ -5,4 +5,5 @@ include ':common-bukkit'
 include ':common-proxy'
 include ':velocity'
 include ':spigot'
+include ':bungee'
 

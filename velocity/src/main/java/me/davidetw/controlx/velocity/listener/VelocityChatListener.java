@@ -5,9 +5,9 @@ import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.command.CommandExecuteEvent;
 import com.velocitypowered.api.proxy.Player;
 import me.davidetw.controlx.common.control.ControlManager;
+import me.davidetw.controlx.common.plugin.ControlXPlugin;
 import me.davidetw.controlx.common.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.proxy.config.ProxyLanguage;
-import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 
 import java.util.List;
 
@@ -17,7 +17,7 @@ public final class VelocityChatListener {
 
     private final ControlManager controlManager;
 
-    public VelocityChatListener(ProxyControlXPlugin plugin) {
+    public VelocityChatListener(ControlXPlugin plugin) {
         this.controlManager = plugin.getControlManager();
     }
 

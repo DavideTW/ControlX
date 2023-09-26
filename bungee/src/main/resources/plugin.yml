@@ -1,0 +1,5 @@
+name: ControlX
+version: 1.2.0
+author: DavideTW, RobyFasa
+description: ControlX - Bungee
+main: me.davidetw.controlx.bungee.ControlXBungeeBootstrap

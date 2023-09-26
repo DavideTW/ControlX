@@ -15,9 +15,7 @@ public final class VelocityDisconnectListener {
 
     @Subscribe
     public void onPlayerDisconnect(DisconnectEvent event) {
-        String hackerName = event.getPlayer().getUsername();
-
-        controlManager.handleDisconnect(hackerName);
+        controlManager.handleDisconnect(event.getPlayer().getUsername());
     }
 
 }

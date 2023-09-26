@@ -1,0 +1,51 @@
+plugins {
+    id 'com.github.johnrengelman.shadow' version '7.1.2'
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'papermc-repo'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+}
+
+dependencies {
+    implementation project(':common')
+    implementation project(':common-proxy')
+
+    implementation 'org.bstats:bstats-bungeecord:3.0.2'
+
+    compileOnly 'net.md-5:bungeecord-api:1.16-R0.1'
+
+    compileOnly "net.kyori:adventure-api:4.13.0"
+    implementation('net.kyori:adventure-platform-bungeecord:4.3.0') {
+        exclude(module: 'adventure-bom')
+        exclude(module: 'adventure-api')
+        exclude(module: 'adventure-nbt')
+    }
+}
+
+blossom {
+    replaceTokenIn('src/main/resources/plugin.yml')
+    replaceToken '@version@', project.version
+}
+
+processResources {
+    from(sourceSets.main.resources.srcDirs) {
+        exclude 'messages.yml'
+        exclude 'config.yml'
+        exclude 'plugin.yml'
+    }
+}
+
+shadowJar {
+    archiveFileName = "ControlX-" + project.version + ".jar"
+
+    relocate 'org.bstats', 'me.davidetw.controlx.bungee.lib.bstats'
+    relocate 'net.kyori', 'me.davidetw.controlx.bungee.lib.kyori'
+}
+
+artifacts {
+    archives shadowJar
+}

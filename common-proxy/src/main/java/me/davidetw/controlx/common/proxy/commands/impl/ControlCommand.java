@@ -21,6 +21,7 @@ import net.kyori.adventure.text.event.HoverEvent;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 public final class ControlCommand extends AbstractControlXCommand {
 
@@ -159,6 +160,21 @@ public final class ControlCommand extends AbstractControlXCommand {
                                 .replace("%name%", arg))
                 )
         );
+    }
+
+    @Override
+    public List<String> handleTabComplete(ControlXSender sender, String[] args) {
+        if (args.length == 1) {
+            return plugin.getOnlineSenders().stream()
+                    .filter(onlineSender -> !onlineSender.getName().equals(sender.getName()))
+                    .filter(onlineSender -> !controlManager.isUnderControl(onlineSender.getName()))
+                    .filter(onlineSender -> !onlineSender.hasPermission("controlx.control.exempt"))
+                    .map(ControlXSender::getName)
+                    .filter(name -> name.toLowerCase().startsWith(args[0].toLowerCase()))
+                    .collect(Collectors.toList());
+        }
+
+        return super.handleTabComplete(sender, args);
     }
 
 }

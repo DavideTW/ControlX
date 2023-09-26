@@ -43,14 +43,22 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
             return new ArrayList<>();
         }
 
-        String subCommandName = (args.length <= depth) ? "" : args[depth];
+        if (!command.hasSubCommands()) {
+            return command.handleTabComplete(sender, args);
+        }
 
-        return command.getCommands()
+        String subCommandName = (args.length <= depth) ? "" : args[depth];
+        List<String> suggestions = command.getCommands()
                 .stream()
+                .filter(subCommand -> subCommand.getName().startsWith(subCommandName))
                 .filter(subCommand -> subCommand.hasPermission(sender))
                 .map(ControlXCommand::getName)
-                .filter(name -> name.startsWith(subCommandName))
                 .collect(Collectors.toList());
+
+        return command.getCommandByName(subCommandName)
+                .filter(subCommand -> subCommand.hasPermission(sender))
+                .map(subCommand -> handleTabComplete(subCommand, sender, args, depth + 1))
+                .orElse(suggestions);
     }
 
     public final void handleCommand(String commandName, ControlXSender sender, String[] args) {

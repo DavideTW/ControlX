@@ -1,6 +1,7 @@
 package me.davidetw.controlx.common.commands;
 
 import me.davidetw.controlx.common.commands.arguments.CommandArgument;
+import me.davidetw.controlx.common.sender.ControlXSender;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -69,6 +70,11 @@ public abstract class AbstractControlXCommand implements ControlXCommand {
 
     @Override
     public List<CommandArgument> getArguments() {
+        return new ArrayList<>();
+    }
+
+    @Override
+    public List<String> handleTabComplete(ControlXSender sender, String[] args) {
         return new ArrayList<>();
     }
 

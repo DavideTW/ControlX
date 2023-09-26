@@ -2,7 +2,7 @@ package me.davidetw.controlx.common.proxy.commands.impl;
 
 import me.davidetw.controlx.common.commands.AbstractControlXCommand;
 import me.davidetw.controlx.common.commands.arguments.CommandArgument;
-import me.davidetw.controlx.common.commands.arguments.impl.OnlinePlayerCommandArgument;
+import me.davidetw.controlx.common.commands.arguments.impl.LiteralCommandArgument;
 import me.davidetw.controlx.common.control.ControlManager;
 import me.davidetw.controlx.common.control.model.ControlXPlayerInfo;
 import me.davidetw.controlx.common.control.model.CurrentControl;
@@ -18,6 +18,7 @@ import net.kyori.adventure.text.event.ClickEvent;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 public final class FinishCommand extends AbstractControlXCommand {
 
@@ -44,13 +45,7 @@ public final class FinishCommand extends AbstractControlXCommand {
         String hackerName = args[0];
 
         Optional<CurrentControl> controlFromPlayer = controlManager.getControlFromPlayer(hackerName);
-
-        if (controlFromPlayer.isEmpty()) {
-            sender.sendMessage(ProxyLanguage.PLAYER_NOT_IN_CONTROL.getValue()
-                    .replace("%hacker%", hackerName));
-
-            return;
-        }
+        if (controlFromPlayer.isEmpty()) return;
 
         CurrentControl control = controlFromPlayer.get();
         // hackerName = control.getPlayerInfo().getPlayerName();
@@ -110,12 +105,29 @@ public final class FinishCommand extends AbstractControlXCommand {
     @Override
     public List<CommandArgument> getArguments() {
         return List.of(
-                new OnlinePlayerCommandArgument(
-                        boostrap,
+                new LiteralCommandArgument(
                         true,
-                        (sender, arg) -> sender.sendMessage(ProxyLanguage.PLAYER_NOT_ONLINE.getValue().replace("%name%", arg))
+                        controlManager.getCurrentControls()
+                                .stream()
+                                .map(control -> control.getPlayerInfo().getPlayerName())
+                                .collect(Collectors.toList()),
+                        (sender, arg) -> sender.sendMessage(ProxyLanguage.PLAYER_NOT_IN_CONTROL.getValue().replace("%hacker%", arg))
                 )
         );
+    }
+
+    // TODO: Vedere se riuscire ad usare lo stesso codice sia per arguments sia per tabcomplete
+
+    @Override
+    public List<String> handleTabComplete(ControlXSender sender, String[] args) {
+        if (args.length == 1) {
+            return controlManager.getCurrentControls()
+                    .stream()
+                    .map(control -> control.getPlayerInfo().getPlayerName())
+                    .collect(Collectors.toList());
+        }
+
+        return super.handleTabComplete(sender, args);
     }
 
 }

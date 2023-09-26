@@ -49,6 +49,6 @@ public interface ControlXCommand {
         return !getArguments(new String[0]).isEmpty();
     }
 
-    //TODO: TabComplete get
+    List<String> handleTabComplete(ControlXSender sender, String[] args);
 
 }

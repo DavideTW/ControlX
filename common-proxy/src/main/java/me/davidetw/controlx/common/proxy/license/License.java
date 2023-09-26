@@ -51,7 +51,6 @@ public final class License {
     }
 
     public boolean checkInfo() {
-        // TODO: Some output???
         return boostrap.getInternalDescription().equals(boostrap.getControlXDescription());
     }
 

@@ -13,8 +13,6 @@ public interface ProxyLanguage {
 
     // TODO: Controllare se sono uguali a quelli nel messages.yml
 
-    // TODO: Dopo l'update 1.2.0 riworkare i messaggi pls
-
     ConfigValue<String> PREFIX = new StringConfigValue("prefix", "&eControlX&8 &7» ");
     ConfigValue<String> INTERNAL_PREFIX = new StringConfigValue("&eControlX&8 &7» ");
 

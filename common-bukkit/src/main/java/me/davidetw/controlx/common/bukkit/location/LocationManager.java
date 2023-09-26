@@ -30,9 +30,7 @@ public interface LocationManager {
 
         World world = Bukkit.getWorld(worldName);
 
-        if (world == null) {
-            // TODO:
-        }
+        if (world == null) return null;
 
         return new Location(world, x, y, z, yaw, pitch);
     }

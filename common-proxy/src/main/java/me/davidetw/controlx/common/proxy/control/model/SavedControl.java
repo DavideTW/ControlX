@@ -9,8 +9,6 @@ public final class SavedControl {
     private final long startDate;
     private final long endDate;
 
-    // TODO: Aggiungere durata calcolata da java
-
     public SavedControl(String stafferName, String playerName, long startDate, long endDate) {
         this.stafferName = stafferName;
         this.playerName = playerName;

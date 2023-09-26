@@ -79,6 +79,8 @@ public final class SpigotLocationManager implements LocationManager {
                     location = deserializeLocation(section.getString(key));
                 }
 
+                if (location == null) return;
+
                 addLocation(Integer.parseInt(key), location, hacker);
             });
         }

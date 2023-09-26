@@ -18,8 +18,8 @@ public final class SavedControl {
         this.endDate = endDate;
     }
 
-    public static SavedControl createFromCurrentControl(CurrentControl control, long endDate) {
-        return new SavedControl(control.getStafferInfo().getPlayerName(), control.getPlayerInfo().getPlayerName(), control.getStartDate(), endDate);
+    public static SavedControl createFromCurrentControl(CurrentControl control) {
+        return new SavedControl(control.getStafferInfo().getPlayerName(), control.getPlayerInfo().getPlayerName(), control.getStartDate(), System.currentTimeMillis());
     }
 
     public String getStafferName() {

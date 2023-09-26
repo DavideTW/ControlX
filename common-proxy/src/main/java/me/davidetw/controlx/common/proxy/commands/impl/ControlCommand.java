@@ -164,13 +164,15 @@ public final class ControlCommand extends AbstractControlXCommand {
 
     @Override
     public List<String> handleTabComplete(ControlXSender sender, String[] args) {
-        if (args.length == 1) {
+        if (args.length == 0 || args.length == 1) {
+            String prefix = args.length == 0 ? "" : args[0];
+
             return plugin.getOnlineSenders().stream()
                     .filter(onlineSender -> !onlineSender.getName().equals(sender.getName()))
                     .filter(onlineSender -> !controlManager.isUnderControl(onlineSender.getName()))
                     .filter(onlineSender -> !onlineSender.hasPermission("controlx.control.exempt"))
                     .map(ControlXSender::getName)
-                    .filter(name -> name.toLowerCase().startsWith(args[0].toLowerCase()))
+                    .filter(name -> name.toLowerCase().startsWith(prefix.toLowerCase()))
                     .collect(Collectors.toList());
         }
 

@@ -12,8 +12,7 @@ public final class BukkitControlManager extends BaseControlManager {
         currentControls.add(
                 new CurrentControl(
                         new ControlXPlayerInfo(stafferName),
-                        new ControlXPlayerInfo(playerName),
-                        System.currentTimeMillis()
+                        new ControlXPlayerInfo(playerName)
                 )
         );
     }

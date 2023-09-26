@@ -143,4 +143,31 @@ public final class InfoCommand extends AbstractControlXCommand {
         );
     }
 
+    @Override
+    public List<String> handleTabComplete(ControlXSender sender, String[] args) {
+        if (args.length == 2) {
+            List<String> suggestions = isStaffer ? controlManager.getStaffers() : controlManager.getPlayers();
+
+            return suggestions
+                    .stream()
+                    .filter(suggestion -> suggestion.toLowerCase().startsWith(args[1].toLowerCase()))
+                    .collect(Collectors.toList());
+        }
+
+        if (args.length == 3) {
+            String playerName = args[1];
+            List<Integer> controls = isStaffer ?
+                    controlManager.getStafferControls(playerName) :
+                    controlManager.getPlayerControls(playerName);
+
+            return IntStream
+                    .range(1, controls.size() + 1)
+                    .boxed()
+                    .map(String::valueOf)
+                    .collect(Collectors.toList());
+        }
+
+        return super.handleTabComplete(sender, args);
+    }
+
 }

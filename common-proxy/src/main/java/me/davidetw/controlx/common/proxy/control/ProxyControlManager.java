@@ -47,8 +47,7 @@ public final class ProxyControlManager extends BaseControlManager {
         currentControls.add(
                 new CurrentControl(
                         new ControlXPlayerInfo(stafferName, boostrap.getPlayerServerName(playerName)),
-                        new ControlXPlayerInfo(playerName, boostrap.getPlayerServerName(playerName)),
-                        System.currentTimeMillis()
+                        new ControlXPlayerInfo(playerName, boostrap.getPlayerServerName(playerName))
                 )
         );
     }
@@ -61,7 +60,7 @@ public final class ProxyControlManager extends BaseControlManager {
             String stafferName = control.getStafferInfo().getPlayerName();
             String hackerName = control.getPlayerInfo().getPlayerName();
 
-            SavedControl savedControl = SavedControl.createFromCurrentControl(control, System.currentTimeMillis());
+            SavedControl savedControl = SavedControl.createFromCurrentControl(control);
 
             boolean saveStaffer = getStafferControls(stafferName).isEmpty();
             boolean saveHacker = getPlayerControls(hackerName).isEmpty();
@@ -140,12 +139,12 @@ public final class ProxyControlManager extends BaseControlManager {
         return hackerControls.getOrDefault(playerName, new ArrayList<>());
     }
 
-    public Set<String> getStaffers() {
-        return stafferControls.keySet();
+    public List<String> getStaffers() {
+        return new ArrayList<>(stafferControls.keySet());
     }
 
-    public Set<String> getPlayers() {
-        return hackerControls.keySet();
+    public List<String> getPlayers() {
+        return new ArrayList<>(hackerControls.keySet());
     }
 
     public CompletableFuture<Map<String, Integer>> getStaffersTop() { // TODO: Get dal db sempre???

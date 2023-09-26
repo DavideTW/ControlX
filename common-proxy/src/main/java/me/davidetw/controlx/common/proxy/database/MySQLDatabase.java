@@ -65,8 +65,8 @@ public final class MySQLDatabase extends SQLDatabase {
 
     private final @Language("SQL")
     String GET_CONTROL =
-            "SELECT control.startdate, " +
-            "control.enddate, " +
+            "SELECT control.start_date, " +
+            "control.end_date, " +
             "staffer.name AS staffer, " +
             "hacker.name AS hacker " +
             "FROM controlx_control as control " +
@@ -93,7 +93,7 @@ public final class MySQLDatabase extends SQLDatabase {
 
     private final @Language("SQL")
     String INSERT_CONTROL =
-            "INSERT INTO controlx_control (staffer, hacker, startdate, enddate)" +
+            "INSERT INTO controlx_control (staffer, hacker, start_date, end_date)" +
             "VALUES(" +
             "       (SELECT id FROM controlx_player WHERE name = ?)," +
             "       (SELECT id FROM controlx_player WHERE name = ?)," +
@@ -239,7 +239,7 @@ public final class MySQLDatabase extends SQLDatabase {
                 controlStatement.setString(1, stafferName);
                 controlStatement.setString(2, playerName);
                 controlStatement.setLong(3, control.getStartDate());
-                controlStatement.setLong(4, control.getStartDate());
+                controlStatement.setLong(4, control.getEndDate());
                 controlStatement.execute();
 
                 ResultSet resultSet = controlStatement.getGeneratedKeys();

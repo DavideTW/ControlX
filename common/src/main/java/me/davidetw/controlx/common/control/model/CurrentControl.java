@@ -6,10 +6,10 @@ public final class CurrentControl {
     private final ControlXPlayerInfo playerInfo;
     private final long startDate;
 
-    public CurrentControl(ControlXPlayerInfo stafferInfo, ControlXPlayerInfo playerInfo, long startDate) {
+    public CurrentControl(ControlXPlayerInfo stafferInfo, ControlXPlayerInfo playerInfo) {
         this.stafferInfo = stafferInfo;
         this.playerInfo = playerInfo;
-        this.startDate = startDate;
+        this.startDate = System.currentTimeMillis();
     }
 
     public ControlXPlayerInfo getStafferInfo() {

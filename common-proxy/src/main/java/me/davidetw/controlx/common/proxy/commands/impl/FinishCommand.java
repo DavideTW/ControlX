@@ -120,10 +120,13 @@ public final class FinishCommand extends AbstractControlXCommand {
 
     @Override
     public List<String> handleTabComplete(ControlXSender sender, String[] args) {
-        if (args.length == 1) {
+        if (args.length == 0 || args.length == 1) {
+            String prefix = args.length == 0 ? "" : args[0];
+
             return controlManager.getCurrentControls()
                     .stream()
                     .map(control -> control.getPlayerInfo().getPlayerName())
+                    .filter(name -> name.toLowerCase().startsWith(prefix.toLowerCase()))
                     .collect(Collectors.toList());
         }
 

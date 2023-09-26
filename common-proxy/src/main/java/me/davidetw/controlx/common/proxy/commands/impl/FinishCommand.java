@@ -3,12 +3,12 @@ package me.davidetw.controlx.common.proxy.commands.impl;
 import me.davidetw.controlx.common.commands.AbstractControlXCommand;
 import me.davidetw.controlx.common.commands.arguments.CommandArgument;
 import me.davidetw.controlx.common.commands.arguments.impl.LiteralCommandArgument;
-import me.davidetw.controlx.common.control.ControlManager;
 import me.davidetw.controlx.common.control.model.ControlXPlayerInfo;
 import me.davidetw.controlx.common.control.model.CurrentControl;
 import me.davidetw.controlx.common.plugin.ControlXPlugin;
 import me.davidetw.controlx.common.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.proxy.config.ProxyLanguage;
+import me.davidetw.controlx.common.proxy.control.ProxyControlManager;
 import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 import me.davidetw.controlx.common.sender.ControlXSender;
@@ -25,7 +25,7 @@ public final class FinishCommand extends AbstractControlXCommand {
     private final ControlXPlugin plugin;
     private final ProxyControlXBootstrap boostrap;
     private final ControlXSenderFactory<?> senderFactory;
-    private final ControlManager controlManager;
+    private final ProxyControlManager controlManager;
 
     public FinishCommand(ProxyControlXPlugin plugin) {
         super("Finish",
@@ -65,28 +65,27 @@ public final class FinishCommand extends AbstractControlXCommand {
 
         optionalHacker.get().sendMessage(ProxyLanguage.FINISH_HACKER.getValue());
 
-        int id = controlManager.finishCurrentControl(control);
-
-        Component finalFinishMessage = sendNotify(sender, hackerName, id);
-        plugin.getOnlineSenders().stream()
-                .filter(onlineSender -> onlineSender.hasPermission("bcontrolx.finish.notify"))
-                .forEach(onlineSender -> onlineSender.sendMessage(finalFinishMessage));
+        controlManager.finishCurrentControl(control).thenAccept(v -> {
+            Component finalFinishMessage = sendNotify(sender, hackerName);
+            plugin.getOnlineSenders().stream()
+                    .filter(onlineSender -> onlineSender.hasPermission("bcontrolx.finish.notify"))
+                    .forEach(onlineSender -> onlineSender.sendMessage(finalFinishMessage));
+        } );
     }
 
-    private Component sendNotify(ControlXSender sender, String hackerName, int id) {
+    private Component sendNotify(ControlXSender sender, String hackerName) {
         Component finishMessage = Component.text(
                 ProxyLanguage.FINISH_STAFFERS.getValue()
                         .replace("%hacker%", hackerName)
                         .replace("%staff%", sender.getName())
         );
 
-        if (id != -1) {
+        int lastIndex = controlManager.getPlayerControls(hackerName).size();
+        if (lastIndex > 0) {
             finishMessage = finishMessage
-                    .clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, "/BControlX playerinfo " + hackerName + " " + id))
+                    .clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, "/BControlX playerinfo " + hackerName + " " + lastIndex))
                     .hoverEvent(Component.text("§eClick to view information about the control."));
         }
-
-        // TODO: Testare il click
 
         return finishMessage;
     }
@@ -95,9 +94,10 @@ public final class FinishCommand extends AbstractControlXCommand {
         String playerName = playerInfo.getPlayerName();
         String playerServer = playerInfo.getPlayerServer();
 
-        String currentPlayerServer = boostrap.getPlayerServerName(playerName);
+        Optional<String> optionalServer = boostrap.getPlayerServerName(playerName);
+        if (optionalServer.isEmpty()) return;
 
-        if (!playerServer.equals(currentPlayerServer)) {
+        if (!playerServer.equals(optionalServer.get())) {
             boostrap.sendPlayerToServer(playerName, playerServer);
         }
     }

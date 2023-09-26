@@ -14,8 +14,6 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
     private FileManager fileManager;
     private CommandManager<?> commandManager;
 
-    // TODO: Creare interfaccia "Module" per gestire #load, #enable, #disable, #reload ... ?
-
     public void load() {
         fileManager = new BaseFileManager(this);
         fileManager.load();

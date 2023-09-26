@@ -5,7 +5,6 @@ import me.davidetw.controlx.common.config.abstraction.model.FastCommand;
 
 import java.util.List;
 
-// TODO: Vedere se si riesce a generalizzare sto listConfig
 public final class FastCommandListConfigValue extends BaseConfigValue<List<FastCommand>> {
 
     public FastCommandListConfigValue(List<FastCommand> defaultValue) {

@@ -81,7 +81,8 @@ public final class InfoCommand extends AbstractControlXCommand {
                                 .replace("%data-first%", ControlXDateFormatter.formatDate(firstDate))
                                 .replace("%data-last%", ControlXDateFormatter.formatDate(lastDate))
                                 .replace("%diff-date-first%", diffFirstDate)
-                                .replace("%diff-date-last%", diffLastDate)));
+                                .replace("%diff-date-last%", diffLastDate))
+                        );
             });
         });
     }
@@ -105,6 +106,9 @@ public final class InfoCommand extends AbstractControlXCommand {
             long startDate = control.getStartDate();
             long endDate = control.getEndDate();
 
+            String diffStartDate = ControlXDateFormatter.getDiffDate(startDate);
+            String diffEndDate = ControlXDateFormatter.getDiffDate(endDate);
+
             ProxyLanguage.INFO_CONTROL.getValue()
                     .forEach(message -> sender.sendMessage(message
                             .replace("%name%", control.getPlayerName())
@@ -112,8 +116,8 @@ public final class InfoCommand extends AbstractControlXCommand {
                             .replace("%staffer%", control.getStafferName())
                             .replace("%data-start%", ControlXDateFormatter.formatDate(startDate))
                             .replace("%data-end%", ControlXDateFormatter.formatDate(endDate))
-                            .replace("%diff-date-first%", ControlXDateFormatter.getDiffDate(startDate))
-                            .replace("%diff-date-last%", ControlXDateFormatter.getDiffDate(endDate))));
+                            .replace("%diff-date-first%", diffStartDate)
+                            .replace("%diff-date-last%", diffEndDate)));
         });
     }
 

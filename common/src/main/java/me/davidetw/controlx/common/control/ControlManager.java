@@ -4,6 +4,7 @@ import me.davidetw.controlx.common.control.model.CurrentControl;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
 
 public interface ControlManager {
 
@@ -23,9 +24,9 @@ public interface ControlManager {
 
     void removeCurrentControl(CurrentControl control);
 
-    default int finishCurrentControl(CurrentControl control) {
+    default CompletableFuture<Void> finishCurrentControl(CurrentControl control) {
         removeCurrentControl(control);
-        return -1;
+        return CompletableFuture.completedFuture(null);
     }
 
     List<CurrentControl> getCurrentControls();

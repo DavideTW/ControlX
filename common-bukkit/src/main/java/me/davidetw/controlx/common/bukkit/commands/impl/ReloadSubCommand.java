@@ -27,7 +27,7 @@ public final class ReloadSubCommand extends AbstractControlXCommand {
 
     @Override
     public void onCommand(ControlXSender sender, String[] args) {
-        fileManager.load(); // TODO: Reload interface
+        fileManager.load();
         locationManager.saveLocations();
         locationManager.loadLocations();
         guiManager.reload();

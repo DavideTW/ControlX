@@ -61,7 +61,6 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
 
     @Override
     public void registerListeners() {
-        // TODO: Metodo reload
         HandlerList.unregisterAll(bootstrap);
 
         Server server = bootstrap.getServer();

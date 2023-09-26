@@ -37,9 +37,7 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
 
     public final List<String> handleTabComplete(ControlXCommand command, ControlXSender sender, String[] args, int depth) {
         if (command == null) {
-            // TODO: Aggiungere clickevent su link discord
-            // TODO: Aggiungere informazioni errore? -> Metodo nel boostrap per segnalare sti errori, con codice, link discord  ecc
-            sender.sendMessage("§cInternal error while finding this command. Contact the support (discord.tw-project.it).");
+            sender.sendMessage(bootstrap.colorize("&cInternal error while finding this command. Contact the support (discord.tw-project.it)."));
             return new ArrayList<>();
         }
 
@@ -67,9 +65,7 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
 
     private void handleCommand(ControlXCommand command, ControlXSender sender, String[] args, int depth) {
         if (command == null) {
-            // TODO: Aggiungere clickevent su link discord
-            // TODO: Aggiungere informazioni errore? -> Metodo nel boostrap per segnalare sti errori, con codice, link discord  ecc
-            sender.sendMessage("§cInternal error while finding this command. Contact the support (discord.tw-project.it).");
+            sender.sendMessage(bootstrap.colorize("&cInternal error while finding this command. Contact the support (discord.tw-project.it)."));
             return;
         }
 

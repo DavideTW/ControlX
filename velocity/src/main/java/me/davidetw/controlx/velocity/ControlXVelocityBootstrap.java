@@ -128,15 +128,19 @@ public final class ControlXVelocityBootstrap implements ProxyControlXBootstrap {
     }
 
     @Override
-    public String getPlayerServerName(String playerName) {
-        // TODO: al posto di questo inserire il server nel ControlXSender? ovviamente nella console non ritorna niente
+    public Optional<String> getPlayerServerName(String playerName) {
+        if (!isPlayerOnline(playerName)) return Optional.empty();
 
-        if (!isPlayerOnline(playerName))
-            return "Error while finding this player's server."; // TODO: Vedere in base a dove viene usato se va bene
+        Optional<Player> optionalPlayer = proxy.getPlayer(playerName);
+        if (optionalPlayer.isEmpty()) return Optional.empty();
 
-        Player player = proxy.getPlayer(playerName).get();
+        Player player = optionalPlayer.get();
 
-        return player.getCurrentServer().get().getServerInfo().getName();
+        Optional<ServerConnection> currentServer = player.getCurrentServer();
+        return currentServer.map(serverConnection -> serverConnection
+                .getServerInfo()
+                .getName());
+
     }
 
     @Override

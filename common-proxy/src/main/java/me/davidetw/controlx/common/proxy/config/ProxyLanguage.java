@@ -82,10 +82,10 @@ public interface ProxyLanguage {
                     "&7&m|+--------------|+&r &e&lCONTROL &b&lINFO &7&m+|--------------+|",
                     "",
                     " • &dPlayer &7» &9%name%",
+                    " • &5Staffer &7» &d%staffer%",
                     " • &dControl number &7» &b%num%",
                     "",
-                    " • &5Staffer &7» &d%staffer%",
-                    " • &5Date start &7» &d%data-start% (%diff-date-last%)",
+                    " • &5Date start &7» &d%data-start% (%diff-date-first%)",
                     " • &5Date end &7» &d%data-end% (%diff-date-last%)",
                     "",
                     "&7&m|+--------------|+&r &e&lCONTROL &b&lINFO &7&m+|--------------+|"

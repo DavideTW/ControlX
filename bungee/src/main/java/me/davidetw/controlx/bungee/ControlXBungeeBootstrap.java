@@ -23,10 +23,8 @@ import java.util.logging.Logger;
 
 public final class ControlXBungeeBootstrap extends Plugin implements ProxyControlXBootstrap {
 
-    private Logger logger;
-
     private ProxyServer proxy;
-
+    private Logger logger;
     private ControlXBungeePlugin plugin;
 
     @Override
@@ -166,10 +164,6 @@ public final class ControlXBungeeBootstrap extends Plugin implements ProxyContro
 
             proxy.getConsole().sendMessage(TextComponent.fromLegacyText(colored));
         }
-    }
-
-    public ProxyServer getProxy() {
-        return proxy;
     }
 
 }

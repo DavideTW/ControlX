@@ -30,11 +30,11 @@ public final class MySQLDatabase extends SQLDatabase {
     String CONTROL_TABLE =
             "CREATE TABLE IF NOT EXISTS controlx_control" +
             "(" +
-            "    id                  INT                                     AUTO_INCREMENT," +
-            "    staffer             INT                                           NOT NULL," +
-            "    hacker              INT                                           NOT NULL," +
-            "    start_date           BIGINT                                        NOT NULL," +
-            "    end_date             BIGINT                                        NOT NULL," +
+            "    id                  INT                                      AUTO_INCREMENT," +
+            "    staffer             INT                                            NOT NULL," +
+            "    hacker              INT                                            NOT NULL," +
+            "    start_date          BIGINT                                         NOT NULL," +
+            "    end_date            BIGINT                                         NOT NULL," +
             "" +
             "    PRIMARY KEY (id)," +
             "" +
@@ -137,7 +137,6 @@ public final class MySQLDatabase extends SQLDatabase {
         String database = ProxyConfig.MYSQL_DATABASE.getValue();
         String port = String.valueOf(ProxyConfig.MYSQL_PORT.getValue());
 
-        properties.setProperty("driverClassName", "org.mariadb.jdbc.Driver");
         properties.setProperty("jdbcUrl", String.format("jdbc:mysql://%s:%s/%s", host, port, database));
         properties.setProperty("dataSource.serverName", host);
         properties.setProperty("dataSource.user", user);

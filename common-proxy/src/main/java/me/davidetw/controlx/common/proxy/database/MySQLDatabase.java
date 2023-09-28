@@ -113,10 +113,20 @@ public final class MySQLDatabase extends SQLDatabase {
         Logger logger = bootstrap.getLogger();
         logger.info("Starting Hikari...");
 
-        Properties properties = getProperties();
-        HikariConfig config = new HikariConfig(properties);
+        HikariConfig config = new HikariConfig();
+
+        String host = ProxyConfig.MYSQL_HOST.getValue();
+        String user = ProxyConfig.MYSQL_USERNAME.getValue();
+        String password = ProxyConfig.MYSQL_PASSWORD.getValue();
+        String database = ProxyConfig.MYSQL_DATABASE.getValue();
+        String port = String.valueOf(ProxyConfig.MYSQL_PORT.getValue());
 
         config.setPoolName("ControlX");
+        config.setDriverClassName("com.mysql.cj.jdbc.Driver");
+        config.setJdbcUrl(String.format("jdbc:mysql://%s:%s/%s", host, port, database));
+        config.setUsername(user);
+        config.setPassword(password);
+
         config.addDataSourceProperty("cachePrepStmts", "true");
         config.addDataSourceProperty("prepStmtCacheSize", "250");
         config.addDataSourceProperty("prepStmtCacheSqlLimit", "2048");
@@ -128,33 +138,13 @@ public final class MySQLDatabase extends SQLDatabase {
         logger.info("Started Hikari!");
     }
 
-    private Properties getProperties() {
-        Properties properties = new Properties();
-
-        String host = ProxyConfig.MYSQL_HOST.getValue();
-        String user = ProxyConfig.MYSQL_USERNAME.getValue();
-        String password = ProxyConfig.MYSQL_PASSWORD.getValue();
-        String database = ProxyConfig.MYSQL_DATABASE.getValue();
-        String port = String.valueOf(ProxyConfig.MYSQL_PORT.getValue());
-
-        properties.setProperty("jdbcUrl", String.format("jdbc:mysql://%s:%s/%s", host, port, database));
-        properties.setProperty("dataSource.serverName", host);
-        properties.setProperty("dataSource.user", user);
-        properties.setProperty("dataSource.password", password);
-        properties.setProperty("dataSource.databaseName", database);
-        properties.setProperty("dataSource.portNumber", String.valueOf(port));
-
-        return properties;
-    }
-
     private void createTables() {
         CompletableFuture.runAsync(() -> {
             try (Connection connection = getConnection(); Statement statement = connection.createStatement()) {
 
-                statement.addBatch(PLAYER_TABLE);
-                statement.addBatch(CONTROL_TABLE);
+                statement.execute(PLAYER_TABLE);
+                statement.execute(CONTROL_TABLE);
 
-                statement.executeBatch();
             } catch (SQLException e) {
                 bootstrap.sendException("Error while creating tables: ", e);
             }

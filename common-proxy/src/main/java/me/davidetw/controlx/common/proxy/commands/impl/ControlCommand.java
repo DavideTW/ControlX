@@ -9,6 +9,7 @@ import me.davidetw.controlx.common.control.model.CurrentControl;
 import me.davidetw.controlx.common.plugin.ControlXPlugin;
 import me.davidetw.controlx.common.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.proxy.config.ProxyLanguage;
+import me.davidetw.controlx.common.proxy.permission.ControlXProxyPermission;
 import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 import me.davidetw.controlx.common.sender.ControlXSender;
@@ -31,8 +32,9 @@ public final class ControlCommand extends AbstractControlXCommand {
     private final ControlManager controlManager;
 
     public ControlCommand(ProxyControlXPlugin plugin) {
-        super("Control",
-                "control",
+        super(
+                "Control",
+                ControlXProxyPermission.COMMAND_CONTROL,
                 "<playerName>",
                 "Control a player",
                 true,
@@ -61,7 +63,7 @@ public final class ControlCommand extends AbstractControlXCommand {
         ControlXSender hacker = hackerOptional.get();
         hackerName = hacker.getName();
 
-        if (hacker.hasPermission("controlx.control.exempt")) { // TODO: Classe con tutti i permssi?
+        if (hacker.hasPermission(ControlXProxyPermission.CONTROL_EXEMPT)) {
             sender.sendMessage(ProxyLanguage.PLAYER_EXEMPT.getValue()
                     .replace("%hacker%", hackerName));
             return;
@@ -124,7 +126,7 @@ public final class ControlCommand extends AbstractControlXCommand {
                     .replace("%staff%", stafferName);
 
             plugin.getOnlineSenders().stream()
-                    .filter(onlineSender -> onlineSender.hasPermission("bcontrolx.control.notify"))
+                    .filter(onlineSender -> onlineSender.hasPermission(ControlXProxyPermission.CONTROL_NOTIFY))
                     .forEach(onlineSender -> onlineSender.sendMessage(message));
 
             boostrap.sendPluginMessage("controlx:control", sender.getName() + ":" + hacker.getName(), controlServerName);
@@ -157,7 +159,7 @@ public final class ControlCommand extends AbstractControlXCommand {
                         plugin.getBoostrap(),
                         true,
                         (sender, arg) -> sender.sendMessage(ProxyLanguage.PLAYER_NOT_ONLINE.getValue()
-                                .replace("%name%", arg))
+                                .replace("%hacker%", arg))
                 )
         );
     }
@@ -170,7 +172,7 @@ public final class ControlCommand extends AbstractControlXCommand {
             return plugin.getOnlineSenders().stream()
                     .filter(onlineSender -> !onlineSender.getName().equals(sender.getName()))
                     .filter(onlineSender -> !controlManager.isUnderControl(onlineSender.getName()))
-                    .filter(onlineSender -> !onlineSender.hasPermission("controlx.control.exempt"))
+                    .filter(onlineSender -> !onlineSender.hasPermission(ControlXProxyPermission.CONTROL_EXEMPT))
                     .map(ControlXSender::getName)
                     .filter(name -> name.toLowerCase().startsWith(prefix.toLowerCase()))
                     .collect(Collectors.toList());

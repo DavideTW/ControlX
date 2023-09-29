@@ -1,6 +1,5 @@
 package me.davidetw.controlx.bungee.listener;
 
-import me.davidetw.controlx.bungee.ControlXBungeePlugin;
 import me.davidetw.controlx.common.control.ControlManager;
 import me.davidetw.controlx.common.plugin.ControlXPlugin;
 import me.davidetw.controlx.common.proxy.config.ProxyConfig;

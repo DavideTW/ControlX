@@ -2,6 +2,7 @@ package me.davidetw.controlx.common.bukkit.commands.impl;
 
 import me.davidetw.controlx.common.bukkit.config.BukkitLanguage;
 import me.davidetw.controlx.common.bukkit.location.LocationManager;
+import me.davidetw.controlx.common.bukkit.permission.ControlXBukkitPermission;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.commands.AbstractControlXCommand;
 import me.davidetw.controlx.common.commands.arguments.CommandArgument;
@@ -22,7 +23,13 @@ public final class SetSubCommand extends AbstractControlXCommand {
     private final LocationManager locationManager;
 
     public SetSubCommand(BukkitControlXPlugin plugin) {
-        super("set", "set", "hacker/staffer <number>", "Set a location of hackers/staffers", true);
+        super(
+                "set",
+                ControlXBukkitPermission.COMMAND_SET,
+                "hacker/staffer <number>",
+                "Set a location of hackers/staffers",
+                true
+        );
 
         this.commandManager = plugin.getCommandManager();
         this.locationManager = plugin.getLocationManager();

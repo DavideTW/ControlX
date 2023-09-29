@@ -3,6 +3,7 @@ package me.davidetw.controlx.common.bukkit.commands.impl;
 import me.davidetw.controlx.common.bukkit.config.BukkitLanguage;
 import me.davidetw.controlx.common.bukkit.gui.GuiManager;
 import me.davidetw.controlx.common.bukkit.location.LocationManager;
+import me.davidetw.controlx.common.bukkit.permission.ControlXBukkitPermission;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.commands.AbstractControlXCommand;
 import me.davidetw.controlx.common.config.FileManager;
@@ -17,7 +18,13 @@ public final class ReloadSubCommand extends AbstractControlXCommand {
     private final GuiManager guiManager;
 
     public ReloadSubCommand(BukkitControlXPlugin plugin) {
-        super("reload", "reload", "", "Reload the plugin", false);
+        super(
+                "reload",
+                ControlXBukkitPermission.COMMAND_RELOAD,
+                "",
+                "Reload the plugin",
+                false
+        );
 
         this.plugin = plugin;
         this.fileManager = plugin.getFileManager();

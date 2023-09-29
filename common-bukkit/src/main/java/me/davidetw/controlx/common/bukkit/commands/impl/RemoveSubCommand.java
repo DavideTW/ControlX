@@ -2,6 +2,7 @@ package me.davidetw.controlx.common.bukkit.commands.impl;
 
 import me.davidetw.controlx.common.bukkit.config.BukkitLanguage;
 import me.davidetw.controlx.common.bukkit.location.LocationManager;
+import me.davidetw.controlx.common.bukkit.permission.ControlXBukkitPermission;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.commands.AbstractControlXCommand;
 import me.davidetw.controlx.common.commands.arguments.CommandArgument;
@@ -16,7 +17,13 @@ public final class RemoveSubCommand extends AbstractControlXCommand {
     private final LocationManager locationManager;
 
     public RemoveSubCommand(BukkitControlXPlugin plugin) {
-        super("remove", "remove", "<number>", "Remove a location of staffers and hackers", false);
+        super(
+                "remove",
+                ControlXBukkitPermission.COMMAND_REMOVE,
+                "<number>",
+                "Remove a location of staffers and hackers",
+                false
+        );
 
         this.locationManager = plugin.getLocationManager();
     }

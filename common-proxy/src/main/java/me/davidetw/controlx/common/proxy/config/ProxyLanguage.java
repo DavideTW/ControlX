@@ -23,7 +23,7 @@ public interface ProxyLanguage {
     ConfigValue<String> CANT_COMMAND_IN_CONTROL = new StringConfigValue("error.not-in-control", "%prefix%&cNon puoi usare comandi in controllo!");
     ConfigValue<String> WRONG_INDEX_NUMBER = new StringConfigValue("error.wrong-index-number", "%prefix%&cIl numero %num% non risulta un indice valido!");
 
-    ConfigValue<String> PLAYER_NOT_ONLINE = new StringConfigValue("player.not-exist", "%prefix%&eIl player &c%name%&e non e' online!");
+    ConfigValue<String> PLAYER_NOT_ONLINE = new StringConfigValue("player.not-exist", "%prefix%&eIl player &c%hacker%&e non e' online!");
     ConfigValue<String> PLAYER_NOT_FOUND = new StringConfigValue("player.not-found", "%prefix%&eIl player &c%name%&e non e' stato trovato!");
     ConfigValue<String> PLAYER_NOT_IN_CONTROL = new StringConfigValue("player.non-in-control", "%prefix%&eIl player &c%hacker%&e non risulta in controllo!");
     ConfigValue<String> PLAYER_EXEMPT = new StringConfigValue("player.exempt", "%prefix%&eNon puoi controllare il player &c%hacker%.");

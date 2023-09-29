@@ -1,5 +1,6 @@
 package me.davidetw.controlx.common.sender;
 
+import me.davidetw.controlx.common.permission.ControlXPermission;
 import net.kyori.adventure.text.Component;
 
 public final class BaseControlXSender<T> implements ControlXSender {

@@ -3,6 +3,7 @@ package me.davidetw.controlx.common.proxy.commands.impl;
 import me.davidetw.controlx.common.commands.AbstractControlXCommand;
 import me.davidetw.controlx.common.proxy.config.ProxyLanguage;
 import me.davidetw.controlx.common.proxy.control.ProxyControlManager;
+import me.davidetw.controlx.common.proxy.permission.ControlXProxyPermission;
 import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
@@ -13,7 +14,13 @@ public final class TopSubCommand extends AbstractControlXCommand {
     private final ProxyControlManager controlManager;
 
     public TopSubCommand(ProxyControlXPlugin plugin) {
-        super("top", "top", "", "Show the top staffers of controls", false);
+        super(
+                "top",
+                ControlXProxyPermission.COMMAND_TOP,
+                "",
+                "Show the top staffers of controls",
+                false
+        );
         this.controlManager = plugin.getControlManager();
     }
 

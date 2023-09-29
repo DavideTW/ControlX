@@ -1,6 +1,7 @@
 package me.davidetw.controlx.common.commands;
 
 import me.davidetw.controlx.common.commands.arguments.CommandArgument;
+import me.davidetw.controlx.common.permission.ControlXPermission;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
 import java.util.List;
@@ -12,7 +13,7 @@ public interface ControlXCommand {
 
     String getName();
 
-    Optional<String> getPermission();
+    Optional<ControlXPermission> getPermission();
 
     default boolean hasPermission(ControlXSender sender) {
         return getPermission().isEmpty() || sender.hasPermission(getPermission().get());

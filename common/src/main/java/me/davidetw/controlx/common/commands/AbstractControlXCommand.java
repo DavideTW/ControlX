@@ -1,6 +1,7 @@
 package me.davidetw.controlx.common.commands;
 
 import me.davidetw.controlx.common.commands.arguments.CommandArgument;
+import me.davidetw.controlx.common.permission.ControlXPermission;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
 import java.util.ArrayList;
@@ -10,7 +11,7 @@ import java.util.Optional;
 public abstract class AbstractControlXCommand implements ControlXCommand {
 
     private final String name;
-    private final String permission;
+    private final ControlXPermission permission;
     private final List<String> aliases;
     private final String usage;
     private final String description;
@@ -20,13 +21,13 @@ public abstract class AbstractControlXCommand implements ControlXCommand {
         this(name, null, usage, description, onlyPlayer, new ArrayList<>());
     }
 
-    public AbstractControlXCommand(String name, String permission, String usage, String description, boolean onlyPlayer) {
+    public AbstractControlXCommand(String name, ControlXPermission permission, String usage, String description, boolean onlyPlayer) {
         this(name, permission, usage, description, onlyPlayer, new ArrayList<>());
     }
 
-    public AbstractControlXCommand(String name, String permission, String usage, String description, boolean onlyPlayer, List<String> aliases) {
+    public AbstractControlXCommand(String name, ControlXPermission permission, String usage, String description, boolean onlyPlayer, List<String> aliases) {
         this.name = name;
-        this.permission = (permission != null ? "controlx." + permission : null); // TODO: Cambiare wiki ecc. I permessi saranno piccoli e solo con controlx.
+        this.permission = permission;
         this.usage = "§d" + name + " " + usage;
         this.description = "§e" + description;
         this.onlyPlayer = onlyPlayer;
@@ -49,7 +50,7 @@ public abstract class AbstractControlXCommand implements ControlXCommand {
     }
 
     @Override
-    public final Optional<String> getPermission() {
+    public final Optional<ControlXPermission> getPermission() {
         return Optional.ofNullable(permission);
     }
 

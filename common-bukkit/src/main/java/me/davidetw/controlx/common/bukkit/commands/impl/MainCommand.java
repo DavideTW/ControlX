@@ -1,5 +1,6 @@
 package me.davidetw.controlx.common.bukkit.commands.impl;
 
+import me.davidetw.controlx.common.bukkit.permission.ControlXBukkitPermission;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.commands.AbstractControlXCommand;
 import me.davidetw.controlx.common.commands.ControlXCommand;
@@ -14,7 +15,13 @@ public final class MainCommand extends AbstractControlXCommand {
     private final CommandManager<?> commandManager;
 
     public MainCommand(BukkitControlXPlugin plugin) {
-        super("Controlx", "help", "", "Show this menu", false);
+        super(
+                "Controlx",
+                ControlXBukkitPermission.COMMAND_HELP,
+                "",
+                "Show this menu",
+                false
+        );
 
         this.plugin = plugin;
         this.commandManager = plugin.getCommandManager();

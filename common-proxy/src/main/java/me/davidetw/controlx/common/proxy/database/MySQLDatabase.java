@@ -233,7 +233,7 @@ public final class MySQLDatabase extends SQLDatabase {
 
                 ResultSet resultSet = controlStatement.getGeneratedKeys();
 
-                if (resultSet.next()) return resultSet.getInt("insert_id");
+                if (resultSet.next()) return resultSet.getInt(1);
             } catch (SQLException e) {
                 bootstrap.sendException("Error while inserting control: ", e);
             }

@@ -9,6 +9,7 @@ import me.davidetw.controlx.common.plugin.ControlXPlugin;
 import me.davidetw.controlx.common.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.proxy.config.ProxyLanguage;
 import me.davidetw.controlx.common.proxy.control.ProxyControlManager;
+import me.davidetw.controlx.common.proxy.permission.ControlXProxyPermission;
 import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 import me.davidetw.controlx.common.sender.ControlXSender;
@@ -28,8 +29,9 @@ public final class FinishCommand extends AbstractControlXCommand {
     private final ProxyControlManager controlManager;
 
     public FinishCommand(ProxyControlXPlugin plugin) {
-        super("Finish",
-                "finish",
+        super(
+                "Finish",
+                ControlXProxyPermission.COMMAND_FINISH,
                 "<playerName>",
                 "End to control a player",
                 true
@@ -68,7 +70,7 @@ public final class FinishCommand extends AbstractControlXCommand {
         controlManager.finishCurrentControl(control).thenAccept(v -> {
             Component finalFinishMessage = sendNotify(sender, hackerName);
             plugin.getOnlineSenders().stream()
-                    .filter(onlineSender -> onlineSender.hasPermission("bcontrolx.finish.notify"))
+                    .filter(onlineSender -> onlineSender.hasPermission(ControlXProxyPermission.FINISH_NOTIFY))
                     .forEach(onlineSender -> onlineSender.sendMessage(finalFinishMessage));
         } );
     }

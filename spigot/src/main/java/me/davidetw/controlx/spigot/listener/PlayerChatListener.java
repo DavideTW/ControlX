@@ -2,6 +2,7 @@ package me.davidetw.controlx.spigot.listener;
 
 import me.davidetw.controlx.common.bukkit.config.BukkitConfig;
 import me.davidetw.controlx.common.bukkit.listener.BukkitControlXListener;
+import me.davidetw.controlx.common.bukkit.permission.ControlXBukkitPermission;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.control.ControlManager;
 import me.davidetw.controlx.common.control.model.CurrentControl;
@@ -68,7 +69,7 @@ public final class PlayerChatListener extends BukkitControlXListener {
             staffer.sendMessage(message);
 
             Bukkit.getOnlinePlayers().stream()
-                    .filter(online -> online.hasPermission("controlx.unique-chat.bypass"))
+                    .filter(online -> online.hasPermission(ControlXBukkitPermission.UNIQUE_CHAT_BYPASS.getPermission()))
                     .filter(online -> !online.getName().equals(player.getName()))
                     .filter(online -> !online.getName().equals(staffer.getName()))
                     .forEach(online -> online.sendMessage(message));

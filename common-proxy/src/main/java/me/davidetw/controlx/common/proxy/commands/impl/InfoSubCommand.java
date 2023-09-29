@@ -8,6 +8,7 @@ import me.davidetw.controlx.common.formatter.ControlXDateFormatter;
 import me.davidetw.controlx.common.proxy.config.ProxyLanguage;
 import me.davidetw.controlx.common.proxy.control.ProxyControlManager;
 import me.davidetw.controlx.common.proxy.control.model.SavedControl;
+import me.davidetw.controlx.common.proxy.permission.ControlXProxyPermission;
 import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
@@ -15,16 +16,18 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-public final class InfoCommand extends AbstractControlXCommand {
+public final class InfoSubCommand extends AbstractControlXCommand {
 
     private final ProxyControlManager controlManager;
 
     private final boolean isStaffer;
 
-    public InfoCommand(ProxyControlXPlugin plugin, String commandName) {
+    public InfoSubCommand(ProxyControlXPlugin plugin, String commandName) {
         super(
                 commandName,
-                commandName,
+                commandName.equals("staffinfo") ?
+                        ControlXProxyPermission.COMMAND_INFO_STAFF :
+                        ControlXProxyPermission.COMMAND_INFO_PLAYER,
                 commandName.equals("staffinfo") ? "<stafferName> <index>" : "<playerName> <index>",
                 "Show information about controls of a " + (commandName.equals("staffinfo") ? "staffer" : "player"),
                 false

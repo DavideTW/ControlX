@@ -3,6 +3,7 @@ package me.davidetw.controlx.common.proxy.commands.impl;
 import me.davidetw.controlx.common.commands.AbstractControlXCommand;
 import me.davidetw.controlx.common.commands.ControlXCommand;
 import me.davidetw.controlx.common.commands.manager.CommandManager;
+import me.davidetw.controlx.common.proxy.permission.ControlXProxyPermission;
 import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
@@ -14,7 +15,13 @@ public final class MainCommand extends AbstractControlXCommand {
     private final CommandManager<?> commandManager;
 
     public MainCommand(ProxyControlXPlugin plugin) {
-        super("BControlX", "", "Show this menu", false);
+        super(
+                "BControlX",
+                ControlXProxyPermission.COMMAND_HELP,
+                "",
+                "Show this menu",
+                false)
+        ;
 
         this.plugin = plugin;
         this.commandManager = plugin.getCommandManager();
@@ -31,8 +38,8 @@ public final class MainCommand extends AbstractControlXCommand {
                 new ReloadSubCommand(),
                 new ListSubCommand(plugin),
                 new TopSubCommand(plugin),
-                new InfoCommand(plugin, "staffinfo"),
-                new InfoCommand(plugin, "playerinfo")
+                new InfoSubCommand(plugin, "staffinfo"),
+                new InfoSubCommand(plugin, "playerinfo")
         );
     }
 

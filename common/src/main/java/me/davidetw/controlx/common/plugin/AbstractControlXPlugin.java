@@ -33,6 +33,8 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
 
     public void disable() {
         sendInfo();
+
+        getSenderFactory().close();
     }
 
     private void sendInfo() {

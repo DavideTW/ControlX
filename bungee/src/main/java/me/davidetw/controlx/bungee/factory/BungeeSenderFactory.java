@@ -49,4 +49,9 @@ public final class BungeeSenderFactory implements ControlXSenderFactory<CommandS
         return Optional.ofNullable(server.getPlayer(name));
     }
 
+    @Override
+    public void close() {
+        audiences.close();
+    }
+
 }

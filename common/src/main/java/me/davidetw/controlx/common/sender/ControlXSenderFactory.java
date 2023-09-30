@@ -6,6 +6,8 @@ import java.util.Optional;
 
 public interface ControlXSenderFactory<T> {
 
+    // TODO: Aggiungere metodo per inviare a tutti i sender con predicato un emssaggio
+
     String getName(T sender);
 
     void sendMessage(T sender, Component message);
@@ -28,5 +30,7 @@ public interface ControlXSenderFactory<T> {
         Optional<? extends T> senderFromName = getSenderFromName(senderName);
         return senderFromName.map(t -> new BaseControlXSender<>(this, t));
     }
+
+    default void close() {}
 
 }

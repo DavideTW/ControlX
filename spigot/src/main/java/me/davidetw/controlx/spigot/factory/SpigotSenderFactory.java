@@ -12,10 +12,10 @@ import java.util.Optional;
 
 public final class SpigotSenderFactory implements ControlXSenderFactory<CommandSender> {
 
-    private final BukkitAudiences audiences;
+    private BukkitAudiences audiences;
 
     public SpigotSenderFactory(ControlXSpigotPlugin plugin) {
-        this.audiences = BukkitAudiences.create(plugin.getBoostrap()); // TODO: Vedere se bisogna chiudere ste audiences
+        plugin.getScheduler().sync().execute(() -> audiences = BukkitAudiences.create(plugin.getBoostrap()));
     }
 
     @Override
@@ -41,6 +41,11 @@ public final class SpigotSenderFactory implements ControlXSenderFactory<CommandS
     @Override
     public Optional<? extends CommandSender> getSenderFromName(String name) {
         return Optional.ofNullable(Bukkit.getPlayer(name));
+    }
+
+    @Override
+    public void close() {
+        audiences.close();
     }
 
 }

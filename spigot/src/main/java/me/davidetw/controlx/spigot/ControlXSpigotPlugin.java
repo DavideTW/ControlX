@@ -85,9 +85,13 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
 
     @Override
     public void registerHooks() {
-        if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
+        if (isPlaceholderEnabled()) {
             new ControlXPlaceholder(this).register();
         }
+    }
+
+    public boolean isPlaceholderEnabled() {
+        return Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI");
     }
 
     @Override

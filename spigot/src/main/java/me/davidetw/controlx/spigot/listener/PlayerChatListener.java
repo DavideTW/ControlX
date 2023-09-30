@@ -1,11 +1,12 @@
 package me.davidetw.controlx.spigot.listener;
 
+import me.clip.placeholderapi.PlaceholderAPI;
 import me.davidetw.controlx.common.bukkit.config.BukkitConfig;
 import me.davidetw.controlx.common.bukkit.listener.BukkitControlXListener;
 import me.davidetw.controlx.common.bukkit.permission.ControlXBukkitPermission;
-import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.control.ControlManager;
 import me.davidetw.controlx.common.control.model.CurrentControl;
+import me.davidetw.controlx.spigot.ControlXSpigotPlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -15,11 +16,13 @@ import java.util.Optional;
 
 public final class PlayerChatListener extends BukkitControlXListener {
 
+    private final ControlXSpigotPlugin plugin;
     private final ControlManager controlManager;
 
-    public PlayerChatListener(BukkitControlXPlugin plugin) {
+    public PlayerChatListener(ControlXSpigotPlugin plugin) {
         super(plugin.getJavaPlugin(), BukkitConfig.ENABLE_CHAT);
 
+        this.plugin = plugin;
         this.controlManager = plugin.getControlManager();
     }
 
@@ -55,24 +58,30 @@ public final class PlayerChatListener extends BukkitControlXListener {
     }
 
     private void handleChatEvent(AsyncPlayerChatEvent event, Player player, Player staffer) {
-        String eventPlayerName = event.getPlayer().getName();
+        Player eventPlayer = event.getPlayer();
+        String eventPlayerName = eventPlayer.getName();
         String prefix = eventPlayerName.equals(player.getName()) ?
                 BukkitConfig.CHAT_PREFIX_HACKER.getValue() : BukkitConfig.CHAT_PREFIX_STAFFER.getValue();
 
         String message = BukkitConfig.CHAT_FORMAT.getValue()
                 .replace("%message%", event.getMessage())
-                .replace("%name%", event.getPlayer().getName())
+                .replace("%name%", eventPlayer.getName())
                 .replace("%type%", prefix);
+
+        if (plugin.isPlaceholderEnabled()) {
+            message = PlaceholderAPI.setPlaceholders(eventPlayer, message);
+        }
 
         if (BukkitConfig.ENABLE_UNIQUE_CHAT.getValue()) {
             player.sendMessage(message);
             staffer.sendMessage(message);
 
+            String finalMessage = message;
             Bukkit.getOnlinePlayers().stream()
                     .filter(online -> online.hasPermission(ControlXBukkitPermission.UNIQUE_CHAT_BYPASS.getPermission()))
                     .filter(online -> !online.getName().equals(player.getName()))
                     .filter(online -> !online.getName().equals(staffer.getName()))
-                    .forEach(online -> online.sendMessage(message));
+                    .forEach(online -> online.sendMessage(finalMessage));
         } else {
             Bukkit.broadcastMessage(message);
         }

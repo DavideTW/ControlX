@@ -24,10 +24,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 public final class SpigotGuiManager implements GuiManager {
 
@@ -37,11 +34,14 @@ public final class SpigotGuiManager implements GuiManager {
     private final File locationFile;
     private Gui gui;
 
+    private final Set<String> clickedPlayers;
+
     public SpigotGuiManager(BukkitControlXPlugin plugin) {
         this.bootstrap = plugin.getBoostrap();
         this.fileManager = plugin.getFileManager();
 
         this.locationFile = fileManager.getFileFromName("gui");
+        this.clickedPlayers = new HashSet<>();
         reload();
     }
 
@@ -124,6 +124,21 @@ public final class SpigotGuiManager implements GuiManager {
     @Override
     public Gui getGui() {
         return gui;
+    }
+
+    @Override
+    public void addClickedPlayer(String player) {
+        clickedPlayers.add(player);
+    }
+
+    @Override
+    public void removeClickedPlayer(String player) {
+        clickedPlayers.remove(player);
+    }
+
+    @Override
+    public boolean hasClickedPlayer(String player) {
+        return clickedPlayers.contains(player);
     }
 
     @Override

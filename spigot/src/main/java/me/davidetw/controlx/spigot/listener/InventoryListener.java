@@ -14,9 +14,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 public final class InventoryListener extends BukkitControlXListener {
@@ -25,15 +23,12 @@ public final class InventoryListener extends BukkitControlXListener {
     private final GuiManager guiManager;
     private final ControlManager controlManager;
 
-    private final Set<String> clickedPlayers;
-
     public InventoryListener(BukkitControlXPlugin plugin) {
         super(plugin.getJavaPlugin(), BukkitConfig.ENABLE_GUI);
 
         this.plugin = plugin;
         this.guiManager = plugin.getGuiManager();
         this.controlManager = plugin.getControlManager();
-        this.clickedPlayers = new HashSet<>();
     }
 
     @EventHandler
@@ -56,7 +51,7 @@ public final class InventoryListener extends BukkitControlXListener {
 
         actions.forEach(action -> action.accept(plugin, player));
 
-        clickedPlayers.add(player.getName());
+        guiManager.addClickedPlayer(player.getName());
         player.closeInventory();
     }
 
@@ -70,8 +65,8 @@ public final class InventoryListener extends BukkitControlXListener {
 
         if (!controlManager.isUnderControl(playerName)) return;
 
-        if (clickedPlayers.contains(playerName)) {
-            clickedPlayers.remove(playerName);
+        if (guiManager.hasClickedPlayer(playerName)) {
+            guiManager.removeClickedPlayer(playerName);
             return;
         }
 

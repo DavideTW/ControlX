@@ -14,8 +14,14 @@ public interface GuiManager {
 
     void openGui(HumanEntity entity);
 
+    ItemStack loadItem(ConfigurationSection section);
+
     Gui getGui();
 
-    ItemStack loadItem(ConfigurationSection section);
+    void addClickedPlayer(String player);
+
+    void removeClickedPlayer(String player);
+
+    boolean hasClickedPlayer(String player);
 
 }

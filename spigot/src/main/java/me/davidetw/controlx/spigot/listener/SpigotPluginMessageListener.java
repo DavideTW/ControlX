@@ -72,6 +72,13 @@ public final class SpigotPluginMessageListener implements PluginMessageListener 
         } else {
             controlManager.getControlFromPlayer(hackerName).ifPresent(controlManager::removeCurrentControl);
             locationManager.getPlayerLocation(hackerName).ifPresent(controlLocation -> controlLocation.setFree(true));
+
+            if (BukkitConfig.ENABLE_GUI.getValue() && !guiManager.hasClickedPlayer(hackerName)) {
+                Player hacker = Bukkit.getPlayer(hackerName);
+                if (hacker == null || !hacker.isOnline()) return;
+
+                hacker.closeInventory();
+            }
         }
 
     }

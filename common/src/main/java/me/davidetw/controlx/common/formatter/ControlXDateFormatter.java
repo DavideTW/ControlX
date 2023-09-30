@@ -46,7 +46,7 @@ public class ControlXDateFormatter {
         if (days == 0) diffString = diffString.replace("0d ", "");
         if (hours == 0) diffString = diffString.replace("0h ", "");
         if (minutes == 0) diffString = diffString.replace("0m ", "");
-        if (seconds == 0) diffString = diffString.replace("0s", "");
+        if (diff > 1000 && seconds == 0) diffString = diffString.replace("0s", "");
 
         return diffString;
     }

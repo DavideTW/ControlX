@@ -2,6 +2,7 @@ name: ControlX
 main: me.davidetw.controlx.spigot.ControlXSpigotBootstrap
 version: ${version}
 author: DavideTW
+softdepend: [PlaceholderAPI]
 commands:
   Controlx:
     description: Main command of ControlXSpigot

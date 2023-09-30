@@ -11,6 +11,7 @@ import me.davidetw.controlx.spigot.adapter.SpigotConfigAdapter;
 import me.davidetw.controlx.spigot.command.ControlXSpigotCommand;
 import me.davidetw.controlx.spigot.factory.SpigotSenderFactory;
 import me.davidetw.controlx.spigot.gui.SpigotGuiManager;
+import me.davidetw.controlx.spigot.hooks.ControlXPlaceholder;
 import me.davidetw.controlx.spigot.listener.*;
 import me.davidetw.controlx.spigot.location.SpigotLocationManager;
 import me.davidetw.controlx.spigot.scheduler.SpigotPluginScheduler;
@@ -80,6 +81,13 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
         new PlayerQuitListener(this);
         new PlayerChatListener(this);
         new InventoryListener(this);
+    }
+
+    @Override
+    public void registerHooks() {
+        if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
+            new ControlXPlaceholder(this).register();
+        }
     }
 
     @Override

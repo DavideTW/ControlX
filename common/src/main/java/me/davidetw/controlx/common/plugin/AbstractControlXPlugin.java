@@ -29,6 +29,8 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
 
         registerCommands();
         registerListeners();
+
+        registerHooks();
     }
 
     public void disable() {
@@ -75,6 +77,8 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
     protected abstract void registerCommands();
 
     public abstract void registerListeners();
+
+    public abstract void registerHooks();
 
     @Override
     public final FileManager getFileManager() {

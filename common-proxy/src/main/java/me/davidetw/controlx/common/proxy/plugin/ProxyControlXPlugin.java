@@ -90,6 +90,11 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
         return controlManager;
     }
 
+    @Override
+    public final void registerHooks() {
+
+    }
+
     public final SQLDatabase getDatabase() {
         return database;
     }

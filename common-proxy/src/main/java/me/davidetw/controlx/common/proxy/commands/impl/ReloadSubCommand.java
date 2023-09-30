@@ -17,7 +17,7 @@ public final class ReloadSubCommand extends AbstractControlXCommand {
 
     @Override
     public void onCommand(ControlXSender sender, String[] args) {
-        // TODO
+        // TODO Reload command
     }
 
 }

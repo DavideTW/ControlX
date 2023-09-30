@@ -71,7 +71,7 @@ public final class SpigotPluginMessageListener implements PluginMessageListener 
             }, BukkitConfig.TASK_DELAY.getValue() * 20, TimeUnit.SECONDS);
         } else {
             controlManager.getControlFromPlayer(hackerName).ifPresent(controlManager::removeCurrentControl);
-            locationManager.getPlayerLocation(stafferName).ifPresent(controlLocation -> controlLocation.setFree(true));
+            locationManager.getPlayerLocation(hackerName).ifPresent(controlLocation -> controlLocation.setFree(true));
         }
 
     }

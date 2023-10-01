@@ -4,5 +4,5 @@ version: ${version}
 author: DavideTW
 softdepend: [PlaceholderAPI]
 commands:
-  Controlx:
+  ControlX:
     description: Main command of ControlXSpigot

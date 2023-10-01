@@ -59,6 +59,14 @@ public interface ProxyLanguage {
     );
     ConfigValue<String> TOP_STAFFER = new StringConfigValue("top.staffer", "     &e%pos%° &7| &b%staffer% &7- &a%amount%&b");
 
+    ConfigValue<List<String>> TOP_FOOTER = new StringListConfigValue(
+            "top.footer",
+            List.of(
+                    "",
+                    "&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|"
+            )
+    );
+
     ConfigValue<List<String>> INFO_STAFFER_CONTROLS = new StringListConfigValue(
             "info.staffer-control",
             List.of(
@@ -102,14 +110,6 @@ public interface ProxyLanguage {
                     " • &5Last control &7» &d%data-last% (%diff-date-last%)",
                     "",
                     "&7&m|+--------------|+&r &e&lSTAFFER &b&lINFO &7&m+|--------------+|"
-            )
-    );
-
-    ConfigValue<List<String>> TOP_FOOTER = new StringListConfigValue(
-            "top.footer",
-            List.of(
-                    "",
-                    "&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|"
             )
     );
 

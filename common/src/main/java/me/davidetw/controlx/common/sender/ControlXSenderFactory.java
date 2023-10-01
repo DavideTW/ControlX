@@ -6,7 +6,7 @@ import java.util.Optional;
 
 public interface ControlXSenderFactory<T> {
 
-    // TODO: Aggiungere metodo per inviare a tutti i sender con predicato un emssaggio
+    // TODO: Update: Aggiungere metodo per inviare a tutti i sender con predicato un emssaggio
 
     String getName(T sender);
 

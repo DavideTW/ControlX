@@ -16,7 +16,7 @@ public final class MainCommand extends AbstractControlXCommand {
 
     public MainCommand(BukkitControlXPlugin plugin) {
         super(
-                "Controlx",
+                "ControlX",
                 ControlXBukkitPermission.COMMAND_HELP,
                 "",
                 "Show this menu",
@@ -38,6 +38,7 @@ public final class MainCommand extends AbstractControlXCommand {
                 new ReloadSubCommand(plugin),
                 new SetSubCommand(plugin),
                 new TeleportSubCommand(plugin),
+                new ListSubCommand(plugin),
                 new RemoveSubCommand(plugin)
         );
     }

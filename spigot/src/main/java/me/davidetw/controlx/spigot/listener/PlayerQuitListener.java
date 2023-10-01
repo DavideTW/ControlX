@@ -23,7 +23,7 @@ public final class PlayerQuitListener extends BukkitControlXListener {
     public void onPlayerQuit(PlayerQuitEvent event) {
         String playerName = event.getPlayer().getName();
 
-        // TODO: Vedere che fare se lo staffer quitta
+        // TODO: Update: Vedere che fare se lo staffer quitta
 
         controlManager.getControlFromPlayer(playerName).ifPresent(controlManager::removeCurrentControl);
         controlManager.getControlFromStaffer(playerName).ifPresent(controlManager::removeCurrentControl);

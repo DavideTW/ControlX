@@ -155,7 +155,7 @@ public final class ProxyControlManager extends BaseControlManager {
         return new ArrayList<>(hackerControls.keySet());
     }
 
-    public CompletableFuture<Map<String, Integer>> getStaffersTop() { // TODO: Get dal db sempre???
+    public CompletableFuture<Map<String, Integer>> getStaffersTop() { // TODO: Update: Get dal db sempre???
         return database.getStaffersTop();
     }
 

@@ -4,6 +4,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 import java.util.Objects;
+import java.util.Optional;
 
 public final class ControlLocation {
 
@@ -16,12 +17,6 @@ public final class ControlLocation {
 
     public ControlLocation() {
         this.free = true;
-    }
-
-    public ControlLocation(Location stafferLocation, Location hackerLocation) {
-        this();
-        this.stafferLocation = stafferLocation;
-        this.hackerLocation = hackerLocation;
     }
 
     public boolean isPlayerLocation(String playerName) {
@@ -42,32 +37,32 @@ public final class ControlLocation {
         setFree(false);
     }
 
-    public Location getStafferLocation() {
-        return stafferLocation;
+    public Optional<Location> getStafferLocation() {
+        return Optional.ofNullable(stafferLocation);
     }
 
-    public Location getHackerLocation() {
-        return hackerLocation;
+    public Optional<Location> getHackerLocation() {
+        return Optional.ofNullable(hackerLocation);
     }
 
     public boolean isFree() {
-        return free;
+        return isValid() && free;
     }
 
     public void setFree(boolean free) {
         this.free = free;
     }
 
-    public String getStafferName() {
-        return stafferName;
+    public Optional<String> getStafferName() {
+        return Optional.ofNullable(stafferName);
     }
 
     public void setStaffer(String stafferName) {
         this.stafferName = stafferName;
     }
 
-    public String getHackerName() {
-        return hackerName;
+    public Optional<String> getHackerName() {
+        return Optional.ofNullable(hackerName);
     }
 
     public void setHacker(String hackerName) {

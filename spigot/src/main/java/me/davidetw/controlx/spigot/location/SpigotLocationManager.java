@@ -110,11 +110,11 @@ public final class SpigotLocationManager implements LocationManager {
         config.set("staffer", null);
 
         locationList.forEach((key, location) -> {
-            Location hackerLocation = location.getHackerLocation();
-            Location stafferLocation = location.getStafferLocation();
+            Optional<Location> hackerLocation = location.getHackerLocation();
+            Optional<Location> stafferLocation = location.getStafferLocation();
 
-            if (hackerLocation != null) config.set("hacker." + key, serializeLocation(hackerLocation));
-            if (stafferLocation != null) config.set("staffer." + key, serializeLocation(stafferLocation));
+            hackerLocation.ifPresent(hackerLoc -> config.set("hacker." + key, serializeLocation(hackerLoc)));
+            stafferLocation.ifPresent(stafferLoc -> config.set("staffer." + key, serializeLocation(stafferLoc)));
         });
 
         try {
@@ -139,7 +139,6 @@ public final class SpigotLocationManager implements LocationManager {
         return locationList.values()
                 .stream()
                 .filter(ControlLocation::isFree)
-                .filter(ControlLocation::isValid)
                 .findFirst()
                 .or(() -> Optional.ofNullable(locationList.get(1)));
     }

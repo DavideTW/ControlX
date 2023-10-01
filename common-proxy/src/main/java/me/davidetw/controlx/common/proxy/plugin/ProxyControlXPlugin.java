@@ -19,7 +19,7 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
     private final ProxyControlXBootstrap bootstrap;
     private License license;
     private ProxyControlManager controlManager;
-    private SQLDatabase database; // TODO: Controllare dove andrebbe il db
+    private SQLDatabase database; // TODO: Update: Controllare dove andrebbe il db
 
     public ProxyControlXPlugin(ProxyControlXBootstrap bootstrap) {
         this.bootstrap = bootstrap;

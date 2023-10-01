@@ -14,7 +14,7 @@ import java.util.logging.Logger;
 
 public final class MySQLDatabase extends SQLDatabase {
 
-    private HikariDataSource dataSource; // TODO: Dividre con provider?
+    private HikariDataSource dataSource; // TODO: Update: Dividre con provider?
 
     private final @Language("SQL")
     String PLAYER_TABLE =

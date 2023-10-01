@@ -43,9 +43,9 @@ public final class TeleportSubCommand extends AbstractControlXCommand {
         String number = (args.length == 3) ? args[2] : "1";
         int locationPos = Integer.parseInt(number);
 
-        Optional<ControlLocation> optionalLocation = locationManager.getLocationFromKey(locationPos);
+        Optional<ControlLocation> optionalControlLocation = locationManager.getLocationFromKey(locationPos);
 
-        if (optionalLocation.isEmpty()) {
+        if (optionalControlLocation.isEmpty()) {
             sender.sendMessage(BukkitLanguage.LOCATION_NOT_FOUND.getValue()
                     .replace("%type%", "")
                     .replace("%num%", number));
@@ -53,10 +53,10 @@ public final class TeleportSubCommand extends AbstractControlXCommand {
         }
 
         boolean hacker = args[1].equalsIgnoreCase("hacker");
-        ControlLocation controlLocation = optionalLocation.get();
-        Location location = (hacker) ? controlLocation.getHackerLocation() : controlLocation.getStafferLocation();
+        ControlLocation controlLocation = optionalControlLocation.get();
+        Optional<Location> optionalLocation = (hacker) ? controlLocation.getHackerLocation() : controlLocation.getStafferLocation();
 
-        if (location == null) {
+        if (optionalLocation.isEmpty()) {
             sender.sendMessage(BukkitLanguage.LOCATION_NOT_SET.getValue()
                     .replace("%num%", number)
                     .replace("%type%", args[1].toLowerCase()));
@@ -64,7 +64,7 @@ public final class TeleportSubCommand extends AbstractControlXCommand {
         }
 
         Player player = Bukkit.getPlayer(sender.getName());
-        player.teleport(location);
+        player.teleport(optionalLocation.get());
 
         sender.sendMessage(BukkitLanguage.LOCATION_TELEPORTED.getValue()
                 .replace("%num%", number)

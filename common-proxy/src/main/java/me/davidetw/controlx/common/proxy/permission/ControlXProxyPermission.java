@@ -14,6 +14,8 @@ public enum ControlXProxyPermission implements ControlXPermission {
     COMMAND_INFO_STAFF("command.staffinfo"), // TODO: Aggiungere alla doc
     COMMAND_INFO_PLAYER("command.playerinfo"),
 
+    COMMAND_MIGRATE("command.migrate"),
+
     CONTROL_EXEMPT("control.exempt"),
     CONTROL_NOTIFY("control.notify"),
     FINISH_NOTIFY("finish.notify"),

@@ -39,7 +39,8 @@ public final class MainCommand extends AbstractControlXCommand {
                 new ListSubCommand(plugin),
                 new TopSubCommand(plugin),
                 new InfoSubCommand(plugin, "staffinfo"),
-                new InfoSubCommand(plugin, "playerinfo")
+                new InfoSubCommand(plugin, "playerinfo"),
+                new MigrateSubCommand(plugin)
         );
     }
 

@@ -5,15 +5,15 @@ import com.google.common.io.ByteStreams;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.connection.PluginMessageEvent;
 import com.velocitypowered.api.proxy.ServerConnection;
-import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
+import me.davidetw.controlx.common.proxy.control.ProxyControlManager;
 import me.davidetw.controlx.velocity.ControlXVelocityPlugin;
 
 public final class VelocityPluginMessageListener {
 
-    private final ProxyControlXPlugin plugin;
+    private final ProxyControlManager controlManager;
 
     public VelocityPluginMessageListener(ControlXVelocityPlugin plugin) {
-        this.plugin = plugin;
+        this.controlManager = plugin.getControlManager();
     }
 
     @Subscribe
@@ -25,11 +25,10 @@ public final class VelocityPluginMessageListener {
         String subChannel = in.readUTF();
         if (!subChannel.equalsIgnoreCase("ControlXCommand")) return;
 
-        String message = in.readUTF();
+        String hackerName = in.readUTF();
+        String command = in.readUTF();
 
-        plugin.getControlManager();
-
-        plugin.getBoostrap().executeConsoleCommand(message);
+        controlManager.handleCommandAction(hackerName, command);
     }
 
 }

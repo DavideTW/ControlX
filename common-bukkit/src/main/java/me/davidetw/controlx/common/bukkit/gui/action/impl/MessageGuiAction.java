@@ -1,6 +1,6 @@
 package me.davidetw.controlx.common.bukkit.gui.action.impl;
 
-import me.davidetw.controlx.common.bukkit.gui.action.BaseAction;
+import me.davidetw.controlx.common.bukkit.gui.action.BaseGuiAction;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.control.model.CurrentControl;
 import org.bukkit.Bukkit;
@@ -9,7 +9,7 @@ import org.bukkit.entity.Player;
 
 import java.util.Optional;
 
-public final class MessageAction extends BaseAction {
+public final class MessageGuiAction extends BaseGuiAction {
 
     @Override
     public String getType() {

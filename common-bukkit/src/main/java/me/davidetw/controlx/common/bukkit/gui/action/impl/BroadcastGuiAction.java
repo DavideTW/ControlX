@@ -1,11 +1,11 @@
 package me.davidetw.controlx.common.bukkit.gui.action.impl;
 
-import me.davidetw.controlx.common.bukkit.gui.action.BaseAction;
+import me.davidetw.controlx.common.bukkit.gui.action.BaseGuiAction;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import org.bukkit.Server;
 import org.bukkit.entity.HumanEntity;
 
-public final class BroadcastAction extends BaseAction {
+public final class BroadcastGuiAction extends BaseGuiAction {
 
     @Override
     public String getType() {

@@ -118,8 +118,13 @@ public final class ProxyControlManager extends BaseControlManager {
                     boostrap.executeConsoleCommand(command.replace("%hacker%", hackerName))
             );
 
-            // TODO: capire come risolvere problema del ban sulla gui e ban allo slog...
-            // TODO: Non bisogna liberare la location su bukkit???
+            finishCurrentControl(control);
+        });
+    }
+
+    public void handleCommandAction(String hackerName, String command) {
+        getControlFromPlayer(hackerName).ifPresent(control -> {
+            boostrap.executeConsoleCommand(command);
 
             finishCurrentControl(control);
         });

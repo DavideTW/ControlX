@@ -5,7 +5,7 @@ import org.bukkit.entity.HumanEntity;
 
 import java.util.function.BiConsumer;
 
-public interface Action extends BiConsumer<BukkitControlXPlugin, HumanEntity> {
+public interface GuiAction extends BiConsumer<BukkitControlXPlugin, HumanEntity> {
 
     int getSlot();
 

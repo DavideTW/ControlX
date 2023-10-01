@@ -3,7 +3,7 @@ package me.davidetw.controlx.spigot.listener;
 import me.davidetw.controlx.common.bukkit.config.BukkitConfig;
 import me.davidetw.controlx.common.bukkit.gui.Gui;
 import me.davidetw.controlx.common.bukkit.gui.GuiManager;
-import me.davidetw.controlx.common.bukkit.gui.action.Action;
+import me.davidetw.controlx.common.bukkit.gui.action.GuiAction;
 import me.davidetw.controlx.common.bukkit.listener.BukkitControlXListener;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.control.ControlManager;
@@ -45,11 +45,10 @@ public final class InventoryListener extends BukkitControlXListener {
         HumanEntity player = event.getWhoClicked();
 
         Gui gui = guiManager.getGui();
-        List<Action> actions = gui.getActions(slot);
+        List<GuiAction> guiActions = gui.getActions(slot);
+        if (guiActions.isEmpty()) return;
 
-        if (actions.isEmpty()) return;
-
-        actions.forEach(action -> action.accept(plugin, player));
+        guiActions.forEach(action -> action.accept(plugin, player));
 
         guiManager.addClickedPlayer(player.getName());
         player.closeInventory();

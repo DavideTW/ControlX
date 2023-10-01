@@ -94,6 +94,20 @@ public final class ControlXBungeePlugin extends ProxyControlXPlugin {
     }
 
     @Override
+    public void registerChannels() {
+        getProxy().registerChannel("controlx:control");
+        getProxy().registerChannel("controlx:finish");
+        getProxy().registerChannel("controlx:command");
+    }
+
+    @Override
+    public void unregisterChannels() {
+        getProxy().unregisterChannel("controlx:control");
+        getProxy().unregisterChannel("controlx:finish");
+        getProxy().unregisterChannel("controlx:command");
+    }
+
+    @Override
     public ControlXSenderFactory<CommandSender> getSenderFactory() {
         return senderFactory;
     }

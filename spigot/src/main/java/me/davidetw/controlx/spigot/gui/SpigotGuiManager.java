@@ -3,8 +3,8 @@ package me.davidetw.controlx.spigot.gui;
 import me.davidetw.controlx.common.bukkit.config.BukkitConfig;
 import me.davidetw.controlx.common.bukkit.gui.Gui;
 import me.davidetw.controlx.common.bukkit.gui.GuiManager;
-import me.davidetw.controlx.common.bukkit.gui.action.Action;
-import me.davidetw.controlx.common.bukkit.gui.action.Actions;
+import me.davidetw.controlx.common.bukkit.gui.action.GuiAction;
+import me.davidetw.controlx.common.bukkit.gui.action.GuiActions;
 import me.davidetw.controlx.common.bukkit.gui.impl.BaseGui;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.config.FileManager;
@@ -70,9 +70,9 @@ public final class SpigotGuiManager implements GuiManager {
         int size = guiSection.getInt("size");
 
         Inventory inventory = Bukkit.createInventory(null, size, title);
-        List<Action> actions = new ArrayList<>();
+        List<GuiAction> guiActions = new ArrayList<>();
 
-        gui = new BaseGui(title, inventory, actions);
+        gui = new BaseGui(title, inventory, guiActions);
 
         ConfigurationSection itemsSection = guiSection.getConfigurationSection("items");
         if (itemsSection == null) return;
@@ -93,27 +93,27 @@ public final class SpigotGuiManager implements GuiManager {
                 String type = actionSection.getString("type", "");
                 String value = actionSection.getString("action", "");
 
-                Optional<Action> optionalAction = Arrays.stream(Actions.ACTIONS)
-                        .map(Actions::getAction)
+                Optional<GuiAction> optionalAction = Arrays.stream(GuiActions.ACTIONS)
+                        .map(GuiActions::getAction)
                         .filter(action -> action.getType().equals(type))
                         .findFirst();
 
                 if (optionalAction.isEmpty()) {
-                    String message = String.format("&cError while finding action type '%s'. Path: %s", type, actionSection.getCurrentPath());
+                    String message = String.format("&cError while finding guiAction type '%s'. Path: %s", type, actionSection.getCurrentPath());
 
                     bootstrap.sendConsoleMessage(message);
                     continue;
                 }
 
-                Action action = optionalAction.get();
-                action.setValue(bootstrap.colorize(value));
-                action.setSlot(slot);
-                actions.add(action);
+                GuiAction guiAction = optionalAction.get();
+                guiAction.setValue(bootstrap.colorize(value));
+                guiAction.setSlot(slot);
+                guiActions.add(guiAction);
             }
 
         }
 
-        gui = new BaseGui(title, inventory, actions);
+        gui = new BaseGui(title, inventory, guiActions);
     }
 
     @Override

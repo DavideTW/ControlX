@@ -16,7 +16,6 @@ import me.davidetw.controlx.spigot.listener.*;
 import me.davidetw.controlx.spigot.location.SpigotLocationManager;
 import me.davidetw.controlx.spigot.scheduler.SpigotPluginScheduler;
 import org.bukkit.Bukkit;
-import org.bukkit.Server;
 import org.bukkit.command.CommandSender;
 import org.bukkit.event.HandlerList;
 import org.bukkit.plugin.messaging.Messenger;
@@ -33,6 +32,8 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
     private SpigotPluginScheduler pluginScheduler;
     private LocationManager locationManager;
     private GuiManager guiManager;
+
+    private ControlXPlaceholder placeholder;
 
     public ControlXSpigotPlugin(ControlXSpigotBootstrap bootstrap) {
         super(bootstrap);
@@ -64,14 +65,6 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
     public void registerListeners() {
         HandlerList.unregisterAll(bootstrap);
 
-        Server server = bootstrap.getServer();
-        Messenger messenger = server.getMessenger();
-
-        SpigotPluginMessageListener messageListener = new SpigotPluginMessageListener(this);
-
-        messenger.registerIncomingPluginChannel(bootstrap, "controlx:control", messageListener);
-        messenger.registerIncomingPluginChannel(bootstrap, "controlx:finish", messageListener);
-
         new BlockBreakListener(this);
         new BlockPlaceListener(this);
         new EntityDamageByEntityListener(this);
@@ -84,10 +77,35 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
     }
 
     @Override
+    public void registerChannels() {
+        Messenger messenger = bootstrap.getServer().getMessenger();
+        SpigotPluginMessageListener messageListener = new SpigotPluginMessageListener(this);
+
+        messenger.registerIncomingPluginChannel(bootstrap, "controlx:control", messageListener);
+        messenger.registerIncomingPluginChannel(bootstrap, "controlx:finish", messageListener);
+        messenger.registerOutgoingPluginChannel(bootstrap, "controlx:command");
+    }
+
+    @Override
     public void registerHooks() {
         if (isPlaceholderEnabled()) {
-            new ControlXPlaceholder(this).register();
+            placeholder = new ControlXPlaceholder(this);
+            placeholder.register();
         }
+    }
+
+    @Override
+    public void unregisterChannels() {
+        Messenger messenger = bootstrap.getServer().getMessenger();
+
+        messenger.unregisterIncomingPluginChannel(bootstrap, "controlx:control");
+        messenger.unregisterIncomingPluginChannel(bootstrap, "controlx:finish");
+        messenger.unregisterOutgoingPluginChannel(bootstrap, "controlx:command");
+    }
+
+    @Override
+    public void unregisterHooks() {
+        if (placeholder != null) placeholder.unregister();
     }
 
     public boolean isPlaceholderEnabled() {

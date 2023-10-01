@@ -30,11 +30,15 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
         registerCommands();
         registerListeners();
 
+        registerChannels();
         registerHooks();
     }
 
     public void disable() {
         sendInfo();
+
+        unregisterChannels();
+        unregisterHooks();
 
         getSenderFactory().close();
     }
@@ -78,7 +82,13 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
 
     public abstract void registerListeners();
 
+    public abstract void registerChannels();
+
     public abstract void registerHooks();
+
+    public abstract void unregisterChannels();
+
+    public abstract void unregisterHooks();
 
     @Override
     public final FileManager getFileManager() {

@@ -1,6 +1,6 @@
 package me.davidetw.controlx.common.bukkit.gui;
 
-import me.davidetw.controlx.common.bukkit.gui.action.Action;
+import me.davidetw.controlx.common.bukkit.gui.action.GuiAction;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.inventory.Inventory;
 
@@ -16,6 +16,6 @@ public interface Gui {
         entity.openInventory(getInventory());
     }
 
-    List<Action> getActions(int slot);
+    List<GuiAction> getActions(int slot);
 
 }

@@ -1,7 +1,7 @@
 package me.davidetw.controlx.common.bukkit.gui.impl;
 
 import me.davidetw.controlx.common.bukkit.gui.Gui;
-import me.davidetw.controlx.common.bukkit.gui.action.Action;
+import me.davidetw.controlx.common.bukkit.gui.action.GuiAction;
 import org.bukkit.inventory.Inventory;
 
 import java.util.List;
@@ -11,12 +11,12 @@ public final class BaseGui implements Gui {
 
     private final String title;
     private final Inventory inventory;
-    private final List<Action> actions;
+    private final List<GuiAction> guiActions;
 
-    public BaseGui(String title, Inventory inventory, List<Action> actions) {
+    public BaseGui(String title, Inventory inventory, List<GuiAction> guiActions) {
         this.title = title;
         this.inventory = inventory;
-        this.actions = actions;
+        this.guiActions = guiActions;
     }
 
     @Override
@@ -30,8 +30,8 @@ public final class BaseGui implements Gui {
     }
 
     @Override
-    public List<Action> getActions(int slot) {
-        return actions.stream()
+    public List<GuiAction> getActions(int slot) {
+        return guiActions.stream()
                 .filter(action -> action.getSlot() == slot)
                 .collect(Collectors.toList());
     }

@@ -6,6 +6,7 @@ import com.velocitypowered.api.command.CommandMeta;
 import com.velocitypowered.api.command.CommandSource;
 import com.velocitypowered.api.event.EventManager;
 import com.velocitypowered.api.proxy.ProxyServer;
+import com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier;
 import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
 import me.davidetw.controlx.common.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
@@ -96,10 +97,20 @@ public final class ControlXVelocityPlugin extends ProxyControlXPlugin {
         EventManager eventManager = getProxy().getEventManager();
 
         if (ProxyConfig.CONTROL_COMMANDS_DISABLED.getValue())
-            eventManager.register(boostrap, new VelocityPluginMessageListener(this));
+            eventManager.register(boostrap, new VelocityChatListener(this));
 
-        eventManager.register(boostrap, new VelocityChatListener(this));
+        eventManager.register(boostrap, new VelocityPluginMessageListener(this));
         eventManager.register(boostrap, new VelocityDisconnectListener(this));
+    }
+
+    @Override
+    public void registerChannels() {
+        getProxy().getChannelRegistrar().register(MinecraftChannelIdentifier.from("controlx:command"));
+    }
+
+    @Override
+    public void unregisterChannels() {
+        getProxy().getChannelRegistrar().unregister(MinecraftChannelIdentifier.from("controlx:command"));
     }
 
     @Override

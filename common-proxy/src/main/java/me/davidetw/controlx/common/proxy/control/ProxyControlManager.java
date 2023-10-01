@@ -123,11 +123,9 @@ public final class ProxyControlManager extends BaseControlManager {
     }
 
     public void handleCommandAction(String hackerName, String command) {
-        getControlFromPlayer(hackerName).ifPresent(control -> {
-            boostrap.executeConsoleCommand(command);
-
-            finishCurrentControl(control);
-        });
+        getControlFromPlayer(hackerName)
+                .ifPresent(control -> finishCurrentControl(control)
+                        .thenAccept(voidd -> boostrap.executeConsoleCommand(command)));
     }
 
     public CompletableFuture<Optional<SavedControl>> getSavedControl(int id) {

@@ -6,6 +6,12 @@ success:
     saved: "%prefix%&eLocation number %num% &a%type%&e saved!"
     teleported: "%prefix%&eTeleported to the position %num% &a%type%!"
     removed: "%prefix%&eLocation number %num%&e removed!"
+    list:
+      - "&7- &e%key% %valid% &7- %free%"
+      - "&eHacker Location: %location-hacker%"
+      - "&eStaffer Location: %location-staffer%"
+      - "&eStaffer: %staffer%"
+      - "&eHacker: %hacker%"
 
 error:
   only-player: '%prefix%&cOnly player can execute this command.'

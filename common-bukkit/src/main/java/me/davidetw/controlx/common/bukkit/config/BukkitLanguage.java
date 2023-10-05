@@ -2,6 +2,9 @@ package me.davidetw.controlx.common.bukkit.config;
 
 import me.davidetw.controlx.common.config.abstraction.ConfigValue;
 import me.davidetw.controlx.common.config.abstraction.impl.StringConfigValue;
+import me.davidetw.controlx.common.config.abstraction.impl.StringListConfigValue;
+
+import java.util.List;
 
 public interface BukkitLanguage {
 
@@ -11,6 +14,17 @@ public interface BukkitLanguage {
     ConfigValue<String> LOCATION_SAVED = new StringConfigValue("success.location.saved", "%prefix%&eLocation number %num% &a%type%&e saved!");
     ConfigValue<String> LOCATION_REMOVED = new StringConfigValue("success.location.removed", "%prefix%&eLocation number %num%&e removed!");
     ConfigValue<String> LOCATION_TELEPORTED = new StringConfigValue("success.location.teleported", "%prefix%&eTeleported to the position %num% &a%type%!");
+
+    ConfigValue<List<String>> LOCATION_LIST = new StringListConfigValue(
+            "success.location.list",
+            List.of(
+                    "&7- &e%key% %valid% &7- %free%",
+                    "&eHacker Location: %location-hacker%",
+                    "&eStaffer Location: %location-staffer%",
+                    "&eStaffer: %staffer%",
+                    "&eHacker: %hacker%"
+            )
+    );
 
     ConfigValue<String> NOT_A_NUMBER = new StringConfigValue("error.not-a-number", "%prefix%&cThe string %string% does not seem a valid number.");
     ConfigValue<String> LOCATION_NOT_FOUND = new StringConfigValue("error.location.not-found", "%prefix%&cThe location &e%num%&a%type%&c was not found.");

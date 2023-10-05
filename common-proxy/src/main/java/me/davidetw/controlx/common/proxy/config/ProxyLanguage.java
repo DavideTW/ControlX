@@ -31,6 +31,7 @@ public interface ProxyLanguage {
     ConfigValue<String> PLAYER_SLOGGED = new StringConfigValue("player.slogged", "%prefix%&eControl finished, &c%hacker%&e has quit!");
 
     ConfigValue<String> FINISH_STAFFERS = new StringConfigValue("message.finish", "%prefix%&e%staff%&c ha finito di controllare &4%hacker%.");
+    ConfigValue<String> RELOADED = new StringConfigValue("message.reload", "%prefix%&ePlugin ricaricato con successo!");
     ConfigValue<String> CONTROL_BROADCAST = new StringConfigValue("message.control.broadcast", "%prefix%&e%staff%&c sta controllando &4%hacker%.");
     ConfigValue<String> CONTROL_INFO_MESSAGE = new StringConfigValue("message.control.info.message", "%prefix&eYou are checking the player: %hacker%");
     ConfigValue<List<FastCommand>> CONTROL_FAST_COMMANDS = new FastCommandListConfigValue(
@@ -43,7 +44,6 @@ public interface ProxyLanguage {
                     )
             )
     );
-
     ConfigValue<String> FINISH_HACKER = new StringConfigValue("message.finish-hacker", "%prefix%&aControllo terminato. Grazie della pazienza!");
 
     ConfigValue<String> SERVER_NOT_SET = new StringConfigValue("server.not-set", "%prefix%&eIl server dei controlli non risulta impostato.");

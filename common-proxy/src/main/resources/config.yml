@@ -1,0 +1,85 @@
+#     ____            _             ___  __
+#    / ___|___  _ __ | |_ _ __ ___ | \ \/ /
+#   | |   / _ \| '_ \| __| '__/ _ \| |\  /
+#   | |__| (_) | | | | |_| | | (_) | |/  \
+#    \____\___/|_| |_|\__|_|  \___/|_/_/\_\
+#
+# Mady by TWProject ❤️ [DavideTW,RobyFasa]
+#
+# DISCORD: http://discord.tw-project.it/
+# DOCS: https://docs.tw-project.it/
+#
+
+# ---------------------------------------- #
+#                                          #
+#           LICENSE & DATABASE             #
+#                                          #
+# ---------------------------------------- #
+
+license: "null" # The license of the plugin, if you dont have it, contact us in our Discord.
+
+database: # IT DEPENDS FROM THE SECTION "SAVING DATA" BELOW
+  type: FILE # FILE or MySQL
+  MySQL:
+    host: "localhost"
+    database: "ControlX"
+    username: "username"
+    password: "password"
+    port: 3306
+
+# ---------------------------------------- #
+#                                          #
+#               MAIN OPTION                #
+#                                          #
+# ---------------------------------------- #
+
+control:
+  server: DEFAULT # Name of the ScreenShare Server
+  command:
+    deny: true # true if you want to deny command in ScreenShare
+    alias: # Alias of command /Control, without /
+      - ss
+    whitelist: # List of the command whitelisted in ScreenShare
+      - /Invsee
+    disconnect: # The commands executed from the console if a "hacker" disconnect while control, set to - "" if you want to disable this
+      - "ban %hacker% Slog from hack control"
+
+language: en # en (default) or it, change it, delete the file messages.yml and restart the proxy.
+
+return:
+  staffer: true # true if you want to send back the staffer at the server he was ( on command /Finish or on an eventual slog of the player checked )
+  hacker: true # true if you want to send back the player checked at the server he was( on command /Finish of the staffer )
+
+# ---------------------------------------- #
+#                                          #
+#            TITLE & SUBTITLE              #
+#                                          #
+# ---------------------------------------- #
+
+title:
+  enabled: true # true if you want to enable the title in the Screen of the player checked.
+  title: '&4Hack Control!' # The message of the title, ChatColor enabled
+  stay: 100 # in Ticks
+  fadein: 10
+  fadeout: 10
+
+subtitle:
+  enabled: true # true if you want to enable the subTitle in the Screen of the player checked.
+  subtitle: '&cDon''t slog!' # The message of the subTitle, ChatColor enabled
+  stay: 100 # in Ticks
+  fadein: 10
+  fadeout: 10
+
+# ---------------------------------------- #
+#                                          #
+#              SAVING DATA                 #
+#                                          #
+# ---------------------------------------- #
+
+save:
+  count:
+    staffer-control: true # true if you want to count every ScreenShare ( and enable top ScreenShare ) made by staffer
+    top-time: 1800 # Second of time to recalculate the top of the ScreenShare
+    console-log: true # true if you want to log the message of the calculation of the top
+  control-info: true # true if you want to save information ( like date,duration etc ) of ScreenShare
+

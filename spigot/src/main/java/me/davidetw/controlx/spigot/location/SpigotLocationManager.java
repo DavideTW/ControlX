@@ -58,7 +58,7 @@ public final class SpigotLocationManager implements LocationManager {
 
             section.getKeys(false).forEach(key -> {
                 if (!isInteger(key)) {
-                    bootstrap.sendConsoleMessage(String.format("&cThe key %s does not seem to be an integer for location.", key));
+                    bootstrap.getLogger().warning(String.format("&cThe key %s does not seem to be an integer for location.", key));
                     return;
                 }
 

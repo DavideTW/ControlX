@@ -16,6 +16,7 @@ import org.bukkit.plugin.messaging.PluginMessageListener;
 
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
+import java.util.logging.Logger;
 
 public final class SpigotPluginMessageListener implements PluginMessageListener {
 
@@ -49,10 +50,10 @@ public final class SpigotPluginMessageListener implements PluginMessageListener 
                 Player hacker = Bukkit.getPlayerExact(hackerName);
 
                 if (staffer == null || hacker == null) {
-                    bootstrap.sendConsoleMessage(
-                            "&cError while finding a player from the control... is the two players allowed to connect to server?",
-                            "&cCheck whitelist, plugin conflict, server version etc."
-                    );
+                    Logger logger = bootstrap.getLogger();
+
+                    logger.warning("&cError while finding a player from the control... is the two players allowed to connect to server?");
+                    logger.warning("&cCheck whitelist, plugin conflict, server version etc.");
                     return;
                 }
 

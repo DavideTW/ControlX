@@ -11,17 +11,21 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.logging.Logger;
 
 public final class License {
 
     private final ProxyControlXBootstrap boostrap;
+    private final Logger logger;
 
     public License(ProxyControlXPlugin plugin) {
-        boostrap = plugin.getBoostrap();
+        this.boostrap = plugin.getBoostrap();
+        this.logger = boostrap.getLogger();
     }
 
     public boolean checkLicense() {
-        boostrap.sendConsoleMessage("&aChecking license in our system...");
+        logger.info("");
+        logger.info("Checking license in our system...");
 
         String license = ProxyConfig.LICENSE.getValue();
 
@@ -94,25 +98,27 @@ public final class License {
     }
 
     private void invalidInfo() {
-        boostrap.sendConsoleMessage("&cFile is not valid or banned on our system");
-        boostrap.sendConsoleMessage("&cPlease contact support on our Discord: discord.tw-project.it");
+        logger.severe("File is not valid or banned on our system");
+        logger.severe("Please contact support on our Discord: discord.tw-project.it");
+        logger.info("");
     }
 
     private void otherAddress() {
-        boostrap.sendConsoleMessage("&cAnother address is connected to your license or there is an error with your server's address");
-        boostrap.sendConsoleMessage("&cPlease contact support on our Discord: discord.tw-project.it");
+        logger.severe("Another address is connected to your license or there is an error with your server's address");
+        logger.severe("Please contact support on our Discord: discord.tw-project.it");
+        logger.info("");
     }
 
     private void validLicense() {
-        boostrap.sendConsoleMessage("&aGreat news, license valid");
-        boostrap.sendConsoleMessage("&aEnjoy!");
-
-        // TODO: Aggiungere spacing nei messaggi licenze
+        logger.info("Great news, license valid");
+        logger.info("Enjoy!");
+        logger.info("");
     }
 
     private void invalidLicense() {
-        boostrap.sendConsoleMessage("&cLicense is not valid, please put your license in config.yml");
-        boostrap.sendConsoleMessage("&cIf you don't have a license, contact support on our Discord: discord.tw-project.it");
+        logger.severe("License is not valid, please put your license in config.yml");
+        logger.severe("If you don't have a license, contact support on our Discord: discord.tw-project.it");
+        logger.info("");
     }
 
 }

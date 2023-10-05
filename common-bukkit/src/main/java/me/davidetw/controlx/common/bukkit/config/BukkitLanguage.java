@@ -19,8 +19,8 @@ public interface BukkitLanguage {
             "success.location.list",
             List.of(
                     "&7- &e%key% %valid% &7- %free%",
-                    "&eHacker Location: %location-hacker%",
-                    "&eStaffer Location: %location-staffer%",
+                    "&eHacker Location: &7%location-hacker%",
+                    "&eStaffer Location: &7%location-staffer%",
                     "&eStaffer: %staffer%",
                     "&eHacker: %hacker%"
             )

@@ -8,6 +8,9 @@ import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.commands.AbstractControlXCommand;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 import me.davidetw.controlx.common.sender.ControlXSender;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.TextComponent;
+import net.kyori.adventure.text.event.ClickEvent;
 import org.bukkit.Location;
 
 import java.util.Optional;
@@ -52,16 +55,20 @@ public final class ListSubCommand extends AbstractControlXCommand {
                 line = line.replace("%valid%", validStatus);
                 line = line.replace("%free%", freeStatus);
 
+                String clickActionValue = "";
+
                 if (line.contains("%location-hacker%")) {
                     if (hackerLocation.isEmpty()) return;
 
-                    line = line.replace("%location-hacker%", locationManager.serializeLocation(hackerLocation.get()));
+                    line = line.replace("%location-hacker%", "CLICK");
+                    clickActionValue = "/controlx tp hacker " + key;
                 }
 
                 if (line.contains("%location-staffer%")) {
                     if (stafferLocation.isEmpty()) return;
 
-                    line = line.replace("%location-staffer%", locationManager.serializeLocation(stafferLocation.get()));
+                    line = line.replace("%location-staffer%", "CLICK");
+                    clickActionValue = "/controlx tp staffer " + key;
                 }
 
                 if (line.contains("%hacker%")) {
@@ -76,7 +83,12 @@ public final class ListSubCommand extends AbstractControlXCommand {
                     line = line.replace("%staffer%", stafferName.get());
                 }
 
-                sender.sendMessage(bootstrap.colorize(line));
+                line = bootstrap.colorize(line);
+
+                TextComponent message = Component.text(line);
+                if (!clickActionValue.isEmpty()) message = message.clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, clickActionValue));
+
+                sender.sendMessage(message);
             });
 
         });

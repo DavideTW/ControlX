@@ -204,7 +204,7 @@ public final class MySQLDatabase extends SQLDatabase {
     }
 
     @Override
-    public CompletableFuture<Integer> saveControl(SavedControl control, boolean saveStaffer, boolean saveHacker) {
+    public CompletableFuture<Optional<Integer>> saveControl(SavedControl control, boolean saveStaffer, boolean saveHacker) {
         String stafferName = control.getStafferName();
         String playerName = control.getPlayerName();
 
@@ -233,12 +233,12 @@ public final class MySQLDatabase extends SQLDatabase {
 
                 ResultSet resultSet = controlStatement.getGeneratedKeys();
 
-                if (resultSet.next()) return resultSet.getInt(1);
+                if (resultSet.next()) return Optional.of(resultSet.getInt(1));
             } catch (SQLException e) {
                 bootstrap.sendException("Error while inserting control: ", e);
             }
 
-            return -1;
+            return Optional.empty();
         });
     }
 

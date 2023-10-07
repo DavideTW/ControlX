@@ -25,7 +25,7 @@ public abstract class SQLDatabase {
 
     public abstract CompletableFuture<Map<String, List<Integer>>> getHackers();
 
-    public abstract CompletableFuture<Integer> saveControl(SavedControl control, boolean saveStaffer, boolean saveHacker);
+    public abstract CompletableFuture<Optional<Integer>> saveControl(SavedControl control, boolean saveStaffer, boolean saveHacker);
 
     public abstract CompletableFuture<Optional<SavedControl>> getControlFromId(int id);
 

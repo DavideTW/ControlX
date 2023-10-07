@@ -10,9 +10,6 @@ import net.kyori.adventure.text.event.ClickEvent;
 import java.util.List;
 
 public interface ProxyLanguage {
-
-    // TODO: Controllare se sono uguali a quelli nel messages.yml
-
     ConfigValue<String> PREFIX = new StringConfigValue("prefix", "&eControlX&8 &7» ");
     ConfigValue<String> INTERNAL_PREFIX = new StringConfigValue("&eControlX&8 &7» ");
 
@@ -28,7 +25,7 @@ public interface ProxyLanguage {
     ConfigValue<String> PLAYER_NOT_IN_CONTROL = new StringConfigValue("player.non-in-control", "%prefix%&eIl player &c%hacker%&e non risulta in controllo!");
     ConfigValue<String> PLAYER_EXEMPT = new StringConfigValue("player.exempt", "%prefix%&eNon puoi controllare il player &c%hacker%.");
     ConfigValue<String> PLAYER_ALREADY_UNDER_CONTROL = new StringConfigValue("player.already-in-control", "%prefix%&eIl player &c%hacker%&e risulta gia' in controllo.");
-    ConfigValue<String> PLAYER_SLOGGED = new StringConfigValue("player.slogged", "%prefix%&eControl finished, &c%hacker%&e has quit!");
+    ConfigValue<String> PLAYER_SLOGGED = new StringConfigValue("player.slogged\", \"%prefix%&eControl finished, &c%hacker%&e has quit!");
 
     ConfigValue<String> FINISH_STAFFERS = new StringConfigValue("message.finish", "%prefix%&e%staff%&c ha finito di controllare &4%hacker%.");
     ConfigValue<String> RELOADED = new StringConfigValue("message.reload", "%prefix%&ePlugin ricaricato con successo!");

@@ -103,7 +103,7 @@ public final class ControlCommand extends AbstractControlXCommand {
             boostrap.sendPlayerToServer(stafferName, controlServerName);
             boostrap.sendPlayerToServer(finalHackerName, controlServerName);
 
-            // sendFastCommands(sender, hackerName);
+            sendFastCommands(sender, finalHackerName);
 
             if (ProxyConfig.TITLE_ENABLED.getValue()) {
                 plugin.getScheduler().later(
@@ -146,7 +146,7 @@ public final class ControlCommand extends AbstractControlXCommand {
                     .replace("%hacker%", hackerName)));
 
             finalText = finalText.append(message);
-            finalText = finalText.append(Component.text("  "));
+            finalText = finalText.append(Component.text(" "));
         }
 
         staffer.sendMessage(finalText);

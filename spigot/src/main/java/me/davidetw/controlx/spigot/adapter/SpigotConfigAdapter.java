@@ -40,12 +40,7 @@ public final class SpigotConfigAdapter implements ConfigAdapter {
     }
 
     @Override
-    public FastCommand getFastCommand(String path, FastCommand def) {
-        return null;
-    }
-
-    @Override
-    public List<FastCommand> getList(String path, List<FastCommand> def) {
+    public List<FastCommand> getFastCommandsList(String path, List<FastCommand> def) {
         return null;
     }
 

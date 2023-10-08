@@ -2,13 +2,14 @@ package me.davidetw.controlx.bungee.adapter;
 
 import me.davidetw.controlx.common.config.abstraction.model.FastCommand;
 import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
+import net.kyori.adventure.text.event.ClickEvent;
 import net.md_5.bungee.config.Configuration;
 import net.md_5.bungee.config.ConfigurationProvider;
 import net.md_5.bungee.config.YamlConfiguration;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.List;
+import java.util.*;
 
 public final class BungeeConfigAdapter implements ConfigAdapter {
 
@@ -45,13 +46,21 @@ public final class BungeeConfigAdapter implements ConfigAdapter {
     }
 
     @Override
-    public FastCommand getFastCommand(String path, FastCommand def) {
-        return null;
-    }
+    public List<FastCommand> getFastCommandsList(String path, List<FastCommand> def) {
+        List<FastCommand> commands = new ArrayList<>();
 
-    @Override
-    public List<FastCommand> getList(String path, List<FastCommand> def) {
-        return null;
+        Configuration section = configuration.getSection(path);
+        section.getKeys().forEach(name -> {
+            Configuration fastCommandSection = section.getSection(name);
+
+            String text = fastCommandSection.getString("text");
+            String hover = fastCommandSection.getString("hover");
+            String clickAction = fastCommandSection.getString("clickAction");
+            String clickMessage = fastCommandSection.getString("clickMessage");
+            commands.add(new FastCommand(text, hover, ClickEvent.Action.valueOf(clickAction), clickMessage));
+        });
+
+        return commands;
     }
 
 }

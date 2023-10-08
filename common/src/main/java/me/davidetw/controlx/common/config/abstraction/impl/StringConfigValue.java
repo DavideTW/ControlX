@@ -1,10 +1,11 @@
 package me.davidetw.controlx.common.config.abstraction.impl;
 
 import me.davidetw.controlx.common.config.abstraction.BaseConfigValue;
+import me.davidetw.controlx.common.config.abstraction.placeholder.ConfigColourable;
 import me.davidetw.controlx.common.config.abstraction.placeholder.ConfigPlaceholder;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
 
-public final class StringConfigValue extends BaseConfigValue<String> implements ConfigPlaceholder {
+public final class StringConfigValue extends BaseConfigValue<String> implements ConfigPlaceholder, ConfigColourable {
 
     public StringConfigValue(String defaultValue) {
         super(defaultValue);
@@ -15,8 +16,13 @@ public final class StringConfigValue extends BaseConfigValue<String> implements 
     }
 
     @Override
-    public void replacePlaceholder(ControlXBootstrap bootstrap, String placeholder, String value) {
-        currentValue = bootstrap.colorize(currentValue.replace("%" + placeholder + "%", value));
+    public void replacePlaceholder(String placeholder, String value) {
+        currentValue = currentValue.replace("%" + placeholder + "%", value);
+    }
+
+    @Override
+    public void applyColor(ControlXBootstrap bootstrap) {
+        currentValue = bootstrap.colorize(currentValue);
     }
 
 }

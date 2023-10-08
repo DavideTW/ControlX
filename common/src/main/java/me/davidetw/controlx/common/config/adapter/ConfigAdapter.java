@@ -14,8 +14,6 @@ public interface ConfigAdapter {
 
     int getInt(String path, int def);
 
-    FastCommand getFastCommand(String path, FastCommand def);
-
-    List<FastCommand> getList(String path, List<FastCommand> def);
+    List<FastCommand> getFastCommandsList(String path, List<FastCommand> def);
 
 }

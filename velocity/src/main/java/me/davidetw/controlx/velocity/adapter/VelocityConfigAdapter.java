@@ -3,12 +3,13 @@ package me.davidetw.controlx.velocity.adapter;
 import com.google.common.base.Splitter;
 import me.davidetw.controlx.common.config.abstraction.model.FastCommand;
 import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
+import net.kyori.adventure.text.event.ClickEvent;
 import ninja.leaping.configurate.ConfigurationNode;
 import ninja.leaping.configurate.yaml.YAMLConfigurationLoader;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.List;
+import java.util.*;
 
 public final class VelocityConfigAdapter implements ConfigAdapter {
 
@@ -60,14 +61,25 @@ public final class VelocityConfigAdapter implements ConfigAdapter {
         return resolvePath(path).getInt(def);
     }
 
+    @SuppressWarnings("unchecked")
     @Override
-    public FastCommand getFastCommand(String path, FastCommand def) {
-        return null;
-    }
+    public List<FastCommand> getFastCommandsList(String path, List<FastCommand> def) {
+        ConfigurationNode node = resolvePath(path);
 
-    @Override
-    public List<FastCommand> getList(String path, List<FastCommand> def) {
-        return null;
+        List<FastCommand> commands = new ArrayList<>();
+
+        Set<String> fastCommandNames = ((Map<String, Object>) node.getValue(new HashMap<>())).keySet();
+        fastCommandNames.forEach(name -> {
+            ConfigurationNode fastCommandNode = node.getNode(name);
+
+            String text = fastCommandNode.getNode("text").getString();
+            String hover = fastCommandNode.getNode("hover").getString();
+            String clickAction = fastCommandNode.getNode("clickAction").getString();
+            String clickMessage = fastCommandNode.getNode("clickMessage").getString();
+            commands.add(new FastCommand(text, hover, ClickEvent.Action.valueOf(clickAction), clickMessage));
+        });
+
+        return commands;
     }
 
 }

@@ -32,7 +32,9 @@ public interface ControlXBootstrap {
     }
 
     default List<String> colorize(List<String> input) {
-        return input.stream().map(this::colorize).collect(Collectors.toList());
+        return input.stream()
+                .map(this::colorize)
+                .collect(Collectors.toList());
     }
 
     String colorize(String message);

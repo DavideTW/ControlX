@@ -2,6 +2,7 @@ package me.davidetw.controlx.common.config;
 
 import com.google.common.io.ByteStreams;
 import me.davidetw.controlx.common.config.abstraction.ConfigValue;
+import me.davidetw.controlx.common.config.abstraction.placeholder.ConfigColourable;
 import me.davidetw.controlx.common.config.abstraction.placeholder.ConfigPlaceholder;
 import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
 import me.davidetw.controlx.common.plugin.AbstractControlXPlugin;
@@ -116,9 +117,14 @@ public final class BaseFileManager implements FileManager {
         }
 
         for (ConfigValue<?> value : values) {
-            if (!(value instanceof ConfigPlaceholder)) continue;
+            if (value instanceof ConfigPlaceholder) {
+                ((ConfigPlaceholder) value).replacePlaceholder("prefix", plugin.getConfigPrefix());
+            }
 
-            ((ConfigPlaceholder) value).replacePlaceholder(boostrap, "prefix", plugin.getConfigPrefix());
+            if (value instanceof ConfigColourable) {
+                ((ConfigColourable) value).applyColor(boostrap);
+            }
+
         }
     }
 

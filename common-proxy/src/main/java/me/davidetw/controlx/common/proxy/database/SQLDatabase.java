@@ -31,6 +31,12 @@ public abstract class SQLDatabase {
 
     public abstract CompletableFuture<Map<String, Integer>> getStaffersTop();
 
+    public abstract CompletableFuture<Boolean> doesOldTableExist();
+
+    public abstract CompletableFuture<Boolean> migrateToNewDB();
+
+    public abstract CompletableFuture<Boolean> deleteOldTables();
+
     protected abstract Connection getConnection() throws SQLException;
 
     public abstract void disable();

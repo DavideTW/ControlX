@@ -99,6 +99,31 @@ public final class MySQLDatabase extends SQLDatabase {
             "       (SELECT id FROM controlx_player WHERE name = ?)," +
             "       ?, ?)";
 
+    // Migration
+
+    private final @Language("SQL")
+    String OLD_TABLE_EXIST = "SELECT * FROM information_schema.tables WHERE table_schema = ? AND table_name = 'ControlX_History' LIMIT 1;";
+
+    private final @Language("SQL")
+    String MIGRATE_PLAYERS = "INSERT INTO controlx_player (name)" +
+                             "SELECT DISTINCT name FROM ControlX_History WHERE name NOT IN (SELECT name FROM controlx_player);";
+
+    private final @Language("SQL")
+    String MIGRATE_STAFFERS = "INSERT INTO controlx_player (name)" +
+                              "SELECT DISTINCT staffer FROM ControlX_History WHERE staffer NOT IN (SELECT name FROM controlx_player);";
+
+    private final @Language("SQL")
+    String MIGRATE_CONTROLS = "INSERT INTO controlx_control (staffer, hacker, start_date, end_date)" +
+                              "SELECT" +
+                              "    (SELECT id FROM controlx_player WHERE name = old.staffer)," +
+                              "    (SELECT id FROM controlx_player WHERE name = old.name)," +
+                              "    UNIX_TIMESTAMP(STR_TO_DATE(CONCAT(old.startDate, \":00\"), \"%d-%m-%Y %T\")) * 1000," +
+                              "    UNIX_TIMESTAMP(STR_TO_DATE(CONCAT(old.endDate, \":00\"), \"%d-%m-%Y %T\")) * 1000 " +
+                              "FROM ControlX_History as old";
+
+    private final @Language("SQL")
+    String DELETE_OLD_TABLES = "DROP TABLE ControlX_History; DROP TABLE ControlX_Top";
+
     public MySQLDatabase(ControlXBootstrap bootstrap) {
         super(bootstrap);
     }
@@ -293,6 +318,59 @@ public final class MySQLDatabase extends SQLDatabase {
             }
 
             return top;
+        });
+    }
+
+    @Override
+    public CompletableFuture<Boolean> doesOldTableExist() {
+        return CompletableFuture.supplyAsync(() -> {
+            try (Connection connection = getConnection(); PreparedStatement statement = connection.prepareStatement(OLD_TABLE_EXIST)) {
+
+                statement.setString(1, ProxyConfig.MYSQL_DATABASE.getValue());
+
+                ResultSet resultSet = statement.executeQuery();
+                return resultSet.next();
+            } catch (SQLException e) {
+                bootstrap.sendException("Error while checking if table exists: ", e);
+            }
+
+            return false;
+        });
+    }
+
+    @Override
+    public CompletableFuture<Boolean> migrateToNewDB() {
+        return CompletableFuture.supplyAsync(() -> {
+            try (Connection connection = getConnection(); Statement statement = connection.createStatement()) {
+
+                statement.execute(MIGRATE_PLAYERS);
+                statement.execute(MIGRATE_STAFFERS);
+                statement.execute(MIGRATE_CONTROLS);
+
+                return true;
+
+            } catch (SQLException e) {
+                bootstrap.sendException("Error while migrating database: ", e);
+            }
+
+            return false;
+        });
+    }
+
+    @Override
+    public CompletableFuture<Boolean> deleteOldTables() {
+        return CompletableFuture.supplyAsync(() -> {
+            try (Connection connection = getConnection(); Statement statement = connection.createStatement()) {
+
+                statement.execute(DELETE_OLD_TABLES);
+
+                return true;
+
+            } catch (SQLException e) {
+                bootstrap.sendException("Error while deleting old tables: ", e);
+            }
+
+            return false;
         });
     }
 

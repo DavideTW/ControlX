@@ -7,16 +7,20 @@ import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
 import me.davidetw.controlx.common.proxy.config.ProxyLanguage;
 import me.davidetw.controlx.common.proxy.control.ProxyControlManager;
 import me.davidetw.controlx.common.proxy.control.model.SavedControl;
+import me.davidetw.controlx.common.proxy.database.SQLDatabase;
 import me.davidetw.controlx.common.proxy.permission.ControlXProxyPermission;
 import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 import me.davidetw.controlx.common.sender.ControlXSender;
+import net.kyori.adventure.text.format.NamedTextColor;
 
 import java.io.File;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+
+import static net.kyori.adventure.text.Component.text;
 
 public final class MigrateSubCommand extends AbstractControlXCommand {
 
@@ -32,19 +36,55 @@ public final class MigrateSubCommand extends AbstractControlXCommand {
 
     @Override
     public void onCommand(ControlXSender sender, String[] args) {
+        if (args[1].equalsIgnoreCase("file")) {
+            migrateFromFile(sender);
+        } else if (args[1].equalsIgnoreCase("mysql")) {
+            migrateFromMysql(sender);
+        }
+    }
+
+    private void migrateFromMysql(ControlXSender sender) {
+        SQLDatabase database = plugin.getDatabase();
+
+        database.doesOldTableExist().thenAccept(status ->{
+           if (!status) {
+               sender.sendMessage(text("Old tables not found!", NamedTextColor.RED));
+               return;
+           }
+
+           database.migrateToNewDB().thenAccept(migrationStatus -> {
+                if (!migrationStatus) {
+                     sender.sendMessage(text("An error occurred while migrating data! Watch console for errors.", NamedTextColor.RED));
+                     return;
+                }
+
+                database.deleteOldTables().thenAccept(deleteStatus -> {
+                    if (!deleteStatus) {
+                        sender.sendMessage(text("An error occurred while deleting old tables! Watch console for errors.", NamedTextColor.RED));
+                        return;
+                    }
+
+                    sender.sendMessage(text("Migration completed!", NamedTextColor.GREEN));
+                });
+           });
+        });
+    }
+
+    private void migrateFromFile(ControlXSender sender) {
         File file = new File(plugin.getBoostrap().getBaseFolder() + "/users");
         if (!file.exists()) {
-            sender.sendMessage("no folder users found");
+            sender.sendMessage(text("no folder users found", NamedTextColor.RED));
             return;
         }
 
         File[] files = file.listFiles();
         if (files == null) {
-            sender.sendMessage("no files found");
+            sender.sendMessage(text("no files found", NamedTextColor.RED));
             return;
         }
 
-        sender.sendMessage("converting " + files.length + " files! Watch console for info");
+        sender.sendMessage(text("converting " + files.length + " files! Watch console for info", NamedTextColor.GREEN));
+
 
         loadFile(sender, files, 0);
     }
@@ -55,7 +95,7 @@ public final class MigrateSubCommand extends AbstractControlXCommand {
 
             new File(boostrap.getBaseFolder() + "/users").delete();
             boostrap.getLogger().info("Migration completed!");
-            sender.sendMessage("Migration completed!");
+            sender.sendMessage(text("Migration completed!", NamedTextColor.GREEN));
             return;
         }
 
@@ -98,14 +138,19 @@ public final class MigrateSubCommand extends AbstractControlXCommand {
 
     @Override
     public List<CommandArgument> getArguments() {
-        return List.of(new LiteralCommandArgument(true, List.of("file", "mysql"), (errorSender, arg) -> errorSender.sendMessage(ProxyLanguage.PLAYER_NOT_FOUND.getValue().replace("%name%", arg)) // TODO:
+        return List.of(new LiteralCommandArgument(
+                true,
+                List.of("file", "mysql"),
+                (errorSender, arg) -> errorSender.sendMessage(ProxyLanguage.PLAYER_NOT_FOUND.getValue().replace("%name%", arg)) // TODO:
         ));
     }
 
     @Override
     public List<String> handleTabComplete(ControlXSender sender, String[] args) {
         if (args.length == 2) {
-            return Stream.of("file", "mysql").filter(suggestion -> suggestion.toLowerCase().startsWith(args[1].toLowerCase())).collect(Collectors.toList());
+            return Stream.of("file", "mysql")
+                    .filter(suggestion -> suggestion.toLowerCase().startsWith(args[1].toLowerCase()))
+                    .collect(Collectors.toList());
         }
 
         return super.handleTabComplete(sender, args);

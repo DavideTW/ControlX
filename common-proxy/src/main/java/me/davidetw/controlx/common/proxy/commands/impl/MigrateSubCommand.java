@@ -12,7 +12,6 @@ import me.davidetw.controlx.common.proxy.permission.ControlXProxyPermission;
 import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 import me.davidetw.controlx.common.sender.ControlXSender;
-import net.kyori.adventure.text.format.NamedTextColor;
 
 import java.io.File;
 import java.util.List;
@@ -46,45 +45,45 @@ public final class MigrateSubCommand extends AbstractControlXCommand {
     private void migrateFromMysql(ControlXSender sender) {
         SQLDatabase database = plugin.getDatabase();
 
-        database.doesOldTableExist().thenAccept(status ->{
-           if (!status) {
-               sender.sendMessage(text("Old tables not found!", NamedTextColor.RED));
-               return;
-           }
+        database.doesOldTableExist().thenAccept(status -> {
+            if (!status) {
+                sender.sendMessage(text(ProxyLanguage.INTERNAL_PREFIX.getValue() + "§cOld tables not found!"));
+                return;
+            }
 
-           database.migrateToNewDB().thenAccept(migrationStatus -> {
+            database.migrateToNewDB().thenAccept(migrationStatus -> {
                 if (!migrationStatus) {
-                     sender.sendMessage(text("An error occurred while migrating data! Watch console for errors.", NamedTextColor.RED));
-                     return;
+                    sender.sendMessage(text(ProxyLanguage.INTERNAL_PREFIX.getValue() + "§cAn error occurred while migrating data! Watch console for errors."));
+                    return;
                 }
 
                 database.deleteOldTables().thenAccept(deleteStatus -> {
                     if (!deleteStatus) {
-                        sender.sendMessage(text("An error occurred while deleting old tables! Watch console for errors.", NamedTextColor.RED));
+                        sender.sendMessage(text(ProxyLanguage.INTERNAL_PREFIX.getValue() + "§cAn error occurred while deleting old tables! Watch console for errors."));
                         return;
                     }
 
-                    sender.sendMessage(text("Migration completed!", NamedTextColor.GREEN));
+                    sender.sendMessage(text(ProxyLanguage.INTERNAL_PREFIX.getValue() + "§aMigration completed!"));
                 });
-           });
+            });
         });
     }
 
     private void migrateFromFile(ControlXSender sender) {
         File file = new File(plugin.getBoostrap().getBaseFolder() + "/users");
         if (!file.exists()) {
-            sender.sendMessage(text("no folder users found", NamedTextColor.RED));
+            sender.sendMessage(text(ProxyLanguage.INTERNAL_PREFIX.getValue() + "§cNo folder users found"));
             return;
         }
 
         File[] files = file.listFiles();
         if (files == null) {
-            sender.sendMessage(text("no files found", NamedTextColor.RED));
+            sender.sendMessage(text(ProxyLanguage.INTERNAL_PREFIX.getValue() + "§cNo files found"));
             return;
         }
 
-        sender.sendMessage(text("converting " + files.length + " files! Watch console for info", NamedTextColor.GREEN));
-
+        sender.sendMessage(text(ProxyLanguage.INTERNAL_PREFIX.getValue() + "§aConverting " + files.length + " files! Watch console for info"));
+        sender.sendMessage(text(ProxyLanguage.INTERNAL_PREFIX.getValue() + "§cThis process may take a while, don't stop the server!"));
 
         loadFile(sender, files, 0);
     }
@@ -95,13 +94,13 @@ public final class MigrateSubCommand extends AbstractControlXCommand {
 
             new File(boostrap.getBaseFolder() + "/users").delete();
             boostrap.getLogger().info("Migration completed!");
-            sender.sendMessage(text("Migration completed!", NamedTextColor.GREEN));
+            sender.sendMessage(text(ProxyLanguage.INTERNAL_PREFIX.getValue() + "§aMigration completed!"));
             return;
         }
 
         File file = files[fileIndex];
 
-        boostrap.getLogger().info("converting file " + file.getName());
+        boostrap.getLogger().info("Converting file " + file.getName());
 
         plugin.getScheduler().laterAsync(
                 () -> loadControl(sender, files, plugin.provideConfigAdapter(file.toPath()), fileIndex, 1),
@@ -141,7 +140,7 @@ public final class MigrateSubCommand extends AbstractControlXCommand {
         return List.of(new LiteralCommandArgument(
                 true,
                 List.of("file", "mysql"),
-                (errorSender, arg) -> errorSender.sendMessage(ProxyLanguage.PLAYER_NOT_FOUND.getValue().replace("%name%", arg)) // TODO:
+                (errorSender, arg) -> errorSender.sendMessage(String.format(ProxyLanguage.INTERNAL_PREFIX.getValue() + "§cType %s is not valid! Use %s or %s", arg, "file", "mysql"))
         ));
     }
 

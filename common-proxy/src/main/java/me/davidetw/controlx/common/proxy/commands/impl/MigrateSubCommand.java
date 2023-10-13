@@ -27,7 +27,7 @@ public final class MigrateSubCommand extends AbstractControlXCommand {
     private final ProxyControlManager controlManager;
 
     public MigrateSubCommand(ProxyControlXPlugin plugin) {
-        super("migrate", ControlXProxyPermission.COMMAND_MIGRATE, "<file | mysql>", "Migrate old data from file or mysql to new database", false);
+        super("migrate", ControlXProxyPermission.COMMAND_MIGRATE, "file/mysql", "Migrate old data from file or mysql to new database", false);
 
         this.plugin = plugin;
         this.controlManager = plugin.getControlManager();

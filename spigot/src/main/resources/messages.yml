@@ -15,7 +15,7 @@ success:
 
 error:
   only-player: '%prefix%&cOnly player can execute this command.'
-  no-permission: '%prefix%&cYou don''t have permission to execute this command.'
+  no-permission: "%prefix%&cYou don't have permission to execute this command."
   not-a-number: '%prefix%&cThe string %string% does not seem a valid number.'
   location:
     not-found: "%prefix%&cThe location &e%num%&a%type%&c was not found!"

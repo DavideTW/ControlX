@@ -10,7 +10,6 @@ public enum ControlXBukkitPermission implements ControlXPermission {
     COMMAND_TP("tp"),
     COMMAND_REMOVE("remove"),
 
-    // TODO: Aggiungere alla doc
     COMMAND_LIST("list"),
 
     UNIQUE_CHAT_BYPASS("unique-chat.bypass"),

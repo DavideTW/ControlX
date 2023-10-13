@@ -5,6 +5,7 @@ import me.davidetw.controlx.common.config.BaseFileManager;
 import me.davidetw.controlx.common.config.FileManager;
 import me.davidetw.controlx.common.config.adapter.ConfigAdapter;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
+import me.davidetw.controlx.common.sender.ControlXSenderFactory;
 
 import java.nio.file.Path;
 import java.util.Map;
@@ -40,7 +41,8 @@ public abstract class AbstractControlXPlugin implements ControlXPlugin {
         unregisterChannels();
         unregisterHooks();
 
-        getSenderFactory().close();
+        ControlXSenderFactory<?> senderFactory = getSenderFactory();
+        if (senderFactory != null) senderFactory.close();
     }
 
     private void sendInfo() {

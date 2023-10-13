@@ -6,7 +6,7 @@
 #
 # Mady by TWProject ❤️ [DavideTW,RobyFasa]
 #
-# DISCORD: http://discord.tw-project.it/
+# DISCORD: https://discord.tw-project.it/
 # DOCS: https://docs.tw-project.it/
 #
 
@@ -18,8 +18,7 @@
 
 license: "null" # The license of the plugin, if you dont have it, contact us in our Discord.
 
-database: # IT DEPENDS FROM THE SECTION "SAVING DATA" BELOW
-  type: FILE # FILE or MySQL
+database:
   MySQL:
     host: "localhost"
     database: "ControlX"
@@ -59,13 +58,7 @@ return:
 title:
   enabled: true # true if you want to enable the title in the Screen of the player checked.
   title: '&4Hack Control!' # The message of the title, ChatColor enabled
-  stay: 100 # in Ticks
-  fadein: 10
-  fadeout: 10
-
-subtitle:
-  enabled: true # true if you want to enable the subTitle in the Screen of the player checked.
-  subtitle: '&cDon''t slog!' # The message of the subTitle, ChatColor enabled
+  subtitle: "&cDon't slog!" # The message of the subTitle, ChatColor enabled
   stay: 100 # in Ticks
   fadein: 10
   fadeout: 10
@@ -77,9 +70,4 @@ subtitle:
 # ---------------------------------------- #
 
 save:
-  count:
-    staffer-control: true # true if you want to count every ScreenShare ( and enable top ScreenShare ) made by staffer
-    top-time: 1800 # Second of time to recalculate the top of the ScreenShare
-    console-log: true # true if you want to log the message of the calculation of the top
   control-info: true # true if you want to save information ( like date,duration etc ) of ScreenShare
-

@@ -47,7 +47,7 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
 
     @Override
     public final void disable() {
-        database.disable();
+        if (database != null) database.disable();
 
         super.disable();
     }

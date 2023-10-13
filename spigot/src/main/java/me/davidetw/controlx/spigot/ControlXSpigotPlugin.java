@@ -65,6 +65,8 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
     public void registerListeners() {
         HandlerList.unregisterAll(bootstrap);
 
+        // TODO: Update: Cancellare eventi anche di staffer?
+
         new BlockBreakListener(this);
         new BlockPlaceListener(this);
         new EntityDamageByEntityListener(this);

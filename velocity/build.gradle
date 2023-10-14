@@ -33,7 +33,7 @@ processResources {
 }
 
 shadowJar {
-    archiveFileName = "ControlX-" + project.version + ".jar"
+    archiveFileName = "ControlXVelocity-" + project.version + ".jar"
 
     relocate 'org.bstats', 'me.davidetw.controlx.velocity.lib.bstats'
 }

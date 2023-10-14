@@ -38,7 +38,7 @@ processResources {
 }
 
 shadowJar {
-    archiveFileName = "ControlX-" + project.version + ".jar"
+    archiveFileName = "ControlXSpigot-" + project.version + ".jar"
 
     relocate 'net.kyori', 'me.davidetw.controlx.spigot.lib.kyori'
 }

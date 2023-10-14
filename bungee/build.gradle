@@ -36,7 +36,7 @@ processResources {
 }
 
 shadowJar {
-    archiveFileName = "ControlX-" + project.version + ".jar"
+    archiveFileName = "ControlXBungee-" + project.version + ".jar"
 
     relocate 'org.bstats', 'me.davidetw.controlx.bungee.lib.bstats'
     relocate 'net.kyori', 'me.davidetw.controlx.bungee.lib.kyori'

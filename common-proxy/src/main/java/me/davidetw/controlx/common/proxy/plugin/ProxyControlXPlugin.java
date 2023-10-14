@@ -35,13 +35,9 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
 
     @Override
     public final void enable() {
-        if (!license.checkLicense() || !license.checkInfo()) return; //TODO: RIVEDERE PER OFFUSCATORE
-
-        database = new MySQLDatabase(bootstrap);
-        controlManager = new ProxyControlManager(this);
+        if (!license.checkLicense() || !license.checkInfo()) return;
 
         super.enable();
-
         controlManager.load();
     }
 
@@ -90,6 +86,10 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
         return controlManager;
     }
 
+    public void setControlManager(ProxyControlManager controlManager) {
+        this.controlManager = controlManager;
+    }
+
     @Override
     public final void registerHooks() {
 
@@ -98,6 +98,10 @@ public abstract class ProxyControlXPlugin extends AbstractControlXPlugin {
     @Override
     public void unregisterHooks() {
 
+    }
+
+    public void setDatabase(SQLDatabase database) {
+        this.database = database;
     }
 
     public final SQLDatabase getDatabase() {

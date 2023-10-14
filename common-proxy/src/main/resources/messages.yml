@@ -1,4 +1,4 @@
-prefix: '&eControlX&bVelocity&8 &7» '
+prefix: '&eControlX&b &7» '
 
 error:
   only-player: '%prefix%&cOnly player can execute this command.'

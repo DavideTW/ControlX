@@ -2,6 +2,8 @@ package me.davidetw.controlx.common.proxy.license;
 
 import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
 import me.davidetw.controlx.common.proxy.config.ProxyConfig;
+import me.davidetw.controlx.common.proxy.control.ProxyControlManager;
+import me.davidetw.controlx.common.proxy.database.MySQLDatabase;
 import me.davidetw.controlx.common.proxy.plugin.ProxyControlXPlugin;
 import me.davidetw.controlx.common.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 
@@ -15,12 +17,12 @@ import java.util.logging.Logger;
 
 public final class License {
 
-    private final ProxyControlXBootstrap boostrap;
+    private final ProxyControlXPlugin plugin;
     private final Logger logger;
 
     public License(ProxyControlXPlugin plugin) {
-        this.boostrap = plugin.getBoostrap();
-        this.logger = boostrap.getLogger();
+        this.plugin = plugin;
+        this.logger = plugin.getBoostrap().getLogger();
     }
 
     public boolean checkLicense() {
@@ -39,6 +41,7 @@ public final class License {
         switch (requestServer(license)) {
             case "LICENSE_VALID":
                 validLicense();
+                plugin.setDatabase(new MySQLDatabase(plugin.getBoostrap()));
                 return true;
             case "ADDRESS_NOT_AUTHORIZED":
                 otherAddress();
@@ -55,11 +58,18 @@ public final class License {
     }
 
     public boolean checkInfo() {
-        return boostrap.getInternalDescription().equals(boostrap.getControlXDescription());
+        ProxyControlXBootstrap boostrap = plugin.getBoostrap();
+        boolean equals = boostrap.getInternalDescription().equals(boostrap.getControlXDescription());
+
+        if (equals) {
+             plugin.setControlManager(new ProxyControlManager(plugin));
+        }
+
+        return equals;
     }
 
     private String requestServer(String license) {
-        ControlXPluginDescription description = boostrap.getInternalDescription();
+        ControlXPluginDescription description = plugin.getBoostrap().getInternalDescription();
 
         try {
             URL url = new URL("http://license.tw-project.it/license.php");

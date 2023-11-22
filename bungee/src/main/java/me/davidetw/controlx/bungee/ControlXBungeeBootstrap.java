@@ -2,6 +2,8 @@ package me.davidetw.controlx.bungee;
 
 import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
 import me.davidetw.controlx.common.proxy.plugin.bootstrap.ProxyControlXBootstrap;
+import net.byteflux.libby.BungeeLibraryManager;
+import net.byteflux.libby.Library;
 import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.Title;
@@ -33,7 +35,31 @@ public final class ControlXBungeeBootstrap extends Plugin implements ProxyContro
         this.logger = super.getLogger();
         this.plugin = new ControlXBungeePlugin(this);
 
+        loadLibrary();
+
         plugin.load();
+    }
+
+    private void loadLibrary() {
+        BungeeLibraryManager libraryManager = new BungeeLibraryManager(this);
+
+        Library mysql = Library.builder()
+                .groupId("mysql")
+                .artifactId("mysql-connector-java")
+                .version("8.0.13")
+                //.relocate("mysql", "me{}davidetw{}controlx{}velocity{}lib{}mysql")
+                .build();
+
+        Library hikari = Library.builder()
+                .groupId("com{}zaxxer")
+                .artifactId("HikariCP")
+                .version("4.0.3")
+                //.relocate("com{}zaxxer","me{}davidetw{}controlx{}velocity{}lib{}hikari")
+                .build();
+
+        libraryManager.addMavenCentral();
+        libraryManager.loadLibrary(mysql);
+        libraryManager.loadLibrary(hikari);
     }
 
     @Override

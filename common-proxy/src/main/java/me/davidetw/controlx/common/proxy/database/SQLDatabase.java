@@ -40,4 +40,5 @@ public abstract class SQLDatabase {
     protected abstract Connection getConnection() throws SQLException;
 
     public abstract void disable();
+
 }

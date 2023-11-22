@@ -17,6 +17,8 @@ import com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier;
 import com.velocitypowered.api.proxy.server.RegisteredServer;
 import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
 import me.davidetw.controlx.common.proxy.plugin.bootstrap.ProxyControlXBootstrap;
+import net.byteflux.libby.Library;
+import net.byteflux.libby.VelocityLibraryManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
 import org.bstats.velocity.Metrics;
@@ -43,29 +45,51 @@ import java.util.logging.Logger;
 )
 public final class ControlXVelocityBootstrap implements ProxyControlXBootstrap {
 
-    @Inject
-    private Logger logger;
+    @Inject private Logger logger;
+    @Inject private org.slf4j.Logger logger2;
 
     @Inject
     @DataDirectory
-    private Path pluginPath;
+    private Path basePath;
 
-    private final ProxyServer proxy;
+    @Inject private ProxyServer proxy;
 
     private final ControlXVelocityPlugin plugin;
     private PluginContainer pluginContainer;
 
-    private final Metrics.Factory metricsFactory;
+    @Inject private Metrics.Factory metricsFactory;
 
     @Inject
-    public ControlXVelocityBootstrap(ProxyServer proxy, Metrics.Factory metricsFactory) {
-        this.proxy = proxy;
-        this.metricsFactory = metricsFactory;
+    public ControlXVelocityBootstrap() {
         this.plugin = new ControlXVelocityPlugin(this);
+    }
+
+    private void loadLibrary() {
+        VelocityLibraryManager<ControlXVelocityBootstrap> libraryManager = new VelocityLibraryManager<>(logger2, basePath, getProxy().getPluginManager(), this);
+
+        Library mysql = Library.builder()
+                .groupId("mysql")
+                .artifactId("mysql-connector-java")
+                .version("8.0.13")
+                //.relocate("mysql", "me{}davidetw{}controlx{}velocity{}lib{}mysql")
+                .build();
+
+        Library hikari = Library.builder()
+                .groupId("com{}zaxxer")
+                .artifactId("HikariCP")
+                .version("4.0.3")
+                //.relocate("com{}zaxxer","me{}davidetw{}controlx{}velocity{}lib{}hikari")
+                .build();
+
+        libraryManager.addMavenCentral();
+        libraryManager.loadLibrary(mysql);
+        libraryManager.loadLibrary(hikari);
     }
 
     @Subscribe
     public void onEnable(ProxyInitializeEvent event) {
+        loadLibrary();
+
         Optional<PluginContainer> controlx = getProxy().getPluginManager().getPlugin("controlx");
         controlx.ifPresent(container -> pluginContainer = container);
 
@@ -91,7 +115,7 @@ public final class ControlXVelocityBootstrap implements ProxyControlXBootstrap {
 
     @Override
     public File getBaseFolder() {
-        return pluginPath.toFile();
+        return basePath.toFile();
     }
 
     @Override

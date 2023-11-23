@@ -15,6 +15,7 @@ public interface BukkitConfig {
     ConfigValue<Boolean> CANCEL_PLACE_EVENT = new BooleanConfigValue("enable.blockPlaceEvent", true);
     ConfigValue<Boolean> CANCEL_DAMAGE_BY_ENTITY_EVENT = new BooleanConfigValue("enable.entityDamageByEntityEvent", true);
     ConfigValue<Boolean> CANCEL_DAMAGE_EVENT = new BooleanConfigValue("enable.entityDamage", true);
+    ConfigValue<Boolean> CANCEL_FOOD_LEVEL_EVENT = new BooleanConfigValue("enable.foodLevelChange", true);
 
     ConfigValue<Boolean> ENABLE_CHAT = new BooleanConfigValue("chat.enable", true);
     ConfigValue<Boolean> ENABLE_UNIQUE_CHAT = new BooleanConfigValue("chat.enable-unique", true);

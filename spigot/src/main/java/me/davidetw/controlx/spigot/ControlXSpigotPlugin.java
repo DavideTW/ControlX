@@ -76,6 +76,7 @@ public final class ControlXSpigotPlugin extends BukkitControlXPlugin {
         new PlayerQuitListener(this);
         new PlayerChatListener(this);
         new InventoryListener(this);
+        new PlayerFoodListener(this);
     }
 
     @Override

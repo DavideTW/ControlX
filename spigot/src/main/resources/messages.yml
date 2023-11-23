@@ -20,3 +20,4 @@ error:
   location:
     not-found: "%prefix%&cThe location &e%num%&a%type%&c was not found!"
     not-set: "%prefix%&cLocation number %num% &a%type%&c is not setted!"
+    empty: "%prefix%&cThere are no locations setted!"

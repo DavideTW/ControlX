@@ -13,6 +13,7 @@ import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.event.ClickEvent;
 import org.bukkit.Location;
 
+import java.util.List;
 import java.util.Optional;
 
 public final class ListSubCommand extends AbstractControlXCommand {
@@ -35,7 +36,14 @@ public final class ListSubCommand extends AbstractControlXCommand {
 
     @Override
     public void onCommand(ControlXSender sender, String[] args) {
-        locationManager.getLocationKeys().forEach(key -> {
+        List<Integer> locationKeys = locationManager.getLocationKeys();
+
+        if (locationKeys.isEmpty()) {
+            sender.sendMessage(BukkitLanguage.NO_LOCATIONS.getValue());
+            return;
+        }
+
+        locationKeys.forEach(key -> {
             Optional<ControlLocation> optionalLocation = locationManager.getLocationFromKey(key);
             if (optionalLocation.isEmpty()) return;
 

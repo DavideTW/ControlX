@@ -29,6 +29,7 @@ public interface BukkitLanguage {
     ConfigValue<String> NOT_A_NUMBER = new StringConfigValue("error.not-a-number", "%prefix%&cThe string %string% does not seem a valid number.");
     ConfigValue<String> LOCATION_NOT_FOUND = new StringConfigValue("error.location.not-found", "%prefix%&cThe location &e%num%&a%type%&c was not found.");
     ConfigValue<String> LOCATION_NOT_SET = new StringConfigValue("error.location.not-set", "%prefix%&cLocation number %num% &a%type%&c is not setted!");
+    ConfigValue<String> NO_LOCATIONS = new StringConfigValue("error.location.empty", "%prefix%&cThere are no locations setted.");
 
     ConfigValue<String> NO_PERMISSION = new StringConfigValue("error.no-permission", "%prefix%&cYou don't have the permission to do this.");
     ConfigValue<String> ONLY_PLAYER = new StringConfigValue("error.only-player", "%prefix%&cOnly players can execute this command.");

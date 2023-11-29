@@ -21,6 +21,7 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.util.NumberConversions;
 
 import java.io.File;
 import java.io.IOException;
@@ -31,7 +32,7 @@ public final class SpigotGuiManager implements GuiManager {
     private final ControlXBootstrap bootstrap;
     private final FileManager fileManager;
 
-    private final File locationFile;
+    private final File guiFile;
     private Gui gui;
 
     private final Set<String> clickedPlayers;
@@ -40,7 +41,7 @@ public final class SpigotGuiManager implements GuiManager {
         this.bootstrap = plugin.getBoostrap();
         this.fileManager = plugin.getFileManager();
 
-        this.locationFile = fileManager.getFileFromName("gui");
+        this.guiFile = fileManager.getFileFromName("gui");
         this.clickedPlayers = new HashSet<>();
         reload();
     }
@@ -53,11 +54,11 @@ public final class SpigotGuiManager implements GuiManager {
     }
 
     private void loadGui() {
-        fileManager.createFile(locationFile);
+        fileManager.createFile(guiFile);
 
         FileConfiguration config = new YamlConfiguration();
         try {
-            config.load(locationFile);
+            config.load(guiFile);
         } catch (IOException | InvalidConfigurationException e) {
             bootstrap.sendException("Error while loading gui.yml file: ", e);
             return;
@@ -82,7 +83,23 @@ public final class SpigotGuiManager implements GuiManager {
             int slot = itemSection.getInt("slot", 0);
 
             ItemStack stack = loadItem(itemSection);
-            inventory.setItem(slot, stack);
+
+            Object obj = itemSection.get("slot");
+            if (obj instanceof Number) {
+                inventory.setItem(NumberConversions.toInt(obj), stack);
+            } else {
+                for (String slotRange : itemSection.getStringList("slots")) {
+                    if (!slotRange.contains("-")) {
+                        inventory.setItem(Integer.parseInt(slotRange), stack);
+                        continue;
+                    }
+
+                    String[] indexes = slotRange.split("-");
+                    for (int j = Integer.parseInt(indexes[0]); j <= Integer.parseInt(indexes[1]); j++) {
+                        inventory.setItem(j, stack);
+                    }
+                }
+            }
 
             ConfigurationSection actionsSection = itemSection.getConfigurationSection("actions");
             if (actionsSection == null) continue;

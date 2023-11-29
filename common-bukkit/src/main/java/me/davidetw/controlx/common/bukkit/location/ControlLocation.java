@@ -51,6 +51,11 @@ public final class ControlLocation {
 
     public void setFree(boolean free) {
         this.free = free;
+
+        if (free) {
+            setStaffer(null);
+            setHacker(null);
+        }
     }
 
     public Optional<String> getStafferName() {

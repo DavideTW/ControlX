@@ -44,6 +44,9 @@ hacker:
         broadcast:
           type: BROADCAST
           action: "&4%hacker% &chas refused the control!"
+        ban:
+          type: BUNGEE_COMMAND
+          action: "ban %hacker% Refused the control"
     '4':
       material: STAINED_GLASS_PANE
       data: 15

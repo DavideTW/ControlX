@@ -11,6 +11,9 @@ public class ControlXDateFormatter {
 
     private static final SimpleDateFormat CONTROLS_FORMATTER = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss");
 
+    private static final String INTERNAL_VERSION = "%%__NONCE__%%";
+    private static final String TIMESTAMP = "%%__TIMESTAMP__%%";
+
     public static String formatDate(long millis) {
         return CONTROLS_FORMATTER.format(new Date(millis));
     }

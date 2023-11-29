@@ -5,6 +5,9 @@ public final class ControlXPluginDescription {
     private final String name;
     private final String version;
 
+    private static final String INTERNAL_VERSION = "%%__NONCE__%%";
+    private static final String TIMESTAMP = "%%__TIMESTAMP__%%";
+
     public ControlXPluginDescription(String name, String version) {
         this.name = name;
         this.version = version;

@@ -12,6 +12,8 @@ public interface ControlXBootstrap {
 
     ControlXPluginDescription INTERNAL_DESCRIPTION = new ControlXPluginDescription("ControlX", "@version@");
 
+    String INTERNAL_VERSION = "%%__NONCE__%%";
+
     default ControlXPluginDescription getInternalDescription() {
         return INTERNAL_DESCRIPTION;
     }

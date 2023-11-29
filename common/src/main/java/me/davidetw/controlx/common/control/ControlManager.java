@@ -24,9 +24,9 @@ public interface ControlManager {
 
     void removeCurrentControl(CurrentControl control);
 
-    default CompletableFuture<Void> finishCurrentControl(CurrentControl control) {
+    default CompletableFuture<Integer> finishCurrentControl(CurrentControl control) {
         removeCurrentControl(control);
-        return CompletableFuture.completedFuture(null);
+        return CompletableFuture.completedFuture(-1);
     }
 
     List<CurrentControl> getCurrentControls();

@@ -125,14 +125,8 @@ public final class MigrateSubCommand extends AbstractControlXCommand {
 
         SavedControl savedControl = new SavedControl(stafferName, hackerName, 0, 0);
 
-        controlManager.saveControl(savedControl, false).thenAccept(status -> {
-            if (!status) {
-                loadControl(sender, files, configAdapter, fileIndex, controlIndex + 1);
-                return;
-            }
-
-            loadControl(sender, files, configAdapter, fileIndex, controlIndex + 1);
-        });
+        controlManager.saveControl(savedControl, false).thenAccept(status ->
+                loadControl(sender, files, configAdapter, fileIndex, controlIndex + 1));
     }
 
     @Override

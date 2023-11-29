@@ -58,19 +58,19 @@ public final class ProxyControlManager extends BaseControlManager {
     }
 
     @Override
-    public CompletableFuture<Void> finishCurrentControl(CurrentControl control) {
+    public CompletableFuture<Integer> finishCurrentControl(CurrentControl control) {
         removeCurrentControl(control);
 
         if (ProxyConfig.SAVE_CONTROL_INFO.getValue()) {
             SavedControl savedControl = SavedControl.createFromCurrentControl(control);
 
-            return saveControl(savedControl, true).thenApply(bool -> null);
+            return saveControl(savedControl, true);
         }
 
-        return CompletableFuture.completedFuture(null);
+        return CompletableFuture.completedFuture(-1);
     }
 
-    public CompletableFuture<Boolean> saveControl(SavedControl savedControl, boolean cache) {
+    public CompletableFuture<Integer> saveControl(SavedControl savedControl, boolean cache) {
         String stafferName = savedControl.getStafferName();
         String hackerName = savedControl.getPlayerName();
 
@@ -78,7 +78,7 @@ public final class ProxyControlManager extends BaseControlManager {
         boolean saveHacker = getPlayerControls(hackerName).isEmpty();
 
         return database.saveControl(savedControl, saveStaffer, saveHacker).thenApply(optionalId -> {
-            if (optionalId.isEmpty()) return false;
+            if (optionalId.isEmpty()) return -1;
 
             int id = optionalId.get();
 
@@ -88,7 +88,7 @@ public final class ProxyControlManager extends BaseControlManager {
 
             addStafferControl(stafferName, id);
             addHackerControl(hackerName, id);
-            return true;
+            return id;
         });
     }
 

@@ -67,23 +67,23 @@ public final class FinishCommand extends AbstractControlXCommand {
 
         optionalHacker.get().sendMessage(ProxyLanguage.FINISH_HACKER.getValue());
 
-        controlManager.finishCurrentControl(control).thenAccept(v -> {
-            Component finalFinishMessage = sendNotify(sender, hackerName);
+        controlManager.finishCurrentControl(control).thenAccept(id -> {
+            Component finalFinishMessage = sendNotify(sender, hackerName, id);
             plugin.getOnlineSenders().stream()
                     .filter(onlineSender -> onlineSender.hasPermission(ControlXProxyPermission.FINISH_NOTIFY))
                     .forEach(onlineSender -> onlineSender.sendMessage(finalFinishMessage));
         } );
     }
 
-    private Component sendNotify(ControlXSender sender, String hackerName) {
+    private Component sendNotify(ControlXSender sender, String hackerName, int id) {
         Component finishMessage = Component.text(
                 ProxyLanguage.FINISH_STAFFERS.getValue()
                         .replace("%hacker%", hackerName)
                         .replace("%staff%", sender.getName())
         );
 
-        int lastIndex = controlManager.getPlayerControls(hackerName).size();
-        if (lastIndex > 0) {
+        if (id != -1) {
+            int lastIndex = controlManager.getPlayerControls(hackerName).size();
             finishMessage = finishMessage
                     .clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, "/BControlX playerinfo " + hackerName + " " + lastIndex))
                     .hoverEvent(Component.text("§eClick to view information about the control."));

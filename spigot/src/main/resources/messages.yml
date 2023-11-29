@@ -1,23 +1,27 @@
-prefix: '&eControlX&bBukkit &7» '
+prefix: '&c&l&oCONTROL&4&l&l&oX &7- &a&lBukkit &7» '
 
 success:
   reload: '%prefix%&aPlugin reloaded successfully!'
   location:
-    saved: "%prefix%&eLocation number %num% &a%type%&e saved!"
-    teleported: "%prefix%&eTeleported to the position %num% &a%type%!"
-    removed: "%prefix%&eLocation number %num%&e removed!"
+    saved: "%prefix%&fLocation number &c%num% %type%&f saved!"
+    teleported: "%prefix%&fTeleported to the position &c%num% %type%&f!"
+    removed: "%prefix%&fLocation number &c%num%&f removed!"
     list:
-      - "&7- &e%key% %valid% &7- %free%"
-      - "&eHacker Location: &7%location-hacker%"
-      - "&eStaffer Location: &7%location-staffer%"
-      - "&eStaffer: %staffer%"
-      - "&eHacker: %hacker%"
+      - '&7&m|+-------------+|+&r &4&lLOCATION &c&lLIST &7&m+|+--------------+|'
+      - ''
+      - "     &f%key%# %valid% &7- %free%"
+      - "     &fStaffer &7» &c%staffer%"
+      - "     &fStaffer Location &7» &b%location-staffer%"
+      - "     &fHacker &7» &4%hacker%"
+      - "     &fHacker Location &7» &3%location-hacker%"
+      - ''
+      - '&7&m|+-------------+|+&r &4&lLOCATION &c&lLIST &7&m+|+--------------+|'
 
 error:
   only-player: '%prefix%&cOnly player can execute this command.'
   no-permission: "%prefix%&cYou don't have permission to execute this command."
-  not-a-number: '%prefix%&cThe string %string% does not seem a valid number.'
+  not-a-number: '%prefix%&cThe string &4%string%&c does not seem to be a valid number.'
   location:
-    not-found: "%prefix%&cThe location &e%num%&a%type%&c was not found!"
-    not-set: "%prefix%&cLocation number %num% &a%type%&c is not setted!"
-    empty: "%prefix%&cThere are no locations setted!"
+    not-found: "%prefix%&cThe location &4%num% %type%&c was not found!"
+    not-set: "%prefix%&cLocation number &4%num% %type%&c is not set!"
+    empty: "%prefix%&cThere are no locations set!"

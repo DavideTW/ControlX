@@ -1,5 +1,5 @@
 hacker:
-  gui_name: "&cHack Control"
+  gui_name: "&c&lHACK CONTROL"
   size: 45
   items:
     '1':
@@ -15,7 +15,7 @@ hacker:
       actions:
         broadcast: # Name of the action
           type: BROADCAST # Type of action on Click, available type: COMMAND, BROADCAST, BUNGEE_COMMAND, MESSAGE ( to staffer )
-          action: "%hacker% has accepted your control!"
+          action: "&4%hacker% &ahas accepted your control!"
     '2':
       material: WOOL
       data: 4
@@ -29,7 +29,7 @@ hacker:
       actions:
         broadcast:
           type: BROADCAST
-          action: "%hacker% has admitted to using hack!"
+          action: "&4%hacker% &chas admitted to using hack!"
     '3':
       material: WOOL
       data: 14
@@ -43,7 +43,7 @@ hacker:
       actions:
         broadcast:
           type: BROADCAST
-          action: "%hacker% has refused the control!"
+          action: "&4%hacker% &chas refused the control!"
     '4':
       material: STAINED_GLASS_PANE
       data: 15

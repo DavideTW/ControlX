@@ -43,8 +43,6 @@ control:
     disconnect: # The commands executed from the console if a "hacker" disconnect while control, set to - "" if you want to disable this
       - "ban %hacker% Slog from hack control"
 
-language: en # en (default) or it, change it, delete the file messages.yml and restart the proxy.
-
 return:
   staffer: true # true if you want to send back the staffer at the server he was ( on command /Finish or on an eventual slog of the player checked )
   hacker: true # true if you want to send back the player checked at the server he was( on command /Finish of the staffer )

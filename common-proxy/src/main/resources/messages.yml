@@ -1,60 +1,58 @@
-prefix: '&eControlX&b &7» '
+prefix: '&c&l&oCONTROL&4&l&l&oX &7» '
 
 error:
   only-player: '%prefix%&cOnly player can execute this command.'
   no-permission: "%prefix%&cYou don't have permission to do this command."
   cannot-control-yourself: "%prefix%&cYou can't check yourself!"
   not-in-control: '%prefix%&cYou cannot execute this command while in control!'
-  only-one-control: '%prefix%&cYou are already under control with &4%hacker%,&efinish that control with &a/Finish %hacker%'
-  command-not-found: '%prefix%&cCommand not found. &aUse &a/BControlX&a to see all available commands.'
-  function-disabled: '%prefix%&cFuncion disabled from config.'
-  wrong-index-number: '%prefix%&cIl numero %num% non risulta un indice valido!'
+  only-one-control: '%prefix%&cYou are already under control with &4%hacker%, &cfinish that control with &b/Finish %hacker%&c!'
+  wrong-index-number: '%prefix%&cThe number &4%num%&c does not seem to be a valid index!'
 
 player:
-  not-exist: '%prefix%&eThe player &c%hacker%&e does not exist or is not online!'
+  not-exist: '%prefix%&cThe player &4%hacker%&c does not exist or is not online!'
   not-found: "%prefix%&cPlayer &4%name%&c not found."
-  exempt: "%prefix%&eYou can't control the player &c%hacker%."
-  already-in-control: '%prefix%&eThe player &c%hacker%&e is already under control.'
+  exempt: "%prefix%&cYou can't control the player &4%hacker%&c."
+  already-in-control: '%prefix%&cThe player &4%hacker%&c is already under control.'
   non-in-control: '%prefix%&4%hacker%&c is not under control.'
-  slogged: '%prefix%&eControl finished, &c%hacker%&e has quit!'
+  slogged: '%prefix%&aControl finished, &c%hacker%&4 has quit!'
 
 message:
   control:
-    broadcast: '%prefix%&e%staff%&c is checking &4%hacker%.'
+    broadcast: '%prefix%&c%staff%&f is checking &4%hacker%&f.'
     info:
-      message: '%prefix%&eYou are checking the player: %hacker%'
+      message: '%prefix%&fYou are checking the player: &4%hacker%&f.'
       special-messages:
         cheating:
-          text: '&7[&cCHEAT&7]'
-          hover: '&aClick here to suggest the command of ban for cheating.'
+          text: '&c&lCHEAT'
+          hover: '&cClick here to suggest the command of ban for cheating.'
           clickAction: SUGGEST_COMMAND
           clickMessage: "/Ban %hacker% Cheating"
         finish:
-          text: '&7[&aFINISH&7]'
+          text: '&a&lFINISH'
           hover: '&aClick here to finish the control of the player.'
           clickAction: RUN_COMMAND
           clickMessage: "/Finish %hacker%"
-  finish: '%prefix%&e%staff%&c has finished checking &4%hacker%.'
+  finish: '%prefix%&c%staff%&f has finished checking &4%hacker%&f.'
   reload: '%prefix%&aPlugin reloaded successfully!'
   finish-hacker: '%prefix%&aControl finished. Thank you for the patience!'
 
 server:
-  not-set: '%prefix%&eThe server of controls is not set. Configure it via config.yml!'
-  offline: '%prefix%&cThe server of &econtrols&c is &4offline&e.'
+  not-set: '%prefix%&cThe server of controls is not set. Configure it via config.yml!'
+  offline: '%prefix%&cThe server of controls&c is &4&lOFFLINE&c.'
 
 top:
   header:
-    - '&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|'
+    - '&7&m|+-------------+|+&r &4&lCONTROL &c&lTOP &7&m+|+--------------+|'
     - ''
-  staffer: '     &e%pos%° &7| &b%staffer% &7- &a%amount%&b'
+  staffer: '     &f#%pos% &c%staffer% &7» &b%amount%'
   footer:
     - ''
-    - '&7&m|+--------------|+&r &e&lSTAFFER &b&lTOP &7&m+|--------------+|'
+    - '&7&m|+-------------+|+&r &4&lCONTROL &c&lTOP &7&m+|+--------------+|'
   no-data: '%prefix%&cThere are no staffer to show.'
 
 info:
   player-control:
-    - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
+    - '&7&m|+-------------+|+&r &4&lCONTROL &c&lINFO &7&m+|+--------------+|'
     - ''
     - ' • &dPlayer &7» &9&n%name%'
     - ''
@@ -62,42 +60,42 @@ info:
     - ' • &5First control &7» &d%data-first%'
     - ' • &5Last control &7» &d%data-last%'
     - ''
-    - '&7&m|+--------------|+&r &e&lPLAYER &b&lINFO &7&m+|--------------+|'
+    - '&7&m|+-------------+|+&r &4&lCONTROL &c&lINFO &7&m+|+--------------+|'
   staffer-control:
-    - '&7&m|+--------------|+&r &e&lSTAFFER &b&lINFO &7&m+|--------------+|'
+    - '&7&m|+-------------+|+&r &4&lCONTROL &c&lINFO &7&m+|+--------------+|'
     - ''
-    - ' • &dStaffer &7» &9&n%name%'
+    - '  &fPlayer &7» &b%name%'
     - ''
-    - ' • &5Controls &7» &d%num%'
-    - ' • &5First control &7» &d%data-first% (%diff-date-first%)'
-    - ' • &5Last control &7» &d%data-last% (%diff-date-last%)'
+    - '  &fControls &7» &b%num%'
+    - '  &fFirst control &7» &b%data-first% &7(%diff-date-first%)'
+    - '  &fLast control &7» &b%data-last% &7(%diff-date-last%)'
     - ''
-    - '&7&m|+--------------|+&r &e&lSTAFFER &b&lINFO &7&m+|--------------+|'
+    - '&7&m|+-------------+|+&r &4&lCONTROL &c&lINFO &7&m+|+--------------+|'
   control:
-    - '&7&m|+--------------|+&r &e&lCONTROL &b&lINFO &7&m+|--------------+|'
+    - '&7&m|+-------------+|+&r &4&lCONTROL &c&lINFO &7&m+|+--------------+|'
     - ''
-    - ' • &dPlayer &7» &9%name%'
-    - ' • &5Staffer &7» &d%staffer%'
-    - ' • &dControl number &7» &b%num%'
+    - '  &fPlayer &7» &b%name%'
+    - '  &fStaffer &7» &c%staffer%'
+    - '  &fControl number &7» &b%num%'
     - ''
-    - ' • &5Date start &7» &d%data-start% (%diff-date-first%)'
-    - ' • &5Date end &7» &d%data-end% (%diff-date-last%)'
+    - '  &fDate start &7» &d%data-start% &7(%diff-date-first%)'
+    - '  &fDate end &7» &d%data-end% &7(%diff-date-last%)'
     - ''
-    - '&7&m|+--------------|+&r &e&lCONTROL &b&lINFO &7&m+|--------------+|'
+    - '&7&m|+-------------+|+&r &4&lCONTROL &c&lINFO &7&m+|+--------------+|'
 
 list:
   empty:
-    - '&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|'
+    - '&7&m|+-------------+|+&r &4&lCONTROL &c&lLIST &7&m+|+--------------+|'
     - ''
     - '&cAt the moment there are no controls in progress.'
     - ''
-    - '&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|'
+    - '&7&m|+-------------+|+&r &4&lCONTROL &c&lLIST &7&m+|+--------------+|'
   header:
-    - '&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|'
+    - '&7&m|+-------------+|+&r &4&lCONTROL &c&lLIST &7&m+|+--------------+|'
     - ''
-    - '&aAt the moment there are &c%num%&a controls in progress.'
+    - '&aAt the moment there are &b%num%&a controls in progress.'
     - ''
-  control: '     &e%staffer% &7--> &c%hacker%'
+  control: '     &c%staffer% &7» &4%hacker%'
   footer:
     - ''
-    - '&7&m|+--------------|+&r &e&lCONTROL &b&lLIST &7&m+|--------------+|'
+    - '&7&m|+-------------+|+&r &4&lCONTROL &c&lLIST &7&m+|+--------------+|'

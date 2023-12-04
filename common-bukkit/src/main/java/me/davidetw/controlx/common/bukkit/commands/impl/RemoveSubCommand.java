@@ -9,6 +9,7 @@ import me.davidetw.controlx.common.commands.arguments.CommandArgument;
 import me.davidetw.controlx.common.commands.arguments.impl.LiteralCommandArgument;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -41,20 +42,22 @@ public final class RemoveSubCommand extends AbstractControlXCommand {
     public List<CommandArgument> getArguments(String[] currentArgs) {
         String number = currentArgs.length >= 2 ? currentArgs[1] : "0";
 
-        return List.of(
-                new LiteralCommandArgument(
-                        true,
-                        locationManager.getLocationKeys()
-                                .stream()
-                                .map(String::valueOf)
-                                .collect(Collectors.toList()),
-                        (sender, arg) -> {
-                            String message = BukkitLanguage.LOCATION_NOT_FOUND.getValue()
-                                    .replace("%type%", "")
-                                    .replace("%num%", number);
+        List<String> numbers = new ArrayList<>();
+        numbers.add(number);
 
-                            sender.sendMessage(message);
-                        }));
+        List<CommandArgument> commandArguments = new ArrayList<>();
+        commandArguments.add(new LiteralCommandArgument(
+                false,
+                numbers,
+                (sender, arg) -> {
+                    String message = BukkitLanguage.LOCATION_NOT_FOUND.getValue()
+                            .replace("%type%", "")
+                            .replace("%num%", number);
+
+                    sender.sendMessage(message);
+                }));
+
+        return commandArguments;
     }
 
     @Override

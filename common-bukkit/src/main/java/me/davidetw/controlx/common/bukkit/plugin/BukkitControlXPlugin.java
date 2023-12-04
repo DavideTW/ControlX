@@ -44,7 +44,7 @@ public abstract class BukkitControlXPlugin extends AbstractControlXPlugin {
 
     @Override
     public final Map<Class<?>, String> getConfigClassFileMap() {
-        return new LinkedHashMap<>() {{
+        return new LinkedHashMap<Class<?>, String>() {{
             put(BukkitLanguage.class, "messages");
             put(BukkitConfig.class, "config");
         }};

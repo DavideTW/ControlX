@@ -136,11 +136,14 @@ public final class SpigotLocationManager implements LocationManager {
 
     @Override
     public Optional<ControlLocation> getFirstLocationFree() {
-        return locationList.values()
+        Optional<ControlLocation> first = locationList.values()
                 .stream()
                 .filter(ControlLocation::isFree)
-                .findFirst()
-                .or(() -> Optional.ofNullable(locationList.get(1)));
+                .findFirst();
+
+        if (!first.isPresent()) first = Optional.ofNullable(locationList.get(1));
+
+        return first;
     }
 
     @Override

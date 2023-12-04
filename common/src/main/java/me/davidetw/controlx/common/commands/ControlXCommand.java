@@ -16,7 +16,7 @@ public interface ControlXCommand {
     Optional<ControlXPermission> getPermission();
 
     default boolean hasPermission(ControlXSender sender) {
-        return getPermission().isEmpty() || sender.hasPermission(getPermission().get());
+        return !getPermission().isPresent() || sender.hasPermission(getPermission().get());
     }
 
     List<String> getAliases();

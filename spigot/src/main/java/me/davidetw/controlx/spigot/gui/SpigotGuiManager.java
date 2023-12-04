@@ -115,7 +115,7 @@ public final class SpigotGuiManager implements GuiManager {
                         .filter(action -> action.getType().equals(type))
                         .findFirst();
 
-                if (optionalAction.isEmpty()) {
+                if (!optionalAction.isPresent()) {
                     String message = String.format("&cError while finding guiAction type '%s'. Path: %s", type, actionSection.getCurrentPath());
 
                     bootstrap.getLogger().warning(message);

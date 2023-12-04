@@ -19,7 +19,7 @@ public final class MessageGuiAction extends BaseGuiAction {
     @Override
     public void accept(BukkitControlXPlugin plugin, HumanEntity entity) {
         Optional<CurrentControl> controlFromPlayer = plugin.getControlManager().getControlFromPlayer(entity.getName());
-        if (controlFromPlayer.isEmpty()) return;
+        if (!controlFromPlayer.isPresent()) return;
 
         CurrentControl currentControl = controlFromPlayer.get();
         String stafferName = currentControl.getStafferInfo().getPlayerName();

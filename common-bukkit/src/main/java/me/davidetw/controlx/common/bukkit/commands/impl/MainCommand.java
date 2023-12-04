@@ -7,6 +7,7 @@ import me.davidetw.controlx.common.commands.ControlXCommand;
 import me.davidetw.controlx.common.commands.manager.CommandManager;
 import me.davidetw.controlx.common.sender.ControlXSender;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public final class MainCommand extends AbstractControlXCommand {
@@ -34,13 +35,15 @@ public final class MainCommand extends AbstractControlXCommand {
 
     @Override
     public List<ControlXCommand> getCommands() {
-        return List.of(
-                new ReloadSubCommand(plugin),
-                new SetSubCommand(plugin),
-                new TeleportSubCommand(plugin),
-                new ListSubCommand(plugin),
-                new RemoveSubCommand(plugin)
-        );
+        List<ControlXCommand> commands = new ArrayList<>();
+
+        commands.add(new ReloadSubCommand(plugin));
+        commands.add(new SetSubCommand(plugin));
+        commands.add(new TeleportSubCommand(plugin));
+        commands.add(new ListSubCommand(plugin));
+        commands.add(new RemoveSubCommand(plugin));
+
+        return commands;
     }
 
 }

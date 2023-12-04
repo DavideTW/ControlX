@@ -58,10 +58,12 @@ public final class SpigotPluginMessageListener implements PluginMessageListener 
                 }
 
                 Optional<ControlLocation> firstFree = locationManager.getFirstLocationFree();
-                firstFree.ifPresentOrElse(
-                        location -> location.teleportPlayers(staffer, hacker),
-                        () -> bootstrap.sendConsoleMessage("&cError while teleporting players... are the locations set & valid?")
-                );
+                firstFree.ifPresent(location -> location.teleportPlayers(staffer, hacker));
+
+                if (!firstFree.isPresent()) {
+                    bootstrap.sendConsoleMessage("&cError while teleporting players... are the locations set & valid?");
+                }
+
 
                 controlManager.addCurrentControl(stafferName, hackerName);
 

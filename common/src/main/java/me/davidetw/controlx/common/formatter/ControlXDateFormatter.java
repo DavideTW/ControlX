@@ -23,8 +23,8 @@ public class ControlXDateFormatter {
         Instant instant = Instant.ofEpochMilli(millis);
 
         Period period = Period.between(
-                LocalDate.ofInstant(instant, ZoneId.systemDefault()),
-                LocalDate.ofInstant(now, ZoneId.systemDefault())
+                instant.atZone(ZoneId.systemDefault()).toLocalDate(),
+                now.atZone(ZoneId.systemDefault()).toLocalDate()
         );
 
         long diff = instant.until(now, ChronoUnit.MILLIS);

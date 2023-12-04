@@ -38,14 +38,14 @@ public final class ListSubCommand extends AbstractControlXCommand {
     public void onCommand(ControlXSender sender, String[] args) {
         List<Integer> locationKeys = locationManager.getLocationKeys();
 
-        if (locationKeys.isEmpty()) {
+        if (locationKeys.size() == 0) {
             sender.sendMessage(BukkitLanguage.NO_LOCATIONS.getValue());
             return;
         }
 
         locationKeys.forEach(key -> {
             Optional<ControlLocation> optionalLocation = locationManager.getLocationFromKey(key);
-            if (optionalLocation.isEmpty()) return;
+            if (!optionalLocation.isPresent()) return;
 
             ControlLocation location = optionalLocation.get();
 
@@ -66,27 +66,27 @@ public final class ListSubCommand extends AbstractControlXCommand {
                 String clickActionValue = "";
 
                 if (line.contains("%location-hacker%")) {
-                    if (hackerLocation.isEmpty()) return;
+                    if (!hackerLocation.isPresent()) return;
 
                     line = line.replace("%location-hacker%", "CLICK");
                     clickActionValue = "/controlx tp hacker " + key;
                 }
 
                 if (line.contains("%location-staffer%")) {
-                    if (stafferLocation.isEmpty()) return;
+                    if (!stafferLocation.isPresent()) return;
 
                     line = line.replace("%location-staffer%", "CLICK");
                     clickActionValue = "/controlx tp staffer " + key;
                 }
 
                 if (line.contains("%hacker%")) {
-                    if (hackerName.isEmpty()) return;
+                    if (!hackerName.isPresent()) return;
 
                     line = line.replace("%hacker%", hackerName.get());
                 }
 
                 if (line.contains("%staffer%")) {
-                    if (stafferName.isEmpty()) return;
+                    if (!stafferName.isPresent()) return;
 
                     line = line.replace("%staffer%", stafferName.get());
                 }

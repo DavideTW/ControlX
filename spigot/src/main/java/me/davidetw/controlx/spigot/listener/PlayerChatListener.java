@@ -34,7 +34,7 @@ public final class PlayerChatListener extends BukkitControlXListener {
         Optional<CurrentControl> controlFromPlayer = controlManager.getControlFromPlayer(playerName);
         Optional<CurrentControl> controlFromStaffer = controlManager.getControlFromStaffer(playerName);
 
-        if (controlFromPlayer.isEmpty() && controlFromStaffer.isEmpty()) return;
+        if (!controlFromPlayer.isPresent() && !controlFromStaffer.isPresent()) return;
         event.setCancelled(true);
 
         String stafferName;

@@ -15,6 +15,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -45,7 +46,7 @@ public final class TeleportSubCommand extends AbstractControlXCommand {
 
         Optional<ControlLocation> optionalControlLocation = locationManager.getLocationFromKey(locationPos);
 
-        if (optionalControlLocation.isEmpty()) {
+        if (!optionalControlLocation.isPresent()) {
             sender.sendMessage(BukkitLanguage.LOCATION_NOT_FOUND.getValue()
                     .replace("%type%", "")
                     .replace("%num%", number));
@@ -56,7 +57,7 @@ public final class TeleportSubCommand extends AbstractControlXCommand {
         ControlLocation controlLocation = optionalControlLocation.get();
         Optional<Location> optionalLocation = (hacker) ? controlLocation.getHackerLocation() : controlLocation.getStafferLocation();
 
-        if (optionalLocation.isEmpty()) {
+        if (!optionalLocation.isPresent()) {
             sender.sendMessage(BukkitLanguage.LOCATION_NOT_SET.getValue()
                     .replace("%num%", number)
                     .replace("%type%", args[1].toLowerCase()));
@@ -73,15 +74,21 @@ public final class TeleportSubCommand extends AbstractControlXCommand {
 
     @Override
     public List<CommandArgument> getArguments() {
-        return List.of(
-                new LiteralCommandArgument(true, List.of("hacker", "staffer"), (sender, arg) -> commandManager.sendHelpMenu(sender)),
-                new PositiveIntegerCommandArgument(false, (sender, arg) -> {
-                    String message = BukkitLanguage.NOT_A_NUMBER.getValue()
-                            .replace("%string%", arg);
+        List<CommandArgument> arguments = new ArrayList<>();
 
-                    sender.sendMessage(message);
-                })
-        );
+        List<String> args = new ArrayList<>();
+        args.add("hacker");
+        args.add("staffer");
+
+        arguments.add(new LiteralCommandArgument(true, args, (sender, arg) -> commandManager.sendHelpMenu(sender)));
+        arguments.add(new PositiveIntegerCommandArgument(false, (sender, arg) -> {
+            String message = BukkitLanguage.NOT_A_NUMBER.getValue()
+                    .replace("%string%", arg);
+
+            sender.sendMessage(message);
+        }));
+
+        return arguments;
     }
 
     @Override

@@ -4,6 +4,7 @@ import me.davidetw.controlx.common.config.abstraction.ConfigValue;
 import me.davidetw.controlx.common.config.abstraction.impl.StringConfigValue;
 import me.davidetw.controlx.common.config.abstraction.impl.StringListConfigValue;
 
+import java.util.Arrays;
 import java.util.List;
 
 public interface BukkitLanguage {
@@ -17,7 +18,7 @@ public interface BukkitLanguage {
 
     ConfigValue<List<String>> LOCATION_LIST = new StringListConfigValue(
             "success.location.list",
-            List.of(
+            Arrays.asList(
                     "&7- &e%key% %valid% &7- %free%",
                     "&eHacker Location: &7%location-hacker%",
                     "&eStaffer Location: &7%location-staffer%",

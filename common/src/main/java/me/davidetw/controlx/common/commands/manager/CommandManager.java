@@ -102,11 +102,14 @@ public abstract class CommandManager<T extends AbstractControlXPlugin> {
 
         String subCommandName = (args.length <= depth) ? "" : args[depth];
 
-        command.getCommandByName(subCommandName)
-                .ifPresentOrElse(
-                        cmd -> handleCommand(cmd, sender, args, depth + 1),
-                        () -> sendHelpMenu(sender)
-                );
+        ControlXCommand commandByName = command.getCommandByName(subCommandName).orElse(null);
+
+        if (commandByName == null) {
+            sendHelpMenu(sender);
+            return;
+        }
+
+        handleCommand(commandByName, sender, args, depth + 1);
     }
 
     public void sendHelpMenu(ControlXSender sender) {

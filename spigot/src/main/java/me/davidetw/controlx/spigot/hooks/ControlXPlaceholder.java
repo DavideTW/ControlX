@@ -11,7 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
-public class ControlXPlaceholder extends PlaceholderExpansion {
+public final class ControlXPlaceholder extends PlaceholderExpansion {
 
     private final ControlManager controlManager;
 
@@ -23,10 +23,10 @@ public class ControlXPlaceholder extends PlaceholderExpansion {
     public @Nullable String onPlaceholderRequest(Player player, @NotNull String params) {
         String playerName = player.getName();
 
-        Optional<CurrentControl> optionalControl = controlManager.getControlFromStaffer(playerName)
-                .or(() -> controlManager.getControlFromPlayer(playerName));
+        Optional<CurrentControl> optionalControl = controlManager.getControlFromStaffer(playerName);
+        if (!optionalControl.isPresent()) optionalControl = controlManager.getControlFromPlayer(playerName);
 
-        if (optionalControl.isEmpty()) return "";
+        if (!optionalControl.isPresent()) return "";
 
         CurrentControl control = optionalControl.get();
 

@@ -129,7 +129,7 @@ public final class ControlCommand extends AbstractControlXCommand {
                     .filter(onlineSender -> onlineSender.hasPermission(ControlXProxyPermission.CONTROL_NOTIFY))
                     .forEach(onlineSender -> onlineSender.sendMessage(message));
 
-            boostrap.sendPluginMessage("controlx:control", sender.getName() + ":" + hacker.getName(), controlServerName);
+            plugin.getScheduler().later(() -> boostrap.sendPluginMessage("controlx:control", sender.getName() + ":" + hacker.getName(), controlServerName), 1, TimeUnit.SECONDS);
         });
     }
 

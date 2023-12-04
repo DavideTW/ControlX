@@ -5,6 +5,7 @@ import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.commands.ControlXCommand;
 import me.davidetw.controlx.common.commands.manager.CommandManager;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public final class BukkitCommandManager extends CommandManager<BukkitControlXPlugin> {
@@ -15,9 +16,11 @@ public final class BukkitCommandManager extends CommandManager<BukkitControlXPlu
 
     @Override
     public List<ControlXCommand> getCommands() {
-        return List.of(
-                new MainCommand(plugin)
-        );
+        List<ControlXCommand> commands = new ArrayList<>();
+
+        commands.add(new MainCommand(plugin));
+
+        return commands;
     }
 
 }

@@ -16,6 +16,7 @@ import com.velocitypowered.api.proxy.ServerConnection;
 import com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier;
 import com.velocitypowered.api.proxy.server.RegisteredServer;
 import me.davidetw.controlx.common.plugin.description.ControlXPluginDescription;
+import me.davidetw.controlx.common.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.proxy.plugin.bootstrap.ProxyControlXBootstrap;
 import net.byteflux.libby.Library;
 import net.byteflux.libby.VelocityLibraryManager;
@@ -66,13 +67,27 @@ public final class ControlXVelocityBootstrap implements ProxyControlXBootstrap {
 
     private void loadLibrary() {
         VelocityLibraryManager<ControlXVelocityBootstrap> libraryManager = new VelocityLibraryManager<>(logger2, basePath, getProxy().getPluginManager(), this);
+        libraryManager.addMavenCentral();
 
-        Library mysql = Library.builder()
-                .groupId("mysql")
-                .artifactId("mysql-connector-java")
-                .version("8.0.13")
-                //.relocate("mysql", "me{}davidetw{}controlx{}velocity{}lib{}mysql")
-                .build();
+        if (ProxyConfig.DATABASE_TYPE.getValue().equals("MySQL")) {
+            Library mysql = Library.builder()
+                    .groupId("mysql")
+                    .artifactId("mysql-connector-java")
+                    .version("8.0.19")
+                    //.relocate("mysql", "me{}davidetw{}controlx{}velocity{}lib{}mysql")
+                    .build();
+
+            libraryManager.loadLibrary(mysql);
+        } else {
+            Library sqLite = Library.builder()
+                    .groupId("org{}xerial")
+                    .artifactId("sqlite-jdbc")
+                    .version("3.40.1.0")
+                    .build();
+
+            libraryManager.loadLibrary(sqLite);
+        }
+
 
         Library hikari = Library.builder()
                 .groupId("com{}zaxxer")
@@ -81,8 +96,6 @@ public final class ControlXVelocityBootstrap implements ProxyControlXBootstrap {
                 //.relocate("com{}zaxxer","me{}davidetw{}controlx{}velocity{}lib{}hikari")
                 .build();
 
-        libraryManager.addMavenCentral();
-        libraryManager.loadLibrary(mysql);
         libraryManager.loadLibrary(hikari);
     }
 

@@ -12,6 +12,7 @@ public interface ProxyConfig {
 
     ConfigValue<String> LICENSE = new StringConfigValue("license", "your-license");
 
+    ConfigValue<String> DATABASE_TYPE = new StringConfigValue("database.type", "MySQL");
     ConfigValue<String> MYSQL_HOST = new StringConfigValue("database.MySQL.host", "localhost");
     ConfigValue<String> MYSQL_DATABASE = new StringConfigValue("database.MySQL.database", "controlx");
     ConfigValue<String> MYSQL_USERNAME = new StringConfigValue("database.MySQL.username", "username");

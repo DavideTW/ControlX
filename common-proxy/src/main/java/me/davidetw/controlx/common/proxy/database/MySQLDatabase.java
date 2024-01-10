@@ -7,9 +7,12 @@ import me.davidetw.controlx.common.proxy.config.ProxyConfig;
 import me.davidetw.controlx.common.proxy.control.model.SavedControl;
 import org.intellij.lang.annotations.Language;
 
+import java.io.File;
+import java.io.IOException;
 import java.sql.*;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public final class MySQLDatabase extends SQLDatabase {
@@ -20,30 +23,24 @@ public final class MySQLDatabase extends SQLDatabase {
     String PLAYER_TABLE =
             "CREATE TABLE IF NOT EXISTS controlx_player" +
             "(" +
-            "    id                  INT                                     AUTO_INCREMENT," +
-            "    name                VARCHAR(30)                        UNIQUE KEY NOT NULL," +
-            "" +
-            "    PRIMARY KEY (id)" +
+            "    id                  INTEGER PRIMARY KEY                                     AUTOINCREMENT," +
+            "    name                VARCHAR(30)                        UNIQUE NOT NULL" +
             ");";
 
     private final @Language("SQL")
     String CONTROL_TABLE =
             "CREATE TABLE IF NOT EXISTS controlx_control" +
             "(" +
-            "    id                  INT                                      AUTO_INCREMENT," +
+            "    id                  INTEGER PRIMARY KEY                    AUTOINCREMENT," +
             "    staffer             INT                                            NOT NULL," +
             "    hacker              INT                                            NOT NULL," +
             "    start_date          BIGINT                                         NOT NULL," +
             "    end_date            BIGINT                                         NOT NULL," +
             "" +
-            "    PRIMARY KEY (id)," +
-            "" +
-            "    CONSTRAINT controls_staffer_fk" +
             "        FOREIGN KEY (staffer)" +
             "        REFERENCES controlx_player (id)" +
             "        ON UPDATE CASCADE," +
-
-            "    CONSTRAINT controls_hacker_fk" +
+            "" +
             "        FOREIGN KEY (hacker)" +
             "        REFERENCES controlx_player (id)" +
             "        ON UPDATE CASCADE" +
@@ -89,7 +86,7 @@ public final class MySQLDatabase extends SQLDatabase {
 
     private final @Language("SQL")
     String INSERT_PLAYER =
-            "INSERT IGNORE INTO controlx_player (name) VALUES (?)";
+            "INSERT OR IGNORE INTO controlx_player (name) VALUES (?)";
 
     private final @Language("SQL")
     String INSERT_CONTROL =
@@ -140,23 +137,41 @@ public final class MySQLDatabase extends SQLDatabase {
 
         HikariConfig config = new HikariConfig();
 
-        String host = ProxyConfig.MYSQL_HOST.getValue();
-        String user = ProxyConfig.MYSQL_USERNAME.getValue();
-        String password = ProxyConfig.MYSQL_PASSWORD.getValue();
-        String database = ProxyConfig.MYSQL_DATABASE.getValue();
-        String port = String.valueOf(ProxyConfig.MYSQL_PORT.getValue());
+        if (ProxyConfig.DATABASE_TYPE.getValue().equals("MySQL")) {
+            String host = ProxyConfig.MYSQL_HOST.getValue();
+            String user = ProxyConfig.MYSQL_USERNAME.getValue();
+            String password = ProxyConfig.MYSQL_PASSWORD.getValue();
+            String database = ProxyConfig.MYSQL_DATABASE.getValue();
+            String port = String.valueOf(ProxyConfig.MYSQL_PORT.getValue());
 
-        config.setPoolName("ControlX");
-        config.setDriverClassName("com.mysql.cj.jdbc.Driver");
-        config.setJdbcUrl(String.format("jdbc:mysql://%s:%s/%s", host, port, database));
-        config.setUsername(user);
-        config.setPassword(password);
+            config.addDataSourceProperty("cachePrepStmts", "true");
+            config.addDataSourceProperty("prepStmtCacheSize", "250");
+            config.addDataSourceProperty("prepStmtCacheSqlLimit", "2048");
+            config.addDataSourceProperty("allowMultiQueries", true);
+            config.setMaximumPoolSize(5);
+            config.addDataSourceProperty("characterEncoding", "utf8");
+            config.addDataSourceProperty("useUnicode","true");
 
-        config.addDataSourceProperty("cachePrepStmts", "true");
-        config.addDataSourceProperty("prepStmtCacheSize", "250");
-        config.addDataSourceProperty("prepStmtCacheSqlLimit", "2048");
-        config.addDataSourceProperty("allowMultiQueries", true);
-        config.setMaximumPoolSize(5);
+            config.setPoolName("ControlX");
+            config.setDriverClassName("com.mysql.cj.jdbc.Driver");
+            config.setJdbcUrl(String.format("jdbc:mysql://%s:%s/%s", host, port, database));
+            config.setUsername(user);
+            config.setPassword(password);
+        } else {
+            File file = new File(bootstrap.getBaseFolder(), "database.db");
+
+            if (!file.exists()) {
+                try {
+                    file.createNewFile();
+                } catch (IOException e) {
+                    bootstrap.getLogger().log(Level.SEVERE, "Failed to create database file", e);
+                    return;
+                }
+            }
+
+            config.setJdbcUrl("jdbc:sqlite:" + file.getAbsolutePath());
+            config.setDriverClassName("org.sqlite.JDBC");
+        }
 
         dataSource = new HikariDataSource(config);
 

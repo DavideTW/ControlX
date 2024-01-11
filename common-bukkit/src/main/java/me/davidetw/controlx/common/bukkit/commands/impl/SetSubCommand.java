@@ -7,6 +7,8 @@ import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.commands.AbstractControlXCommand;
 import me.davidetw.controlx.common.commands.arguments.CommandArgument;
 import me.davidetw.controlx.common.commands.arguments.impl.LiteralCommandArgument;
+import me.davidetw.controlx.common.commands.arguments.impl.PositiveIntegerCommandArgument;
+import me.davidetw.controlx.common.commands.manager.CommandManager;
 import me.davidetw.controlx.common.sender.ControlXSender;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -18,6 +20,7 @@ import java.util.stream.Stream;
 
 public final class SetSubCommand extends AbstractControlXCommand {
 
+    private final CommandManager<?> commandManager;
     private final LocationManager locationManager;
 
     public SetSubCommand(BukkitControlXPlugin plugin) {
@@ -29,6 +32,7 @@ public final class SetSubCommand extends AbstractControlXCommand {
                 true
         );
 
+        this.commandManager = plugin.getCommandManager();
         this.locationManager = plugin.getLocationManager();
     }
 
@@ -54,16 +58,13 @@ public final class SetSubCommand extends AbstractControlXCommand {
         args.add("hacker");
         args.add("staffer");
 
-        arguments.add(new LiteralCommandArgument(
-                false,
-                args,
-                (sender, arg) -> {
-                    String message = BukkitLanguage.LOCATION_NOT_FOUND.getValue()
-                            .replace("%type%", arg)
-                            .replace("%num%", "");
+        arguments.add(new LiteralCommandArgument(true, args, (sender, arg) -> commandManager.sendHelpMenu(sender)));
+        arguments.add(new PositiveIntegerCommandArgument(false, (sender, arg) -> {
+            String message = BukkitLanguage.NOT_A_NUMBER.getValue()
+                    .replace("%string%", arg);
 
-                    sender.sendMessage(message);
-                }));
+            sender.sendMessage(message);
+        }));
 
         return arguments;
     }

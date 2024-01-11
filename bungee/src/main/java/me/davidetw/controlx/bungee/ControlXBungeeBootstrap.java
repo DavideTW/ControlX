@@ -85,7 +85,7 @@ public final class ControlXBungeeBootstrap extends Plugin implements ProxyContro
     }
 
     @Override
-    public Logger getLogger() {
+    public Logger getPluginLogger() {
         return logger;
     }
 

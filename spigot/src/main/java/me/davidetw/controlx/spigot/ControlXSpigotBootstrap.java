@@ -7,6 +7,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
+import java.util.logging.Logger;
 
 public final class ControlXSpigotBootstrap extends JavaPlugin implements ControlXBootstrap {
 
@@ -34,6 +35,11 @@ public final class ControlXSpigotBootstrap extends JavaPlugin implements Control
     @Override
     public File getBaseFolder() {
         return getDataFolder();
+    }
+
+    @Override
+    public Logger getPluginLogger() {
+        return Bukkit.getLogger();
     }
 
     @Override

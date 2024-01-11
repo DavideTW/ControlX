@@ -118,7 +118,7 @@ public final class SpigotGuiManager implements GuiManager {
                 if (!optionalAction.isPresent()) {
                     String message = String.format("&cError while finding guiAction type '%s'. Path: %s", type, actionSection.getCurrentPath());
 
-                    bootstrap.getLogger().warning(message);
+                    bootstrap.getPluginLogger().warning(message);
                     continue;
                 }
 
@@ -164,7 +164,7 @@ public final class SpigotGuiManager implements GuiManager {
         Material material = Material.getMaterial(materialName);
 
         if (material == null) {
-            bootstrap.getLogger().warning(String.format("Error while finding material %1$s! Path: %2$s", materialName, section.getCurrentPath()));
+            bootstrap.getPluginLogger().warning(String.format("Error while finding material %1$s! Path: %2$s", materialName, section.getCurrentPath()));
             return new ItemStack(Material.AIR);
         }
 

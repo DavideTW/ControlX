@@ -50,7 +50,7 @@ public final class SpigotPluginMessageListener implements PluginMessageListener 
                 Player hacker = Bukkit.getPlayerExact(hackerName);
 
                 if (staffer == null || hacker == null) {
-                    Logger logger = bootstrap.getLogger();
+                    Logger logger = bootstrap.getPluginLogger();
 
                     logger.warning("&cError while finding a player from the control... is the two players allowed to connect to server?");
                     logger.warning("&cCheck whitelist, plugin conflict, server version etc.");

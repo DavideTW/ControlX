@@ -93,14 +93,14 @@ public final class MigrateSubCommand extends AbstractControlXCommand {
         if (fileIndex == files.length) {
 
             new File(boostrap.getBaseFolder() + "/users").delete();
-            boostrap.getLogger().info("Migration completed!");
+            boostrap.getPluginLogger().info("Migration completed!");
             sender.sendMessage(text(ProxyLanguage.INTERNAL_PREFIX.getValue() + "§aMigration completed!"));
             return;
         }
 
         File file = files[fileIndex];
 
-        boostrap.getLogger().info("Converting file " + file.getName());
+        boostrap.getPluginLogger().info("Converting file " + file.getName());
 
         plugin.getScheduler().laterAsync(
                 () -> loadControl(sender, files, plugin.provideConfigAdapter(file.toPath()), fileIndex, 1),

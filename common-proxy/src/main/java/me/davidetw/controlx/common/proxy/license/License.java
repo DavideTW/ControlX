@@ -22,7 +22,7 @@ public final class License {
 
     public License(ProxyControlXPlugin plugin) {
         this.plugin = plugin;
-        this.logger = plugin.getBoostrap().getLogger();
+        this.logger = plugin.getBoostrap().getPluginLogger();
     }
 
     public boolean checkLicense() {

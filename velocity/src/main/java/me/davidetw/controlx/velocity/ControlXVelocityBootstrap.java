@@ -119,7 +119,7 @@ public final class ControlXVelocityBootstrap implements ProxyControlXBootstrap {
     }
 
     @Override
-    public Logger getLogger() {
+    public Logger getPluginLogger() {
         return logger;
     }
 

@@ -135,7 +135,7 @@ public final class MySQLDatabase extends SQLDatabase {
     }
 
     private void initHikari() {
-        Logger logger = bootstrap.getLogger();
+        Logger logger = bootstrap.getPluginLogger();
         logger.info("Starting Hikari...");
 
         HikariConfig config = new HikariConfig();

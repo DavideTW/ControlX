@@ -27,7 +27,7 @@ public interface ControlXBootstrap {
 
     File getBaseFolder();
 
-    Logger getLogger();
+    Logger getPluginLogger();
 
     default InputStream getResourceStream(String filePath) {
         return getClass().getClassLoader().getResourceAsStream(filePath);
@@ -50,7 +50,7 @@ public interface ControlXBootstrap {
     void sendConsoleMessage(String... messages);
 
     default void sendException(String message, Exception exception) {
-        getLogger().warning(message);
+        getPluginLogger().warning(message);
         exception.printStackTrace();
     }
 

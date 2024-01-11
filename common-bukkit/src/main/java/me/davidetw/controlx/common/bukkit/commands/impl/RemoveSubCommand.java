@@ -42,13 +42,13 @@ public final class RemoveSubCommand extends AbstractControlXCommand {
     public List<CommandArgument> getArguments(String[] currentArgs) {
         String number = currentArgs.length >= 2 ? currentArgs[1] : "0";
 
-        List<String> numbers = new ArrayList<>();
-        numbers.add(number);
-
         List<CommandArgument> commandArguments = new ArrayList<>();
         commandArguments.add(new LiteralCommandArgument(
                 false,
-                numbers,
+                locationManager.getLocationKeys()
+                        .stream()
+                        .map(String::valueOf)
+                        .collect(Collectors.toList()),
                 (sender, arg) -> {
                     String message = BukkitLanguage.LOCATION_NOT_FOUND.getValue()
                             .replace("%type%", "")

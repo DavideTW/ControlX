@@ -3,6 +3,7 @@ main: me.davidetw.controlx.spigot.ControlXSpigotBootstrap
 version: ${version}
 author: DavideTW
 softdepend: [PlaceholderAPI]
+api-version: 1.13
 commands:
   ControlX:
     description: Main command of ControlXSpigot

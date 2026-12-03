@@ -11,9 +11,7 @@ subprojects {
 
     compileJava.options.encoding = 'UTF-8'
 
-    java {
-        toolchain.languageVersion.set(JavaLanguageVersion.of(13))
-    }
+    compileJava.options.release = 13
 
     repositories {
         mavenCentral()

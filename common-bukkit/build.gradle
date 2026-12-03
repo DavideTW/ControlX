@@ -2,9 +2,7 @@ plugins {
     id 'com.github.johnrengelman.shadow' version '7.1.2'
 }
 
-java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(8))
-}
+compileJava.options.release = 8
 
 repositories {
     mavenCentral()
@@ -15,17 +13,16 @@ repositories {
     }
 
     maven {
-        name = 'bungeecord-repo'
-        url = 'https://oss.sonatype.org/content/repositories/snapshots/'
+        name = 'papermc-repo'
+        url = 'https://repo.papermc.io/repository/maven-public/'
     }
 }
 
 dependencies {
     implementation project(':common')
 
-    compileOnly "net.kyori:adventure-api:4.13.0"
+    compileOnly "net.kyori:adventure-api:4.21.0"
     compileOnly 'org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT'
-    compileOnly 'net.md-5:bungeecord-api:1.16-R0.1'
 }
 
 artifacts {

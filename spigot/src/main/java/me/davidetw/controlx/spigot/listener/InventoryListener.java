@@ -12,6 +12,7 @@ import org.bukkit.entity.HumanEntity;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
@@ -33,19 +34,17 @@ public final class InventoryListener extends BukkitControlXListener {
 
     @EventHandler
     public void onInventoryClick(InventoryClickEvent event) {
-        String title = event.getView().getTitle();
-        if (!guiManager.isGuiTitle(title)) return;
+        InventoryHolder holder = event.getInventory().getHolder();
+        if (!(holder instanceof Gui)) return;
 
         event.setCancelled(true);
         ItemStack item = event.getCurrentItem();
         if (item == null || item.getType() == Material.AIR) return;
 
-        int slot = event.getSlot();
-
         HumanEntity player = event.getWhoClicked();
 
-        Gui gui = guiManager.getGui();
-        List<GuiAction> guiActions = gui.getActions(slot);
+        // Raw slot: clicks in the player's own inventory must not trigger GUI actions.
+        List<GuiAction> guiActions = ((Gui) holder).getActions(event.getRawSlot());
         if (guiActions.isEmpty()) return;
 
         guiActions.forEach(action -> action.accept(plugin, player));
@@ -56,8 +55,7 @@ public final class InventoryListener extends BukkitControlXListener {
 
     @EventHandler
     public void onInventoryClose(InventoryCloseEvent event) {
-        String title = event.getView().getTitle();
-        if (!guiManager.isGuiTitle(title)) return;
+        if (!(event.getInventory().getHolder() instanceof Gui)) return;
 
         HumanEntity player = event.getPlayer();
         String playerName = player.getName();

@@ -10,7 +10,7 @@ dependencies {
     implementation project(':common')
 
     compileOnly "com.zaxxer:HikariCP:4.0.3"
-    compileOnly "net.kyori:adventure-api:4.13.0"
+    compileOnly "net.kyori:adventure-api:4.21.0"
 }
 
 processResources {

@@ -2,15 +2,11 @@ package me.davidetw.controlx.common.bukkit.gui;
 
 import me.davidetw.controlx.common.bukkit.gui.action.GuiAction;
 import org.bukkit.entity.HumanEntity;
-import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryHolder;
 
 import java.util.List;
 
-public interface Gui {
-
-    String getTitle();
-
-    Inventory getInventory();
+public interface Gui extends InventoryHolder {
 
     default void open(HumanEntity entity) {
         entity.openInventory(getInventory());

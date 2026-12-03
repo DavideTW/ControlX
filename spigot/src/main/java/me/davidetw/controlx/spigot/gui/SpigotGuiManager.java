@@ -1,5 +1,8 @@
 package me.davidetw.controlx.spigot.gui;
 
+import com.cryptomorin.xseries.XEnchantment;
+import com.cryptomorin.xseries.XItemFlag;
+import com.cryptomorin.xseries.XMaterial;
 import me.davidetw.controlx.common.bukkit.config.BukkitConfig;
 import me.davidetw.controlx.common.bukkit.gui.Gui;
 import me.davidetw.controlx.common.bukkit.gui.GuiManager;
@@ -9,16 +12,13 @@ import me.davidetw.controlx.common.bukkit.gui.impl.BaseGui;
 import me.davidetw.controlx.common.bukkit.plugin.BukkitControlXPlugin;
 import me.davidetw.controlx.common.config.FileManager;
 import me.davidetw.controlx.common.plugin.bootstrap.ControlXBootstrap;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.util.NumberConversions;
@@ -70,10 +70,10 @@ public final class SpigotGuiManager implements GuiManager {
         String title = bootstrap.colorize(guiSection.getString("gui_name", ""));
         int size = guiSection.getInt("size");
 
-        Inventory inventory = Bukkit.createInventory(null, size, title);
         List<GuiAction> guiActions = new ArrayList<>();
 
-        gui = new BaseGui(title, inventory, guiActions);
+        gui = new BaseGui(title, size, guiActions);
+        Inventory inventory = gui.getInventory();
 
         ConfigurationSection itemsSection = guiSection.getConfigurationSection("items");
         if (itemsSection == null) return;
@@ -129,8 +129,6 @@ public final class SpigotGuiManager implements GuiManager {
             }
 
         }
-
-        gui = new BaseGui(title, inventory, guiActions);
     }
 
     @Override
@@ -160,19 +158,16 @@ public final class SpigotGuiManager implements GuiManager {
 
     @Override
     public ItemStack loadItem(ConfigurationSection section) {
-        String materialName = section.getString("material");
-        Material material = Material.getMaterial(materialName);
+        String materialName = section.getString("material", "");
+        int data = section.getInt("data");
 
-        if (material == null) {
+        // XMaterial accepts both legacy (WOOL + data) and modern (LIME_WOOL) names on every version.
+        Optional<XMaterial> material = XMaterial.matchXMaterial(data != 0 ? materialName + ':' + data : materialName);
+        ItemStack item = material.map(XMaterial::parseItem).orElse(null);
+
+        if (item == null) {
             bootstrap.getPluginLogger().warning(String.format("Error while finding material %1$s! Path: %2$s", materialName, section.getCurrentPath()));
             return new ItemStack(Material.AIR);
-        }
-
-        ItemStack item = new ItemStack(material);
-
-        int data = section.getInt("data");
-        if (data != 0) {
-            item = new ItemStack(material, 1, (short) data);
         }
 
         ItemMeta meta = item.getItemMeta();
@@ -194,13 +189,15 @@ public final class SpigotGuiManager implements GuiManager {
 
         boolean enchant = section.getBoolean("enchant");
         if (enchant) {
-            meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+            XItemFlag.HIDE_ENCHANTS.set(meta);
         }
 
-        meta.addItemFlags(ItemFlag.HIDE_POTION_EFFECTS);
+        if (XItemFlag.HIDE_ADDITIONAL_TOOLTIP.isSupported()) {
+            XItemFlag.HIDE_ADDITIONAL_TOOLTIP.set(meta);
+        }
         item.setItemMeta(meta);
         if (enchant) {
-            item.addUnsafeEnchantment(Enchantment.DAMAGE_ALL, 1);
+            item.addUnsafeEnchantment(XEnchantment.SHARPNESS.get(), 1);
         }
 
         return item;

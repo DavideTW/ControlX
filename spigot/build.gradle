@@ -2,9 +2,7 @@ plugins {
     id 'com.github.johnrengelman.shadow' version '7.1.2'
 }
 
-java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(8))
-}
+compileJava.options.release = 8
 
 repositories {
     mavenCentral()
@@ -24,7 +22,8 @@ dependencies {
     compileOnly 'org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT'
     compileOnly 'me.clip:placeholderapi:2.11.6'
 
-    implementation 'net.kyori:adventure-platform-bukkit:4.3.1'
+    implementation 'net.kyori:adventure-platform-bukkit:4.4.1'
+    implementation 'com.github.cryptomorin:XSeries:14.0.0'
 }
 
 processResources {
@@ -45,6 +44,7 @@ shadowJar {
     archiveFileName = "ControlXSpigot-" + project.version + ".jar"
 
     relocate 'net.kyori', 'me.davidetw.controlx.spigot.lib.kyori'
+    relocate 'com.cryptomorin.xseries', 'me.davidetw.controlx.spigot.lib.xseries'
 }
 
 artifacts {
